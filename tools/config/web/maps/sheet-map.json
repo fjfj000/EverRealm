@@ -1,0 +1,204 @@
+{
+  "_说明": "源中文名 → 英文表名/字段名。迁移时用它把中文列名翻成英文；导出时 xlsx 已是英文，无需再翻。",
+  "阶段": {
+    "表名": "ActionStage"
+  },
+  "可加点属性": {
+    "表名": "AttributePoint"
+  },
+  "派生属性": {
+    "表名": "DerivedAttribute"
+  },
+  "加成阶段": {
+    "表名": "BonusStage"
+  },
+  "加成程度": {
+    "表名": "BonusDegree"
+  },
+  "秘籍类别": {
+    "表名": "ManualCategory"
+  },
+  "总体约束": {
+    "表名": "GlobalConstraint"
+  },
+  "资源口径": {
+    "表名": "ResourceRule"
+  },
+  "比武分级": {
+    "表名": "DuelTier"
+  },
+  "宴会分级": {
+    "表名": "BanquetTier"
+  },
+  "兵役国势引用": {
+    "表名": "MilitaryReference"
+  },
+  "行动": {
+    "表名": "Action"
+  },
+  "技能": {
+    "表名": "Skill"
+  },
+  "待定": {
+    "表名": "Pending"
+  },
+  "级别": {
+    "表名": "BuildingLevel"
+  },
+  "阶级": {
+    "表名": "BuildingTier"
+  },
+  "建筑": {
+    "表名": "Building"
+  },
+  "官署": {
+    "表名": "Ministry"
+  },
+  "覆盖": {
+    "表名": "Coverage"
+  },
+  "国家差异": {
+    "表名": "BlocModifier"
+  },
+  "溢价": {
+    "表名": "Premium"
+  },
+  "基线配置": {
+    "表名": "Baseline"
+  },
+  "留成链": {
+    "表名": "RevenueChain"
+  },
+  "国策档": {
+    "表名": "PolicyTier"
+  },
+  "国家档位": {
+    "表名": "BlocPolicy"
+  },
+  "国库": {
+    "表名": "Treasury"
+  },
+  "链条示例": {
+    "表名": "ChainExample"
+  },
+  "玩家操作": {
+    "表名": "PlayerOperation"
+  },
+  "分封关系": {
+    "表名": "FiefRelation"
+  },
+  "反叛判定": {
+    "表名": "RebellionCheck"
+  },
+  "分封示例": {
+    "表名": "FiefExample"
+  },
+  "个人额度": {
+    "表名": "PersonalQuota"
+  },
+  "个人上限": {
+    "表名": "PersonalCap"
+  },
+  "职位层级": {
+    "表名": "RankTier"
+  },
+  "家族": {
+    "表名": "FamilyRule"
+  },
+  "国家家族配置": {
+    "表名": "BlocFamily"
+  },
+  "精英池": {
+    "表名": "ElitePool"
+  },
+  "继承": {
+    "表名": "Inheritance"
+  },
+  "部曲": {
+    "表名": "Retinue"
+  },
+  "人格": {
+    "表名": "Persona"
+  },
+  "平民出身": {
+    "表名": "CommonerOrigin"
+  },
+  "征服": {
+    "表名": "Conquest"
+  },
+  "单国规模": {
+    "表名": "BlocScale"
+  },
+  "京县与郡县": {
+    "表名": "CapitalCounty"
+  },
+  "京县的政治价值": {
+    "表名": "CapitalValue"
+  },
+  "五维区间": {
+    "表名": "StatRange"
+  },
+  "忠诚野心能力": {
+    "表名": "CoreRange"
+  },
+  "年龄": {
+    "表名": "AgeRange"
+  },
+  "部曲基准": {
+    "表名": "RetinueBase"
+  },
+  "家族倾向": {
+    "表名": "FamilyTendency"
+  },
+  "平民修正": {
+    "表名": "CommonerModifier"
+  },
+  "姓氏库": {
+    "表名": "SurnamePool"
+  },
+  "名库": {
+    "表名": "MaleNamePool"
+  },
+  "女性名库": {
+    "表名": "FemaleNamePool"
+  },
+  "家族名库": {
+    "表名": "FamilyNamePool"
+  },
+  "人格权重": {
+    "表名": "PersonaWeight"
+  },
+  "国家人格偏置": {
+    "表名": "BlocPersonaBias"
+  },
+  "家族数": {
+    "表名": "BlocFamilyCount"
+  },
+  "生成参数": {
+    "表名": "GenerationParam"
+  },
+  "countries": {
+    "表名": "Country"
+  },
+  "blocs": {
+    "表名": "Bloc"
+  },
+  "militarization": {
+    "表名": "Militarization"
+  },
+  "states": {
+    "表名": "WarState"
+  },
+  "币值": {
+    "表名": "Currency"
+  },
+  "分类": {
+    "表名": "BuildingCategory"
+  },
+  "币值_Global": {
+    "表名": "Currency"
+  },
+  "blocs_Global": {
+    "表名": "Bloc"
+  }
+}

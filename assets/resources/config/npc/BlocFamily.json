@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "BlocFamily": [
+    {
+      "country": "G1 青岚",
+      "bloc": "东方",
+      "family_count": 4,
+      "royal": "掌京畿与制造重镇",
+      "consort": "掌政治与外交职位",
+      "others": "军事型 1（要塞）、财政型 1（商埠县）",
+      "comment": "东方政治最高，家族政治斗争最激烈。"
+    },
+    {
+      "country": "G2 苍羽",
+      "bloc": "东方",
+      "family_count": 3,
+      "royal": "掌京畿与丘陵军镇",
+      "consort": "掌组织与训练",
+      "others": "军事型 1",
+      "comment": "更重纪律，家族数少而稳定。"
+    },
+    {
+      "country": "G3 百岭",
+      "bloc": "南方",
+      "family_count": 3,
+      "royal": "掌京畿与湖市",
+      "consort": "掌商路与税关",
+      "others": "财政型 1",
+      "comment": "经济最发达，家族斗争围绕财税。"
+    },
+    {
+      "country": "G4 炽焰",
+      "bloc": "南方",
+      "family_count": 2,
+      "royal": "掌京畿与火攻工坊",
+      "consort": "—",
+      "others": "军事型 1",
+      "comment": "家族最少，内斗最少，对外最凶。"
+    },
+    {
+      "country": "G5 玄戈",
+      "bloc": "西方",
+      "family_count": 4,
+      "royal": "掌京畿与陷阵营",
+      "consort": "掌城防工程",
+      "others": "军事型 2（要塞）",
+      "comment": "城防最强，军事家族坐大。"
+    },
+    {
+      "country": "G6 昆岳",
+      "bloc": "西方",
+      "family_count": 3,
+      "royal": "掌京畿与骑原",
+      "consort": "掌畜牧",
+      "others": "军事型 1",
+      "comment": "人口最稀，家族靠骑兵立身。"
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "family_count": 5,
+      "royal": "掌京畿与风骑营",
+      "consort": "掌畜牧",
+      "others": "军事型 2、声望型 1",
+      "comment": "家族最多，英雄最多，最像部落联盟。"
+    },
+    {
+      "country": "G8 烈庭",
+      "bloc": "北方",
+      "family_count": 4,
+      "royal": "掌京畿与王庭",
+      "consort": "掌草场",
+      "others": "军事型 2",
+      "comment": "畜牧最盛，军事家族势力最大。"
+    },
+    {
+      "country": "G9 天衡",
+      "bloc": "中原",
+      "family_count": 4,
+      "royal": "掌京畿与礼原",
+      "consort": "掌文教",
+      "others": "政治型 1、声望型 1",
+      "comment": "文明均衡，家族斗争讲规矩，少流血。"
+    },
+    {
+      "country": "G10 昭武",
+      "bloc": "中原",
+      "family_count": 3,
+      "royal": "掌京畿与武库",
+      "consort": "掌羽林",
+      "others": "军事型 1",
+      "comment": "中原偏武，军事家族权重高于天衡。"
+    }
+  ]
+}

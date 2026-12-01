@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "MilitaryReference": [
+    {
+      "kind": "兵役",
+      "grade": "息民",
+      "pop_ratio": "5%",
+      "is_standing": "写入常备",
+      "comment": "引用。正式数字在行政区域特征。"
+    },
+    {
+      "kind": "兵役",
+      "grade": "守成",
+      "pop_ratio": "8%",
+      "is_standing": "写入常备",
+      "comment": "引用。"
+    },
+    {
+      "kind": "兵役",
+      "grade": "经武",
+      "pop_ratio": "10%",
+      "is_standing": "写入常备",
+      "comment": "中原常用这一档，也是十国常备的中位。"
+    },
+    {
+      "kind": "兵役",
+      "grade": "整军",
+      "pop_ratio": "11%",
+      "is_standing": "写入常备",
+      "comment": "引用。"
+    },
+    {
+      "kind": "兵役",
+      "grade": "穷兵",
+      "pop_ratio": "12%",
+      "is_standing": "写入常备",
+      "comment": "引用。再高不在这五档里。"
+    },
+    {
+      "kind": "国势",
+      "grade": "生聚",
+      "pop_ratio": "0%",
+      "is_standing": "不写入常备",
+      "comment": "加征为零。"
+    },
+    {
+      "kind": "国势",
+      "grade": "务本",
+      "pop_ratio": "2%",
+      "is_standing": "不写入常备",
+      "comment": "引用。"
+    },
+    {
+      "kind": "国势",
+      "grade": "整备",
+      "pop_ratio": "4%",
+      "is_standing": "不写入常备",
+      "comment": "引用。"
+    },
+    {
+      "kind": "国势",
+      "grade": "戒严",
+      "pop_ratio": "6%",
+      "is_standing": "不写入常备",
+      "comment": "这是全国加征。城上的戒严行动不改这个比例。"
+    },
+    {
+      "kind": "国势",
+      "grade": "征伐",
+      "pop_ratio": "8%",
+      "is_standing": "不写入常备",
+      "comment": "引用。"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "ResourceRule": [
+    {
+      "name": "种田基础食物",
+      "candidate_value": 10,
+      "unit": "食物/次",
+      "status": "原表",
+      "used_in": "种田",
+      "comment": "完成一次的基础值，再吃农学、天气、田产。"
+    },
+    {
+      "name": "田产初始上限",
+      "candidate_value": 10,
+      "unit": "块",
+      "status": "原表",
+      "used_in": "开荒",
+      "comment": "声望为负也不把上限降到这个数以下。"
+    },
+    {
+      "name": "田产声望步进",
+      "candidate_value": 50,
+      "unit": "声望/块",
+      "status": "待调",
+      "used_in": "开荒",
+      "comment": "上限 = 初始上限 + floor(声望 / 步进)。"
+    },
+    {
+      "name": "打劫铜钱",
+      "candidate_value": 50,
+      "unit": "铜钱/次",
+      "status": "原表",
+      "used_in": "打劫",
+      "comment": "成功才给。失败没有这份钱。"
+    },
+    {
+      "name": "打劫厄运",
+      "candidate_value": 0.1,
+      "unit": "%/次",
+      "status": "原表",
+      "used_in": "打劫",
+      "comment": "每次尝试都加，不论成败。"
+    },
+    {
+      "name": "买卖门槛",
+      "candidate_value": 500,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "买卖",
+      "comment": "手头现钱要高于这个数才能开始。"
+    },
+    {
+      "name": "经商门槛",
+      "candidate_value": 20000,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "经商、商路",
+      "comment": "本金会锁在货物上。"
+    },
+    {
+      "name": "修炼花费",
+      "candidate_value": 10000,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "药浴、求学、游历",
+      "comment": "原表三件都是这个门槛。"
+    },
+    {
+      "name": "比武最低报名费",
+      "candidate_value": 100,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "比武",
+      "comment": "只是村级。更高级别见比武分级。"
+    },
+    {
+      "name": "论道花费",
+      "candidate_value": 100,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "论道",
+      "comment": "学识过低只能旁听。"
+    },
+    {
+      "name": "捐助钱门槛",
+      "candidate_value": 10000,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "捐助",
+      "comment": "要同时有粮。"
+    },
+    {
+      "name": "捐助粮门槛",
+      "candidate_value": 10000,
+      "unit": "食物",
+      "status": "原表",
+      "used_in": "捐助",
+      "comment": "这是大批粮，不是一顿饭。"
+    },
+    {
+      "name": "捐助声望",
+      "candidate_value": 2,
+      "unit": "点",
+      "status": "原表",
+      "used_in": "捐助",
+      "comment": "同地重复捐助，声望收益递减，递减待调。"
+    },
+    {
+      "name": "捐助厄运分母",
+      "candidate_value": 1000000,
+      "unit": "铜钱",
+      "status": "原表",
+      "used_in": "捐助",
+      "comment": "厄运减少 (铜钱 / 分母) × 1%。一万钱只减 0.01%。"
+    },
+    {
+      "name": "每日粮食",
+      "candidate_value": 1,
+      "unit": "食物/人",
+      "status": "待调",
+      "used_in": "出征、行军",
+      "comment": "人数含同伴和士兵。"
+    },
+    {
+      "name": "同伴日俸",
+      "candidate_value": 10,
+      "unit": "铜钱/人",
+      "status": "待调",
+      "used_in": "支俸",
+      "comment": "只算同伴，不算士兵。"
+    },
+    {
+      "name": "士兵日俸",
+      "candidate_value": 2,
+      "unit": "铜钱/人",
+      "status": "待调",
+      "used_in": "账房、户部",
+      "comment": "拖欠规则见总体约束。"
+    },
+    {
+      "name": "带兵基础",
+      "candidate_value": 20,
+      "unit": "人",
+      "status": "待调",
+      "used_in": "募兵",
+      "comment": "声望为负时可以低于这个数。"
+    },
+    {
+      "name": "带兵威严系数",
+      "candidate_value": 2,
+      "unit": "人/点威严",
+      "status": "待调",
+      "used_in": "募兵",
+      "comment": "上限 = 基础 + 威严 × 系数 + 声望 / 除数。"
+    },
+    {
+      "name": "带兵声望除数",
+      "candidate_value": 10,
+      "unit": "声望",
+      "status": "待调",
+      "used_in": "募兵",
+      "comment": "除不尽的去掉。"
+    },
+    {
+      "name": "自动战斗倍数",
+      "candidate_value": 5,
+      "unit": "倍",
+      "status": "原表",
+      "used_in": "剿匪、攻城、会战",
+      "comment": "达到才允许不亲自。"
+    },
+    {
+      "name": "走镖人数",
+      "candidate_value": 5,
+      "unit": "人",
+      "status": "原表",
+      "used_in": "走镖",
+      "comment": "队伍人数要大于这个数。"
+    },
+    {
+      "name": "账房人数",
+      "candidate_value": 10,
+      "unit": "人",
+      "status": "原表",
+      "used_in": "账房",
+      "comment": "原表写在吏部上。吏部改到占城，这个人数留给账房。"
+    },
+    {
+      "name": "剿匪人数",
+      "candidate_value": 8,
+      "unit": "人",
+      "status": "待调",
+      "used_in": "剿匪",
+      "comment": "低于清剿山寨。"
+    },
+    {
+      "name": "山寨人数",
+      "candidate_value": 20,
+      "unit": "人",
+      "status": "原表",
+      "used_in": "清剿山寨",
+      "comment": "原表写在攻城行，按匪窝语义挪到这里。"
+    },
+    {
+      "name": "攻城兵力",
+      "candidate_value": 40,
+      "unit": "人",
+      "status": "待调",
+      "used_in": "攻城",
+      "comment": "还要器械或工兵，人数不是唯一条件。"
+    },
+    {
+      "name": "立队同伴",
+      "candidate_value": 3,
+      "unit": "人",
+      "status": "待调",
+      "used_in": "结伴、阶段",
+      "comment": "还要付得起粮俸。"
+    },
+    {
+      "name": "分兵单支下限",
+      "candidate_value": 10,
+      "unit": "人",
+      "status": "待调",
+      "used_in": "分兵",
+      "comment": "拆完每支都要达到。"
+    },
+    {
+      "name": "经验第一点",
+      "candidate_value": 100,
+      "unit": "经验",
+      "status": "待调",
+      "used_in": "经验曲线",
+      "comment": "与经验曲线里的第一点需求保持一致。"
+    },
+    {
+      "name": "经验倍率",
+      "candidate_value": 1.12,
+      "unit": "倍",
+      "status": "待调",
+      "used_in": "经验曲线",
+      "comment": "与经验曲线里的成长倍率保持一致。"
+    }
+  ]
+}

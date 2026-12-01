@@ -1,0 +1,437 @@
+{
+  "_说明": "源中文名 → 英文表名/字段名。迁移时用它把中文列名翻成英文；导出时 xlsx 已是英文，无需再翻。",
+  "阶段": {
+    "表名": "ActionStage"
+  },
+  "可加点属性": {
+    "表名": "AttributePoint"
+  },
+  "派生属性": {
+    "表名": "DerivedAttribute"
+  },
+  "加成阶段": {
+    "表名": "BonusStage"
+  },
+  "加成程度": {
+    "表名": "BonusDegree"
+  },
+  "秘籍类别": {
+    "表名": "ManualCategory"
+  },
+  "总体约束": {
+    "表名": "GlobalConstraint"
+  },
+  "资源口径": {
+    "表名": "ResourceRule"
+  },
+  "比武分级": {
+    "表名": "DuelTier"
+  },
+  "宴会分级": {
+    "表名": "BanquetTier"
+  },
+  "兵役国势引用": {
+    "表名": "MilitaryReference"
+  },
+  "行动": {
+    "表名": "Action"
+  },
+  "技能": {
+    "表名": "Skill"
+  },
+  "待定": {
+    "表名": "Pending"
+  },
+  "级别": {
+    "表名": "BuildingLevel"
+  },
+  "阶级": {
+    "表名": "BuildingTier"
+  },
+  "建筑": {
+    "表名": "Building"
+  },
+  "官署": {
+    "表名": "Ministry"
+  },
+  "覆盖": {
+    "表名": "Coverage"
+  },
+  "国家差异": {
+    "表名": "BlocModifier"
+  },
+  "溢价": {
+    "表名": "Premium"
+  },
+  "基线配置": {
+    "表名": "Baseline"
+  },
+  "留成链": {
+    "表名": "RevenueChain"
+  },
+  "国策档": {
+    "表名": "PolicyTier"
+  },
+  "国家档位": {
+    "表名": "BlocPolicy"
+  },
+  "国库": {
+    "表名": "Treasury"
+  },
+  "链条示例": {
+    "表名": "ChainExample"
+  },
+  "玩家操作": {
+    "表名": "PlayerOperation"
+  },
+  "分封关系": {
+    "表名": "FiefRelation"
+  },
+  "反叛判定": {
+    "表名": "RebellionCheck"
+  },
+  "分封示例": {
+    "表名": "FiefExample"
+  },
+  "个人额度": {
+    "表名": "PersonalQuota"
+  },
+  "个人上限": {
+    "表名": "PersonalCap"
+  },
+  "职位层级": {
+    "表名": "RankTier"
+  },
+  "家族": {
+    "表名": "FamilyRule"
+  },
+  "国家家族配置": {
+    "表名": "BlocFamily"
+  },
+  "精英池": {
+    "表名": "ElitePool"
+  },
+  "继承": {
+    "表名": "Inheritance"
+  },
+  "部曲": {
+    "表名": "Retinue"
+  },
+  "人格": {
+    "表名": "Persona"
+  },
+  "平民出身": {
+    "表名": "CommonerOrigin"
+  },
+  "征服": {
+    "表名": "Conquest"
+  },
+  "单国规模": {
+    "表名": "BlocScale"
+  },
+  "京县与郡县": {
+    "表名": "CapitalCounty"
+  },
+  "京县的政治价值": {
+    "表名": "CapitalValue"
+  },
+  "五维区间": {
+    "表名": "StatRange"
+  },
+  "忠诚野心能力": {
+    "表名": "CoreRange"
+  },
+  "年龄": {
+    "表名": "AgeRange"
+  },
+  "部曲基准": {
+    "表名": "RetinueBase"
+  },
+  "家族倾向": {
+    "表名": "FamilyTendency"
+  },
+  "平民修正": {
+    "表名": "CommonerModifier"
+  },
+  "姓氏库": {
+    "表名": "SurnamePool"
+  },
+  "名库": {
+    "表名": "MaleNamePool"
+  },
+  "女性名库": {
+    "表名": "FemaleNamePool"
+  },
+  "家族名库": {
+    "表名": "FamilyNamePool"
+  },
+  "人格权重": {
+    "表名": "PersonaWeight"
+  },
+  "国家人格偏置": {
+    "表名": "BlocPersonaBias"
+  },
+  "家族数": {
+    "表名": "BlocFamilyCount"
+  },
+  "生成参数": {
+    "表名": "GenerationParam"
+  },
+  "countries": {
+    "表名": "Country"
+  },
+  "blocs": {
+    "表名": "Bloc"
+  },
+  "militarization": {
+    "表名": "Militarization"
+  },
+  "states": {
+    "表名": "WarState"
+  },
+  "币值": {
+    "表名": "Currency"
+  },
+  "分类": {
+    "表名": "BuildingCategory"
+  },
+  "币值_Global": {
+    "表名": "Currency"
+  },
+  "blocs_Global": {
+    "表名": "Bloc"
+  },
+  "口径": {
+    "表名": "RegionNote"
+  },
+  "兵役与国势": {
+    "表名": "MilitaryScale"
+  },
+  "国家总览": {
+    "表名": "CountrySummary"
+  },
+  "郡与京畿": {
+    "表名": "Prefecture"
+  },
+  "县与要塞": {
+    "表名": "County"
+  },
+  "明星聚集地": {
+    "表名": "StarSite"
+  },
+  "国家特征": {
+    "表名": "CountryTrait",
+    "字段": {
+      "国家": "country",
+      "方位": "bloc",
+      "特征": "trait",
+      "兵役": "militarization",
+      "常备": "standing",
+      "国势": "war_state",
+      "人口密度系数": "pop_density",
+      "富裕": "wealth",
+      "明星": "is_star",
+      "明星倍率": "star_metric",
+      "要塞": "forts",
+      "郡": "prefecture_count",
+      "县": "county_count",
+      "乡": "xiang_count",
+      "里村": "cun_count"
+    }
+  },
+  "兵种强度": {
+    "表名": "TroopStrength",
+    "字段": {
+      "国家": "country",
+      "B1 平民": "b1",
+      "B2 地民": "b2",
+      "B3 轻步": "b3",
+      "B4 重步": "b4",
+      "B5 枪兵": "b5",
+      "B6 轻骑": "b6",
+      "B7 重骑": "b7",
+      "B8 特殊骑": "b8",
+      "B9 步弓": "b9",
+      "B10 骑射": "b10",
+      "B11 步投": "b11",
+      "B12 骑投": "b12",
+      "合计": "total"
+    }
+  },
+  "兵种清单": {
+    "表名": "TroopRoster",
+    "字段": {
+      "编号": "id",
+      "名称": "name",
+      "归属": "owner",
+      "阶": "tier",
+      "原型": "prototype",
+      "继承基础": "base_ref"
+    }
+  },
+  "DistrictRule": {
+    "表名": "DistrictRule",
+    "字段": {
+      "指标": "metric",
+      "指标键": "metric_key",
+      "级别": "level",
+      "级别名": "level_name",
+      "下限": "min_value",
+      "上限": "max_value",
+      "相对前级倍率": "ratio_to_prev"
+    }
+  },
+  "DistrictNote": {
+    "表名": "DistrictNote",
+    "字段": {
+      "序号": "seq",
+      "说明": "text"
+    }
+  },
+  "ExperienceCurve": {
+    "表名": "ExperienceCurve",
+    "字段": {
+      "字段": "key",
+      "值": "value"
+    }
+  },
+  "ActionNote": {
+    "表名": "ActionNote",
+    "字段": {
+      "序号": "seq",
+      "段落": "text"
+    }
+  },
+  "WorldConfig": {
+    "表名": "WorldConfig",
+    "字段": {
+      "字段名": "key",
+      "值": "value"
+    }
+  },
+  "Bloc_Global": {
+    "表名": "Bloc",
+    "字段": {
+      "南方": "south",
+      "中原": "central",
+      "东方": "east",
+      "北方": "north",
+      "西方": "west"
+    }
+  },
+  "StatRange": {
+    "表名": "StatRange",
+    "字段": {
+      "职位": "id",
+      "力量": "strength",
+      "敏捷": "agility",
+      "智力": "intelligence",
+      "情商": "charisma",
+      "幸运": "luck",
+      "说明": "comment"
+    }
+  },
+  "CoreRange": {
+    "表名": "CoreRange",
+    "字段": {
+      "职位": "id",
+      "忠诚": "loyalty",
+      "野心": "ambition",
+      "能力": "ability",
+      "说明": "comment"
+    }
+  },
+  "AgeRange": {
+    "表名": "AgeRange",
+    "字段": {
+      "职位": "id",
+      "区间": "range",
+      "说明": "comment"
+    }
+  },
+  "RetinueBase": {
+    "表名": "RetinueBase",
+    "字段": {
+      "职位": "id",
+      "比例": "ratio",
+      "说明": "comment"
+    }
+  },
+  "FamilyTendency": {
+    "表名": "FamilyTendency",
+    "字段": {
+      "倾向": "id",
+      "属性": "key",
+      "权重": "weight",
+      "说明": "comment"
+    }
+  },
+  "CommonerModifier": {
+    "表名": "CommonerModifier",
+    "字段": {
+      "项": "id",
+      "值": "value",
+      "说明": "comment"
+    }
+  },
+  "SurnamePool": {
+    "表名": "SurnamePool",
+    "字段": {
+      "方位": "group",
+      "用字": "value"
+    }
+  },
+  "MaleNamePool": {
+    "表名": "MaleNamePool",
+    "字段": {
+      "方位": "group",
+      "用字": "value"
+    }
+  },
+  "FemaleNamePool": {
+    "表名": "FemaleNamePool",
+    "字段": {
+      "方位": "group",
+      "用字": "value"
+    }
+  },
+  "FamilyNamePool": {
+    "表名": "FamilyNamePool",
+    "字段": {
+      "方位": "group",
+      "用字": "value"
+    }
+  },
+  "PersonaWeight": {
+    "表名": "PersonaWeight",
+    "字段": {
+      "职位": "position_total",
+      "人格": "key",
+      "权重": "weight"
+    }
+  },
+  "BlocPersonaBias": {
+    "表名": "BlocPersonaBias",
+    "字段": {
+      "方位": "id",
+      "偏好": "preferences",
+      "说明": "comment"
+    }
+  },
+  "BlocFamilyCount": {
+    "表名": "BlocFamilyCount",
+    "字段": {
+      "国家": "id",
+      "家族数": "family_count",
+      "构成": "composition"
+    }
+  },
+  "GenerationParam": {
+    "表名": "GenerationParam",
+    "字段": {
+      "项": "id",
+      "值": "value",
+      "说明": "comment"
+    }
+  }
+}

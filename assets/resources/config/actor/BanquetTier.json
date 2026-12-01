@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "BanquetTier": [
+    {
+      "level": "村",
+      "reputation_threshold": 10,
+      "knowledge_threshold": 0,
+      "reputation_gain": 1,
+      "charm_gain": 1,
+      "comment": "衣着和恶名不拘。通缉仍会被拒。"
+    },
+    {
+      "level": "乡",
+      "reputation_threshold": 40,
+      "knowledge_threshold": 10,
+      "reputation_gain": 2,
+      "charm_gain": 1,
+      "comment": "学识不够只能在门外听，不算入席。"
+    },
+    {
+      "level": "县",
+      "reputation_threshold": 120,
+      "knowledge_threshold": 25,
+      "reputation_gain": 4,
+      "charm_gain": 2,
+      "comment": "可以遇到招募和情报，不直接给官职。"
+    },
+    {
+      "level": "郡",
+      "reputation_threshold": 400,
+      "knowledge_threshold": 50,
+      "reputation_gain": 8,
+      "charm_gain": 3,
+      "comment": "席上的承诺若爽约，按声望下降处理。"
+    },
+    {
+      "level": "国",
+      "reputation_threshold": 1200,
+      "knowledge_threshold": 80,
+      "reputation_gain": 15,
+      "charm_gain": 5,
+      "comment": "需要邀请，或已经占城。随机事件不在本表展开。"
+    }
+  ]
+}

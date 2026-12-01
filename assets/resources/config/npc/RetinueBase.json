@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "RetinueBase": [
+    {
+      "position_total": "君主",
+      "ratio": 0.1,
+      "comment": "京畿常备的 10%。"
+    },
+    {
+      "position_total": "郡守",
+      "ratio": 0.1,
+      "comment": "该郡常备的 10%。"
+    },
+    {
+      "position_total": "京县县长",
+      "ratio": 0.06,
+      "comment": "辖区小，部曲占比也低。"
+    },
+    {
+      "position_total": "郡县县长",
+      "ratio": 0.08,
+      "comment": "地方需要自保，比例稍高。"
+    },
+    {
+      "position_total": "要塞守将",
+      "ratio": 0.12,
+      "comment": "要塞本就是军事单位，比例最高。"
+    }
+  ]
+}

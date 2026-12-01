@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "DistrictRule": [
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 50000,
+      "max_value": 1000000,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 250000,
+      "max_value": 5000000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 1000000,
+      "max_value": 20000000,
+      "ratio_to_prev": 4.0
+    },
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 2000000,
+      "max_value": 42000000,
+      "ratio_to_prev": 2.0
+    },
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 700000,
+      "max_value": 11000000,
+      "ratio_to_prev": 0.35
+    },
+    {
+      "metric": "人数",
+      "metric_key": "population",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 40000,
+      "max_value": 400000,
+      "ratio_to_prev": 0.057
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 5000,
+      "max_value": 150000,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 25000,
+      "max_value": 800000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 100000,
+      "max_value": 2500000,
+      "ratio_to_prev": 4.0
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 250000,
+      "max_value": 6000000,
+      "ratio_to_prev": 2.5
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 80000,
+      "max_value": 1500000,
+      "ratio_to_prev": 0.32
+    },
+    {
+      "metric": "兵力",
+      "metric_key": "army",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 10000,
+      "max_value": 160000,
+      "ratio_to_prev": 0.125
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 1000,
+      "max_value": 18000,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 5000,
+      "max_value": 90000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 15000,
+      "max_value": 350000,
+      "ratio_to_prev": 3.0
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 80000,
+      "max_value": 700000,
+      "ratio_to_prev": 5.333
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 20000,
+      "max_value": 160000,
+      "ratio_to_prev": 0.25
+    },
+    {
+      "metric": "面积",
+      "metric_key": "area",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 1700,
+      "max_value": 4000,
+      "ratio_to_prev": 0.085
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 15,
+      "max_value": 600,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 70,
+      "max_value": 3000,
+      "ratio_to_prev": 4.667
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 300,
+      "max_value": 12000,
+      "ratio_to_prev": 4.286
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 600,
+      "max_value": 28000,
+      "ratio_to_prev": 2.0
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 200,
+      "max_value": 8000,
+      "ratio_to_prev": 0.333
+    },
+    {
+      "metric": "制造",
+      "metric_key": "manufacture",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 20,
+      "max_value": 1500,
+      "ratio_to_prev": 0.1
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 15,
+      "max_value": 250,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 70,
+      "max_value": 1200,
+      "ratio_to_prev": 4.667
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 300,
+      "max_value": 5000,
+      "ratio_to_prev": 4.286
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 800,
+      "max_value": 12000,
+      "ratio_to_prev": 2.667
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 400,
+      "max_value": 6000,
+      "ratio_to_prev": 0.5
+    },
+    {
+      "metric": "城防",
+      "metric_key": "defense",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 2000,
+      "max_value": 40000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 8,
+      "max_value": 350,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 40,
+      "max_value": 1800,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 150,
+      "max_value": 7000,
+      "ratio_to_prev": 3.75
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 400,
+      "max_value": 15000,
+      "ratio_to_prev": 2.667
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 250,
+      "max_value": 8000,
+      "ratio_to_prev": 0.625
+    },
+    {
+      "metric": "文化",
+      "metric_key": "culture",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 10,
+      "max_value": 400,
+      "ratio_to_prev": 0.04
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 60,
+      "max_value": 4000,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 300,
+      "max_value": 20000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 1200,
+      "max_value": 80000,
+      "ratio_to_prev": 4.0
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 2500,
+      "max_value": 180000,
+      "ratio_to_prev": 2.083
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 800,
+      "max_value": 45000,
+      "ratio_to_prev": 0.32
+    },
+    {
+      "metric": "经济",
+      "metric_key": "economy",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 150,
+      "max_value": 6000,
+      "ratio_to_prev": 0.188
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 100,
+      "max_value": 7000,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 500,
+      "max_value": 35000,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 2000,
+      "max_value": 140000,
+      "ratio_to_prev": 4.0
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 5000,
+      "max_value": 300000,
+      "ratio_to_prev": 2.5
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 1500,
+      "max_value": 80000,
+      "ratio_to_prev": 0.3
+    },
+    {
+      "metric": "产粮",
+      "metric_key": "grain",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 400,
+      "max_value": 15000,
+      "ratio_to_prev": 0.267
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C1",
+      "level_name": "里村",
+      "min_value": 1,
+      "max_value": 40,
+      "ratio_to_prev": 1.0
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C2",
+      "level_name": "乡",
+      "min_value": 5,
+      "max_value": 200,
+      "ratio_to_prev": 5.0
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C3",
+      "level_name": "县",
+      "min_value": 20,
+      "max_value": 800,
+      "ratio_to_prev": 4.0
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C4",
+      "level_name": "郡国",
+      "min_value": 40,
+      "max_value": 1600,
+      "ratio_to_prev": 2.0
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C5",
+      "level_name": "京畿",
+      "min_value": 15,
+      "max_value": 500,
+      "ratio_to_prev": 0.375
+    },
+    {
+      "metric": "建筑",
+      "metric_key": "building",
+      "level": "C6",
+      "level_name": "要塞",
+      "min_value": 10,
+      "max_value": 400,
+      "ratio_to_prev": 0.667
+    }
+  ],
+  "DistrictNote": [
+    {
+      "seq": 1,
+      "text": "口径：面积单位为 km²。人数、兵力和其他指标都是该单位里的总量。"
+    },
+    {
+      "seq": 2,
+      "text": "村数是设计目标，不按面积÷16。四方 180–220 村，中原 240 与 260。每乡 5 村，每县 4 乡，每郡 2 县，京畿另有 1–2 县。"
+    },
+    {
+      "seq": 3,
+      "text": "要塞仍是小型防区，面积 1700–4000 km²，城防偏高，产粮和文化偏低。"
+    },
+    {
+      "seq": 4,
+      "text": "京畿是首都圈，人口和面积都低于任意一个郡。"
+    },
+    {
+      "seq": 5,
+      "text": "倍率区块为公式：京畿倍率相对郡，要塞倍率相对县。改区块一的数值，倍率自动更新。"
+    }
+  ]
+}

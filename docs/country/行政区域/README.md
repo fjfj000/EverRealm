@@ -2,6 +2,59 @@
 
 十国区划的特征和生成工具。改数字先改 `特征/`，再运行脚本，不要手改导出的表格。
 
+## 输入从哪来
+
+`generate_regions.py` 优先读 `config/World.xlsx` 与 `config/Military.xlsx`，
+读不到才回退 `特征/*.json`。
+
+**改数据请改 xlsx**，生成器会跟着变。JSON 只作历史兜底。
+
+`load_from_xlsx.py` 负责把 xlsx 的扁平字段还原成算法要的嵌套结构。
+
+## 产物与规范
+
+每个工具产出**两份**：
+
+| 文件 | 格式 | 用途 |
+| --- | --- | --- |
+| `*_规范.xlsx` | 五行表头 + 英文字段名 | **导表工具采纳**，进运行时 |
+| `*_规范.json` | 与规范 xlsx 同源 | 可直接被程序加载 |
+| `*.xlsx`（无后缀） | 单行表头 + 配色公式 | 策划阅读，可读性好 |
+
+单行表头版**不进运行时**，也不参与导表。它只是给人看的。
+
+规范版的结构定义在 `工具/export_spec.py` 的 `DISTRICT_COLUMNS`，
+HTML 生成器的 `SPEC_COLUMNS` 必须与它逐列一致（已用脚本校验）。
+
+### 采纳方式
+
+两个规范版都已登记在 `tools/config/config/adopt.json`：
+
+| 表 | 内容 | 用途 |
+| --- | --- | --- |
+| `CountrySummary` / `Prefecture` / `County` / `StarSite` / `MilitaryScale` / `CountryTrait` | 十国区划 | 游戏里的城池、兵力、产出 |
+| `DistrictRule` / `DistrictNote` | 各级指标上下限 | 运行时校验生成结果是否越界 |
+
+```bash
+node tools/config/dist/src/cli.js export --all
+```
+
+`DistrictRule` 是纵向长表：`metric_key`（`population`）+ `level`（`C1`..`C6`）
++ `min_value` / `max_value`。按 `metric_key` 分组即可得到该指标六级的窗口。
+
+### 各工具的能力
+
+| 工具 | 原功能 | 规范输出 |
+| --- | --- | --- |
+| `generate_regions.py` | 按特征生成十国区划 | ✓ xlsx + json |
+| `build_rulebook.py` | 生成各级指标上下限规则 | ✓ xlsx + json |
+| `settlement.py` | 村乡村数的乘法（纯计算） | — 不需要 |
+| `行政区域生成器.html` | 网页里查看、手改、导入导出 | ✓ xlsx + json（**不含明星聚集地**） |
+
+`行政区域生成器.html` 不产明星聚集地，因为明星由 `generate_regions.py`
+按特征文件决定，网页重算的结果与正式数据不一致，产出会打架。
+页面上的「导出规范」按钮只导 CountrySummary / Prefecture / County 三张表。
+
 ## 目录
 
 | 路径 | 内容 |

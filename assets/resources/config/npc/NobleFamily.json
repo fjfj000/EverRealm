@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "NobleFamily": [
+    {
+      "country": "G1 青岚",
+      "bloc": "东方",
+      "name": "石阵家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G1 青岚",
+      "bloc": "东方",
+      "name": "云梯家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 4,
+      "reserve_count": 3
+    },
+    {
+      "country": "G1 青岚",
+      "bloc": "东方",
+      "name": "柏原家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 4,
+      "reserve_count": 3
+    },
+    {
+      "country": "G1 青岚",
+      "bloc": "东方",
+      "name": "苍梧家",
+      "role": "财政",
+      "tendency": "财政",
+      "active_count": 4,
+      "reserve_count": 3
+    },
+    {
+      "country": "G10 昭武",
+      "bloc": "中原",
+      "name": "中陆家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 7,
+      "reserve_count": 4
+    },
+    {
+      "country": "G10 昭武",
+      "bloc": "中原",
+      "name": "平川家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 7,
+      "reserve_count": 4
+    },
+    {
+      "country": "G10 昭武",
+      "bloc": "中原",
+      "name": "礼原家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 6,
+      "reserve_count": 4
+    },
+    {
+      "country": "G2 苍羽",
+      "bloc": "东方",
+      "name": "岚谷家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 6,
+      "reserve_count": 4
+    },
+    {
+      "country": "G2 苍羽",
+      "bloc": "东方",
+      "name": "羽陵家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 6,
+      "reserve_count": 4
+    },
+    {
+      "country": "G2 苍羽",
+      "bloc": "东方",
+      "name": "青岚家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 5,
+      "reserve_count": 4
+    },
+    {
+      "country": "G3 百岭",
+      "bloc": "南方",
+      "name": "赤林家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 6,
+      "reserve_count": 4
+    },
+    {
+      "country": "G3 百岭",
+      "bloc": "南方",
+      "name": "丹丘家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 5,
+      "reserve_count": 4
+    },
+    {
+      "country": "G3 百岭",
+      "bloc": "南方",
+      "name": "湖阳家",
+      "role": "财政",
+      "tendency": "财政",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G4 炽焰",
+      "bloc": "南方",
+      "name": "碧滩家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 8,
+      "reserve_count": 6
+    },
+    {
+      "country": "G4 炽焰",
+      "bloc": "南方",
+      "name": "桑市家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 8,
+      "reserve_count": 5
+    },
+    {
+      "country": "G5 玄戈",
+      "bloc": "西方",
+      "name": "戍河家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G5 玄戈",
+      "bloc": "西方",
+      "name": "漠骑家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G5 玄戈",
+      "bloc": "西方",
+      "name": "沙岳家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G5 玄戈",
+      "bloc": "西方",
+      "name": "盐泽家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 5,
+      "reserve_count": 2
+    },
+    {
+      "country": "G6 昆岳",
+      "bloc": "西方",
+      "name": "铁壁家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 7,
+      "reserve_count": 4
+    },
+    {
+      "country": "G6 昆岳",
+      "bloc": "西方",
+      "name": "石关家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 7,
+      "reserve_count": 4
+    },
+    {
+      "country": "G6 昆岳",
+      "bloc": "西方",
+      "name": "玄戈家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 6,
+      "reserve_count": 3
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "name": "猎川家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 4,
+      "reserve_count": 3
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "name": "孤烟家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 4,
+      "reserve_count": 2
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "name": "草帐家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 4,
+      "reserve_count": 2
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "name": "长风家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 4,
+      "reserve_count": 2
+    },
+    {
+      "country": "G7 朔风",
+      "bloc": "北方",
+      "name": "奔原家",
+      "role": "声望",
+      "tendency": "声望",
+      "active_count": 4,
+      "reserve_count": 2
+    },
+    {
+      "country": "G8 烈庭",
+      "bloc": "北方",
+      "name": "庭川家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G8 烈庭",
+      "bloc": "北方",
+      "name": "牧野家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G8 烈庭",
+      "bloc": "北方",
+      "name": "朔营家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G8 烈庭",
+      "bloc": "北方",
+      "name": "朔家家",
+      "role": "军事",
+      "tendency": "军事",
+      "active_count": 5,
+      "reserve_count": 2
+    },
+    {
+      "country": "G9 天衡",
+      "bloc": "中原",
+      "name": "昭原家",
+      "role": "皇族",
+      "tendency": "均衡",
+      "active_count": 6,
+      "reserve_count": 3
+    },
+    {
+      "country": "G9 天衡",
+      "bloc": "中原",
+      "name": "武库家",
+      "role": "外戚",
+      "tendency": "外戚",
+      "active_count": 6,
+      "reserve_count": 3
+    },
+    {
+      "country": "G9 天衡",
+      "bloc": "中原",
+      "name": "天家家",
+      "role": "政治",
+      "tendency": "政治",
+      "active_count": 5,
+      "reserve_count": 3
+    },
+    {
+      "country": "G9 天衡",
+      "bloc": "中原",
+      "name": "衡家家",
+      "role": "声望",
+      "tendency": "声望",
+      "active_count": 5,
+      "reserve_count": 2
+    }
+  ]
+}

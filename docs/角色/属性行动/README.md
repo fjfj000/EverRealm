@@ -9,28 +9,27 @@
 | 路径 | 内容 |
 | --- | --- |
 | `输入/属性行动.json` | 唯一的编辑源。说明、经验曲线和各张表都在这里 |
-| `工具/属性行动编辑器.html` | 在浏览器里改表 |
-| `工具/serve.py` | 本机打开编辑器。保存会写回 JSON，并更新 xlsx |
-| `工具/build_workbook.py` | 只根据 JSON 重新导出 xlsx |
+| `输入/属性行动.json` | 数据源（已迁入 config/Action.xlsx）|
+| — | 编辑与导出改用 `tools/config` 的统一工具 |
 | `产出/属性行动.xlsx` | 给策划看的导表。不要手改，下次生成会盖掉 |
 
 表的顺序和列都写在 JSON 里。编辑器里新增的行、列、表，保存后会一起进 xlsx。
 
 ## 怎么改
 
-```bash
-python3 docs/角色/属性行动/工具/serve.py
-```
-
-页面里改完，点「保存并更新导表」。服务只监听本机。
-
-不想开页面时，直接改 `输入/属性行动.json`，再运行：
+编辑与导出已统一到 `tools/config`：
 
 ```bash
-python3 docs/角色/属性行动/工具/build_workbook.py
+# 浏览器里看和改（自动生成，含校验与导出预览）
+open tools/config/dist/web/index.html
+
+# 命令行导出
+cd tools/config && node dist/src/cli.js export --all
 ```
 
-双击打开 HTML 时读不到本机文件，也不能写回仓库。那种打开方式只能下载一份副本。
+数据源是 `config/Action.xlsx`，五行表头。
+旧版 `serve.py` / `build_workbook.py` / `属性行动编辑器.html` 已退役——
+它们的功能（可视化编辑、导出 xlsx）都被新工具覆盖，且新工具多了校验。
 
 ## 和原表的关系
 

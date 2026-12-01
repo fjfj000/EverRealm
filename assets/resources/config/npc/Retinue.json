@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "Retinue": [
+    {
+      "position_total": "君主",
+      "base": "京畿常备的 10%",
+      "observed": "约 2.8 万",
+      "comment": "君主部曲是禁军之外的私兵，不外派。",
+      "dimension": "",
+      "rule": ""
+    },
+    {
+      "position_total": "郡守",
+      "base": "该郡常备的 10%",
+      "observed": "约 4.9 万",
+      "comment": "郡守部曲是反叛的主要本钱，也是最难被剥夺的东西。",
+      "dimension": "",
+      "rule": ""
+    },
+    {
+      "position_total": "县长",
+      "base": "该县常备的 8%",
+      "observed": "约 1.9 万",
+      "comment": "县长部曲规模小，主要用于守城和镇压。",
+      "dimension": "",
+      "rule": ""
+    },
+    {
+      "position_total": "要塞守将",
+      "base": "该要塞常备的 12%",
+      "observed": "约 0.9 万",
+      "comment": "要塞守将部曲比例最高，因为要塞本就是军事单位。",
+      "dimension": "",
+      "rule": ""
+    },
+    {
+      "position_total": "",
+      "base": "",
+      "observed": "",
+      "comment": "同样职位，军事家族能拉出更多私兵。",
+      "dimension": "家族军事倾向",
+      "rule": "军事型家族 ×1.3，均衡 ×1.0，其他 ×0.8"
+    },
+    {
+      "position_total": "",
+      "base": "",
+      "observed": "",
+      "comment": "所以贵族财政能力决定他能不能养满部曲。财政型家族的部曲往往养不满。",
+      "dimension": "部曲军饷",
+      "rule": "由贵族自付，不从国库出"
+    },
+    {
+      "position_total": "",
+      "base": "",
+      "observed": "",
+      "comment": "国家兵力仍由人口 × 兵役决定，部曲是叠加在上的私人力量。",
+      "dimension": "部曲归属",
+      "rule": "计入贵族个人战力，不计入国家常备"
+    },
+    {
+      "position_total": "",
+      "base": "",
+      "observed": "",
+      "comment": "部曲越多，削藩越难。这是分封容易削藩难的具体机制。",
+      "dimension": "剥夺",
+      "rule": "削藩时部曲一并收回，但会引发反抗"
+    }
+  ]
+}

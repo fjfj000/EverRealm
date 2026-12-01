@@ -1,0 +1,7 @@
+key,value
+total_area_km2,9600000
+base_persons_per_km2,36
+local_army_cap,0.4
+local_army_floor,0.01
+area_peak_max,3
+metric_peak_max,8

@@ -189,6 +189,8 @@ header .sub{color:var(--muted);font-size:12px;margin-top:3px}
   <div class="ov-tools">
     <button id="expExcel" class="btn btn-ghost">导出 Excel</button>
     <button id="expJson" class="btn btn-ghost">导出 JSON</button>
+    <button id="expSpec" class="btn btn-ghost" title="五行表头 + 英文字段名，可直接被导表工具采纳。不含明星聚集地">导出规范 xlsx</button>
+    <button id="expSpecJson" class="btn btn-ghost" title="与规范 xlsx 同源，运行时可直接加载">导出规范 JSON</button>
     <button id="impExcel" class="btn btn-ghost">导入 Excel</button>
     <button id="impJson" class="btn btn-ghost">导入 JSON</button>
     <input type="file" id="fileExcel" accept=".xlsx,.xls" style="display:none">
@@ -1189,6 +1191,145 @@ function exportExcel(){
   toast("已导出 Excel");
 }
 $("expExcel").addEventListener("click",exportExcel);
+
+/* ===== 规范导出：五行表头 + 英文字段名 =====
+   与 tools/config 的导表规范一致。表名、字段名必须与
+   docs/country/行政区域/工具/export_spec.py 的 DISTRICT_COLUMNS 对齐。 */
+var SPEC_COLUMNS=[
+  ["country","国家","string"],["bloc","方位","string"],
+  ["militarization","兵役","string"],["war_state","国势","string"],
+  ["level","级别","string"],["id","编号","string"],["name","名称","string"],
+  ["is_star","明星","string"],["star_name","明星名","string"],["terrain","地形","string"],
+  ["area_km2","面积","int"],["population","人口","int"],["army","兵力","int"],
+  ["army_ratio","兵力占人口","float"],["manufacture","制造","int"],["defense","城防","int"],
+  ["culture","文化","int"],["economy","经济","int"],["grain","产粮","int"],
+  ["building","建筑","int"],["herd","畜牧","int"],["politics","政治","int"],
+  ["tech","科技","int"],["hero","英雄","int"],["combat_score","综合战力","int"],
+  ["pop_ratio","人口倍率","float"],["star_ratio","特色倍率","float"],
+  ["xiang_count","乡数量","int"],["cun_count","里村数量","int"],["trait","特征","string"]
+];
+
+/* 兵役档位的中文名。COUNTRIES 里 standing 是数字，导出要中文。 */
+var STANDING_NAMES={"0.05":"息民","0.08":"守成","0.10":"经武","0.11":"整军","0.12":"穷兵"};
+
+/** 由一个节点构造规范行。 */
+function specRow(countryIdx, node){
+  var cfg = COUNTRIES[countryIdx] || {};
+  var m = node.m || {};
+  var standing = cfg.standing || 0;
+  var standingKey = standing.toFixed(2);
+  var pop = Math.round(m.pop || 0);
+  var army = Math.round(m.army || 0);
+  // 乡/村数按 settlement 推：只有国级有，下级按类型估。
+  var plan = cfg.settlement || {};
+  var xiangCount = 0, cunCount = 0;
+  if(node.type === "国"){
+    xiangCount = (plan.xiangPerXian||0) * ((plan.jun||0)*(plan.xianPerJun||0) + (plan.capitalXian||0));
+    cunCount = xiangCount * (plan.cunPerXiang||0);
+  }
+  return {
+    country: cfg.name || "",
+    bloc: cfg.bloc || "",
+    militarization: STANDING_NAMES[standingKey] || standingKey,
+    war_state: "随世界",
+    level: node.type === "京畿" ? "京畿" : node.type,
+    id: node.id || "",
+    name: node.name || "",
+    // 明星聚集地由 generate_regions.py 决定，这里不造。
+    is_star: "",
+    star_name: "",
+    terrain: node.terrain || "",
+    area_km2: Math.round(node.area || 0),
+    population: pop,
+    army: army,
+    army_ratio: pop > 0 ? Number((army / pop).toFixed(4)) : 0,
+    manufacture: Math.round(m.make || 0),
+    defense: Math.round(m.def || 0),
+    culture: Math.round(m.cul || 0),
+    economy: Math.round(m.eco || 0),
+    grain: Math.round(m.grain || 0),
+    building: Math.round(m.build || 0),
+    herd: Math.round(m.herd || 0),
+    politics: Math.round(m.politics || 0),
+    tech: Math.round(m.tech || 0),
+    hero: Math.round(m.hero || 0),
+    combat_score: Math.round(m.score || 0),
+    pop_ratio: 1,
+    star_ratio: 1,
+    xiang_count: xiangCount,
+    cun_count: cunCount,
+    trait: cfg.trait || ""
+  };
+}
+
+/**
+ * 收集三张表的规范行。
+ *
+ * 不含 StarSite：明星聚集地由 generate_regions.py 按特征文件决定，
+ * 这个页面重算的结果与正式数据不一致，所以不产出该表，
+ * 避免两处数据打架。要明星数据请跑 Python 工具。
+ */
+function collectSpecRows(){
+  var out = {CountrySummary: [], Prefecture: [], County: []};
+  DATA.forEach(function(root, i){
+    if(!root) return;
+    (function walk(node){
+      var row = specRow(i, node);
+      if(node.type === "国"){
+        out.CountrySummary.push(row);
+      } else if(node.type === "郡" || node.type === "京畿"){
+        out.Prefecture.push(row);
+      } else {
+        out.County.push(row);
+      }
+      (node.children || []).forEach(walk);
+    })(root);
+  });
+  return out;
+}
+
+/** 五行表头 + 数据。第 4 行是注释，这里留空。 */
+function specSheet(rows){
+  var aoa = [[], [], [], []];
+  SPEC_COLUMNS.forEach(function(c, i){
+    aoa[0].push(c[1]);   // 中文名
+    aoa[1].push(c[0]);   // 字段名
+    aoa[2].push(c[2]);   // 类型
+    aoa[3].push("");     // 注释
+  });
+  rows.forEach(function(r){
+    aoa.push(SPEC_COLUMNS.map(function(c){
+      var v = r[c[0]];
+      return v === undefined || v === null ? "" : v;
+    }));
+  });
+  return aoa;
+}
+
+function exportSpecExcel(){
+  if(!window.XLSX){toast("SheetJS 未加载，请联网后重试");return;}
+  var data = collectSpecRows();
+  var wb = XLSX.utils.book_new();
+  var names = ["CountrySummary", "Prefecture", "County"];
+  var counts = [];
+  names.forEach(function(name){
+    var rows = data[name] || [];
+    counts.push(name + " " + rows.length);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(specSheet(rows)), name);
+  });
+  XLSX.writeFile(wb, "十国行政区划_规范_" + stamp() + ".xlsx");
+  toast("已导出：" + counts.join("，") + "（明星聚集地请用 generate_regions.py）");
+}
+$("expSpec").addEventListener("click",exportSpecExcel);
+
+function exportSpecJson(){
+  var data = collectSpecRows();
+  var payload = {version: 1};
+  Object.keys(data).forEach(function(k){ payload[k] = data[k]; });
+  download("十国行政区划_规范_" + stamp() + ".json", JSON.stringify(payload, null, 2), "application/json");
+  toast("已导出规范 JSON");
+}
+$("expSpecJson").addEventListener("click",exportSpecJson);
 $("impJson").addEventListener("click",function(){$("fileJson").click();});
 $("impExcel").addEventListener("click",function(){$("fileExcel").click();});
 $("fileJson").addEventListener("change",function(){

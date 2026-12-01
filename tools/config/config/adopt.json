@@ -1,0 +1,97 @@
+{
+  "_说明": "导表采纳清单。决定哪些模块的哪些表最终进入运行时。没登记的表即使存在也不会导出。path 相对项目根。",
+  "_字段": {
+    "module": "所属功能模块，仅用于分组与报告",
+    "source": "xlsx 路径。可以是人工配置，也可以是生成器产出",
+    "tables": "要采纳的 sheet 名。留空表示采纳该文件全部数据 sheet",
+    "output": "运行时产物子目录。留空表示放在 assets/resources/config/ 根下",
+    "note": "备注，进报告"
+  },
+  "adopted": [
+    {
+      "module": "角色·属性行动",
+      "source": "config/Action.xlsx",
+      "tables": [],
+      "output": "actor",
+      "note": "人工配置。五行表头。"
+    },
+    {
+      "module": "country·建筑",
+      "source": "config/Building.xlsx",
+      "tables": [],
+      "output": "country",
+      "note": "人工配置。含水印价与基线。"
+    },
+    {
+      "module": "country·财政",
+      "source": "config/Fiscal.xlsx",
+      "tables": [],
+      "output": "country",
+      "note": "人工配置。币值是 single 表。"
+    },
+    {
+      "module": "world·兵役与国势",
+      "source": "config/Military.xlsx",
+      "tables": [],
+      "output": "world",
+      "note": "人工配置。"
+    },
+    {
+      "module": "world·国家特征",
+      "source": "config/World.xlsx",
+      "tables": [],
+      "output": "world",
+      "note": "人工配置。含 WorldConfig 单例。"
+    },
+    {
+      "module": "npc·领主与家族",
+      "source": "config/Noble.xlsx",
+      "tables": [],
+      "output": "npc",
+      "note": "人工配置。规则与人格。"
+    },
+    {
+      "module": "npc·数值库",
+      "source": "config/NobleValues.xlsx",
+      "tables": [],
+      "output": "npc",
+      "note": "人工配置。姓名库、五维区间。"
+    },
+    {
+      "module": "troop·兵种",
+      "source": "config/Troop.xlsx",
+      "tables": [],
+      "output": "troop",
+      "note": "从 md 迁移。强度表与清单。"
+    },
+    {
+      "module": "country·行政区划",
+      "source": "docs/country/行政区域/产出/十国行政区划_规范.xlsx",
+      "tables": [],
+      "output": "country",
+      "note": "生成器产出（规范版）。原单行表头版保留供策划阅读。"
+    },
+    {
+      "module": "npc·名录",
+      "source": "docs/角色/NPC/产出/NPC名录_规范.xlsx",
+      "tables": [],
+      "output": "npc",
+      "note": "生成器产出（规范版）。在任 188、候补 113、家族 35。"
+    },
+    {
+      "module": "country·行政区域规则",
+      "source": "docs/country/行政区域/产出/行政区域规则表_规范.xlsx",
+      "tables": [],
+      "output": "country",
+      "note": "各级指标上下限规则。程序用它校验生成结果是否越界。"
+    }
+  ],
+  "pending": [],
+  "rejected": [
+    {
+      "module": "docs 下的旧产物",
+      "source": "docs/**/产出/*.xlsx（单行表头版）",
+      "reason": "给策划直接阅读的可视化版本。运行时用同名 _规范.xlsx 的产物，这些不进 assets。"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "CapitalCounty": [
+    {
+      "dimension": "数量",
+      "capital": "13（每国 1~2）",
+      "prefecture": "94（每国 8~12）",
+      "comment": "京县少但金贵。"
+    },
+    {
+      "dimension": "辖区与人口",
+      "capital": "小，人口中位 186 万",
+      "prefecture": "大，人口中位 289 万",
+      "comment": "京县面积小、人口少，因为是从京畿切出来的附郭县。"
+    },
+    {
+      "dimension": "经济",
+      "capital": "中位 2,730，约为郡县的一半",
+      "prefecture": "中位 5,352",
+      "comment": "京县不是经济中心。它的辖区被首都吃掉了。"
+    },
+    {
+      "dimension": "政治密度",
+      "capital": "政治/经济 0.105",
+      "prefecture": "0.097",
+      "comment": "京县单位经济产出的政治值更高。"
+    },
+    {
+      "dimension": "文化密度",
+      "capital": "文化/经济 0.194",
+      "prefecture": "0.145",
+      "comment": "京县文化密度高出三分之一，文教和礼制资源集中。"
+    },
+    {
+      "dimension": "科技密度",
+      "capital": "科技/经济 0.140",
+      "prefecture": "0.084",
+      "comment": "京县科技密度高出七成，工署、观星、秘阁类建筑更适合放这里。"
+    },
+    {
+      "dimension": "归属",
+      "capital": "直接归君主，不经郡守",
+      "prefecture": "归郡守管辖",
+      "comment": "这是最关键的差别：京县县长可以直接向君主汇报，跳过郡守这一层。"
+    },
+    {
+      "dimension": "晋升路径",
+      "capital": "→ 郡守（最快跳板）",
+      "prefecture": "→ 郡守（需郡守推荐）",
+      "comment": "京县县长升郡守的概率显著更高，因为能被君主看见。"
+    },
+    {
+      "dimension": "部曲基准",
+      "capital": "该县常备 6%",
+      "prefecture": "该县常备 8%",
+      "comment": "京县辖区小、常备少，部曲绝对人数反而更少。但京县县长更不敢用私兵。"
+    },
+    {
+      "dimension": "家族争夺",
+      "capital": "最激烈，皇族与外戚优先",
+      "prefecture": "按家族实力分配",
+      "comment": "京县是政治资本，郡县是经济资本。军事型家族反而更爱郡县（能养兵）。"
+    },
+    {
+      "dimension": "油水",
+      "capital": "薄，但升迁快",
+      "prefecture": "厚，但出头慢",
+      "comment": "这是玩家能利用的选择：给一个家族京县（面子）还是郡县（里子）。"
+    },
+    {
+      "dimension": "被征服难度",
+      "capital": "偏高（在首都圈内，援军快）",
+      "prefecture": "中",
+      "comment": "京县难打但也不是不能打，只是打了等于直接威胁首都。"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "BuildingTier": [
+    {
+      "id": "T0",
+      "name": "棚舍",
+      "slot_cost": 0,
+      "is_civilian": true,
+      "materials": 20,
+      "build_days": 5,
+      "comment": "土石草顶，民造。不占官营槽，战乱时先毁这一档，坏了不心疼。",
+      "cost_base": 2000,
+      "upkeep_base": 200,
+      "cost": 600000,
+      "upkeep": 60000
+    },
+    {
+      "id": "T1",
+      "name": "常设",
+      "slot_cost": 0,
+      "is_civilian": true,
+      "materials": 120,
+      "build_days": 20,
+      "comment": "一乡的常备设施，民造。不占官营槽，没人看着则效率减半。",
+      "cost_base": 10000,
+      "upkeep_base": 1000,
+      "cost": 3000000,
+      "upkeep": 300000
+    },
+    {
+      "id": "T2",
+      "name": "官营",
+      "slot_cost": 2,
+      "is_civilian": false,
+      "materials": 800,
+      "build_days": 60,
+      "comment": "县一级的门面，约中位县留成的 15%，一年能起一到两座。",
+      "cost_base": 80000,
+      "upkeep_base": 8000,
+      "cost": 24000000,
+      "upkeep": 2400000
+    },
+    {
+      "id": "T3",
+      "name": "郡造",
+      "slot_cost": 3,
+      "is_civilian": false,
+      "materials": 4000,
+      "build_days": 120,
+      "comment": "要工部、木石稳定供应和成规模民夫。约一个中位郡年留成的三成。",
+      "cost_base": 240000,
+      "upkeep_base": 24000,
+      "cost": 72000000,
+      "upkeep": 7200000
+    },
+    {
+      "id": "T4",
+      "name": "国工",
+      "slot_cost": 3,
+      "is_civilian": false,
+      "materials": 20000,
+      "build_days": 240,
+      "comment": "只有京畿能修，约 2.4 亿，占中原国库年入的七成。每国每类限 1 座。",
+      "cost_base": 800000,
+      "upkeep_base": 80000,
+      "cost": 240000000,
+      "upkeep": 24000000
+    },
+    {
+      "id": "V1",
+      "name": "城垒一级",
+      "slot_cost": 1,
+      "is_civilian": true,
+      "materials": 200,
+      "build_days": 20,
+      "comment": "夯土围子，乡级。城墙与民居共用这一档，走民造容量。",
+      "cost_base": 12000,
+      "upkeep_base": 1200,
+      "cost": 3600000,
+      "upkeep": 360000
+    },
+    {
+      "id": "V2",
+      "name": "城垒二级",
+      "slot_cost": 2,
+      "is_civilian": false,
+      "materials": 1200,
+      "build_days": 60,
+      "comment": "砖石加高，县级。占 2 槽，不是在 V1 的 1 槽上再加 1 槽。",
+      "cost_base": 90000,
+      "upkeep_base": 9000,
+      "cost": 27000000,
+      "upkeep": 2700000
+    },
+    {
+      "id": "V3",
+      "name": "城垒三级",
+      "slot_cost": 3,
+      "is_civilian": false,
+      "materials": 5000,
+      "build_days": 120,
+      "comment": "郡城标配，需工部。",
+      "cost_base": 260000,
+      "upkeep_base": 26000,
+      "cost": 78000000,
+      "upkeep": 7800000
+    },
+    {
+      "id": "V4",
+      "name": "城垒四级",
+      "slot_cost": 4,
+      "is_civilian": false,
+      "materials": 24000,
+      "build_days": 240,
+      "comment": "都城级，全游戏只有十座。",
+      "cost_base": 900000,
+      "upkeep_base": 90000,
+      "cost": 270000000,
+      "upkeep": 27000000
+    }
+  ]
+}

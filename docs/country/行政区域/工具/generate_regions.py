@@ -8,6 +8,7 @@
 """
 import json
 import random
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -17,8 +18,16 @@ from settlement import totals as settlement_totals
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[1]
+# 规范写表库在 tools/config/lib。
+CONFIG_LIB = Path(__file__).resolve().parents[4] / "tools" / "config" / "lib"
+if str(CONFIG_LIB) not in sys.path:
+    sys.path.insert(0, str(CONFIG_LIB))
 FEATURE_PATH = ROOT / "特征" / "国家特征.json"
 SCALE_PATH = ROOT / "特征" / "兵役与国势.json"
+# 优先读 xlsx（单一数据源）。找不到 xlsx 才回退到 JSON。
+CONFIG_ROOT = ROOT.parents[2] / "config"
+WORLD_XLSX = CONFIG_ROOT / "World.xlsx"
+MILITARY_XLSX = CONFIG_ROOT / "Military.xlsx"
 OUT_PATH = ROOT / "产出" / "十国行政区划.xlsx"
 
 # 策划指数：和人数同量级，不是货币。兵力是人数。
@@ -481,9 +490,73 @@ HEADERS = [
 WIDTHS = [14, 8, 8, 10, 8, 16, 16, 8, 14, 8, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 10, 14, 10, 10, 10, 10, 36]
 
 
+def write_standard(target, scale_rows, overview, jun_rows, xian_rows, star_rows, feat_rows):
+    """写符合导表规范的 xlsx：五行表头 + 英文字段名。
+
+    列定义在 export_spec.DISTRICT_COLUMNS，与 build_rulebook 共用，
+    保证两张表的口径完全一致。
+    """
+    from export_spec import DISTRICT_COLUMNS, Sheet, write_workbook
+
+    sheets = [
+        Sheet("CountrySummary", DISTRICT_COLUMNS, overview),
+        Sheet("Prefecture", DISTRICT_COLUMNS, jun_rows),
+        Sheet("County", DISTRICT_COLUMNS, xian_rows),
+        Sheet("StarSite", DISTRICT_COLUMNS, star_rows),
+    ]
+
+    # 兵役与国势
+    from export_spec import Column
+    scale_cols = [
+        Column("kind", "类别", "string", "兵役 / 国势"),
+        Column("name", "名称", "string", "档位名"),
+        Column("standing_ratio", "常备占人口", "float", "仅兵役档有值"),
+        Column("levy_ratio", "加征占人口", "float", "仅国势档有值"),
+        Column("comment", "说明", "string", ""),
+    ]
+    sheets.append(Sheet("MilitaryScale", scale_cols, scale_rows))
+
+    # 国家特征
+    feat_cols = [
+        Column("country", "国家", "string"),
+        Column("bloc", "方位", "string"),
+        Column("trait", "特征", "string"),
+        Column("militarization", "兵役", "string"),
+        Column("standing", "常备", "float"),
+        Column("war_state", "国势", "string"),
+        Column("pop_density", "人口密度系数", "float"),
+        Column("wealth", "富裕", "float"),
+        Column("star_name", "明星", "string"),
+        Column("star_metric", "明星倍率", "int"),
+        Column("forts", "要塞", "int"),
+        Column("hero", "英雄", "int"),
+        Column("prefecture_count", "郡", "int"),
+        Column("county_count", "县", "int"),
+        Column("xiang_count", "乡", "int"),
+        Column("cun_count", "里村", "int"),
+    ]
+    sheets.append(Sheet("CountryTrait", feat_cols, feat_rows))
+
+    write_workbook(target, sheets)
+
+
+def load_inputs():
+    """读生成器输入。优先 xlsx，回退 JSON。
+
+    xlsx 是权威源（见 tools/config/config/adopt.json）。
+    JSON 只是历史遗留，保留是为了 xlsx 还没生成时的兜底。
+    """
+    if WORLD_XLSX.exists() and MILITARY_XLSX.exists():
+        from load_from_xlsx import load_world_config, load_military
+
+        print("输入：", WORLD_XLSX.name, MILITARY_XLSX.name)
+        return load_world_config(WORLD_XLSX), load_military(MILITARY_XLSX)
+    print("输入：特征/*.json（xlsx 不存在，回退）")
+    return load_json(FEATURE_PATH), load_json(SCALE_PATH)
+
+
 def main():
-    spec = load_json(FEATURE_PATH)
-    scales = load_json(SCALE_PATH)
+    spec, scales = load_inputs()
     grades = {item["id"]: item for item in scales["militarization"]}
     states = {item["id"]: item for item in scales["states"]}
     countries = spec["countries"]
@@ -573,6 +646,19 @@ def main():
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT_PATH)
     check(countries, roots, grades, states, spec)
+
+    # 额外写一份规范版，供导表工具采纳。
+    standard_path = OUT_PATH.with_name("十国行政区划_规范.xlsx")
+    write_standard(standard_path, scale_rows, overview, jun_rows, xian_rows, star_rows, feat_rows)
+    print("规范版:", standard_path)
+
+    # 同时产出规范 JSON，不必再跑一遍导表工具就能用。
+    from export_spec import build_region_json, write_json
+    payload = build_region_json(
+        overview, jun_rows, xian_rows, star_rows, scale_rows, feat_rows
+    )
+    json_path = write_json(OUT_PATH.with_name("十国行政区划_规范.json"), payload)
+    print("规范 JSON:", json_path)
     print("saved", OUT_PATH)
 
 

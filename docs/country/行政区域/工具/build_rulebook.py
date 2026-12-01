@@ -5,6 +5,7 @@
 兵力比例不在这张表里计算，见 特征/兵役与国势.json 与 产出/十国行政区划.xlsx。
 """
 import json
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -14,6 +15,9 @@ from openpyxl.utils import get_column_letter
 from settlement import totals as settlement_totals
 
 ROOT = Path(__file__).resolve().parents[1]
+# 规范写表库与共用列定义在同目录。
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 FEATURE_PATH = ROOT / "特征" / "国家特征.json"
 OUT = ROOT / "产出" / "行政区域规则表.xlsx"
 
@@ -235,3 +239,58 @@ for k, v in notes4:
 
 wb.save(OUT)
 print("saved:", OUT)
+
+# ---------- 规范版输出 ----------
+# 原有产物带公式与配色，适合策划看；规范版供导表工具采纳。
+from export_spec import write_rulebook, write_json, rule_columns, sheet_to_dict
+
+# 英文指标键。与 assets/resources/config 里的命名一致。
+METRIC_KEYS = {
+    "人数": "population",
+    "兵力": "army",
+    "面积": "area",
+    "制造": "manufacture",
+    "城防": "defense",
+    "文化": "culture",
+    "经济": "economy",
+    "产粮": "grain",
+    "建筑": "building",
+}
+
+# 把 rules 拆成「下限组」与「上限组」，配对成 (名, 键, 下限, 上限)。
+rule_pairs = []
+by_name = {}
+for name, vals in rules:
+    base = name.replace("下限", "").replace("上限", "")
+    by_name.setdefault(base, {})["min" if "下限" in name else "max"] = vals
+for base, pair in by_name.items():
+    if "min" in pair and "max" in pair:
+        # 中文名只写指标本身。上下限已由 min_value / max_value 两列区分。
+        rule_pairs.append((base, METRIC_KEYS.get(base, base), pair["min"], pair["max"]))
+
+note_texts = list(notes)
+standard = OUT.with_name("行政区域规则表_规范.xlsx")
+write_rulebook(standard, rule_pairs, note_texts)
+print("规范版:", standard)
+
+# 规范 JSON。
+json_rows = []
+level_names = {"C1": "里村", "C2": "乡", "C3": "县", "C4": "郡国", "C5": "京畿", "C6": "要塞"}
+level_codes = ["C1", "C2", "C3", "C4", "C5", "C6"]
+for label, key, mins, maxs in rule_pairs:
+    prev = None
+    for i, code in enumerate(level_codes):
+        low = mins[i]
+        ratio = 1.0 if prev is None or prev == 0 else round(low / prev, 3)
+        json_rows.append({
+            "metric": label, "metric_key": key, "level": code,
+            "level_name": level_names[code], "min_value": low,
+            "max_value": maxs[i], "ratio_to_prev": ratio,
+        })
+        prev = low
+json_path = write_json(OUT.with_name("行政区域规则表_规范.json"), {
+    "version": 1,
+    "DistrictRule": json_rows,
+    "DistrictNote": [{"seq": i + 1, "text": t} for i, t in enumerate(note_texts)],
+})
+print("规范 JSON:", json_path)

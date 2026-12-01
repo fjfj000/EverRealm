@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "RankTier": [
+    {
+      "tier": "君主",
+      "position_total": "京畿之主",
+      "per_country": "1",
+      "total": 10,
+      "noble_rank": "大",
+      "is_inheritable": "是，家族内继承",
+      "conquest_chance": "概率 < 1%",
+      "comment": "国家的人格化。被征服不是靠打赢一场仗，而是要打掉整个国家。"
+    },
+    {
+      "tier": "郡守",
+      "position_total": "郡之主",
+      "per_country": "4~6",
+      "total": 47,
+      "noble_rank": "大",
+      "is_inheritable": "是，家族内优先，无人才跨家族",
+      "conquest_chance": "低",
+      "comment": "一方军政财三权在手。拥有部曲，可被分封，也可能反叛。"
+    },
+    {
+      "tier": "京县县长",
+      "position_total": "京畿附郭县之主",
+      "per_country": "1~2",
+      "total": 13,
+      "noble_rank": "中（上阶）",
+      "is_inheritable": "是，家族内优先",
+      "conquest_chance": "中",
+      "comment": "天子脚下的附郭县。辖区小、人口少、经济不如郡县，但政治与文化密度最高。直接归君主，不经郡守。是晋升郡守的最快跳板。"
+    },
+    {
+      "tier": "郡县县长",
+      "position_total": "郡下辖县之主",
+      "per_country": "8~12",
+      "total": 94,
+      "noble_rank": "中",
+      "is_inheritable": "是，家族内优先",
+      "conquest_chance": "中",
+      "comment": "地方主体，经济与产粮的主力。归郡守管辖，独立性比京县低，但油水厚。"
+    },
+    {
+      "tier": "要塞守将",
+      "position_total": "要塞之主",
+      "per_country": "2~3",
+      "total": 24,
+      "noble_rank": "中",
+      "is_inheritable": "是，但更看能力",
+      "conquest_chance": "中",
+      "comment": "纯军事职位。家族政治倾向弱，军事倾向强的家族爱占。"
+    }
+  ]
+}

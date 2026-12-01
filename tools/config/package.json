@@ -1,0 +1,28 @@
+{
+  "name": "everrealm-config-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EverRealm 统一导表工具",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit --noUnusedLocals",
+    "build:web": "vite build --config web/vite.config.ts",
+    "web": "node web/serve-web.mjs",
+    "web:dev": "vite --config web/vite.config.ts",
+    "export": "node dist/src/cli.js export",
+    "migrate": "node dist/src/cli.js migrate",
+    "gen": "node dist/src/cli.js gen"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^2.1.8"
+  }
+}

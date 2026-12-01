@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "StatRange": [
+    {
+      "position_total": "君主",
+      "strength": [
+        30,
+        70
+      ],
+      "agility": [
+        25,
+        65
+      ],
+      "intelligence": [
+        45,
+        85
+      ],
+      "charisma": [
+        50,
+        90
+      ],
+      "luck": [
+        30,
+        80
+      ],
+      "comment": "君主不靠武力，智力和情商偏高。"
+    },
+    {
+      "position_total": "郡守",
+      "strength": [
+        35,
+        75
+      ],
+      "agility": [
+        30,
+        70
+      ],
+      "intelligence": [
+        40,
+        80
+      ],
+      "charisma": [
+        35,
+        80
+      ],
+      "luck": [
+        25,
+        75
+      ],
+      "comment": "文武兼备，但更看智力和情商。"
+    },
+    {
+      "position_total": "京县县长",
+      "strength": [
+        25,
+        60
+      ],
+      "agility": [
+        30,
+        65
+      ],
+      "intelligence": [
+        50,
+        85
+      ],
+      "charisma": [
+        45,
+        85
+      ],
+      "luck": [
+        30,
+        75
+      ],
+      "comment": "政治型职位，智力和情商最高，力量最低。"
+    },
+    {
+      "position_total": "郡县县长",
+      "strength": [
+        35,
+        70
+      ],
+      "agility": [
+        30,
+        70
+      ],
+      "intelligence": [
+        35,
+        75
+      ],
+      "charisma": [
+        30,
+        75
+      ],
+      "luck": [
+        25,
+        75
+      ],
+      "comment": "治理为主，需要一定武力压场。"
+    },
+    {
+      "position_total": "要塞守将",
+      "strength": [
+        50,
+        85
+      ],
+      "agility": [
+        40,
+        80
+      ],
+      "intelligence": [
+        25,
+        65
+      ],
+      "charisma": [
+        20,
+        60
+      ],
+      "luck": [
+        25,
+        70
+      ],
+      "comment": "纯军事职位，力量最高，情商最低。"
+    }
+  ]
+}

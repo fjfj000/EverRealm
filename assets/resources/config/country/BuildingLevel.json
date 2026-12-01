@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "BuildingLevel": [
+    {
+      "id": "村",
+      "name": "里/村 C1",
+      "official_slot": "0（村不设官营）",
+      "civilian_slot": 4,
+      "office_slot": 1,
+      "median": 4,
+      "comment": "最小据点，只出 T0。四格民造刚好够田舍、水井、里正房，第四格是全村唯一的选择题。山寨视同村，民造容量 2，只开军事和账房。"
+    },
+    {
+      "id": "乡",
+      "name": "乡 C2",
+      "official_slot": "0（乡不设官营）",
+      "civilian_slot": 6,
+      "office_slot": 1,
+      "median": 6,
+      "comment": "T1 起点。仓廪、集市、乡学、乡衙、保甲房正好五格，第六格留给牧场或驿亭。"
+    },
+    {
+      "id": "县",
+      "name": "县 C3",
+      "official_slot": "22 + ⌊建筑 ÷ 8⌋（软基线，上限 36）",
+      "civilian_slot": 6,
+      "office_slot": 2,
+      "median": 31,
+      "comment": "民政起点，T2 主战场。中位 31 槽，约本级菜单的 75%：二十条官营能建十五座，剩五座要么放弃要么付溢价。县是主决策场。"
+    },
+    {
+      "id": "郡",
+      "name": "郡/国 C4",
+      "official_slot": "28 + ⌊建筑 ÷ 20⌋（软基线，上限 44）",
+      "civilian_slot": 6,
+      "office_slot": 3,
+      "median": 36,
+      "comment": "T3 起点。中位 36 槽，本级十六条官营能建十二座，放弃四条。郡比县宽，因为郡要同时担民政和前沿后勤。"
+    },
+    {
+      "id": "京畿",
+      "name": "京畿 C5",
+      "official_slot": "21 + ⌊建筑 ÷ 15⌋（软基线，上限 32）",
+      "civilian_slot": 8,
+      "office_slot": 3,
+      "median": 26,
+      "comment": "T4 唯一入口，每国一座。中位 26 槽，本级十一条官营能建八座，放弃三条。中原京畿到 32，能全建，这是科技文化国的实体优势。"
+    },
+    {
+      "id": "要塞",
+      "name": "要塞 C6",
+      "official_slot": "8（软基线，上限 16）",
+      "civilian_slot": 2,
+      "office_slot": 1,
+      "median": 8,
+      "comment": "只开军事 T0–T3。基线 8 槽给墙垒、屯田营、城墙；想再加兵营、武库、马厩就要吃溢价。民造 2 格固定给烽燧和军医所。不开民政，不开六部。"
+    },
+    {
+      "id": "山寨",
+      "name": "山寨",
+      "official_slot": "2（软基线，上限 4）",
+      "civilian_slot": 2,
+      "office_slot": 1,
+      "median": 2,
+      "comment": "军事 1、账房 1。视同村级（R14），不能开六部，也不能发正式外交。"
+    }
+  ]
+}

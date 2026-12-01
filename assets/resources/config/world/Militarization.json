@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "Militarization": [
+    {
+      "id": "rest",
+      "name": "息民",
+      "standing": 0.05,
+      "summary": "温和。常备只留看守，生产优先。"
+    },
+    {
+      "id": "hold",
+      "name": "守成",
+      "standing": 0.08,
+      "summary": "维持成法，常备低于中原。"
+    },
+    {
+      "id": "drill",
+      "name": "经武",
+      "standing": 0.1,
+      "summary": "中原的中庸常备，也是十国比例的中位数。"
+    },
+    {
+      "id": "host",
+      "name": "整军",
+      "standing": 0.11,
+      "summary": "以军立国，常备高于中原。"
+    },
+    {
+      "id": "total",
+      "name": "穷兵",
+      "standing": 0.12,
+      "summary": "穷兵。常备达到上限，用来补足地广人稀的兵员。"
+    }
+  ]
+}

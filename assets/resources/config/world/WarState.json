@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "WarState": [
+    {
+      "id": "grow",
+      "name": "生聚",
+      "levy": 0,
+      "summary": "极力发展。不额外募兵。"
+    },
+    {
+      "id": "root",
+      "name": "务本",
+      "levy": 0.02,
+      "summary": "以生产为本，薄征乡勇。"
+    },
+    {
+      "id": "ready",
+      "name": "整备",
+      "levy": 0.04,
+      "summary": "军备状态。编练预备兵。"
+    },
+    {
+      "id": "alert",
+      "name": "戒严",
+      "levy": 0.06,
+      "summary": "边境戒严，扩大征发。"
+    },
+    {
+      "id": "war",
+      "name": "征伐",
+      "levy": 0.08,
+      "summary": "战争状态。加征达到上限。"
+    }
+  ]
+}

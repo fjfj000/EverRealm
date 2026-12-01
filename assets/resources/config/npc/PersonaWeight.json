@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "PersonaWeight": [
+    {
+      "position_total": "君主",
+      "key": "沉毅",
+      "weight": 20
+    },
+    {
+      "position_total": "君主",
+      "key": "聪慧",
+      "weight": 15
+    },
+    {
+      "position_total": "君主",
+      "key": "善谋",
+      "weight": 15
+    },
+    {
+      "position_total": "君主",
+      "key": "多疑",
+      "weight": 10
+    },
+    {
+      "position_total": "君主",
+      "key": "好名",
+      "weight": 10
+    },
+    {
+      "position_total": "君主",
+      "key": "刚愎",
+      "weight": 10
+    },
+    {
+      "position_total": "君主",
+      "key": "仁厚",
+      "weight": 8
+    },
+    {
+      "position_total": "君主",
+      "key": "暴怒",
+      "weight": 6
+    },
+    {
+      "position_total": "君主",
+      "key": "阴险",
+      "weight": 6
+    },
+    {
+      "position_total": "郡守",
+      "key": "沉毅",
+      "weight": 15
+    },
+    {
+      "position_total": "郡守",
+      "key": "正直",
+      "weight": 12
+    },
+    {
+      "position_total": "郡守",
+      "key": "聪慧",
+      "weight": 12
+    },
+    {
+      "position_total": "郡守",
+      "key": "尚武",
+      "weight": 10
+    },
+    {
+      "position_total": "郡守",
+      "key": "好名",
+      "weight": 10
+    },
+    {
+      "position_total": "郡守",
+      "key": "贪婪",
+      "weight": 8
+    },
+    {
+      "position_total": "郡守",
+      "key": "善谋",
+      "weight": 8
+    },
+    {
+      "position_total": "郡守",
+      "key": "刚愎",
+      "weight": 8
+    },
+    {
+      "position_total": "郡守",
+      "key": "狡诈",
+      "weight": 7
+    },
+    {
+      "position_total": "郡守",
+      "key": "忠诚",
+      "weight": 5
+    },
+    {
+      "position_total": "郡守",
+      "key": "阴险",
+      "weight": 5
+    },
+    {
+      "position_total": "京县县长",
+      "key": "聪慧",
+      "weight": 20
+    },
+    {
+      "position_total": "京县县长",
+      "key": "善谋",
+      "weight": 15
+    },
+    {
+      "position_total": "京县县长",
+      "key": "好名",
+      "weight": 15
+    },
+    {
+      "position_total": "京县县长",
+      "key": "正直",
+      "weight": 12
+    },
+    {
+      "position_total": "京县县长",
+      "key": "狡诈",
+      "weight": 10
+    },
+    {
+      "position_total": "京县县长",
+      "key": "沉毅",
+      "weight": 8
+    },
+    {
+      "position_total": "京县县长",
+      "key": "寡言",
+      "weight": 8
+    },
+    {
+      "position_total": "京县县长",
+      "key": "贪婪",
+      "weight": 7
+    },
+    {
+      "position_total": "京县县长",
+      "key": "忠诚",
+      "weight": 5
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "质朴",
+      "weight": 18
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "正直",
+      "weight": 15
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "普通",
+      "weight": 15
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "贪婪",
+      "weight": 10
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "聪慧",
+      "weight": 10
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "沉毅",
+      "weight": 8
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "怯懦",
+      "weight": 8
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "凉薄",
+      "weight": 8
+    },
+    {
+      "position_total": "郡县县长",
+      "key": "狡诈",
+      "weight": 8
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "尚武",
+      "weight": 25
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "沉毅",
+      "weight": 18
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "忠诚",
+      "weight": 12
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "刚愎",
+      "weight": 10
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "暴怒",
+      "weight": 10
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "质朴",
+      "weight": 10
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "普通",
+      "weight": 10
+    },
+    {
+      "position_total": "要塞守将",
+      "key": "怯懦",
+      "weight": 5
+    }
+  ]
+}

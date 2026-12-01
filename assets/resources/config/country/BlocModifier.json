@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "BlocModifier": [
+    {
+      "bloc": "南方",
+      "country": "百岭、炽焰",
+      "buildings": "田舍、渔泽、常平仓",
+      "modifier": "造价 −10%，产粮效果 +15%",
+      "comment": "粮食与人口是南方的底牌，常备最轻，靠仓储撑持久。"
+    },
+    {
+      "bloc": "南方",
+      "country": "百岭、炽焰",
+      "buildings": "城墙",
+      "modifier": "城防效果 −10%",
+      "comment": "南方城邑不尚守，靠人多。"
+    },
+    {
+      "bloc": "中原",
+      "country": "天衡、昭武",
+      "buildings": "县学、书院、太学、钦天监",
+      "modifier": "效果 +20%",
+      "comment": "科技与文化最高，建筑放大这一项。"
+    },
+    {
+      "bloc": "中原",
+      "country": "天衡、昭武",
+      "buildings": "六部衙门",
+      "modifier": "县衙官署额度 +1",
+      "comment": "官僚体系成熟，同样的衙门多挂一道政令。"
+    },
+    {
+      "bloc": "中原",
+      "country": "天衡、昭武",
+      "buildings": "城墙",
+      "modifier": "城防效果 −10%",
+      "comment": "承平已久，城防不如西方和北方。"
+    },
+    {
+      "bloc": "东方",
+      "country": "青岚、苍羽",
+      "buildings": "铁作、冶坊、弓坊",
+      "modifier": "造价 −10%，制造效果 +15%",
+      "comment": "制造最强，装备线最便宜。"
+    },
+    {
+      "bloc": "东方",
+      "country": "青岚、苍羽",
+      "buildings": "匠铺",
+      "modifier": "维护归零",
+      "comment": "工匠成行，棚舍级不花钱养。"
+    },
+    {
+      "bloc": "北方",
+      "country": "朔风、烈庭",
+      "buildings": "牧场、马场、马厩",
+      "modifier": "畜牧效果 +25%，马厩 −1 槽",
+      "comment": "畜牧业是北方的核心，骑兵线最省。"
+    },
+    {
+      "bloc": "北方",
+      "country": "朔风、烈庭",
+      "buildings": "县学、书院",
+      "modifier": "维护 +20%",
+      "comment": "文教成本高，英雄多、士人少。"
+    },
+    {
+      "bloc": "西方",
+      "country": "玄戈、昆岳",
+      "buildings": "城墙、要塞墙垒",
+      "modifier": "效果 +20%，造价 −10%",
+      "comment": "城防最强，要塞最硬。"
+    },
+    {
+      "bloc": "西方",
+      "country": "玄戈、昆岳",
+      "buildings": "集市、钱庄、书院",
+      "modifier": "效果 −20%",
+      "comment": "地广人稀，市面和文教都稀。"
+    },
+    {
+      "bloc": "全",
+      "country": "十国",
+      "buildings": "明星聚集地",
+      "modifier": "官营槽位 +25%",
+      "comment": "同一套建筑，在明星郡县能多塞两三座。"
+    }
+  ]
+}

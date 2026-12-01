@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "MaleNamePool": [
+    {
+      "group": "东方·夷",
+      "value": "清"
+    },
+    {
+      "group": "东方·夷",
+      "value": "玄"
+    },
+    {
+      "group": "东方·夷",
+      "value": "岑"
+    },
+    {
+      "group": "东方·夷",
+      "value": "砚"
+    },
+    {
+      "group": "东方·夷",
+      "value": "澈"
+    },
+    {
+      "group": "东方·夷",
+      "value": "岑"
+    },
+    {
+      "group": "东方·夷",
+      "value": "霄"
+    },
+    {
+      "group": "东方·夷",
+      "value": "珩"
+    },
+    {
+      "group": "东方·夷",
+      "value": "瑾"
+    },
+    {
+      "group": "东方·夷",
+      "value": "瑄"
+    },
+    {
+      "group": "东方·夷",
+      "value": "峤"
+    },
+    {
+      "group": "东方·夷",
+      "value": "嵊"
+    },
+    {
+      "group": "东方·夷",
+      "value": "筠"
+    },
+    {
+      "group": "东方·夷",
+      "value": "笙"
+    },
+    {
+      "group": "东方·夷",
+      "value": "篁"
+    },
+    {
+      "group": "东方·夷",
+      "value": "翎"
+    },
+    {
+      "group": "东方·夷",
+      "value": "翼"
+    },
+    {
+      "group": "东方·夷",
+      "value": "翔"
+    },
+    {
+      "group": "东方·夷",
+      "value": "翊"
+    },
+    {
+      "group": "东方·夷",
+      "value": "霈"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "澜"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "湄"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "沅"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "湘"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "溶"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "澄"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "焱"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "煊"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "烨"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "灿"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "禾"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "秾"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "穗"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "穰"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "苓"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "蘅"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "荃"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "葳"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "蓁"
+    },
+    {
+      "group": "南方·蛮",
+      "value": "蘅"
+    },
+    {
+      "group": "西方·戎",
+      "value": "铎"
+    },
+    {
+      "group": "西方·戎",
+      "value": "锵"
+    },
+    {
+      "group": "西方·戎",
+      "value": "钺"
+    },
+    {
+      "group": "西方·戎",
+      "value": "钲"
+    },
+    {
+      "group": "西方·戎",
+      "value": "鋈"
+    },
+    {
+      "group": "西方·戎",
+      "value": "堃"
+    },
+    {
+      "group": "西方·戎",
+      "value": "垚"
+    },
+    {
+      "group": "西方·戎",
+      "value": "垒"
+    },
+    {
+      "group": "西方·戎",
+      "value": "堞"
+    },
+    {
+      "group": "西方·戎",
+      "value": "塬"
+    },
+    {
+      "group": "西方·戎",
+      "value": "崤"
+    },
+    {
+      "group": "西方·戎",
+      "value": "崚"
+    },
+    {
+      "group": "西方·戎",
+      "value": "嶙"
+    },
+    {
+      "group": "西方·戎",
+      "value": "崟"
+    },
+    {
+      "group": "西方·戎",
+      "value": "戡"
+    },
+    {
+      "group": "西方·戎",
+      "value": "戮"
+    },
+    {
+      "group": "西方·戎",
+      "value": "戢"
+    },
+    {
+      "group": "西方·戎",
+      "value": "戎"
+    },
+    {
+      "group": "西方·戎",
+      "value": "狄"
+    },
+    {
+      "group": "西方·戎",
+      "value": "羌"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骁"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骥"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骐"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骏"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骠"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骄"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骧"
+    },
+    {
+      "group": "北方·狄",
+      "value": "骏"
+    },
+    {
+      "group": "北方·狄",
+      "value": "苍"
+    },
+    {
+      "group": "北方·狄",
+      "value": "茫"
+    },
+    {
+      "group": "北方·狄",
+      "value": "莽"
+    },
+    {
+      "group": "北方·狄",
+      "value": "莽"
+    },
+    {
+      "group": "北方·狄",
+      "value": "漠"
+    },
+    {
+      "group": "北方·狄",
+      "value": "朔"
+    },
+    {
+      "group": "北方·狄",
+      "value": "凛"
+    },
+    {
+      "group": "北方·狄",
+      "value": "冽"
+    },
+    {
+      "group": "北方·狄",
+      "value": "霜"
+    },
+    {
+      "group": "北方·狄",
+      "value": "霰"
+    },
+    {
+      "group": "北方·狄",
+      "value": "霆"
+    },
+    {
+      "group": "北方·狄",
+      "value": "雷"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "衡"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "彝"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "鼎"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "瓒"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "珩"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "珪"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "璋"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "玠"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "琮"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "瑄"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "文"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "质"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "彬"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "彦"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "彦"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "韶"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "歆"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "毅"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "肃"
+    },
+    {
+      "group": "中央·华夏",
+      "value": "穆"
+    }
+  ]
+}

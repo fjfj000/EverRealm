@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "ManualCategory": [
+    {
+      "category": "基础功法",
+      "acquisition": "默认可练，不需要书",
+      "bonus_stage": "S1",
+      "knowledge_threshold": 0,
+      "comment": "个人战斗的起点"
+    },
+    {
+      "category": "通识",
+      "acquisition": "城镇可以买到，各地流通",
+      "bonus_stage": "S1",
+      "knowledge_threshold": 0,
+      "comment": "原表。世界流通"
+    },
+    {
+      "category": "乡",
+      "acquisition": "只有一部分乡持有",
+      "bonus_stage": "S2",
+      "knowledge_threshold": 10,
+      "comment": "不是每个乡都有同一本"
+    },
+    {
+      "category": "县",
+      "acquisition": "只有一部分县持有",
+      "bonus_stage": "S2",
+      "knowledge_threshold": 25,
+      "comment": "学识不够不能读"
+    },
+    {
+      "category": "郡",
+      "acquisition": "只有一部分郡持有",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 50,
+      "comment": "开始出现百分比"
+    },
+    {
+      "category": "国",
+      "acquisition": "只有一部分国持有",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 80,
+      "comment": "国本不是全国统一教材"
+    },
+    {
+      "category": "组织",
+      "acquisition": "加入对应组织后才能学",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 40,
+      "comment": "还要组织内部的贡献，贡献数值待调"
+    },
+    {
+      "category": "珍稀",
+      "acquisition": "特定事件发放，不能买",
+      "bonus_stage": "S4",
+      "knowledge_threshold": 60,
+      "comment": "内视珍稀仍是常量"
+    },
+    {
+      "category": "传说",
+      "acquisition": "特定成就发放，不能买",
+      "bonus_stage": "S5",
+      "knowledge_threshold": 120,
+      "comment": "战斗传说走 S5。内视传说若存在，仍是巨量常量"
+    }
+  ]
+}

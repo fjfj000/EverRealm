@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "Persona": [
+    {
+      "id": "善良",
+      "loyalty_growth": "+20%",
+      "ambition_growth": "-20%",
+      "rebellion_threshold": "+15",
+      "reward_demand": "-10%",
+      "diplomacy_trust": "+10%",
+      "comment": "对下属和百姓宽厚。反叛风险低，但也不擅长做脏事。"
+    },
+    {
+      "id": "正直",
+      "loyalty_growth": "+15%",
+      "ambition_growth": "-15%",
+      "rebellion_threshold": "+20",
+      "reward_demand": "+5%",
+      "diplomacy_trust": "+20%",
+      "comment": "重承诺，不背盟。不接受不义之命，可能公开反对玩家。"
+    },
+    {
+      "id": "暴怒",
+      "loyalty_growth": "-10%",
+      "ambition_growth": "+10%",
+      "rebellion_threshold": "-15",
+      "reward_demand": "+10%",
+      "diplomacy_trust": "-15%",
+      "comment": "易被激怒，冲突升级快。战斗中勇猛，但政治不可靠。"
+    },
+    {
+      "id": "阴险",
+      "loyalty_growth": "-5%",
+      "ambition_growth": "+20%",
+      "rebellion_threshold": "-20",
+      "reward_demand": "+5%",
+      "diplomacy_trust": "-20%",
+      "comment": "表面恭顺，背后结党。反叛前会先做很多铺垫。"
+    },
+    {
+      "id": "狡诈",
+      "loyalty_growth": "+5%",
+      "ambition_growth": "+15%",
+      "rebellion_threshold": "-10",
+      "reward_demand": "-5%",
+      "diplomacy_trust": "-10%",
+      "comment": "擅长自保和投机。不一定反，但一定会给自己留后路。"
+    },
+    {
+      "id": "普通",
+      "loyalty_growth": "0",
+      "ambition_growth": "0",
+      "rebellion_threshold": "0",
+      "reward_demand": "0",
+      "diplomacy_trust": "0",
+      "comment": "无偏置。大部分贵族是这个模板。"
+    },
+    {
+      "id": "聪慧",
+      "loyalty_growth": "+5%",
+      "ambition_growth": "+10%",
+      "rebellion_threshold": "-5",
+      "reward_demand": "-10%",
+      "diplomacy_trust": "+5%",
+      "comment": "看得清形势，不会为小事反叛，但也不会为愚主尽忠。"
+    },
+    {
+      "id": "忠诚",
+      "loyalty_growth": "+30%",
+      "ambition_growth": "-25%",
+      "rebellion_threshold": "+30",
+      "reward_demand": "-15%",
+      "diplomacy_trust": "+15%",
+      "comment": "即使君主势弱也不背弃。稀有模板，招到就该重用。"
+    },
+    {
+      "id": "怯懦",
+      "loyalty_growth": "+10%",
+      "ambition_growth": "-10%",
+      "rebellion_threshold": "+10",
+      "reward_demand": "+15%",
+      "diplomacy_trust": "-5%",
+      "comment": "怕事，不敢反也打不好仗。守成可用。"
+    },
+    {
+      "id": "贪婪",
+      "loyalty_growth": "-15%",
+      "ambition_growth": "+10%",
+      "rebellion_threshold": "-20",
+      "reward_demand": "+25%",
+      "diplomacy_trust": "-10%",
+      "comment": "赏不够就会转投别人。财政型的国家最容易出这种贵族。"
+    },
+    {
+      "id": "刚愎",
+      "loyalty_growth": "-5%",
+      "ambition_growth": "+5%",
+      "rebellion_threshold": "-10",
+      "reward_demand": "+5%",
+      "diplomacy_trust": "-5%",
+      "comment": "听不进劝，容易被诱。战场上不受节制是优点也是缺点。"
+    },
+    {
+      "id": "仁厚",
+      "loyalty_growth": "+25%",
+      "ambition_growth": "-15%",
+      "rebellion_threshold": "+15",
+      "reward_demand": "-5%",
+      "diplomacy_trust": "+10%",
+      "comment": "得民心，治下稳定。不适合攻坚，但适合守成与安抚。"
+    },
+    {
+      "id": "寡言",
+      "loyalty_growth": "+10%",
+      "ambition_growth": "-5%",
+      "rebellion_threshold": "+5",
+      "reward_demand": "0",
+      "diplomacy_trust": "0",
+      "comment": "不表态，不结党。玩家难以判断他的真实想法。"
+    },
+    {
+      "id": "多疑",
+      "loyalty_growth": "-20%",
+      "ambition_growth": "+5%",
+      "rebellion_threshold": "-20",
+      "reward_demand": "+10%",
+      "diplomacy_trust": "-15%",
+      "comment": "总以为有人要害自己，容易先发制人。西方两国君主常见。"
+    },
+    {
+      "id": "尚武",
+      "loyalty_growth": "+5%",
+      "ambition_growth": "+10%",
+      "rebellion_threshold": "-5",
+      "reward_demand": "+5%",
+      "diplomacy_trust": "0",
+      "comment": "重军功轻文治。北方两国主力模板。"
+    },
+    {
+      "id": "好名",
+      "loyalty_growth": "+10%",
+      "ambition_growth": "+5%",
+      "rebellion_threshold": "-5",
+      "reward_demand": "-5%",
+      "diplomacy_trust": "+5%",
+      "comment": "重声誉轻实利。声望型家族的典型。"
+    },
+    {
+      "id": "凉薄",
+      "loyalty_growth": "-15%",
+      "ambition_growth": "+15%",
+      "rebellion_threshold": "-15",
+      "reward_demand": "+5%",
+      "diplomacy_trust": "-10%",
+      "comment": "只看利害。势强则附，势弱则去。"
+    },
+    {
+      "id": "沉毅",
+      "loyalty_growth": "+15%",
+      "ambition_growth": "0",
+      "rebellion_threshold": "+15",
+      "reward_demand": "-5%",
+      "diplomacy_trust": "+10%",
+      "comment": "遇事不慌。守城和长期对峙的最优人格。"
+    },
+    {
+      "id": "善谋",
+      "loyalty_growth": "+5%",
+      "ambition_growth": "+15%",
+      "rebellion_threshold": "-10",
+      "reward_demand": "-5%",
+      "diplomacy_trust": "-5%",
+      "comment": "擅长布局。适合做军师，但野心往往不小。"
+    },
+    {
+      "id": "质朴",
+      "loyalty_growth": "+20%",
+      "ambition_growth": "-20%",
+      "rebellion_threshold": "+20",
+      "reward_demand": "-20%",
+      "diplomacy_trust": "+10%",
+      "comment": "平民出身贵族的常见人格之一。要求低，能吃苦。"
+    }
+  ]
+}

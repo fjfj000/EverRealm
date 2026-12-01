@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "BonusDegree": [
+    {
+      "degree": "微弱",
+      "sort_order": 1,
+      "fixed_candidate": 1,
+      "percent_candidate": "1%",
+      "comment": "基础功法的起点"
+    },
+    {
+      "degree": "少许",
+      "sort_order": 2,
+      "fixed_candidate": 2,
+      "percent_candidate": "2%",
+      "comment": "基础功法里稍明显的一项"
+    },
+    {
+      "degree": "部分",
+      "sort_order": 3,
+      "fixed_candidate": 4,
+      "percent_candidate": "4%",
+      "comment": "通识常见强度"
+    },
+    {
+      "degree": "较多",
+      "sort_order": 4,
+      "fixed_candidate": 6,
+      "percent_candidate": "6%",
+      "comment": "县一级固定值"
+    },
+    {
+      "degree": "可观",
+      "sort_order": 5,
+      "fixed_candidate": 10,
+      "percent_candidate": "8%",
+      "comment": "固定值明显，百分比仍克制"
+    },
+    {
+      "degree": "大量",
+      "sort_order": 6,
+      "fixed_candidate": 15,
+      "percent_candidate": "12%",
+      "comment": "珍稀的固定段"
+    },
+    {
+      "degree": "巨量",
+      "sort_order": 7,
+      "fixed_candidate": 25,
+      "percent_candidate": "16%",
+      "comment": "百分比的巨量故意停在 16%，避免叠乘"
+    }
+  ]
+}

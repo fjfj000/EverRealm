@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "TroopRoster": [
+    {
+      "id": "B1",
+      "name": "平民民兵",
+      "owner": "全",
+      "tier": "民兵",
+      "prototype": "临时轻步兵",
+      "base_ref": "见上表 B1"
+    },
+    {
+      "id": "B2",
+      "name": "地主民兵",
+      "owner": "全",
+      "tier": "民兵",
+      "prototype": "临时轻骑兵",
+      "base_ref": "见上表 B2"
+    },
+    {
+      "id": "B3",
+      "name": "轻步兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "轻步兵",
+      "base_ref": "见上表 B3"
+    },
+    {
+      "id": "B4",
+      "name": "重步兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "重步兵",
+      "base_ref": "见上表 B4"
+    },
+    {
+      "id": "B5",
+      "name": "枪兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "枪兵",
+      "base_ref": "见上表 B5"
+    },
+    {
+      "id": "B6",
+      "name": "轻骑兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "轻骑兵",
+      "base_ref": "见上表 B6"
+    },
+    {
+      "id": "B7",
+      "name": "重骑兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "重骑兵",
+      "base_ref": "见上表 B7"
+    },
+    {
+      "id": "B8",
+      "name": "特殊骑兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "特殊骑兵",
+      "base_ref": "见上表 B8"
+    },
+    {
+      "id": "B9",
+      "name": "步弓兵",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "步弓兵",
+      "base_ref": "见上表 B9"
+    },
+    {
+      "id": "B10",
+      "name": "骑射手",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "骑射手",
+      "base_ref": "见上表 B10"
+    },
+    {
+      "id": "B11",
+      "name": "步投",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "特殊投掷兵",
+      "base_ref": "见上表 B11"
+    },
+    {
+      "id": "B12",
+      "name": "骑投",
+      "owner": "全",
+      "tier": "普通",
+      "prototype": "特殊投掷兵",
+      "base_ref": "见上表 B12"
+    },
+    {
+      "id": "B13",
+      "name": "工兵",
+      "owner": "全",
+      "tier": "辅助",
+      "prototype": "—",
+      "base_ref": "无"
+    },
+    {
+      "id": "B14",
+      "name": "辎重兵",
+      "owner": "全",
+      "tier": "辅助",
+      "prototype": "—",
+      "base_ref": "无"
+    },
+    {
+      "id": "B15",
+      "name": "连弩精兵",
+      "owner": "G1",
+      "tier": "精英",
+      "prototype": "步弓兵",
+      "base_ref": "G1 的 B9 = Q5"
+    },
+    {
+      "id": "B16",
+      "name": "岚射骑",
+      "owner": "G1",
+      "tier": "特色",
+      "prototype": "骑射手",
+      "base_ref": "G1 的 B10 = Q5"
+    },
+    {
+      "id": "B17",
+      "name": "岚标骑",
+      "owner": "G1",
+      "tier": "特色",
+      "prototype": "特殊投掷兵",
+      "base_ref": "G1 的 B12 = Q4"
+    },
+    {
+      "id": "B18",
+      "name": "丘弓",
+      "owner": "G2",
+      "tier": "精英",
+      "prototype": "步弓兵",
+      "base_ref": "G2 的 B9 = Q5"
+    },
+    {
+      "id": "B19",
+      "name": "丘盾",
+      "owner": "G2",
+      "tier": "特色",
+      "prototype": "重步兵",
+      "base_ref": "G2 的 B4 = Q4"
+    },
+    {
+      "id": "B20",
+      "name": "丘枪",
+      "owner": "G2",
+      "tier": "特色",
+      "prototype": "枪兵",
+      "base_ref": "G2 的 B5 = Q4"
+    },
+    {
+      "id": "B21",
+      "name": "岸刀",
+      "owner": "G3",
+      "tier": "精英",
+      "prototype": "轻步兵",
+      "base_ref": "G3 的 B3 = Q5"
+    },
+    {
+      "id": "B22",
+      "name": "岭盾",
+      "owner": "G3",
+      "tier": "特色",
+      "prototype": "重步兵",
+      "base_ref": "G3 的 B4 = Q5"
+    },
+    {
+      "id": "B23",
+      "name": "湖弓",
+      "owner": "G3",
+      "tier": "特色",
+      "prototype": "步弓兵",
+      "base_ref": "G3 的 B9 = Q4"
+    },
+    {
+      "id": "B24",
+      "name": "焚步卫",
+      "owner": "G4",
+      "tier": "精英",
+      "prototype": "轻步兵",
+      "base_ref": "G4 的 B3 = Q5"
+    },
+    {
+      "id": "B25",
+      "name": "火标手",
+      "owner": "G4",
+      "tier": "特色",
+      "prototype": "特殊投掷兵",
+      "base_ref": "G4 的 B11 = Q5"
+    },
+    {
+      "id": "B26",
+      "name": "烈矢手",
+      "owner": "G4",
+      "tier": "特色",
+      "prototype": "步弓兵",
+      "base_ref": "G4 的 B9 = Q4"
+    },
+    {
+      "id": "B27",
+      "name": "陷阵重甲",
+      "owner": "G5",
+      "tier": "精英",
+      "prototype": "重步兵",
+      "base_ref": "G5 的 B4 = Q5"
+    },
+    {
+      "id": "B28",
+      "name": "戈矛手",
+      "owner": "G5",
+      "tier": "特色",
+      "prototype": "特殊投掷兵",
+      "base_ref": "G5 的 B11 = Q5"
+    },
+    {
+      "id": "B29",
+      "name": "林刃",
+      "owner": "G5",
+      "tier": "特色",
+      "prototype": "轻步兵",
+      "base_ref": "G5 的 B3 = Q4"
+    },
+    {
+      "id": "B30",
+      "name": "破骑",
+      "owner": "G6",
+      "tier": "精英",
+      "prototype": "特殊骑兵",
+      "base_ref": "G6 的 B8 = Q5"
+    },
+    {
+      "id": "B31",
+      "name": "沙标骑",
+      "owner": "G6",
+      "tier": "特色",
+      "prototype": "特殊投掷兵",
+      "base_ref": "G6 的 B12 = Q5"
+    },
+    {
+      "id": "B32",
+      "name": "漠轻骑",
+      "owner": "G6",
+      "tier": "特色",
+      "prototype": "轻骑兵",
+      "base_ref": "G6 的 B6 = Q4"
+    },
+    {
+      "id": "B33",
+      "name": "精锐骑射",
+      "owner": "G7",
+      "tier": "精英",
+      "prototype": "骑射手",
+      "base_ref": "G7 的 B10 = Q5"
+    },
+    {
+      "id": "B34",
+      "name": "沙蹄轻骑",
+      "owner": "G7",
+      "tier": "特色",
+      "prototype": "轻骑兵",
+      "base_ref": "G7 的 B6 = Q5"
+    },
+    {
+      "id": "B35",
+      "name": "草原重骑",
+      "owner": "G7",
+      "tier": "特色",
+      "prototype": "重骑兵",
+      "base_ref": "G7 的 B7 = Q5"
+    },
+    {
+      "id": "B36",
+      "name": "狼奔重骑",
+      "owner": "G8",
+      "tier": "精英",
+      "prototype": "重骑兵",
+      "base_ref": "G8 的 B7 = Q5"
+    },
+    {
+      "id": "B37",
+      "name": "围猎骑射",
+      "owner": "G8",
+      "tier": "特色",
+      "prototype": "骑射手",
+      "base_ref": "G8 的 B10 = Q5"
+    },
+    {
+      "id": "B38",
+      "name": "追亡骑",
+      "owner": "G8",
+      "tier": "特色",
+      "prototype": "轻骑兵",
+      "base_ref": "G8 的 B6 = Q5"
+    },
+    {
+      "id": "B39",
+      "name": "督战枪卫",
+      "owner": "G9",
+      "tier": "精英",
+      "prototype": "枪兵",
+      "base_ref": "G9 的 B5 = Q5"
+    },
+    {
+      "id": "B40",
+      "name": "衡阵戟士",
+      "owner": "G9",
+      "tier": "特色",
+      "prototype": "重步兵",
+      "base_ref": "G9 的 B4 = Q4"
+    },
+    {
+      "id": "B41",
+      "name": "中军强弩",
+      "owner": "G9",
+      "tier": "特色",
+      "prototype": "步弓兵",
+      "base_ref": "G9 的 B9 = Q4"
+    },
+    {
+      "id": "B42",
+      "name": "羽林近卫",
+      "owner": "G10",
+      "tier": "精英",
+      "prototype": "重步兵",
+      "base_ref": "G10 的 B4 = Q5"
+    },
+    {
+      "id": "B43",
+      "name": "破军刀士",
+      "owner": "G10",
+      "tier": "特色",
+      "prototype": "轻步兵",
+      "base_ref": "G10 的 B3 = Q4"
+    },
+    {
+      "id": "B44",
+      "name": "武库重骑",
+      "owner": "G10",
+      "tier": "特色",
+      "prototype": "重骑兵",
+      "base_ref": "G10 的 B7 = Q4"
+    }
+  ]
+}

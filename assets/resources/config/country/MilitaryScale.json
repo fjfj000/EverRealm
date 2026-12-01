@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "MilitaryScale": [
+    {
+      "kind": "兵役",
+      "name": "息民",
+      "standing_ratio": 0.05,
+      "comment": "温和。常备只留看守，生产优先。"
+    },
+    {
+      "kind": "兵役",
+      "name": "守成",
+      "standing_ratio": 0.08,
+      "comment": "维持成法，常备低于中原。"
+    },
+    {
+      "kind": "兵役",
+      "name": "经武",
+      "standing_ratio": 0.1,
+      "comment": "中原的中庸常备，也是十国比例的中位数。"
+    },
+    {
+      "kind": "兵役",
+      "name": "整军",
+      "standing_ratio": 0.11,
+      "comment": "以军立国，常备高于中原。"
+    },
+    {
+      "kind": "兵役",
+      "name": "穷兵",
+      "standing_ratio": 0.12,
+      "comment": "穷兵。常备达到上限，用来补足地广人稀的兵员。"
+    },
+    {
+      "kind": "国势",
+      "name": "生聚",
+      "levy_ratio": 0,
+      "comment": "极力发展。不额外募兵。"
+    },
+    {
+      "kind": "国势",
+      "name": "务本",
+      "levy_ratio": 0.02,
+      "comment": "以生产为本，薄征乡勇。"
+    },
+    {
+      "kind": "国势",
+      "name": "整备",
+      "levy_ratio": 0.04,
+      "comment": "军备状态。编练预备兵。"
+    },
+    {
+      "kind": "国势",
+      "name": "戒严",
+      "levy_ratio": 0.06,
+      "comment": "边境戒严，扩大征发。"
+    },
+    {
+      "kind": "国势",
+      "name": "征伐",
+      "levy_ratio": 0.08,
+      "comment": "战争状态。加征达到上限。"
+    }
+  ]
+}

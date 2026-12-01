@@ -1,0 +1,141 @@
+# -*- coding: utf-8 -*-
+"""NPC 表的业务规则校验。
+
+通用导表工具只查格式（字段名、类型、必填），这里查业务语义：
+  - 职位数量必须与区划表一致（君主 10、郡守 47、京县 13、郡县 94、要塞 24）
+  - 精英池必须是职位数 × 1.6
+  - 未任职比例不低于 30%
+  - 家族必须覆盖十国
+  - 平民出身不超过 20 人
+
+用法：
+    python3 tools/check/check_noble.py
+"""
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "config" / "lib"))
+
+# 与 docs/country/建筑/财政分层设计.md 的约定一致。
+EXPECTED_POSITIONS = {
+    "君主": 10,
+    "郡守": 47,
+    "京县县长": 13,
+    "郡县县长": 94,
+    "要塞守将": 24,
+}
+ELITE_MULTIPLIER = 1.6
+MIN_RESERVE_RATIO = 0.30
+MAX_CIVILIAN = 20
+
+
+def load_tables():
+    from read_spec import read_tables_from_xlsx
+
+    rule = read_tables_from_xlsx(ROOT / "config" / "Noble.xlsx")
+    roster = read_tables_from_xlsx(
+        ROOT / "docs" / "角色" / "NPC" / "产出" / "NPC名录_规范.xlsx"
+    )
+    return rule, roster
+
+
+def check(rule, roster):
+    errors = []
+    warnings = []
+
+    people = roster.get("NobleRoster", [])
+    reserves = roster.get("NobleReserve", [])
+    families = roster.get("NobleFamily", [])
+
+    if not people:
+        return ["找不到 NobleRoster 表"], []
+
+    # 1. 职位数量。
+    counts = Counter(p.get("position") for p in people)
+    for position, expected in EXPECTED_POSITIONS.items():
+        actual = counts.get(position, 0)
+        if actual != expected:
+            errors.append(f"{position}：{actual} 人，应为 {expected}")
+
+    # 2. 精英池倍数。
+    total_positions = sum(counts.values())
+    total_elite = len(people) + len(reserves)
+    expected_elite = int(round(total_positions * ELITE_MULTIPLIER))
+    if total_elite != expected_elite:
+        errors.append(f"精英池 {total_elite} 人，应为 {expected_elite}（职位 × {ELITE_MULTIPLIER}）")
+
+    # 3. 未任职比例。
+    if total_elite > 0:
+        ratio = len(reserves) / total_elite
+        if ratio < MIN_RESERVE_RATIO:
+            errors.append(
+                f"未任职比例 {ratio:.0%}，低于 {MIN_RESERVE_RATIO:.0%}"
+                "（没有候补就没有继承余地）"
+            )
+
+    # 4. 家族覆盖十国。
+    countries = {p.get("country") for p in people}
+    family_countries = {f.get("country") for f in families}
+    missing = countries - family_countries
+    if missing:
+        errors.append(f"这些国家没有家族记录：{'、'.join(sorted(missing))}")
+
+    # 5. 平民出身上限。
+    civilians = [p for p in people if p.get("origin") == "平民"]
+    if len(civilians) > MAX_CIVILIAN:
+        errors.append(f"平民出身 {len(civilians)} 人，超过上限 {MAX_CIVILIAN}")
+
+    # 6. 每个 NPC 必须有家族。
+    no_family = [p for p in people if not p.get("family")]
+    if no_family:
+        errors.append(f"{len(no_family)} 个 NPC 没有家族")
+
+    # 7. 君主必须出自皇族。这条靠家族角色判断。
+    royal_by_country = {}
+    for f in families:
+        if f.get("role") == "皇族":
+            royal_by_country[f.get("country")] = f.get("name")
+    for p in people:
+        if p.get("position") != "君主":
+            continue
+        royal = royal_by_country.get(p.get("country"))
+        if royal and p.get("family") != royal:
+            warnings.append(
+                f"{p.get('country')} 君主 {p.get('name')} 出自 {p.get('family')}，"
+                f"皇族是 {royal}"
+            )
+
+    return errors, warnings
+
+
+def main():
+    rule, roster = load_tables()
+    errors, warnings = check(rule, roster)
+
+    people = roster.get("NobleRoster", [])
+    reserves = roster.get("NobleReserve", [])
+    families = roster.get("NobleFamily", [])
+    total = len(people) + len(reserves)
+
+    if warnings:
+        print(f"警告 {len(warnings)} 条：")
+        for w in warnings[:5]:
+            print(f"  ! {w}")
+
+    if errors:
+        print(f"发现 {len(errors)} 个问题：")
+        for e in errors:
+            print(f"  ✗ {e}")
+        return 2
+
+    print(
+        f"✓ NPC：在任 {len(people)}、候补 {len(reserves)}、家族 {len(families)}，"
+        f"合计 {total} 精英，业务规则全部通过"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

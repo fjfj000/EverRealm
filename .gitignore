@@ -22,3 +22,14 @@ node_modules/
 # WebStorm
 #//////////////////////////
 .idea/
+#///////////////////////////
+# 导表工具临时产物
+#///////////////////////////
+tools/config/node_modules/
+tools/config/dist/
+tools/config/.cache/
+tools/config/report/
+*.bak
+~$*
+__pycache__/
+*.pyc

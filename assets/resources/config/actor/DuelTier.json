@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "DuelTier": [
+    {
+      "level": "村",
+      "entry_fee": 100,
+      "reputation_threshold": 0,
+      "strength_exp": 20,
+      "agility_exp": 20,
+      "reputation_gain": 1,
+      "reputation_loss": 1,
+      "comment": "胜者获得报名费两倍的铜钱，败者费用不退。不致死，失败不加厄运。"
+    },
+    {
+      "level": "乡",
+      "entry_fee": 300,
+      "reputation_threshold": 40,
+      "strength_exp": 40,
+      "agility_exp": 40,
+      "reputation_gain": 2,
+      "reputation_loss": 1,
+      "comment": "越级需要主办方邀请，不能自己砸钱硬上。"
+    },
+    {
+      "level": "县",
+      "entry_fee": 1000,
+      "reputation_threshold": 120,
+      "strength_exp": 80,
+      "agility_exp": 80,
+      "reputation_gain": 4,
+      "reputation_loss": 2,
+      "comment": "重伤不能报名。"
+    },
+    {
+      "level": "郡",
+      "entry_fee": 5000,
+      "reputation_threshold": 400,
+      "strength_exp": 150,
+      "agility_exp": 150,
+      "reputation_gain": 8,
+      "reputation_loss": 4,
+      "comment": "失败掉的声望高于村级，但仍然不加厄运。"
+    },
+    {
+      "level": "国",
+      "entry_fee": 20000,
+      "reputation_threshold": 1200,
+      "strength_exp": 300,
+      "agility_exp": 300,
+      "reputation_gain": 15,
+      "reputation_loss": 8,
+      "comment": "没有邀请或占城以上的身份，不能出现在国赛名单上。"
+    }
+  ]
+}
