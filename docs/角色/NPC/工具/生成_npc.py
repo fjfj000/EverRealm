@@ -174,20 +174,23 @@ def pick_family_names(values, direction, count, avoid):
     picked = pool[:count]
     if len(picked) >= count:
         return picked
-    # 兜底：用该方位的姓氏库拼「X氏」。姓是血缘，氏是宗族。
+    # 兜底：用该方位的姓氏库取单字。
+    # 注意这里只返回氏的字，不加「氏」后缀——调用方会统一加，
+    # 两边都加会得到「朔氏氏」。
     surnames = values["姓氏库"].get(key, [])
     extra = []
     for surname in surnames:
-        candidate = surname + "氏"
-        if candidate in avoid or candidate in picked or candidate in extra:
+        if surname in avoid or surname in picked or surname in extra:
             continue
-        extra.append(candidate)
+        extra.append(surname)
     picked.extend(extra[: count - len(picked)])
-    # 仍不足时（极端情况），加序号，保证长度正确。
+    # 仍不足时（极端情况），加序号保证长度正确。
     index = 1
     while len(picked) < count:
-        picked.append("{0}{1}氏".format(
-            surnames[index % len(surnames)] if surnames else direction.split("·")[0], index))
+        base = surnames[index % len(surnames)] if surnames else direction.split("·")[0]
+        candidate = "{0}{1}".format(base, index)
+        if candidate not in picked:
+            picked.append(candidate)
         index += 1
     return picked
 
@@ -387,6 +390,30 @@ def build_people(rng, positions, families, values, bias_by_bloc):
     return people
 
 
+def family_rank(role, active_count, total_positions):
+    """判定家族地位等级。
+
+    三级：
+     公族  皇族。君主所出，独占京畿与宗庙。
+     世卿  外戚与实权大族。在任职位数达到该国均值以上。
+     庶族  其余家族。人数少、职位边缘。
+
+    依据是「角色优先、实权为辅」：皇族必定公族，外戚至少世卿，
+    其余按实占职位数分。这样地位与权力对得上，不出现
+    「名义皇族只有两个县长」这种事。
+    """
+    if role == "皇族":
+        return "公族"
+    if role == "外戚":
+        return "世卿"
+    # 其余家族按实占职位数分。
+    # 阈值取该国平均每家族职位数的 1.2 倍：
+    # 一国 17 个职位分给 4 个家族，均值约 4.25，过线者算世卿，
+    # 达不到的是庶族——这类家族通常只占要塞或边县。
+    threshold = total_positions / 3.0 * 1.2
+    return "世卿" if active_count >= threshold else "庶族"
+
+
 def assign_family(position, fam, people):
     """挑一个家族：先看谁占得少，同分则皇族优先。"""
     counts = [len(member["在任"]) for member in fam["名单"]]
@@ -526,17 +553,20 @@ def build_families(countries, positions, values):
 
 
 def build_households(families):
-    """家族总览：在任数、候补数、实权。"""
+    """家族总览：在任数、候补数、地位等级。"""
     rows = []
     for country, info in sorted(families.items()):
+        count = len(info["名单"])
         for member in info["名单"]:
+            active = len(member["在任"])
             rows.append({
                 "国家": country,
                 "方位": info["方位"],
                 "家族": member["名称"],
                 "角色": member["角色"],
+                "阶层": family_rank(member["角色"], active, sum(len(x["在任"]) for x in info["名单"])),
                 "倾向": member["倾向"],
-                "在任人数": len(member["在任"]),
+                "在任人数": active,
                 "候补人数": len(member["候补"]),
             })
     return rows
@@ -634,6 +664,7 @@ def write_standard_roster(people, reserves, families, params):
         Column("bloc", "方位", "string"),
         Column("name", "家族", "string"),
         Column("role", "角色", "string", "皇族 / 外戚 / 军事 / 政治 / 财政 / 声望"),
+        Column("rank", "阶层", "string", "公族 / 世卿 / 庶族"),
         Column("tendency", "倾向", "string"),
         Column("active_count", "在任人数", "int"),
         Column("reserve_count", "候补人数", "int"),
@@ -641,9 +672,11 @@ def write_standard_roster(people, reserves, families, params):
     family_rows = []
     for country, info in sorted(families.items()):
         for m in info["名单"]:
+            active = len(m["在任"])
             family_rows.append([
-                country, info["方位"], m["名称"], m["角色"], m["倾向"],
-                len(m["在任"]), len(m["候补"]),
+                country, info["方位"], m["名称"], m["角色"],
+                family_rank(m["角色"], active, sum(len(x["在任"]) for x in info["名单"])), m["倾向"],
+                active, len(m["候补"]),
             ])
 
     target = OUT_XLSX.with_name("NPC名录_规范.xlsx")
@@ -749,7 +782,9 @@ def main():
             "reserve": [to_english_r(r) for r in reserves],
             "family": [
                 {"country": c, "bloc": f["方位"], "name": m["名称"],
-                 "role": m["角色"], "tendency": m["倾向"],
+                 "role": m["角色"],
+                 "rank": family_rank(m["角色"], len(m["在任"]), sum(len(x["在任"]) for x in f["名单"])),
+                 "tendency": m["倾向"],
                  "active_count": len(m["在任"]), "reserve_count": len(m["候补"])}
                 for c, f in sorted(families.items()) for m in f["名单"]
             ],

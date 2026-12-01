@@ -147,6 +147,26 @@ def check(rule, roster):
         if len(surnames) > 1:
             warnings.append(f"{bloc} 出现多个姓：{surnames}")
 
+    # 8.7 每国必须有且只有一个公族（皇族）。
+    from collections import Counter as _Counter
+
+    ranks_by_country = {}
+    for f in families:
+        ranks_by_country.setdefault(f.get("country"), []).append(f)
+    for country, fams in ranks_by_country.items():
+        royal = [f for f in fams if f.get("role") == "皇族"]
+        if len(royal) != 1:
+            errors.append(f"{country} 有 {len(royal)} 个皇族，应为 1")
+        for f in fams:
+            if f.get("rank") not in ("公族", "世卿", "庶族"):
+                errors.append(f"{f.get('name')} 的阶层不合法：{f.get('rank')}")
+
+    # 8.8 家族名不得出现重复的「氏」。
+    for f in families:
+        name = f.get("name", "")
+        if "氏氏" in name:
+            errors.append(f"家族名重复后缀：{name}")
+
     # 9. 君主必须出自皇族。这条靠家族角色判断。
     royal_by_country = {}
     for f in families:

@@ -1404,9 +1404,9 @@
     },
     {
       "id": "N12E140BE",
-      "name": "朔氏凛",
+      "name": "朔凛",
       "surname": "姒",
-      "shi": "朔氏",
+      "shi": "朔",
       "gender": "男",
       "age": 56,
       "country": "G8 烈庭",
@@ -1414,7 +1414,7 @@
       "position": "郡守",
       "seat": "长风",
       "parent_id": "G8.4",
-      "family": "朔氏氏",
+      "family": "朔氏",
       "patron": "",
       "family_tendency": "军事",
       "origin": "贵族",
@@ -3980,9 +3980,9 @@
     },
     {
       "id": "NB3762DEB",
-      "name": "朔氏霰",
+      "name": "朔霰",
       "surname": "姒",
-      "shi": "朔氏",
+      "shi": "朔",
       "gender": "男",
       "age": 58,
       "country": "G8 烈庭",
@@ -3990,7 +3990,7 @@
       "position": "郡县县长",
       "seat": "奔原·1县",
       "parent_id": "G8.2.1",
-      "family": "朔氏氏",
+      "family": "朔氏",
       "patron": "",
       "family_tendency": "军事",
       "origin": "贵族",
@@ -4064,9 +4064,9 @@
     },
     {
       "id": "N955D3C2B",
-      "name": "朔氏苍",
+      "name": "朔苍",
       "surname": "姒",
-      "shi": "朔氏",
+      "shi": "朔",
       "gender": "男",
       "age": 32,
       "country": "G8 烈庭",
@@ -4074,7 +4074,7 @@
       "position": "郡县县长",
       "seat": "庭帐·2县",
       "parent_id": "G8.5.2",
-      "family": "朔氏氏",
+      "family": "朔氏",
       "patron": "",
       "family_tendency": "军事",
       "origin": "贵族",
@@ -4120,9 +4120,9 @@
     },
     {
       "id": "NCDA687BB",
-      "name": "朔氏骁",
+      "name": "朔骁",
       "surname": "姒",
-      "shi": "朔氏",
+      "shi": "朔",
       "gender": "男",
       "age": 53,
       "country": "G8 烈庭",
@@ -4130,7 +4130,7 @@
       "position": "郡县县长",
       "seat": "猎川·2县",
       "parent_id": "G8.3.2",
-      "family": "朔氏氏",
+      "family": "朔氏",
       "patron": "",
       "family_tendency": "军事",
       "origin": "贵族",
@@ -5156,9 +5156,9 @@
     },
     {
       "id": "N9041BE1D",
-      "name": "朔氏骥",
+      "name": "朔骥",
       "surname": "姒",
-      "shi": "朔氏",
+      "shi": "朔",
       "gender": "男",
       "age": 47,
       "country": "G8 烈庭",
@@ -5166,7 +5166,7 @@
       "position": "要塞守将",
       "seat": "庭帐要塞",
       "parent_id": "G8.5.1.ys2",
-      "family": "朔氏氏",
+      "family": "朔氏",
       "patron": "",
       "family_tendency": "军事",
       "origin": "贵族",
@@ -5839,16 +5839,16 @@
       "status": "候补"
     },
     {
-      "id": "R593A8A4A",
-      "name": "朔氏骐",
+      "id": "RC932CB3E",
+      "name": "朔骐",
       "gender": "男",
       "age": 29,
       "country": "G8 烈庭",
       "bloc": "北方",
       "candidate_position": "京县县长",
       "surname": "姒",
-      "shi": "朔氏",
-      "family": "朔氏氏",
+      "shi": "朔",
+      "family": "朔氏",
       "family_tendency": "军事",
       "persona": "好名",
       "status": "候补"
@@ -6439,16 +6439,16 @@
       "status": "候补"
     },
     {
-      "id": "R0405B562",
-      "name": "朔氏草茵",
+      "id": "RED966C48",
+      "name": "朔草茵",
       "gender": "女",
       "age": 40,
       "country": "G8 烈庭",
       "bloc": "北方",
       "candidate_position": "郡县县长",
       "surname": "姒",
-      "shi": "朔氏",
-      "family": "朔氏氏",
+      "shi": "朔",
+      "family": "朔氏",
       "family_tendency": "军事",
       "persona": "普通",
       "status": "候补"
@@ -6970,6 +6970,7 @@
       "bloc": "东方",
       "name": "介葛氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 5,
       "reserve_count": 3
@@ -6979,6 +6980,7 @@
       "bloc": "东方",
       "name": "叔孙氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 4,
       "reserve_count": 3
@@ -6988,6 +6990,7 @@
       "bloc": "东方",
       "name": "重丘氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 4,
       "reserve_count": 3
@@ -6997,6 +7000,7 @@
       "bloc": "东方",
       "name": "展氏",
       "role": "财政",
+      "rank": "庶族",
       "tendency": "财政",
       "active_count": 4,
       "reserve_count": 3
@@ -7006,6 +7010,7 @@
       "bloc": "中原",
       "name": "栾氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 7,
       "reserve_count": 4
@@ -7015,6 +7020,7 @@
       "bloc": "中原",
       "name": "韩氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 7,
       "reserve_count": 4
@@ -7024,6 +7030,7 @@
       "bloc": "中原",
       "name": "太史氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 6,
       "reserve_count": 4
@@ -7033,6 +7040,7 @@
       "bloc": "东方",
       "name": "有仍氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 6,
       "reserve_count": 4
@@ -7042,6 +7050,7 @@
       "bloc": "东方",
       "name": "季氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 6,
       "reserve_count": 4
@@ -7051,6 +7060,7 @@
       "bloc": "东方",
       "name": "句芒氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 5,
       "reserve_count": 4
@@ -7060,6 +7070,7 @@
       "bloc": "南方",
       "name": "兰氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 6,
       "reserve_count": 4
@@ -7069,6 +7080,7 @@
       "bloc": "南方",
       "name": "叶氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 5,
       "reserve_count": 4
@@ -7078,6 +7090,7 @@
       "bloc": "南方",
       "name": "斗氏",
       "role": "财政",
+      "rank": "庶族",
       "tendency": "财政",
       "active_count": 5,
       "reserve_count": 3
@@ -7087,6 +7100,7 @@
       "bloc": "南方",
       "name": "昭氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 8,
       "reserve_count": 6
@@ -7096,6 +7110,7 @@
       "bloc": "南方",
       "name": "屈氏",
       "role": "军事",
+      "rank": "世卿",
       "tendency": "军事",
       "active_count": 8,
       "reserve_count": 5
@@ -7105,6 +7120,7 @@
       "bloc": "西方",
       "name": "公孙氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 5,
       "reserve_count": 3
@@ -7114,6 +7130,7 @@
       "bloc": "西方",
       "name": "百里氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 5,
       "reserve_count": 3
@@ -7123,6 +7140,7 @@
       "bloc": "西方",
       "name": "子车氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 5,
       "reserve_count": 3
@@ -7132,6 +7150,7 @@
       "bloc": "西方",
       "name": "羌氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 5,
       "reserve_count": 2
@@ -7141,6 +7160,7 @@
       "bloc": "西方",
       "name": "庶长氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 7,
       "reserve_count": 4
@@ -7150,6 +7170,7 @@
       "bloc": "西方",
       "name": "戎氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 7,
       "reserve_count": 4
@@ -7159,6 +7180,7 @@
       "bloc": "西方",
       "name": "氐氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 6,
       "reserve_count": 3
@@ -7168,6 +7190,7 @@
       "bloc": "北方",
       "name": "代氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 4,
       "reserve_count": 3
@@ -7177,6 +7200,7 @@
       "bloc": "北方",
       "name": "鲜于氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 4,
       "reserve_count": 2
@@ -7186,6 +7210,7 @@
       "bloc": "北方",
       "name": "孤竹氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 4,
       "reserve_count": 2
@@ -7195,6 +7220,7 @@
       "bloc": "北方",
       "name": "林胡氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 4,
       "reserve_count": 2
@@ -7204,6 +7230,7 @@
       "bloc": "北方",
       "name": "令支氏",
       "role": "声望",
+      "rank": "庶族",
       "tendency": "声望",
       "active_count": 4,
       "reserve_count": 2
@@ -7213,6 +7240,7 @@
       "bloc": "北方",
       "name": "宇文氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 5,
       "reserve_count": 3
@@ -7222,6 +7250,7 @@
       "bloc": "北方",
       "name": "楼烦氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 5,
       "reserve_count": 3
@@ -7231,6 +7260,7 @@
       "bloc": "北方",
       "name": "无终氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 5,
       "reserve_count": 3
@@ -7238,8 +7268,9 @@
     {
       "country": "G8 烈庭",
       "bloc": "北方",
-      "name": "朔氏氏",
+      "name": "朔氏",
       "role": "军事",
+      "rank": "庶族",
       "tendency": "军事",
       "active_count": 5,
       "reserve_count": 2
@@ -7249,6 +7280,7 @@
       "bloc": "中原",
       "name": "郤氏",
       "role": "皇族",
+      "rank": "公族",
       "tendency": "均衡",
       "active_count": 6,
       "reserve_count": 3
@@ -7258,6 +7290,7 @@
       "bloc": "中原",
       "name": "司徒氏",
       "role": "外戚",
+      "rank": "世卿",
       "tendency": "外戚",
       "active_count": 6,
       "reserve_count": 3
@@ -7267,6 +7300,7 @@
       "bloc": "中原",
       "name": "司空氏",
       "role": "政治",
+      "rank": "庶族",
       "tendency": "政治",
       "active_count": 5,
       "reserve_count": 3
@@ -7276,6 +7310,7 @@
       "bloc": "中原",
       "name": "随氏",
       "role": "声望",
+      "rank": "庶族",
       "tendency": "声望",
       "active_count": 5,
       "reserve_count": 2

@@ -13,6 +13,8 @@ export interface NobleFamily {
   name: string;
   /** 角色 */
   role: string;
+  /** 阶层 */
+  rank: string;
   /** 倾向 */
   tendency: string;
   /** 在任人数 */
