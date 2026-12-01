@@ -78,7 +78,8 @@
       "gain_note": "消息不是稳定产出，不能当成情报行动。",
       "is_player_controlled": "否",
       "unlock_mode": "随时",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A006",
@@ -125,7 +126,8 @@
       "gain_note": "不直接给你队伍。同伴要另外招募。",
       "is_player_controlled": "否",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A009",
@@ -156,7 +158,8 @@
       "gain_note": "原表的随机幅度保留。跨城差价待调。",
       "is_player_controlled": "否",
       "unlock_mode": "随时",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A011",
@@ -299,7 +302,8 @@
       "gain_note": "完成一次 +10。",
       "is_player_controlled": "否",
       "unlock_mode": "随时",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A020",
@@ -362,7 +366,8 @@
       "gain_note": "完成一次 +50 智力、+50 情商。",
       "is_player_controlled": "否",
       "unlock_mode": "地点",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A024",
@@ -553,7 +558,8 @@
       "gain_note": "差事会打开别的行动，本身不发城。",
       "is_player_controlled": "是",
       "unlock_mode": "不定时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A036",
@@ -600,7 +606,8 @@
       "gain_note": "具体点数待调，应高于郡宴。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A039",
@@ -647,7 +654,8 @@
       "gain_note": "没有直接的钱和声望。",
       "is_player_controlled": "是",
       "unlock_mode": "随时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A042",
@@ -678,7 +686,8 @@
       "gain_note": "遣散费待调，不低于若干日日俸。",
       "is_player_controlled": "是",
       "unlock_mode": "随时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A044",
@@ -709,7 +718,8 @@
       "gain_note": "每支的带兵仍受各自队长的上限约束。",
       "is_player_controlled": "是",
       "unlock_mode": "随时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A046",
@@ -836,7 +846,8 @@
       "gain_note": "合法目标和民人目标，收益走两套，不能混。",
       "is_player_controlled": "视战力",
       "unlock_mode": "战时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A054",
@@ -883,7 +894,8 @@
       "gain_note": "失败则城池易手，声望下降。",
       "is_player_controlled": "视战力",
       "unlock_mode": "战时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A057",
@@ -962,7 +974,8 @@
       "gain_note": "没有固定声望奖励。屈辱的和约会掉声望。",
       "is_player_controlled": "是",
       "unlock_mode": "战时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A062",
@@ -977,7 +990,8 @@
       "gain_note": "和受抚是相反的两边。",
       "is_player_controlled": "是",
       "unlock_mode": "战时",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A063",
@@ -1056,7 +1070,8 @@
       "gain_note": "税额待调。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A068",
@@ -1071,7 +1086,8 @@
       "gain_note": "赈济不是捐给外面，是给你自己的地。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A069",
@@ -1118,7 +1134,8 @@
       "gain_note": "池子的点数待调。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A072",
@@ -1181,7 +1198,8 @@
       "gain_note": "县与郡共用这一条。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A076",
@@ -1228,7 +1246,8 @@
       "gain_note": "刑部可以准备案子，不能偷偷把死刑办完。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A079",
@@ -1243,7 +1262,8 @@
       "gain_note": "效果高于没有工部时的修缮。",
       "is_player_controlled": "委任",
       "unlock_mode": "在任",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "A080",
@@ -1290,7 +1310,8 @@
       "gain_note": "失败不退已经花掉的钱粮。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A083",
@@ -1321,7 +1342,8 @@
       "gain_note": "见引用表。不改常备名册。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A085",
@@ -1352,7 +1374,8 @@
       "gain_note": "不直接加兵力。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A087",
@@ -1399,7 +1422,8 @@
       "gain_note": "确认前可以拒绝签字，礼物不退。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A090",
@@ -1430,7 +1454,8 @@
       "gain_note": "不获得对方的城。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A092",
@@ -1445,7 +1470,8 @@
       "gain_note": "不直接合并两国。",
       "is_player_controlled": "是",
       "unlock_mode": "在任",
-      "source": "补全"
+      "source": "补全",
+      "comment": ""
     },
     {
       "id": "A093",

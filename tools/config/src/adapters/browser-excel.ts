@@ -176,8 +176,8 @@ function readSheet(
             const field = fields[col];
             if (!field || !field.exported || !field.type) continue;
             const raw = line[col];
-            if (raw === null || raw === undefined || raw === "") continue;
-            hasValue = true;
+            // 空单元格也落零值，避免同一张表里有的行缺键。
+            if (raw !== null && raw !== undefined && raw !== "") hasValue = true;
             const result = convertValue(raw, field.type, `${sheetName}!${r + 1}.${field.name}`);
             if (!result.ok && result.message) {
                 issues.push({

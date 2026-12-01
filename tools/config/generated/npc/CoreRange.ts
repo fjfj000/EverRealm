@@ -5,15 +5,15 @@
 
 /** CoreRange（来自 sheet CoreRange，5 行） */
 export interface CoreRange {
-  /** position_total */
+  /** 职位 */
   position_total: string;
-  /** zhongcheng */
-  zhongcheng: string[];
-  /** ambition */
-  ambition: string[];
-  /** ability */
-  ability: string[];
-  /** comment */
+  /** 忠诚 */
+  loyalty: string;
+  /** 野心 */
+  ambition: string;
+  /** 能力 */
+  ability: string;
+  /** 说明 */
   comment: string;
 }
 export type CoreRangeConfig = CoreRange[];

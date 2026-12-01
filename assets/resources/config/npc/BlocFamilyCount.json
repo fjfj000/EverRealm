@@ -4,97 +4,52 @@
     {
       "country": "G1 青岚",
       "family_count": 4,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事",
-        "财政"
-      ]
+      "composition": "皇族|外戚|军事|财政"
     },
     {
       "country": "G2 苍羽",
       "family_count": 3,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事"
-      ]
+      "composition": "皇族|外戚|军事"
     },
     {
       "country": "G3 百岭",
       "family_count": 3,
-      "composition": [
-        "皇族",
-        "外戚",
-        "财政"
-      ]
+      "composition": "皇族|外戚|财政"
     },
     {
       "country": "G4 炽焰",
       "family_count": 2,
-      "composition": [
-        "皇族",
-        "军事"
-      ]
+      "composition": "皇族|军事"
     },
     {
       "country": "G5 玄戈",
       "family_count": 4,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事",
-        "军事"
-      ]
+      "composition": "皇族|外戚|军事|军事"
     },
     {
       "country": "G6 昆岳",
       "family_count": 3,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事"
-      ]
+      "composition": "皇族|外戚|军事"
     },
     {
       "country": "G7 朔风",
       "family_count": 5,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事",
-        "军事",
-        "声望"
-      ]
+      "composition": "皇族|外戚|军事|军事|声望"
     },
     {
       "country": "G8 烈庭",
       "family_count": 4,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事",
-        "军事"
-      ]
+      "composition": "皇族|外戚|军事|军事"
     },
     {
       "country": "G9 天衡",
       "family_count": 4,
-      "composition": [
-        "皇族",
-        "外戚",
-        "政治",
-        "声望"
-      ]
+      "composition": "皇族|外戚|政治|声望"
     },
     {
       "country": "G10 昭武",
       "family_count": 3,
-      "composition": [
-        "皇族",
-        "外戚",
-        "军事"
-      ]
+      "composition": "皇族|外戚|军事"
     }
   ]
 }

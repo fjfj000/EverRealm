@@ -2,204 +2,256 @@
   "version": 1,
   "ClanShi": [
     {
-      "clan": "青岚",
+      "clan": "句芒",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "少昊之佐，木正，东夷古神职"
     },
     {
-      "clan": "苍梧",
+      "clan": "重丘",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "东夷旧邑，春秋曹地"
     },
     {
-      "clan": "松涧",
+      "clan": "有仍",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "夏后氏姻族，东夷古国"
     },
     {
-      "clan": "云梯",
+      "clan": "介葛",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "东夷介国之后"
     },
     {
-      "clan": "石阵",
+      "clan": "东野",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "鲁国公族以邑为氏"
     },
     {
-      "clan": "羽陵",
+      "clan": "叔孙",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "鲁国三桓之一"
     },
     {
-      "clan": "柏原",
+      "clan": "展",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "鲁孝公之后，展禽即柳下惠"
     },
     {
-      "clan": "岚谷",
+      "clan": "季",
       "bloc": "东方·夷",
-      "surname": "风"
+      "surname": "风",
+      "comment": "鲁桓公之后，季孙氏"
     },
     {
-      "clan": "湖阳",
+      "clan": "斗",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚国公族，斗伯比之后"
     },
     {
-      "clan": "赤林",
+      "clan": "屈",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚武王之后，屈原所出"
     },
     {
-      "clan": "稻浦",
+      "clan": "景",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚国公族三大姓之一"
     },
     {
-      "clan": "桑市",
+      "clan": "昭",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚国公族三大姓之一"
     },
     {
-      "clan": "碧滩",
+      "clan": "叶",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚大夫沈诸梁食邑于叶"
     },
     {
-      "clan": "丹丘",
+      "clan": "兰",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "郑穆公之后，楚地亦有"
     },
     {
-      "clan": "薪野",
+      "clan": "闾",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚地闾里之官"
     },
     {
-      "clan": "渔泽",
+      "clan": "涉",
       "bloc": "南方·蛮",
-      "surname": "芈"
+      "surname": "芈",
+      "comment": "楚有涉氏，见《左传》"
     },
     {
-      "clan": "玄戈",
+      "clan": "百里",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "秦穆公贤臣百里奚之后"
     },
     {
-      "clan": "铁壁",
+      "clan": "公孙",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "秦国公族，以爵为氏"
     },
     {
-      "clan": "沙岳",
+      "clan": "孟明",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "秦将百里孟明视之后"
     },
     {
-      "clan": "盐泽",
+      "clan": "子车",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "秦国大夫，见《诗经·黄鸟》"
     },
     {
-      "clan": "石关",
+      "clan": "戎",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "西戎之后，以族为氏"
     },
     {
-      "clan": "昆原",
+      "clan": "羌",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "西羌之后"
     },
     {
-      "clan": "戍河",
+      "clan": "氐",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "西戎别种，见《史记》"
     },
     {
-      "clan": "漠骑",
+      "clan": "庶长",
       "bloc": "西方·戎",
-      "surname": "姬"
+      "surname": "姜",
+      "comment": "秦国官爵，掌军政"
     },
     {
-      "clan": "朔营",
+      "clan": "孤竹",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "殷商诸侯，伯夷叔齐之国"
     },
     {
-      "clan": "草帐",
+      "clan": "令支",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "北狄古国，见《国语》"
     },
     {
-      "clan": "奔原",
+      "clan": "无终",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "北狄国名，见《左传》"
     },
     {
-      "clan": "猎川",
+      "clan": "代",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "赵襄子所灭代国之后"
     },
     {
-      "clan": "长风",
+      "clan": "楼烦",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "北方戎族，善骑射"
     },
     {
-      "clan": "牧野",
+      "clan": "林胡",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "北方戎族，赵武灵王所破"
     },
     {
-      "clan": "庭川",
+      "clan": "鲜于",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "殷商后裔，见《风俗通》"
     },
     {
-      "clan": "孤烟",
+      "clan": "宇文",
       "bloc": "北方·狄",
-      "surname": "姒"
+      "surname": "姒",
+      "comment": "北族大姓，见《周书》"
     },
     {
-      "clan": "天邑",
+      "clan": "司徒",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "周官，掌教化"
     },
     {
-      "clan": "衡野",
+      "clan": "司马",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "周官，掌军政"
     },
     {
-      "clan": "昭原",
+      "clan": "司空",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "周官，掌工程"
     },
     {
-      "clan": "武库",
+      "clan": "太史",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "周官，掌天文历法"
     },
     {
-      "clan": "稷田",
+      "clan": "司寇",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "周官，掌刑狱"
     },
     {
-      "clan": "礼原",
+      "clan": "叔向",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "晋国贤大夫羊舌肸之后"
     },
     {
-      "clan": "平川",
+      "clan": "随",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "晋国地名，后为氏"
     },
     {
-      "clan": "中陆",
+      "clan": "郤",
       "bloc": "中央·华夏",
-      "surname": "姬"
+      "surname": "姬",
+      "comment": "晋国公族，三郤所在"
+    },
+    {
+      "clan": "栾",
+      "bloc": "中央·华夏",
+      "surname": "姬",
+      "comment": "晋国公族，栾书之后"
+    },
+    {
+      "clan": "韩",
+      "bloc": "中央·华夏",
+      "surname": "姬",
+      "comment": "晋国六卿之一，后为诸侯"
     }
   ]
 }

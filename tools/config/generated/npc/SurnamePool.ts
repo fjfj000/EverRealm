@@ -5,9 +5,9 @@
 
 /** SurnamePool（来自 sheet SurnamePool，70 行） */
 export interface SurnamePool {
-  /** group */
+  /** 方位 */
   group: string;
-  /** value */
+  /** 用字 */
   value: string;
 }
 export type SurnamePoolConfig = SurnamePool[];

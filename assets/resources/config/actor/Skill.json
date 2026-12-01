@@ -54,7 +54,8 @@
       "degree": "微弱",
       "practice_limit": "无",
       "bonus_content": "攻击取微弱固定值，攻速取少许固定值",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "K005",
@@ -67,7 +68,8 @@
       "degree": "微弱",
       "practice_limit": "无",
       "bonus_content": "攻击取微弱固定值，命中取少许固定值",
-      "source": "原表"
+      "source": "原表",
+      "comment": ""
     },
     {
       "id": "K006",

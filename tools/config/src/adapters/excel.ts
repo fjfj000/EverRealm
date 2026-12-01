@@ -389,8 +389,11 @@ function readRow(
         const field = exported.find((f) => f.name === name);
         if (!field || !field.type) continue;
         const raw = sheet.getCell(rowIndex, col).value;
-        if (raw === null || raw === undefined) continue;
-        hasValue = true;
+        // 空单元格仍要落一个零值：否则这一行会缺该键，
+        // 程序读 row.family 拿到 undefined 而不是 ""，同一张表里结构不一致。
+        if (raw !== null && raw !== undefined && raw !== "") {
+            hasValue = true;
+        }
         const result = convertValue(raw, field.type, `${sheetName}!${rowIndex}.${name}`);
         if (!result.ok && result.message) {
             issues.push({

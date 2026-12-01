@@ -3,153 +3,153 @@
   "FamilyTendency": [
     {
       "id": "军事",
-      "comment": "军事型家族的族人身体条件更好。",
       "key": "力量",
-      "weight": 1.25
+      "weight": 1.25,
+      "comment": "军事型家族的族人身体条件更好。"
     },
     {
       "id": "军事",
-      "comment": "军事型家族的族人身体条件更好。",
       "key": "敏捷",
-      "weight": 1.15
+      "weight": 1.15,
+      "comment": "军事型家族的族人身体条件更好。"
     },
     {
       "id": "军事",
-      "comment": "军事型家族的族人身体条件更好。",
       "key": "智力",
-      "weight": 0.9
+      "weight": 0.9,
+      "comment": "军事型家族的族人身体条件更好。"
     },
     {
       "id": "军事",
-      "comment": "军事型家族的族人身体条件更好。",
       "key": "情商",
-      "weight": 0.85
+      "weight": 0.85,
+      "comment": "军事型家族的族人身体条件更好。"
     },
     {
       "id": "军事",
-      "comment": "军事型家族的族人身体条件更好。",
       "key": "幸运",
-      "weight": 1
+      "weight": 1,
+      "comment": "军事型家族的族人身体条件更好。"
     },
     {
       "id": "政治",
-      "comment": "政治型家族擅长人际与谋略。",
       "key": "力量",
-      "weight": 0.9
+      "weight": 0.9,
+      "comment": "政治型家族擅长人际与谋略。"
     },
     {
       "id": "政治",
-      "comment": "政治型家族擅长人际与谋略。",
       "key": "敏捷",
-      "weight": 0.95
+      "weight": 0.95,
+      "comment": "政治型家族擅长人际与谋略。"
     },
     {
       "id": "政治",
-      "comment": "政治型家族擅长人际与谋略。",
       "key": "智力",
-      "weight": 1.2
+      "weight": 1.2,
+      "comment": "政治型家族擅长人际与谋略。"
     },
     {
       "id": "政治",
-      "comment": "政治型家族擅长人际与谋略。",
       "key": "情商",
-      "weight": 1.25
+      "weight": 1.25,
+      "comment": "政治型家族擅长人际与谋略。"
     },
     {
       "id": "政治",
-      "comment": "政治型家族擅长人际与谋略。",
       "key": "幸运",
-      "weight": 1
+      "weight": 1,
+      "comment": "政治型家族擅长人际与谋略。"
     },
     {
       "id": "财政",
-      "comment": "财政型家族运气与算计都好。",
       "key": "力量",
-      "weight": 0.9
+      "weight": 0.9,
+      "comment": "财政型家族运气与算计都好。"
     },
     {
       "id": "财政",
-      "comment": "财政型家族运气与算计都好。",
       "key": "敏捷",
-      "weight": 0.95
+      "weight": 0.95,
+      "comment": "财政型家族运气与算计都好。"
     },
     {
       "id": "财政",
-      "comment": "财政型家族运气与算计都好。",
       "key": "智力",
-      "weight": 1.15
+      "weight": 1.15,
+      "comment": "财政型家族运气与算计都好。"
     },
     {
       "id": "财政",
-      "comment": "财政型家族运气与算计都好。",
       "key": "情商",
-      "weight": 1.15
+      "weight": 1.15,
+      "comment": "财政型家族运气与算计都好。"
     },
     {
       "id": "财政",
-      "comment": "财政型家族运气与算计都好。",
       "key": "幸运",
-      "weight": 1.1
+      "weight": 1.1,
+      "comment": "财政型家族运气与算计都好。"
     },
     {
       "id": "声望",
-      "comment": "声望型家族出学者与名士。",
       "key": "力量",
-      "weight": 0.85
+      "weight": 0.85,
+      "comment": "声望型家族出学者与名士。"
     },
     {
       "id": "声望",
-      "comment": "声望型家族出学者与名士。",
       "key": "敏捷",
-      "weight": 0.9
+      "weight": 0.9,
+      "comment": "声望型家族出学者与名士。"
     },
     {
       "id": "声望",
-      "comment": "声望型家族出学者与名士。",
       "key": "智力",
-      "weight": 1.25
+      "weight": 1.25,
+      "comment": "声望型家族出学者与名士。"
     },
     {
       "id": "声望",
-      "comment": "声望型家族出学者与名士。",
       "key": "情商",
-      "weight": 1.1
+      "weight": 1.1,
+      "comment": "声望型家族出学者与名士。"
     },
     {
       "id": "声望",
-      "comment": "声望型家族出学者与名士。",
       "key": "幸运",
-      "weight": 1
+      "weight": 1,
+      "comment": "声望型家族出学者与名士。"
     },
     {
       "id": "均衡",
-      "comment": "无偏置。",
       "key": "力量",
-      "weight": 1
+      "weight": 1,
+      "comment": "无偏置。"
     },
     {
       "id": "均衡",
-      "comment": "无偏置。",
       "key": "敏捷",
-      "weight": 1
+      "weight": 1,
+      "comment": "无偏置。"
     },
     {
       "id": "均衡",
-      "comment": "无偏置。",
       "key": "智力",
-      "weight": 1
+      "weight": 1,
+      "comment": "无偏置。"
     },
     {
       "id": "均衡",
-      "comment": "无偏置。",
       "key": "情商",
-      "weight": 1
+      "weight": 1,
+      "comment": "无偏置。"
     },
     {
       "id": "均衡",
-      "comment": "无偏置。",
       "key": "幸运",
-      "weight": 1
+      "weight": 1,
+      "comment": "无偏置。"
     }
   ]
 }

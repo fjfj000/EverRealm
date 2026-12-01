@@ -3,11 +3,11 @@
  * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / FamilyNamePool
  */
 
-/** FamilyNamePool（来自 sheet FamilyNamePool，40 行） */
+/** FamilyNamePool（来自 sheet FamilyNamePool，42 行） */
 export interface FamilyNamePool {
-  /** group */
+  /** 方位 */
   group: string;
-  /** value */
+  /** 用字 */
   value: string;
 }
 export type FamilyNamePoolConfig = FamilyNamePool[];

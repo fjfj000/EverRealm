@@ -5,11 +5,11 @@
 
 /** AgeRange（来自 sheet AgeRange，5 行） */
 export interface AgeRange {
-  /** position_total */
+  /** 职位 */
   position_total: string;
-  /** range */
-  range: string[];
-  /** comment */
+  /** 区间 */
+  range: string;
+  /** 说明 */
   comment: string;
 }
 export type AgeRangeConfig = AgeRange[];

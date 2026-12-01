@@ -5,9 +5,9 @@
 
 /** FemaleNamePool（来自 sheet FemaleNamePool，100 行） */
 export interface FemaleNamePool {
-  /** group */
+  /** 方位 */
   group: string;
-  /** value */
+  /** 用字 */
   value: string;
 }
 export type FemaleNamePoolConfig = FemaleNamePool[];

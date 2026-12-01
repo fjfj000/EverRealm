@@ -5,11 +5,11 @@
 
 /** PersonaWeight（来自 sheet PersonaWeight，46 行） */
 export interface PersonaWeight {
-  /** position_total */
+  /** 职位 */
   position_total: string;
-  /** key */
+  /** 人格 */
   key: string;
-  /** weight */
+  /** 权重 */
   weight: number;
 }
 export type PersonaWeightConfig = PersonaWeight[];

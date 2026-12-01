@@ -6,6 +6,7 @@
       "name": "账房",
       "quota": 1,
       "unlock_level": "村",
+      "require_id": "",
       "effect": "管俸禄、军饷和粮食账；亏空时出征与发俸失败",
       "phase": "v1",
       "comment": "这不是六部。山寨也可以有。",

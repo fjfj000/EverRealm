@@ -5,11 +5,11 @@
 
 /** GenerationParam（来自 sheet GenerationParam，6 行） */
 export interface GenerationParam {
-  /** label */
+  /** 项 */
   label: string;
-  /** value */
+  /** 值 */
   value: string;
-  /** comment */
+  /** 说明 */
   comment: string;
 }
 export type GenerationParamConfig = GenerationParam[];

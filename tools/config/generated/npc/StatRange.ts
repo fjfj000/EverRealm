@@ -5,19 +5,19 @@
 
 /** StatRange（来自 sheet StatRange，5 行） */
 export interface StatRange {
-  /** position_total */
+  /** 职位 */
   position_total: string;
-  /** strength */
-  strength: string[];
-  /** agility */
-  agility: string[];
-  /** intelligence */
-  intelligence: string[];
-  /** charisma */
-  charisma: string[];
-  /** luck */
-  luck: string[];
-  /** comment */
+  /** 力量 */
+  strength: string;
+  /** 敏捷 */
+  agility: string;
+  /** 智力 */
+  intelligence: string;
+  /** 情商 */
+  charisma: string;
+  /** 幸运 */
+  luck: string;
+  /** 说明 */
   comment: string;
 }
 export type StatRangeConfig = StatRange[];

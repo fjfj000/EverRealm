@@ -3,42 +3,27 @@
   "AgeRange": [
     {
       "position_total": "君主",
-      "range": [
-        "32",
-        "68"
-      ],
+      "range": "32|68",
       "comment": "君主偏大，继承事件因此更常见。"
     },
     {
       "position_total": "郡守",
-      "range": [
-        "30",
-        "62"
-      ],
+      "range": "30|62",
       "comment": "需要资历，不会太年轻。"
     },
     {
       "position_total": "京县县长",
-      "range": [
-        "26",
-        "55"
-      ],
+      "range": "26|55",
       "comment": "京官晋升快，可以年轻。"
     },
     {
       "position_total": "郡县县长",
-      "range": [
-        "25",
-        "58"
-      ],
+      "range": "25|58",
       "comment": "范围宽，既有年轻新贵也有老县官。"
     },
     {
       "position_total": "要塞守将",
-      "range": [
-        "25",
-        "60"
-      ],
+      "range": "25|60",
       "comment": "纯军事，看战功不看资历。"
     }
   ]

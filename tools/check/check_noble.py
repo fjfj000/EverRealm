@@ -32,13 +32,24 @@ MAX_CIVILIAN = 20
 
 
 def load_tables():
-    from read_spec import read_tables_from_xlsx
+    """从导表产物读数据。
 
-    rule = read_tables_from_xlsx(ROOT / "config" / "Noble.xlsx")
-    roster = read_tables_from_xlsx(
-        ROOT / "docs" / "角色" / "NPC" / "产出" / "NPC名录_规范.xlsx"
-    )
-    return rule, roster
+    不用 openpyxl 直接读 xlsx：这个环境下它偶尔会 segfault，
+    且校验的对象本来就该是「运行时真正加载的数据」，
+    所以读 assets/resources/config/npc/ 下的 JSON 更合适。
+    """
+    import json
+
+    npc_dir = ROOT / "assets" / "resources" / "config" / "npc"
+    roster = {}
+    for name in ("NobleRoster", "NobleReserve", "NobleFamily"):
+        path = npc_dir / f"{name}.json"
+        if not path.exists():
+            raise SystemExit(f"找不到 {path}。先跑 export --all。")
+        roster[name] = json.loads(path.read_text(encoding="utf-8"))[name]
+
+    # Noble.xlsx 的规则表这里用不到，业务校验只看产物。
+    return {}, roster
 
 
 def check(rule, roster):
@@ -118,6 +129,23 @@ def check(rule, roster):
     for key, shis in fam_shi.items():
         if len(shis) > 1:
             errors.append(f"{key} 内部氏不一致：{shis}")
+
+    # 8.5 家族名必须以「氏」结尾，不叫「家」。
+    for f in families:
+        name = f.get("name", "")
+        if name and not name.endswith("氏"):
+            warnings.append(f"家族名 {name} 不以「氏」结尾")
+
+    # 8.6 同一国家同一姓，表示同源血缘。
+    from collections import defaultdict as _dd
+
+    bloc_surname = _dd(set)
+    for p in nobles:
+        if p.get("surname"):
+            bloc_surname[p.get("bloc")].add(p.get("surname"))
+    for bloc, surnames in bloc_surname.items():
+        if len(surnames) > 1:
+            warnings.append(f"{bloc} 出现多个姓：{surnames}")
 
     # 9. 君主必须出自皇族。这条靠家族角色判断。
     royal_by_country = {}

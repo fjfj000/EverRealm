@@ -5,11 +5,11 @@
 
 /** RetinueBase（来自 sheet RetinueBase，5 行） */
 export interface RetinueBase {
-  /** position_total */
+  /** 职位 */
   position_total: string;
-  /** ratio */
+  /** 比例 */
   ratio: number;
-  /** comment */
+  /** 说明 */
   comment: string;
 }
 export type RetinueBaseConfig = RetinueBase[];

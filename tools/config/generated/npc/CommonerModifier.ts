@@ -5,11 +5,11 @@
 
 /** CommonerModifier（来自 sheet CommonerModifier，4 行） */
 export interface CommonerModifier {
-  /** label */
+  /** 项 */
   label: string;
-  /** value */
+  /** 值 */
   value: string;
-  /** comment */
+  /** 说明 */
   comment: string;
 }
 export type CommonerModifierConfig = CommonerModifier[];

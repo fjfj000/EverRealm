@@ -275,6 +275,7 @@ def load_noble_values(xlsx_path):
         ]
 
     # 字典：group → [值]
+    # SurnamePool 现在放的是「单字姓」，用于家族名兜底。
     for table_name, json_key in (
         ("SurnamePool", "姓氏库"),
         ("MaleNamePool", "名库"),

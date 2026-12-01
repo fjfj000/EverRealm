@@ -174,21 +174,19 @@ def pick_family_names(values, direction, count, avoid):
     picked = pool[:count]
     if len(picked) >= count:
         return picked
-    # 兜底：用该方位的姓氏库拼「X家」。姓氏有十几个，配合后缀足够 count 个。
+    # 兜底：用该方位的姓氏库拼「X氏」。姓是血缘，氏是宗族。
     surnames = values["姓氏库"].get(key, [])
-    suffixes = ["家", "氏", "门", "堂"]
     extra = []
-    for suffix in suffixes:
-        for surname in surnames:
-            candidate = surname + suffix
-            if candidate in avoid or candidate in picked or candidate in extra:
-                continue
-            extra.append(candidate)
+    for surname in surnames:
+        candidate = surname + "氏"
+        if candidate in avoid or candidate in picked or candidate in extra:
+            continue
+        extra.append(candidate)
     picked.extend(extra[: count - len(picked)])
-    # 仍不足时（极端情况），加序号后缀，保证长度正确。
+    # 仍不足时（极端情况），加序号，保证长度正确。
     index = 1
     while len(picked) < count:
-        picked.append("{0}家{1}".format(
+        picked.append("{0}{1}氏".format(
             surnames[index % len(surnames)] if surnames else direction.split("·")[0], index))
         index += 1
     return picked
@@ -328,9 +326,9 @@ def build_people(rng, positions, families, values, bias_by_bloc):
             persona = rng.choice(
                 ["正直", "质朴", "沉毅", "狡诈", "聪慧", "凉薄"]
             )
-        # 氏：家族名去掉「家」字。同一家族的人共用同一个氏。
+        # 氏：家族名去掉「氏」字。同一家族的人共用同一个氏。
         clan_name = fam["名单"][assigned]["名称"]
-        shi = clan_name[:-1] if clan_name.endswith("家") else clan_name
+        shi = clan_name[:-1] if clan_name.endswith("氏") else clan_name
         # 姓：按方位定，表示同源血缘。存进数据但不入名。
         surname = surname_by_bloc.get(direction_key(direction), "")
         if civilian:
@@ -461,7 +459,7 @@ def build_reserves(rng, positions, families, people, values):
             key = direction_key(direction)
             # 候补也按「氏 + 名」，氏来自所属家族。
             clan_name = member["名称"]
-            shi = clan_name[:-1] if clan_name.endswith("家") else clan_name
+            shi = clan_name[:-1] if clan_name.endswith("氏") else clan_name
             surname = surname_by_bloc.get(key, "")
             name = make_name(
                 rng, shi,
@@ -517,7 +515,7 @@ def build_families(countries, positions, values):
         for i, role in enumerate(info["构成"]):
             name = names[i]
             members.append({
-                "名称": name + "家",
+                "名称": name + "氏",
                 "角色": role,
                 "倾向": role if role != "皇族" else "均衡",
                 "在任": [],

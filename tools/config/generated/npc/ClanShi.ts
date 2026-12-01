@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / ClanShi
  */
 
-/** ClanShi（来自 sheet ClanShi，40 行） */
+/** ClanShi（来自 sheet ClanShi，42 行） */
 export interface ClanShi {
   /** 氏 */
   clan: string;

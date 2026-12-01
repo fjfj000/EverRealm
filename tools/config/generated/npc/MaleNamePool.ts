@@ -5,9 +5,9 @@
 
 /** MaleNamePool（来自 sheet MaleNamePool，100 行） */
 export interface MaleNamePool {
-  /** group */
+  /** 方位 */
   group: string;
-  /** value */
+  /** 用字 */
   value: string;
 }
 export type MaleNamePoolConfig = MaleNamePool[];

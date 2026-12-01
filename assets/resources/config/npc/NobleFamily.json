@@ -4,7 +4,7 @@
     {
       "country": "G1 青岚",
       "bloc": "东方",
-      "name": "石阵家",
+      "name": "介葛氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 5,
@@ -13,7 +13,7 @@
     {
       "country": "G1 青岚",
       "bloc": "东方",
-      "name": "云梯家",
+      "name": "叔孙氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 4,
@@ -22,7 +22,7 @@
     {
       "country": "G1 青岚",
       "bloc": "东方",
-      "name": "柏原家",
+      "name": "重丘氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 4,
@@ -31,7 +31,7 @@
     {
       "country": "G1 青岚",
       "bloc": "东方",
-      "name": "苍梧家",
+      "name": "展氏",
       "role": "财政",
       "tendency": "财政",
       "active_count": 4,
@@ -40,7 +40,7 @@
     {
       "country": "G10 昭武",
       "bloc": "中原",
-      "name": "中陆家",
+      "name": "栾氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 7,
@@ -49,7 +49,7 @@
     {
       "country": "G10 昭武",
       "bloc": "中原",
-      "name": "平川家",
+      "name": "韩氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 7,
@@ -58,7 +58,7 @@
     {
       "country": "G10 昭武",
       "bloc": "中原",
-      "name": "礼原家",
+      "name": "太史氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 6,
@@ -67,7 +67,7 @@
     {
       "country": "G2 苍羽",
       "bloc": "东方",
-      "name": "岚谷家",
+      "name": "有仍氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 6,
@@ -76,7 +76,7 @@
     {
       "country": "G2 苍羽",
       "bloc": "东方",
-      "name": "羽陵家",
+      "name": "季氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 6,
@@ -85,7 +85,7 @@
     {
       "country": "G2 苍羽",
       "bloc": "东方",
-      "name": "青岚家",
+      "name": "句芒氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 5,
@@ -94,7 +94,7 @@
     {
       "country": "G3 百岭",
       "bloc": "南方",
-      "name": "赤林家",
+      "name": "兰氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 6,
@@ -103,7 +103,7 @@
     {
       "country": "G3 百岭",
       "bloc": "南方",
-      "name": "丹丘家",
+      "name": "叶氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 5,
@@ -112,7 +112,7 @@
     {
       "country": "G3 百岭",
       "bloc": "南方",
-      "name": "湖阳家",
+      "name": "斗氏",
       "role": "财政",
       "tendency": "财政",
       "active_count": 5,
@@ -121,7 +121,7 @@
     {
       "country": "G4 炽焰",
       "bloc": "南方",
-      "name": "碧滩家",
+      "name": "昭氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 8,
@@ -130,7 +130,7 @@
     {
       "country": "G4 炽焰",
       "bloc": "南方",
-      "name": "桑市家",
+      "name": "屈氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 8,
@@ -139,7 +139,7 @@
     {
       "country": "G5 玄戈",
       "bloc": "西方",
-      "name": "戍河家",
+      "name": "公孙氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 5,
@@ -148,7 +148,7 @@
     {
       "country": "G5 玄戈",
       "bloc": "西方",
-      "name": "漠骑家",
+      "name": "百里氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 5,
@@ -157,7 +157,7 @@
     {
       "country": "G5 玄戈",
       "bloc": "西方",
-      "name": "沙岳家",
+      "name": "子车氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 5,
@@ -166,7 +166,7 @@
     {
       "country": "G5 玄戈",
       "bloc": "西方",
-      "name": "盐泽家",
+      "name": "羌氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 5,
@@ -175,7 +175,7 @@
     {
       "country": "G6 昆岳",
       "bloc": "西方",
-      "name": "铁壁家",
+      "name": "庶长氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 7,
@@ -184,7 +184,7 @@
     {
       "country": "G6 昆岳",
       "bloc": "西方",
-      "name": "石关家",
+      "name": "戎氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 7,
@@ -193,7 +193,7 @@
     {
       "country": "G6 昆岳",
       "bloc": "西方",
-      "name": "玄戈家",
+      "name": "氐氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 6,
@@ -202,7 +202,7 @@
     {
       "country": "G7 朔风",
       "bloc": "北方",
-      "name": "猎川家",
+      "name": "代氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 4,
@@ -211,7 +211,7 @@
     {
       "country": "G7 朔风",
       "bloc": "北方",
-      "name": "孤烟家",
+      "name": "鲜于氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 4,
@@ -220,7 +220,7 @@
     {
       "country": "G7 朔风",
       "bloc": "北方",
-      "name": "草帐家",
+      "name": "孤竹氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 4,
@@ -229,7 +229,7 @@
     {
       "country": "G7 朔风",
       "bloc": "北方",
-      "name": "长风家",
+      "name": "林胡氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 4,
@@ -238,7 +238,7 @@
     {
       "country": "G7 朔风",
       "bloc": "北方",
-      "name": "奔原家",
+      "name": "令支氏",
       "role": "声望",
       "tendency": "声望",
       "active_count": 4,
@@ -247,7 +247,7 @@
     {
       "country": "G8 烈庭",
       "bloc": "北方",
-      "name": "庭川家",
+      "name": "宇文氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 5,
@@ -256,7 +256,7 @@
     {
       "country": "G8 烈庭",
       "bloc": "北方",
-      "name": "牧野家",
+      "name": "楼烦氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 5,
@@ -265,7 +265,7 @@
     {
       "country": "G8 烈庭",
       "bloc": "北方",
-      "name": "朔营家",
+      "name": "无终氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 5,
@@ -274,7 +274,7 @@
     {
       "country": "G8 烈庭",
       "bloc": "北方",
-      "name": "朔家家",
+      "name": "朔氏氏",
       "role": "军事",
       "tendency": "军事",
       "active_count": 5,
@@ -283,7 +283,7 @@
     {
       "country": "G9 天衡",
       "bloc": "中原",
-      "name": "昭原家",
+      "name": "郤氏",
       "role": "皇族",
       "tendency": "均衡",
       "active_count": 6,
@@ -292,7 +292,7 @@
     {
       "country": "G9 天衡",
       "bloc": "中原",
-      "name": "武库家",
+      "name": "司徒氏",
       "role": "外戚",
       "tendency": "外戚",
       "active_count": 6,
@@ -301,7 +301,7 @@
     {
       "country": "G9 天衡",
       "bloc": "中原",
-      "name": "天家家",
+      "name": "司空氏",
       "role": "政治",
       "tendency": "政治",
       "active_count": 5,
@@ -310,7 +310,7 @@
     {
       "country": "G9 天衡",
       "bloc": "中原",
-      "name": "衡家家",
+      "name": "随氏",
       "role": "声望",
       "tendency": "声望",
       "active_count": 5,

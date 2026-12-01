@@ -5,13 +5,13 @@
 
 /** FamilyTendency（来自 sheet FamilyTendency，25 行） */
 export interface FamilyTendency {
-  /** id */
+  /** 倾向 */
   id: string;
-  /** comment */
-  comment: string;
-  /** key */
+  /** 属性 */
   key: string;
-  /** weight */
+  /** 权重 */
   weight: number;
+  /** 说明 */
+  comment: string;
 }
 export type FamilyTendencyConfig = FamilyTendency[];

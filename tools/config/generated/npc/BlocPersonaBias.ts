@@ -5,11 +5,11 @@
 
 /** BlocPersonaBias（来自 sheet BlocPersonaBias，5 行） */
 export interface BlocPersonaBias {
-  /** bloc */
+  /** 方位 */
   bloc: string;
-  /** preferences */
-  preferences: string[];
-  /** comment */
+  /** 偏好 */
+  preferences: string;
+  /** 说明 */
   comment: string;
 }
 export type BlocPersonaBiasConfig = BlocPersonaBias[];

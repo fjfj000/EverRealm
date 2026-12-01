@@ -9,6 +9,8 @@
       "level": "郡",
       "id": "G1.1",
       "name": "青林",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 115536,
       "population": 5778209,
@@ -26,7 +28,10 @@
       "hero": 4,
       "combat_score": 786906,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G1 青岚",
@@ -36,6 +41,8 @@
       "level": "郡",
       "id": "G1.2",
       "name": "岚谷",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 115536,
       "population": 5778209,
@@ -53,7 +60,10 @@
       "hero": 4,
       "combat_score": 786906,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G1 青岚",
@@ -63,6 +73,8 @@
       "level": "郡",
       "id": "G1.3",
       "name": "羽溪",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 115536,
       "population": 5778209,
@@ -80,7 +92,10 @@
       "hero": 4,
       "combat_score": 786906,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G1 青岚",
@@ -110,6 +125,8 @@
       "combat_score": 2587228,
       "pop_ratio": 6,
       "star_ratio": 5,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "山林步弓、林缘骑射。政治和制造都高，城邑不如中原密。"
     },
     {
@@ -140,6 +157,8 @@
       "combat_score": 472692,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "山林步弓、林缘骑射。政治和制造都高，城邑不如中原密。"
     },
     {
@@ -150,6 +169,8 @@
       "level": "郡",
       "id": "G2.1",
       "name": "丘门",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 108739,
       "population": 5127553,
@@ -167,7 +188,10 @@
       "hero": 3,
       "combat_score": 769982,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G2 苍羽",
@@ -177,6 +201,8 @@
       "level": "郡",
       "id": "G2.2",
       "name": "苍壁",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 108740,
       "population": 5127553,
@@ -194,7 +220,10 @@
       "hero": 3,
       "combat_score": 769970,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G2 苍羽",
@@ -224,6 +253,8 @@
       "combat_score": 2659569,
       "pop_ratio": 6,
       "star_ratio": 5,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "丘陵步弓、重步和枪阵。东方里更重组织，常备到经武。"
     },
     {
@@ -234,6 +265,8 @@
       "level": "郡",
       "id": "G2.4",
       "name": "石阵",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 108740,
       "population": 5127553,
@@ -251,7 +284,10 @@
       "hero": 3,
       "combat_score": 769970,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G2 苍羽",
@@ -281,6 +317,8 @@
       "combat_score": 474935,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "丘陵步弓、重步和枪阵。东方里更重组织，常备到经武。"
     },
     {
@@ -311,6 +349,8 @@
       "combat_score": 2919273,
       "pop_ratio": 6,
       "star_ratio": 6,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "临湖轻步、平原重步、湖弓。南方里更富的一国，常备最轻。"
     },
     {
@@ -321,6 +361,8 @@
       "level": "郡",
       "id": "G3.2",
       "name": "岭南",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 88351,
       "population": 8995069,
@@ -338,7 +380,10 @@
       "hero": 3,
       "combat_score": 859683,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G3 百岭",
@@ -348,6 +393,8 @@
       "level": "郡",
       "id": "G3.3",
       "name": "稻浦",
+      "is_star": "",
+      "star_name": "",
       "terrain": "湖泊",
       "area_km2": 88351,
       "population": 8995068,
@@ -365,7 +412,10 @@
       "hero": 2,
       "combat_score": 837683,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G3 百岭",
@@ -375,6 +425,8 @@
       "level": "郡",
       "id": "G3.4",
       "name": "渔泽",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 88351,
       "population": 8995068,
@@ -392,7 +444,10 @@
       "hero": 2,
       "combat_score": 837683,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G3 百岭",
@@ -422,6 +477,8 @@
       "combat_score": 503369,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "临湖轻步、平原重步、湖弓。南方里更富的一国，常备最轻。"
     },
     {
@@ -432,6 +489,8 @@
       "level": "郡",
       "id": "G4.1",
       "name": "焰山",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 74759,
       "population": 6810031,
@@ -449,7 +508,10 @@
       "hero": 3,
       "combat_score": 866520,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G4 炽焰",
@@ -479,6 +541,8 @@
       "combat_score": 2750735,
       "pop_ratio": 6,
       "star_ratio": 5,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "山林火攻、轻步、步投。粮食多，制造让给东方。"
     },
     {
@@ -489,6 +553,8 @@
       "level": "郡",
       "id": "G4.3",
       "name": "冶谷",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 74758,
       "population": 6810032,
@@ -506,7 +572,10 @@
       "hero": 3,
       "combat_score": 866512,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G4 炽焰",
@@ -516,6 +585,8 @@
       "level": "郡",
       "id": "G4.4",
       "name": "薪野",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 74758,
       "population": 6810032,
@@ -533,7 +604,10 @@
       "hero": 3,
       "combat_score": 866520,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G4 炽焰",
@@ -563,6 +637,8 @@
       "combat_score": 482891,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "山林火攻、轻步、步投。粮食多，制造让给东方。"
     },
     {
@@ -573,6 +649,8 @@
       "level": "郡",
       "id": "G5.1",
       "name": "戈原",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 197090,
       "population": 4365218,
@@ -590,7 +668,10 @@
       "hero": 5,
       "combat_score": 706965,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G5 玄戈",
@@ -620,6 +701,8 @@
       "combat_score": 2333140,
       "pop_ratio": 4,
       "star_ratio": 6,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "重步、步投、山林轻步。西方城防的核心，县大兵浓。"
     },
     {
@@ -630,6 +713,8 @@
       "level": "郡",
       "id": "G5.3",
       "name": "铁壁",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 197090,
       "population": 4365218,
@@ -647,7 +732,10 @@
       "hero": 6,
       "combat_score": 728945,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G5 玄戈",
@@ -657,6 +745,8 @@
       "level": "郡",
       "id": "G5.4",
       "name": "石关",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 197090,
       "population": 4365218,
@@ -674,7 +764,10 @@
       "hero": 6,
       "combat_score": 728945,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G5 玄戈",
@@ -684,6 +777,8 @@
       "level": "郡",
       "id": "G5.5",
       "name": "玄林",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 197090,
       "population": 4365218,
@@ -701,7 +796,10 @@
       "hero": 6,
       "combat_score": 728945,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G5 玄戈",
@@ -731,6 +829,8 @@
       "combat_score": 573398,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "重步、步投、山林轻步。西方城防的核心，县大兵浓。"
     },
     {
@@ -741,6 +841,8 @@
       "level": "郡",
       "id": "G6.1",
       "name": "昆原",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 231072,
       "population": 3714563,
@@ -758,7 +860,10 @@
       "hero": 5,
       "combat_score": 596805,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G6 昆岳",
@@ -788,6 +893,8 @@
       "combat_score": 2008253,
       "pop_ratio": 4,
       "star_ratio": 6,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "特殊骑兵、沙漠骑投、轻骑。人口最稀的一侧，常备比例最高。"
     },
     {
@@ -798,6 +905,8 @@
       "level": "郡",
       "id": "G6.3",
       "name": "漠骑",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 231071,
       "population": 3714563,
@@ -815,7 +924,10 @@
       "hero": 5,
       "combat_score": 596793,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G6 昆岳",
@@ -825,6 +937,8 @@
       "level": "郡",
       "id": "G6.4",
       "name": "盐泽",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 231071,
       "population": 3714563,
@@ -842,7 +956,10 @@
       "hero": 5,
       "combat_score": 596793,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G6 昆岳",
@@ -852,6 +969,8 @@
       "level": "郡",
       "id": "G6.5",
       "name": "风口",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 231071,
       "population": 3714563,
@@ -869,7 +988,10 @@
       "hero": 5,
       "combat_score": 596793,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G6 昆岳",
@@ -899,6 +1021,8 @@
       "combat_score": 474660,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "特殊骑兵、沙漠骑投、轻骑。人口最稀的一侧，常备比例最高。"
     },
     {
@@ -929,6 +1053,8 @@
       "combat_score": 2306910,
       "pop_ratio": 4,
       "star_ratio": 6,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "沙漠骑射、轻骑、草原重骑。英雄和畜群都集中在风骑营。"
     },
     {
@@ -939,6 +1065,8 @@
       "level": "郡",
       "id": "G7.2",
       "name": "沙蹄",
+      "is_star": "",
+      "star_name": "",
       "terrain": "草原",
       "area_km2": 190294,
       "population": 4758525,
@@ -956,7 +1084,10 @@
       "hero": 9,
       "combat_score": 803247,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G7 朔风",
@@ -966,6 +1097,8 @@
       "level": "郡",
       "id": "G7.3",
       "name": "旱海",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 190294,
       "population": 4758525,
@@ -983,7 +1116,10 @@
       "hero": 9,
       "combat_score": 803247,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G7 朔风",
@@ -993,6 +1129,8 @@
       "level": "郡",
       "id": "G7.4",
       "name": "风堡",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 190294,
       "population": 4758525,
@@ -1010,7 +1148,10 @@
       "hero": 9,
       "combat_score": 803247,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G7 朔风",
@@ -1020,6 +1161,8 @@
       "level": "郡",
       "id": "G7.5",
       "name": "白碛",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 190294,
       "population": 4758525,
@@ -1037,7 +1180,10 @@
       "hero": 9,
       "combat_score": 803247,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G7 朔风",
@@ -1067,6 +1213,8 @@
       "combat_score": 556509,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "沙漠骑射、轻骑、草原重骑。英雄和畜群都集中在风骑营。"
     },
     {
@@ -1077,6 +1225,8 @@
       "level": "郡",
       "id": "G8.1",
       "name": "草帐",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 176702,
       "population": 4923617,
@@ -1094,7 +1244,10 @@
       "hero": 6,
       "combat_score": 797310,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G8 烈庭",
@@ -1104,6 +1257,8 @@
       "level": "郡",
       "id": "G8.2",
       "name": "奔原",
+      "is_star": "",
+      "star_name": "",
       "terrain": "草原",
       "area_km2": 176702,
       "population": 4923616,
@@ -1121,7 +1276,10 @@
       "hero": 6,
       "combat_score": 797318,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G8 烈庭",
@@ -1131,6 +1289,8 @@
       "level": "郡",
       "id": "G8.3",
       "name": "猎川",
+      "is_star": "",
+      "star_name": "",
       "terrain": "草原",
       "area_km2": 176702,
       "population": 4923616,
@@ -1148,7 +1308,10 @@
       "hero": 6,
       "combat_score": 797318,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G8 烈庭",
@@ -1158,6 +1321,8 @@
       "level": "郡",
       "id": "G8.4",
       "name": "长风",
+      "is_star": "",
+      "star_name": "",
       "terrain": "沙漠",
       "area_km2": 176702,
       "population": 4923616,
@@ -1175,7 +1340,10 @@
       "hero": 6,
       "combat_score": 797318,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G8 烈庭",
@@ -1205,6 +1373,8 @@
       "combat_score": 2552544,
       "pop_ratio": 4,
       "star_ratio": 6,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "草原重骑、骑射、追击。北方英雄更多的一国，畜牧业最盛。"
     },
     {
@@ -1235,6 +1405,8 @@
       "combat_score": 601784,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "草原重骑、骑射、追击。北方英雄更多的一国，畜牧业最盛。"
     },
     {
@@ -1245,6 +1417,8 @@
       "level": "郡",
       "id": "G9.1",
       "name": "天邑",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 141216,
       "population": 5807343,
@@ -1262,7 +1436,10 @@
       "hero": 4,
       "combat_score": 991305,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G9 天衡",
@@ -1272,6 +1449,8 @@
       "level": "郡",
       "id": "G9.2",
       "name": "衡野",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 141215,
       "population": 5807342,
@@ -1289,7 +1468,10 @@
       "hero": 4,
       "combat_score": 991289,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G9 天衡",
@@ -1299,6 +1481,8 @@
       "level": "郡",
       "id": "G9.3",
       "name": "中陆",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 141215,
       "population": 5807342,
@@ -1316,7 +1500,10 @@
       "hero": 4,
       "combat_score": 991289,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G9 天衡",
@@ -1326,6 +1513,8 @@
       "level": "郡",
       "id": "G9.4",
       "name": "稷田",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 141215,
       "population": 5807342,
@@ -1343,7 +1532,10 @@
       "hero": 4,
       "combat_score": 991289,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G9 天衡",
@@ -1353,6 +1545,8 @@
       "level": "郡",
       "id": "G9.5",
       "name": "礼原",
+      "is_star": "",
+      "star_name": "",
       "terrain": "平原",
       "area_km2": 141215,
       "population": 5807342,
@@ -1370,7 +1564,10 @@
       "hero": 4,
       "combat_score": 991289,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G9 天衡",
@@ -1400,6 +1597,8 @@
       "combat_score": 2035171,
       "pop_ratio": 4,
       "star_ratio": 4,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "平原枪阵、重步、步弓。文明均衡，常备取各国中位数。"
     },
     {
@@ -1430,6 +1629,8 @@
       "combat_score": 529442,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "平原枪阵、重步、步弓。文明均衡，常备取各国中位数。"
     },
     {
@@ -1440,6 +1641,8 @@
       "level": "郡",
       "id": "G10.1",
       "name": "昭原",
+      "is_star": "",
+      "star_name": "",
       "terrain": "丘陵",
       "area_km2": 142721,
       "population": 5506293,
@@ -1457,7 +1660,10 @@
       "hero": 4,
       "combat_score": 936065,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G10 昭武",
@@ -1467,6 +1673,8 @@
       "level": "郡",
       "id": "G10.2",
       "name": "武库",
+      "is_star": "",
+      "star_name": "",
       "terrain": "湖泊",
       "area_km2": 142721,
       "population": 5506293,
@@ -1484,7 +1692,10 @@
       "hero": 4,
       "combat_score": 936065,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G10 昭武",
@@ -1494,6 +1705,8 @@
       "level": "郡",
       "id": "G10.3",
       "name": "羽林",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 142721,
       "population": 5506293,
@@ -1511,7 +1724,10 @@
       "hero": 4,
       "combat_score": 936065,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G10 昭武",
@@ -1541,6 +1757,8 @@
       "combat_score": 1977811,
       "pop_ratio": 4,
       "star_ratio": 4,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "平原重步、轻步、重骑。中原里偏武，文化和科技仍保持都邑水准。"
     },
     {
@@ -1551,6 +1769,8 @@
       "level": "郡",
       "id": "G10.5",
       "name": "驿道",
+      "is_star": "",
+      "star_name": "",
       "terrain": "山林",
       "area_km2": 142721,
       "population": 5506293,
@@ -1568,7 +1788,10 @@
       "hero": 4,
       "combat_score": 936065,
       "pop_ratio": 2,
-      "star_ratio": 1
+      "star_ratio": 1,
+      "xiang_count": 0,
+      "cun_count": 0,
+      "trait": ""
     },
     {
       "country": "G10 昭武",
@@ -1598,6 +1821,8 @@
       "combat_score": 502616,
       "pop_ratio": 1,
       "star_ratio": 1.2,
+      "xiang_count": 0,
+      "cun_count": 0,
       "trait": "平原重步、轻步、重骑。中原里偏武，文化和科技仍保持都邑水准。"
     }
   ]
