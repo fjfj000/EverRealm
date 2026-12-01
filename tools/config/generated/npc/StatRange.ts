@@ -1,23 +1,23 @@
 /**
  * 由导表工具自动生成，不要手改。
- * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / 五维区间
+ * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / StatRange
  */
 
-/** StatRange（来自 sheet 五维区间，5 行） */
+/** StatRange（来自 sheet StatRange，5 行） */
 export interface StatRange {
-  /** 职位 */
+  /** position_total */
   position_total: string;
-  /** 力量 */
-  strength: number[];
-  /** 敏捷 */
-  agility: number[];
-  /** 智力 */
-  intelligence: number[];
-  /** 情商 */
-  charisma: number[];
-  /** 幸运 */
-  luck: number[];
-  /** 说明 */
+  /** strength */
+  strength: string[];
+  /** agility */
+  agility: string[];
+  /** intelligence */
+  intelligence: string[];
+  /** charisma */
+  charisma: string[];
+  /** luck */
+  luck: string[];
+  /** comment */
   comment: string;
 }
 export type StatRangeConfig = StatRange[];

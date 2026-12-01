@@ -87,12 +87,39 @@ def check(rule, roster):
     if len(civilians) > MAX_CIVILIAN:
         errors.append(f"平民出身 {len(civilians)} 人，超过上限 {MAX_CIVILIAN}")
 
-    # 6. 每个 NPC 必须有家族。
-    no_family = [p for p in people if not p.get("family")]
+    # 6. 贵族必须有家族；平民不该有家族，但要有举荐人。
+    nobles = [p for p in people if p.get("origin") == "贵族"]
+    no_family = [p for p in nobles if not p.get("family")]
     if no_family:
-        errors.append(f"{len(no_family)} 个 NPC 没有家族")
+        errors.append(f"{len(no_family)} 个贵族没有家族")
 
-    # 7. 君主必须出自皇族。这条靠家族角色判断。
+    civilians = [p for p in people if p.get("origin") == "平民"]
+    civ_with_family = [p for p in civilians if p.get("family")]
+    if civ_with_family:
+        errors.append(f"{len(civ_with_family)} 个平民被挂到了家族名下（平民无宗族）")
+    civ_no_patron = [p for p in civilians if not p.get("patron")]
+    if civ_no_patron:
+        warnings.append(f"{len(civ_no_patron)} 个平民没有举荐人")
+
+    # 7. 贵族必须同时有姓与氏。
+    nobles_no_shi = [p for p in nobles if not p.get("shi")]
+    if nobles_no_shi:
+        errors.append(f"{len(nobles_no_shi)} 个贵族没有氏")
+    nobles_no_surname = [p for p in nobles if not p.get("surname")]
+    if nobles_no_surname:
+        errors.append(f"{len(nobles_no_surname)} 个贵族没有姓")
+
+    # 8. 同一家族必须同氏。
+    from collections import defaultdict
+
+    fam_shi = defaultdict(set)
+    for p in nobles:
+        fam_shi[(p.get("country"), p.get("family"))].add(p.get("shi"))
+    for key, shis in fam_shi.items():
+        if len(shis) > 1:
+            errors.append(f"{key} 内部氏不一致：{shis}")
+
+    # 9. 君主必须出自皇族。这条靠家族角色判断。
     royal_by_country = {}
     for f in families:
         if f.get("role") == "皇族":

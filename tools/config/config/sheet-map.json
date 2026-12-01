@@ -433,5 +433,22 @@
       "值": "value",
       "说明": "comment"
     }
+  },
+  "ClanSurname": {
+    "表名": "ClanSurname",
+    "字段": {
+      "方位": "bloc",
+      "姓": "surname",
+      "说明": "comment"
+    }
+  },
+  "ClanShi": {
+    "表名": "ClanShi",
+    "字段": {
+      "氏": "clan",
+      "方位": "bloc",
+      "姓": "surname",
+      "说明": "comment"
+    }
   }
 }

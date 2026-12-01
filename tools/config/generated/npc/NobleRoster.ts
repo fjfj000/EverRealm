@@ -9,6 +9,10 @@ export interface NobleRoster {
   id: string;
   /** 姓名 */
   name: string;
+  /** 姓 */
+  surname: string;
+  /** 氏 */
+  shi: string;
   /** 性别 */
   gender: string;
   /** 年龄 */
@@ -25,6 +29,8 @@ export interface NobleRoster {
   parent_id: string;
   /** 家族 */
   family: string;
+  /** 举荐 */
+  patron: string;
   /** 家族倾向 */
   family_tendency: string;
   /** 出身 */

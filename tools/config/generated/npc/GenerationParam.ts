@@ -1,15 +1,15 @@
 /**
  * 由导表工具自动生成，不要手改。
- * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / 生成参数
+ * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / GenerationParam
  */
 
-/** GenerationParam（来自 sheet 生成参数，6 行） */
+/** GenerationParam（来自 sheet GenerationParam，6 行） */
 export interface GenerationParam {
-  /** 项 */
+  /** label */
   label: string;
-  /** 值 */
+  /** value */
   value: string;
-  /** 说明 */
+  /** comment */
   comment: string;
 }
 export type GenerationParamConfig = GenerationParam[];

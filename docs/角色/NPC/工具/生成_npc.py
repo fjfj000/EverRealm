@@ -77,6 +77,26 @@ def stable_id(prefix, country, position, place):
 BIG_NOBLE = {"君主", "郡守"}
 
 
+def attach_surname_map(values):
+    """把 ClanSurname 表挂进 values，供 build_people 取用。
+
+    load_noble_values 不认这张表，因为它是新加的，这里补一步。
+    """
+    if VALUES_XLSX.exists():
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "config" / "lib"))
+            from read_spec import read_tables_from_xlsx
+
+            tables = read_tables_from_xlsx(VALUES_XLSX)
+            values["_姓表"] = {
+                r.get("bloc") or r.get("方位"): r.get("surname") or r.get("姓")
+                for r in tables.get("ClanSurname", [])
+            }
+        except Exception:
+            values["_姓表"] = {}
+    return values
+
+
 def load_inputs():
     """读生成器输入。优先 xlsx，回退 JSON。"""
     if VALUES_XLSX.exists():
@@ -201,30 +221,57 @@ def adjust_personality_weights(weights, bias):
     return result
 
 
-def make_name(rng, surname_pool, male_pool, female_pool, is_female, used):
-    """同国内不重名。名库只有二十来字，姓氏十几个，组合够用但要允许有限重试。
+def make_name(rng, shi, given_pool, used):
+    """按「氏 + 名」生成姓名。
 
-    掷 60 次仍未取到唯一名时，用「姓 + 名 + 序字」兜底，保证一定能返回。
-    序字取天干，最多 10 个，配合姓可再扩出十个名额。
+    先秦惯例：男子称氏不称姓。氏标宗族，所以同一家族的人共用同一个氏，
+    一眼能看出是一族。姓存进数据但不入名。
+
+    同国内不重名。掷 60 次仍重名时加天干尾字兜底，保证一定能返回。
     """
-    given_pool = female_pool if is_female else male_pool
     for _ in range(60):
-        name = rng.choice(surname_pool) + rng.choice(given_pool)
+        name = shi + rng.choice(given_pool)
         if name not in used:
             used.add(name)
             return name
-    # 兜底：双字名 + 天干尾字，避免死循环。
+    # 兜底：双字名 + 天干尾字。
     stems = "甲乙丙丁戊己庚辛壬癸"
     for stem in stems:
         for _ in range(20):
-            name = rng.choice(surname_pool) + rng.choice(given_pool) + stem
+            name = shi + rng.choice(given_pool) + stem
             if name not in used:
                 used.add(name)
                 return name
-    # 极端情况：加数字后缀，一定能退出。
+    # 极端情况：加数字后缀。
     index = len(used) + 1
     while True:
-        name = "{0}{1}{2}".format(rng.choice(surname_pool), rng.choice(given_pool), index)
+        name = "{0}{1}{2}".format(shi, rng.choice(given_pool), index)
+        if name not in used:
+            used.add(name)
+            return name
+        index += 1
+
+
+def plain_name(rng, male_pool, female_pool, is_female, used):
+    """平民出身的名字：无氏，只称名。
+
+    平民没有宗族标识，但重名仍要避免，所以加个姓氏库里的字做区分。
+    """
+    given_pool = female_pool if is_female else male_pool
+    for _ in range(60):
+        name = rng.choice(given_pool)
+        if name not in used:
+            used.add(name)
+            return name
+    # 兜底：双字名。
+    for _ in range(60):
+        name = rng.choice(given_pool) + rng.choice(given_pool)
+        if name not in used:
+            used.add(name)
+            return name
+    index = len(used) + 1
+    while True:
+        name = rng.choice(given_pool) + str(index)
         if name not in used:
             used.add(name)
             return name
@@ -233,6 +280,8 @@ def make_name(rng, surname_pool, male_pool, female_pool, is_female, used):
 
 def build_people(rng, positions, families, values, bias_by_bloc):
     """生成在任者。每个职位一人，职位与家族按家族实力分配。"""
+    # 方位 → 姓。同方位共用一个姓，表示同源血缘。
+    surname_by_bloc = values.get("_姓表") or {}
     stats_by_position = {r["职位"]: r for r in values["五维区间"]}
     core_by_position = {r["职位"]: r for r in values["忠诚野心能力"]}
     age_by_position = {r["职位"]: r for r in values["年龄"]}
@@ -279,19 +328,36 @@ def build_people(rng, positions, families, values, bias_by_bloc):
             persona = rng.choice(
                 ["正直", "质朴", "沉毅", "狡诈", "聪慧", "凉薄"]
             )
-        name = make_name(
-            rng,
-            surname_pool[direction_key(direction)],
-            male_pool[direction_key(direction)],
-            female_pool[direction_key(direction)],
-            is_female,
-            used_names[country],
-        )
+        # 氏：家族名去掉「家」字。同一家族的人共用同一个氏。
+        clan_name = fam["名单"][assigned]["名称"]
+        shi = clan_name[:-1] if clan_name.endswith("家") else clan_name
+        # 姓：按方位定，表示同源血缘。存进数据但不入名。
+        surname = surname_by_bloc.get(direction_key(direction), "")
+        if civilian:
+            # 平民无氏，只称名。
+            name = plain_name(
+                rng,
+                male_pool[direction_key(direction)],
+                female_pool[direction_key(direction)],
+                is_female,
+                used_names[country],
+            )
+            shi = ""
+            surname = ""
+        else:
+            name = make_name(
+                rng,
+                shi,
+                female_pool[direction_key(direction)] if is_female else male_pool[direction_key(direction)],
+                used_names[country],
+            )
         person = {
             # 用节点编号做键：同一个郡可能有多个「XX要塞」，地名会重名，
             # 只有区划表里的节点编号（如 G5.4.ys2）是唯一且稳定的。
             "编号": stable_id("N", country, kind, position["编号"]),
             "姓名": name,
+            "姓": surname,
+            "氏": shi,
             "性别": "女" if is_female else "男",
             "年龄": rng.randint(age["区间"][0], age["区间"][1]),
             "国家": country,
@@ -299,7 +365,9 @@ def build_people(rng, positions, families, values, bias_by_bloc):
             "职位": kind,
             "任职地": position["地名"],
             "上级编号": position["编号"],
-            "家族": fam["名单"][assigned]["名称"],
+            # 平民不属任何宗族。原家族位置记作「举荐」，表示谁把他推上来的。
+            "家族": "" if civilian else fam["名单"][assigned]["名称"],
+            "举荐": fam["名单"][assigned]["名称"] if civilian else "",
             "家族倾向": tendency_name,
             "出身": "平民" if civilian else "贵族",
             "人格": persona,
@@ -363,6 +431,7 @@ def retinue(rng, position, values):
 
 def build_reserves(rng, positions, families, people, values):
     """候补精英：总数 = 职位 × 倍数 − 在任数，按家族份额分摊。"""
+    surname_by_bloc = values.get("_姓表") or {}
     params = {r["项"]: r["值"] for r in values["生成参数"]}
     target = int(round(len(positions) * params["精英池倍数"]))
     need = target - len(people)
@@ -390,9 +459,14 @@ def build_reserves(rng, positions, families, people, values):
             kind = rng.choice(["郡守", "京县县长", "郡县县长", "要塞守将"])
             is_female = rng.random() < params["女性占比"]
             key = direction_key(direction)
+            # 候补也按「氏 + 名」，氏来自所属家族。
+            clan_name = member["名称"]
+            shi = clan_name[:-1] if clan_name.endswith("家") else clan_name
+            surname = surname_by_bloc.get(key, "")
             name = make_name(
-                rng, surnames[key], male_pool[key], female_pool[key],
-                is_female, used_names[country],
+                rng, shi,
+                female_pool[key] if is_female else male_pool[key],
+                used_names[country],
             )
             seq += 1
             # 候补没有任职地，用「国家 + 家族 + 家族内序位」做稳定键。
@@ -406,6 +480,8 @@ def build_reserves(rng, positions, families, people, values):
                 "国家": country,
                 "方位": direction,
                 "候选职位": kind,
+                "姓": surname,
+                "氏": shi,
                 "家族": member["名称"],
                 "家族倾向": member["倾向"],
                 "人格": weighted_choice(rng, persona_by_position[kind]),
@@ -501,7 +577,9 @@ def write_standard_roster(people, reserves, families, params):
 
     roster_cols = [
         Column("id", "编号", "string", "稳定 id，由国家+职位+节点编号哈希"),
-        Column("name", "姓名", "string"),
+        Column("name", "姓名", "string", "氏 + 名。先秦惯例男子称氏不称姓"),
+        Column("surname", "姓", "string", "血缘标识，同姓不婚。不入名"),
+        Column("shi", "氏", "string", "宗族标识，同一家族共用"),
         Column("gender", "性别", "string"),
         Column("age", "年龄", "int"),
         Column("country", "国家", "string"),
@@ -509,7 +587,8 @@ def write_standard_roster(people, reserves, families, params):
         Column("position", "职位", "string"),
         Column("seat", "任职地", "string"),
         Column("parent_id", "上级编号", "string"),
-        Column("family", "家族", "string"),
+        Column("family", "家族", "string", "平民为空，他们不属任何宗族"),
+        Column("patron", "举荐", "string", "平民的举荐人（某家族家主）"),
         Column("family_tendency", "家族倾向", "string"),
         Column("origin", "出身", "string", "贵族 / 平民"),
         Column("persona", "人格", "string"),
@@ -533,13 +612,16 @@ def write_standard_roster(people, reserves, families, params):
 
     reserve_cols = [
         Column("id", "编号", "string"),
-        Column("name", "姓名", "string"),
+        Column("name", "姓名", "string", "氏 + 名。先秦惯例男子称氏不称姓"),
+        Column("surname", "姓", "string", "血缘标识，同姓不婚。不入名"),
+        Column("shi", "氏", "string", "宗族标识，同一家族共用"),
         Column("gender", "性别", "string"),
         Column("age", "年龄", "int"),
         Column("country", "国家", "string"),
         Column("bloc", "方位", "string"),
         Column("candidate_position", "候选职位", "string"),
-        Column("family", "家族", "string"),
+        Column("family", "家族", "string", "平民为空，他们不属任何宗族"),
+        Column("patron", "举荐", "string", "平民的举荐人（某家族家主）"),
         Column("family_tendency", "家族倾向", "string"),
         Column("persona", "人格", "string"),
         Column("status", "状态", "string"),
@@ -577,9 +659,10 @@ def write_standard_roster(people, reserves, families, params):
 
 # 中文字段 → 英文字段。运行时与导表工具都按英文键消费。
 PERSON_FIELDS = {
-    "编号": "id", "姓名": "name", "性别": "gender", "年龄": "age",
+    "编号": "id", "姓名": "name", "姓": "surname", "氏": "shi",
+    "性别": "gender", "年龄": "age",
     "国家": "country", "方位": "bloc", "职位": "position", "任职地": "seat",
-    "上级编号": "parent_id", "家族": "family", "家族倾向": "family_tendency",
+    "上级编号": "parent_id", "家族": "family", "举荐": "patron", "家族倾向": "family_tendency",
     "出身": "origin", "人格": "persona", "力量": "strength", "敏捷": "agility",
     "智力": "intelligence", "情商": "charisma", "幸运": "luck",
     "忠诚": "loyalty", "野心": "ambition", "能力": "ability",
@@ -598,7 +681,8 @@ def to_english(person):
 def to_english_r(reserve):
     """候补转英文键。候补字段集不同，单独映射。"""
     mapping = {
-        "编号": "id", "姓名": "name", "性别": "gender", "年龄": "age",
+        "编号": "id", "姓名": "name", "姓": "surname", "氏": "shi",
+        "性别": "gender", "年龄": "age",
         "国家": "country", "方位": "bloc", "候选职位": "candidate_position",
         "家族": "family", "家族倾向": "family_tendency", "人格": "persona",
         "状态": "status",
@@ -608,6 +692,7 @@ def to_english_r(reserve):
 
 def main():
     values, family_doc = load_inputs()
+    values = attach_surname_map(values)
     positions = load_positions()
     params = {r["项"]: r["值"] for r in values["生成参数"]}
     rng = random.Random(params["随机种子"])

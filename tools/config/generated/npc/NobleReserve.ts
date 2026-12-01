@@ -9,6 +9,10 @@ export interface NobleReserve {
   id: string;
   /** 姓名 */
   name: string;
+  /** 姓 */
+  surname: string;
+  /** 氏 */
+  shi: string;
   /** 性别 */
   gender: string;
   /** 年龄 */
@@ -21,6 +25,8 @@ export interface NobleReserve {
   candidate_position: string;
   /** 家族 */
   family: string;
+  /** 举荐 */
+  patron: string;
   /** 家族倾向 */
   family_tendency: string;
   /** 人格 */

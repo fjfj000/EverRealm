@@ -1,15 +1,15 @@
 /**
  * 由导表工具自动生成，不要手改。
- * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / 部曲基准
+ * 来源：/Users/felix/Documents/business/EverRealm/config/NobleValues.xlsx / RetinueBase
  */
 
-/** RetinueBase（来自 sheet 部曲基准，5 行） */
+/** RetinueBase（来自 sheet RetinueBase，5 行） */
 export interface RetinueBase {
-  /** 职位 */
+  /** position_total */
   position_total: string;
-  /** 比例 */
+  /** ratio */
   ratio: number;
-  /** 说明 */
+  /** comment */
   comment: string;
 }
 export type RetinueBaseConfig = RetinueBase[];
