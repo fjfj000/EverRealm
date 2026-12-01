@@ -76,10 +76,25 @@ export function tableToCsv(table: Table): string {
 /** 写一个表的 csv 镜像。文件名用 `表名_sheet名.csv`。 */
 export async function writeCsvMirror(tableSet: TableSet, dir: string): Promise<string[]> {
     const written: string[] = [];
+    const used = new Map<string, string>();
     await mkdir(dir, { recursive: true });
+
     for (const table of tableSet.tables) {
+        // 表名与 sheet 名相同时只留一个，避免 ActionNote_ActionNote.csv 这种冗余。
+        // 不同时才用「表名_sheet名」，因为一个工作簿可能有同名表来自不同 sheet。
         const safeSheet = table.sheet.replace(/[\\/:*?"<>|]/g, "_");
-        const path = join(dir, `${table.name}_${safeSheet}.csv`);
+        let base = table.name === table.sheet ? table.name : `${table.name}_${safeSheet}`;
+
+        // 防撞：同一工作簿里两个 sheet 映射到同一表名时，后者加序号。
+        const existing = used.get(base);
+        if (existing !== undefined && existing !== table.sheet) {
+            let index = 2;
+            while (used.has(`${base}_${index}`)) index += 1;
+            base = `${base}_${index}`;
+        }
+        used.set(base, table.sheet);
+
+        const path = join(dir, `${base}.csv`);
         await writeFile(path, tableToCsv(table), "utf8");
         written.push(path);
     }
