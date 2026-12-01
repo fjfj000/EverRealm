@@ -76,7 +76,7 @@ function usage(): void {
   --dry-run 只检查，不写文件
   --clean   导出前清空目标目录的旧产物
 
-  node dist/src/cli.js gen --name NobleRoster --data <生成器输出.json> [--mode merge|generate|diff]
+  node dist/src/cli.js gen --name NobleRoster --data <生成器输出.json> --module npc [--mode merge|generate|diff]
 `);
 }
 
@@ -409,7 +409,7 @@ async function main(): Promise<number> {
         const mode = (options.get("mode") ?? "merge") as "generate" | "merge" | "diff";
         const dataPath = options.get("data");
         if (!name || !dataPath) {
-            console.error("gen 需要 --name 与 --data（生成器输出的 JSON）");
+            console.error("gen 需要 --name 与 --data（生成器输出的 JSON）。--module 指定产物子目录，如 npc。");
             return 2;
         }
         const { readFile: read } = await import("node:fs/promises");
@@ -419,7 +419,8 @@ async function main(): Promise<number> {
             console.error("生成数据里没有 roster / rows 数组");
             return 2;
         }
-        const pathsGen = generatorPaths(paths.root, name);
+        const moduleArg = options.get("module") ?? "";
+        const pathsGen = generatorPaths(paths.root, name, moduleArg);
 
         // 读覆盖表（若存在）。覆盖表是普通的 list xlsx。
         let overrides: ReturnType<typeof toOverrides> = [];

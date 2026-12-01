@@ -18,7 +18,7 @@
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 
 import type { Issue } from "../schema/types.js";
 
@@ -207,7 +207,7 @@ export async function runGenerator(options: RunOptions): Promise<RunSummary> {
     const written: string[] = [];
 
     if (mode !== "diff" && write) {
-        await writeJsonArray(generatedPath, generated);
+        await writeJsonArray(generatedPath, generated, name);
         written.push(generatedPath);
     }
 
@@ -223,9 +223,12 @@ export async function runGenerator(options: RunOptions): Promise<RunSummary> {
             } else if (existing && typeof existing === "object") {
                 const obj = existing as Record<string, unknown>;
                 // 兼容三种形态：{rows:[...]}、{<name>:[...]}、单对象。
-                if (Array.isArray(obj["rows"])) {
+                if (Array.isArray(obj[name])) {
+                    before = obj[name] as Array<Record<string, unknown>>;
+                } else if (Array.isArray(obj["rows"])) {
+                    // 旧格式兼容。
                     before = obj["rows"] as Array<Record<string, unknown>>;
-                } else if (Array.isArray(obj[name])) {
+                } else if (false) {
                     before = obj[name] as Array<Record<string, unknown>>;
                 }
             }
@@ -250,7 +253,7 @@ export async function runGenerator(options: RunOptions): Promise<RunSummary> {
     }
 
     if (mode === "merge" && write) {
-        await writeJsonArray(runtimePath, merged.merged);
+        await writeJsonArray(runtimePath, merged.merged, name);
         written.push(runtimePath);
     }
 
@@ -266,9 +269,16 @@ export async function runGenerator(options: RunOptions): Promise<RunSummary> {
     };
 }
 
-async function writeJsonArray(path: string, rows: unknown[]): Promise<void> {
+/**
+ * 写 JSON 数组。
+ *
+ * 键名用表名（与 export 产物的 {version, 表名: [...]} 一致），
+ * 不用通用的 `rows`。两边格式一致才不会互相覆盖成不同形状。
+ */
+async function writeJsonArray(path: string, rows: unknown[], tableName?: string): Promise<void> {
     await mkdir(dirname(path), { recursive: true });
-    const text = JSON.stringify({ version: 1, rows }, null, 2) + "\n";
+    const key = tableName ?? basename(path).replace(/\.json$/i, "");
+    const text = JSON.stringify({ version: 1, [key]: rows }, null, 2) + "\n";
     await writeFile(path, text, "utf8");
 }
 
@@ -311,15 +321,27 @@ function formatValue(value: unknown): string {
     return text.length > 20 ? `${text.slice(0, 20)}…` : text;
 }
 
-/** 目录辅助：由项目根推生成器相关路径。 */
-export function generatorPaths(root: string, name: string): {
+/**
+ * 目录辅助：由项目根推生成器相关路径。
+ *
+ * 运行时路径要跟 export 的产物对齐：产物按模块分目录（config/npc/NobleRoster.json），
+ * 所以这里必须接收 module 参数，否则会写到根目录、和 export 的产物共存两份。
+ */
+export function generatorPaths(
+    root: string,
+    name: string,
+    module = "",
+): {
     generated: string;
     runtime: string;
     override: string;
 } {
+    const runtimeBase = module
+        ? join(root, "assets/resources/config", module)
+        : join(root, "assets/resources/config");
     return {
         generated: join(root, "tools/config/generated", `${name}.json`),
-        runtime: join(root, "assets/resources/config", `${name}.json`),
+        runtime: join(runtimeBase, `${name}.json`),
         override: join(root, "config", `${name}_Override.xlsx`),
     };
 }
