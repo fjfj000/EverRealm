@@ -84,6 +84,13 @@
       "tables": [],
       "output": "country",
       "note": "各级指标上下限规则。程序用它校验生成结果是否越界。"
+    },
+    {
+      "module": "npc·英雄",
+      "source": "docs/角色/NPC/产出/英雄_规范.xlsx",
+      "output": "npc",
+      "tables": [],
+      "note": "生成器产出（规范版）。50 个剧情事件、池参数、比武大会。"
     }
   ],
   "pending": [],

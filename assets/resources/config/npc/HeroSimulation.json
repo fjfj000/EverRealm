@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "HeroSimulation": [
+    {
+      "period_years": 1,
+      "chance": 0.1,
+      "r5_births": 276,
+      "converted": 4,
+      "interval_hours": 1540,
+      "alive": 28,
+      "r5_alive": 6
+    },
+    {
+      "period_years": 0.5,
+      "chance": 0.1,
+      "r5_births": 403,
+      "converted": 89,
+      "interval_hours": 1057,
+      "alive": 30,
+      "r5_alive": 10
+    },
+    {
+      "period_years": 1,
+      "chance": 0.5,
+      "r5_births": 474,
+      "converted": 401,
+      "interval_hours": 899,
+      "alive": 30,
+      "r5_alive": 10
+    },
+    {
+      "period_years": 0.5,
+      "chance": 0.5,
+      "r5_births": 478,
+      "converted": 588,
+      "interval_hours": 888,
+      "alive": 30,
+      "r5_alive": 10
+    },
+    {
+      "period_years": 0.25,
+      "chance": 0.5,
+      "r5_births": 484,
+      "converted": 701,
+      "interval_hours": 881,
+      "alive": 30,
+      "r5_alive": 9
+    }
+  ]
+}

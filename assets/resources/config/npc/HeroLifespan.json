@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "HeroLifespan": [
+    {
+      "rarity": "R5",
+      "lifespan": "固定 100 年",
+      "note": "限定英雄与模板 R5。"
+    },
+    {
+      "rarity": "R1–R4",
+      "lifespan": "70–90 年均匀随机",
+      "note": "不与珍稀度绑定。R1 也可能活 90 年。"
+    }
+  ]
+}

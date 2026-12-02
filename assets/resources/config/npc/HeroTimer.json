@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "HeroTimer": [
+    {
+      "id": 1,
+      "param": "periodYears",
+      "value": "0.5",
+      "unit": "年",
+      "note": "抽奖周期。0.5 游戏年 = 43.2 真实小时一轮判定。"
+    },
+    {
+      "id": 2,
+      "param": "chance",
+      "value": "0.5",
+      "unit": "概率",
+      "note": "每次判定中奖率。"
+    },
+    {
+      "id": 3,
+      "param": "speedFull",
+      "value": "0.0",
+      "unit": "倍速",
+      "note": "满员时计时速度为 0（不满员才累积）。"
+    },
+    {
+      "id": 4,
+      "param": "speedFree",
+      "value": "1.0",
+      "unit": "倍速",
+      "note": "缺员时的正常速度。"
+    },
+    {
+      "id": 5,
+      "param": "实测间隔",
+      "value": "871",
+      "unit": "真实小时",
+      "note": "5000 游戏年模拟，含 R5 上限拦截。"
+    },
+    {
+      "id": 6,
+      "param": "数学下限",
+      "value": "864",
+      "unit": "真实小时",
+      "note": "R5 上限 10 ÷ 寿命 100 年 = 0.1 个/游戏年。"
+    }
+  ]
+}

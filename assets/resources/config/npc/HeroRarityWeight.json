@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "HeroRarityWeight": [
+    {
+      "rarity": "R1",
+      "weight": 10,
+      "share": "45.0%",
+      "in_cap30": "13.5 个"
+    },
+    {
+      "rarity": "R2",
+      "weight": 6,
+      "share": "27.0%",
+      "in_cap30": "8.1 个"
+    },
+    {
+      "rarity": "R3",
+      "weight": 4,
+      "share": "18.0%",
+      "in_cap30": "5.4 个"
+    },
+    {
+      "rarity": "R4",
+      "weight": 2,
+      "share": "9.0%",
+      "in_cap30": "2.7 个"
+    },
+    {
+      "rarity": "R5",
+      "weight": 0.2,
+      "share": "0.9%",
+      "in_cap30": "0.27 个"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "HeroRefillCurve": [
+    {
+      "index": 1,
+      "delay_years": 5,
+      "cumulative_years": 5,
+      "note": "第一个补位等满 5 年"
+    },
+    {
+      "index": 2,
+      "delay_years": 4.21,
+      "cumulative_years": 9.21,
+      "note": ""
+    },
+    {
+      "index": 5,
+      "delay_years": 2.51,
+      "cumulative_years": 11.72,
+      "note": ""
+    },
+    {
+      "index": 10,
+      "delay_years": 1.06,
+      "cumulative_years": 12.78,
+      "note": ""
+    },
+    {
+      "index": 14,
+      "delay_years": 0.53,
+      "cumulative_years": 13.31,
+      "note": ""
+    },
+    {
+      "index": 15,
+      "delay_years": 0.45,
+      "cumulative_years": 13.76,
+      "note": "距第 14 个不到半年"
+    },
+    {
+      "index": 20,
+      "delay_years": 0.19,
+      "cumulative_years": 13.95,
+      "note": ""
+    },
+    {
+      "index": 30,
+      "delay_years": 0.03,
+      "cumulative_years": 13.98,
+      "note": "趋于同批出生"
+    }
+  ]
+}

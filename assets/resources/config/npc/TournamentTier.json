@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "TournamentTier": [
+    {
+      "level": "乡会",
+      "period": "每 6 游戏月",
+      "host": "乡老与县衙",
+      "rep_gain": 30,
+      "entry": "声望 40",
+      "rounds": 3
+    },
+    {
+      "level": "县会",
+      "period": "每 12 游戏月",
+      "host": "县令",
+      "rep_gain": 80,
+      "entry": "声望 120",
+      "rounds": 4
+    },
+    {
+      "level": "郡会",
+      "period": "每 24 游戏月",
+      "host": "郡守",
+      "rep_gain": 200,
+      "entry": "声望 400",
+      "rounds": 5
+    },
+    {
+      "level": "国会",
+      "period": "每 48 游戏月",
+      "host": "国君",
+      "rep_gain": 500,
+      "entry": "声望 1200 或占城以上",
+      "rounds": 6
+    },
+    {
+      "level": "天下大会",
+      "period": "每 120 游戏月",
+      "host": "霸主或天子",
+      "rep_gain": 1200,
+      "entry": "国会冠军或郡守以上",
+      "rounds": 8
+    }
+  ]
+}

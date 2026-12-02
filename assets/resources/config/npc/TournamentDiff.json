@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "TournamentDiff": [
+    {
+      "item": "主办",
+      "personal": "所在行政区域不定时开设",
+      "assembly": "国家或大诸侯定期举办"
+    },
+    {
+      "item": "赛制",
+      "personal": "单场定胜负",
+      "assembly": "多轮淘汰，决出唯一冠军"
+    },
+    {
+      "item": "参赛门槛",
+      "personal": "报名费 + 声望达级别",
+      "assembly": "邀请制，或声望/身份足够"
+    },
+    {
+      "item": "胜负后果",
+      "personal": "掉少量声望，不致死",
+      "assembly": "可重伤，不致死；冠军天下闻名"
+    },
+    {
+      "item": "声望收益",
+      "personal": "村级 +1 至国级 +15",
+      "assembly": "冠军一次 30–800，视级别"
+    },
+    {
+      "item": "玩家操作",
+      "personal": "一场一次操作",
+      "assembly": "每轮都要操作，全程不可委任"
+    },
+    {
+      "item": "世界时间",
+      "personal": "正常流逝",
+      "assembly": "暂停，不流逝"
+    },
+    {
+      "item": "年度次数",
+      "personal": "受 R18 限制（S3 60/S4 36/S5 18/S6 12）",
+      "assembly": "不受 R18 限制"
+    }
+  ]
+}
