@@ -10,6 +10,7 @@ export type { HeroPool, HeroPoolConfig } from "./HeroPool.js";
 export type { HeroRarityConvert, HeroRarityConvertConfig } from "./HeroRarityConvert.js";
 export type { HeroRarityWeight, HeroRarityWeightConfig } from "./HeroRarityWeight.js";
 export type { HeroRefillCurve, HeroRefillCurveConfig } from "./HeroRefillCurve.js";
+export type { HeroRoster, HeroRosterConfig } from "./HeroRoster.js";
 export type { HeroSimulation, HeroSimulationConfig } from "./HeroSimulation.js";
 export type { HeroTimer, HeroTimerConfig } from "./HeroTimer.js";
 export type { TournamentDiff, TournamentDiffConfig } from "./TournamentDiff.js";

@@ -356,12 +356,89 @@ def sheet_sim(pool):
     )
 
 
+def load_pool_json():
+    """读已生成的英雄池实体。缺文件说明还没跑 生成_英雄池.py。"""
+    path = NPC / "产出" / "英雄池.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"缺少 {path}，请先运行 python3 docs/角色/NPC/工具/生成_英雄池.py"
+        )
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def sheet_heroes(pool_json):
+    """100 个限定英雄的实体。
+
+    五维拆成列而不是塞成一个 JSON 字符串，便于在 Excel 里筛选和排序。
+    技能用竖线拼接，与导表工具的数组约定一致。
+    """
+    rows = []
+    for h in pool_json.get("英雄", []):
+        attrs = h.get("attributes", {})
+        bands = h.get("bands", {})
+        rows.append([
+            h.get("id", ""),
+            h.get("name", ""),
+            h.get("category", ""),
+            h.get("rarity", ""),
+            h.get("direction", ""),
+            h.get("archetype", ""),
+            h.get("event_id", ""),
+            h.get("event_stage", ""),
+            h.get("kind", ""),
+            attrs.get("力量", 0),
+            attrs.get("敏捷", 0),
+            attrs.get("智力", 0),
+            attrs.get("情商", 0),
+            attrs.get("幸运", 0),
+            bands.get("力量", 0),
+            bands.get("敏捷", 0),
+            bands.get("智力", 0),
+            bands.get("情商", 0),
+            bands.get("幸运", 0),
+            h.get("skills", []),
+            h.get("persona", ""),
+            h.get("lifespan_years", 0),
+        ])
+    return Sheet(
+        name="HeroRoster",
+        columns=[
+            Column("id", "编号", "string", "剧情 H001-H050，轮回 R001-R050", ["required", "unique"]),
+            Column("name", "姓名", "string", "按方位取姓与名"),
+            Column("category", "类别", "string", "剧情 / 轮回", ["required"]),
+            Column("rarity", "珍稀度", "string", "全部 R5", ["required", "set=R5"]),
+            Column("direction", "方位", "string", "东方夷/南方蛮/西方戎/北方狄/中央华夏"),
+            Column("archetype", "英雄方向", "string", "霸业型君主、武神型等"),
+            Column("event_id", "绑定事件", "string", "剧情英雄绑定的事件编号；轮回为空"),
+            Column("event_stage", "事件阶段", "string", "该事件要求玩家达到的阶段"),
+            Column("kind", "类型", "string", "normal/blank 白板/skewed 偏科/skilled 技能型"),
+            Column("strength", "力量", "int", "10-85"),
+            Column("agility", "敏捷", "int", "10-85"),
+            Column("intelligence", "智力", "int", "10-85"),
+            Column("charisma", "情商", "int", "10-85"),
+            Column("luck", "幸运", "int", "10-85"),
+            Column("band_strength", "力量档", "int", "1-5 档"),
+            Column("band_agility", "敏捷档", "int", "1-5 档"),
+            Column("band_intelligence", "智力档", "int", "1-5 档"),
+            Column("band_charisma", "情商档", "int", "1-5 档"),
+            Column("band_luck", "幸运档", "int", "1-5 档"),
+            Column("skills", "技能", "string[]", "可学技能名，竖线分隔"),
+            Column("persona", "人格", "string", "沉毅、聪慧、尚武等"),
+            Column("lifespan_years", "寿命", "int", "R5 固定 100 游戏年"),
+        ],
+        rows=rows,
+    )
+
+
 def main():
     attr = load("英雄属性.json")
     pool = load("英雄池.json")
     tour = load("比武大会.json")
+    pool_json = load_pool_json()
 
     sheets = [
+        sheet_heroes(pool_json),
         sheet_events(attr),
         sheet_event_tier(attr),
         sheet_event_rule(attr),
