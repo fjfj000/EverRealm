@@ -31,7 +31,7 @@ export function isEmpty(value: unknown): boolean {
  * 按类型转换单个值。
  * @param raw 单元格原始值
  * @param spec 类型声明
- * @param where 用于问题定位，如 `Action!A001.id`
+ * @param where 用于问题定位，如 `Region!R001.id`
  */
 export function convertValue(raw: unknown, spec: TypeSpec, where: string): ConvertResult {
     if (isEmpty(raw)) {

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成器写规范 xlsx 的公共库。
 
-各功能模块的生成器（区划、NPC、兵种…）都 import 这里，
+各功能模块的生成器都 import 这里，
 保证产出的 xlsx 能被 tools/config 的导表工具直接采纳。
 
 规范（与 docs/导表方案.md 一致）：
@@ -20,12 +20,12 @@
             name="Prefecture",
             columns=[
                 Column("id", "编号", "string", "唯一标识"),
-                Column("country", "国家", "string", "所属国家"),
+                Column("region", "区域", "string", "所属区域"),
                 Column("population", "人口", "int", "常住人口"),
             ],
             rows=[
-                ["G1.1", "G1 青岚", 7245000],
-                ["G1.2", "G1 青岚", 6912000],
+                ["R1.1", "示例区域甲", 7245000],
+                ["R1.2", "示例区域甲", 6912000],
             ],
         ),
     ])

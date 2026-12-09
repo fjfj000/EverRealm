@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "SkillAttrWeight": [
+    {
+      "attr": "全部",
+      "source": "—",
+      "per_point": "1",
+      "weight": 1,
+      "kind": "已取消",
+      "comment": "统一加点量级后所有属性同权，程度刻度是唯一的定价轴"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
  * 表头五行（规范第 4.1 节）：
  *   1 中文显示名（可空）
  *   2 字段名（英文小写下划线，`#` 前缀表示不导出）
- *   3 类型（`int`、`string#ref=Building`、`map<string,int>`）
+ *   3 类型（`int`、`string#ref=Region`、`map<string,int>`）
  *   4 注释（可空）
  *   5 起数据
  *
@@ -132,7 +132,14 @@ function loadFieldMap(): Record<string, string> {
     ];
     for (const path of candidates) {
         try {
-            fieldMapCache = JSON.parse(readFileSync(path, "utf8")) as Record<string, string>;
+            const parsed = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
+            // 下划线开头的键是说明性注释，不是映射条目（与 sheet-map.json 口径一致）。
+            const map: Record<string, string> = {};
+            for (const [key, value] of Object.entries(parsed)) {
+                if (key.startsWith("_")) continue;
+                if (typeof value === "string") map[key] = value;
+            }
+            fieldMapCache = map;
             return fieldMapCache;
         } catch {
             // 试下一个。

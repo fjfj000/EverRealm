@@ -1,0 +1,2134 @@
+{
+  "version": 1,
+  "note": "技能模块的唯一编辑源。本版只做【公共池】。改这里后跑 工具/生成技能表.py 生成 config/Skill.xlsx。",
+  "口径": [
+    "公共池 = 零门槛。不看珍稀度、不看官职、不看师承、不看书、不看声望。任何人物（玩家、英雄、领主、NPC）都能装备。",
+    "有限制的技能不属于公共池。乡本、县本、郡本、国本归地域池；组织、珍稀、传说归职业池。本次不设计。",
+    "【技能 vs 行动】纯粹的身体练习是行动，不是技能。跑步、药浴、负重、桩功、观摩、冥想这类「练一遍得到经验」的动作，属于行动表的修身类，不进技能表。技能必须是「学会之后长期生效的加成」。",
+    "判据只有一条：练一遍只让经验条涨、没有学会之后一直生效的常量，就是行动。同名的行动与技能一律以行动为准，技能表不再保留练习类条目。",
+    "技能不设等级。只有「会」与「不会」。强弱由档位（微弱/少许/部分…）和属性条数决定，不由熟练度决定。",
+    "公共池全部走 S1，只给固定值，不给百分比。百分比从郡档以上才开始，所以公共池没有叠乘风险。",
+    "固定值全部相加（R11）。同一条技能不能重复装备；不同技能的同属性加成可以叠加。",
+    "已学数量不限，同时生效数量受槽位限制。这是「挑选」真正发生的地方。",
+    "技能是加成向量，不是属性点。桩功给五条属性各一点，混元太极给攻击四点，两者不是上下位，是两种配装。",
+    "池内不允许严格支配：不存在某条技能在所有属性上都 ≥ 另一条且至少一项 >。有支配就有死内容。",
+    "属性名沿用技能口径的短名（攻击、防御），对应 DerivedAttribute 的 攻击力、防御力。",
+    "direction 是技能的主方向，取加成最高的一条属性。用于分组与平替，不参与结算。",
+    "slot_cost 目前全部为 1，预留给将来的重技能。"
+  ],
+  "池": [
+    {
+      "id": "PUBLIC",
+      "name": "公共池",
+      "gate": "无门槛",
+      "owner": "全部人物",
+      "slot_total": 9,
+      "comment": "所有人物都能装备，无任何学习与身份前提。本次设计的唯一对象。"
+    },
+    {
+      "id": "REGION",
+      "name": "地域池",
+      "gate": "需持有对应乡/县/郡/国的秘籍",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。乡本、县本、郡本、国本四档，靠走遍天下拿书。存量 13 条已迁入。"
+    },
+    {
+      "id": "GUILD",
+      "name": "门派池",
+      "gate": "需加入对应组织并有贡献",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。组织类秘籍，组织内部贡献换书。存量 10 条已迁入。"
+    },
+    {
+      "id": "LEGEND",
+      "name": "传说池",
+      "gate": "特定事件或成就发放，不能购买",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。珍稀与传说两档，走事件与成就。存量 20 条已迁入。"
+    },
+    {
+      "id": "CLASS_PLAYER",
+      "name": "玩家职业池",
+      "gate": "待定",
+      "owner": "玩家",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    },
+    {
+      "id": "CLASS_HERO",
+      "name": "英雄职业池",
+      "gate": "待定",
+      "owner": "英雄",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    },
+    {
+      "id": "CLASS_LORD",
+      "name": "领主职业池",
+      "gate": "待定",
+      "owner": "领主与 NPC",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    }
+  ],
+  "槽位": [
+    {
+      "pool_id": "PUBLIC",
+      "category": "战斗",
+      "cap": 4,
+      "comment": "四个战斗槽，从十六门里挑。纯输出与全能型的差别在这里。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "内视",
+      "cap": 3,
+      "comment": "专注、顿悟、魅力、学识四条属性共用三个槽。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "专业",
+      "cap": 3,
+      "comment": "锻造、农学、贸易、医术、营造、兵学，六选三。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "团队",
+      "cap": 3,
+      "comment": "队伍五项与领袖五项共用三个槽，是个人技能与带兵之间的桥。"
+    }
+  ],
+  "秘籍类别": [
+    {
+      "category": "基础功法",
+      "acquisition": "默认可练，不需要书",
+      "bonus_stage": "S1",
+      "knowledge_threshold": 0,
+      "comment": "个人战斗的起点"
+    },
+    {
+      "category": "通识",
+      "acquisition": "城镇可以买到，各地流通",
+      "bonus_stage": "S1",
+      "knowledge_threshold": 0,
+      "comment": "原表。世界流通"
+    },
+    {
+      "category": "乡",
+      "acquisition": "只有一部分乡持有",
+      "bonus_stage": "S2",
+      "knowledge_threshold": 10,
+      "comment": "不是每个乡都有同一本"
+    },
+    {
+      "category": "县",
+      "acquisition": "只有一部分县持有",
+      "bonus_stage": "S2",
+      "knowledge_threshold": 25,
+      "comment": "学识不够不能读"
+    },
+    {
+      "category": "郡",
+      "acquisition": "只有一部分郡持有",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 50,
+      "comment": "开始出现百分比"
+    },
+    {
+      "category": "国",
+      "acquisition": "只有一部分国持有",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 80,
+      "comment": "国本不是全国统一教材"
+    },
+    {
+      "category": "组织",
+      "acquisition": "加入对应组织后才能学",
+      "bonus_stage": "S3",
+      "knowledge_threshold": 40,
+      "comment": "还要组织内部的贡献，贡献数值待调"
+    },
+    {
+      "category": "珍稀",
+      "acquisition": "特定事件发放，不能买",
+      "bonus_stage": "S4",
+      "knowledge_threshold": 60,
+      "comment": "内视珍稀仍是常量"
+    },
+    {
+      "category": "传说",
+      "acquisition": "特定成就发放，不能买",
+      "bonus_stage": "S5",
+      "knowledge_threshold": 120,
+      "comment": "战斗传说走 S5。内视传说若存在，仍是巨量常量"
+    }
+  ],
+  "加成阶段": [
+    {
+      "id": "S1",
+      "period": "早期",
+      "value_setting": "固定小数值相加",
+      "used_in": "基础功法和通识",
+      "comment": "同一技能只使用一种加成方式。"
+    },
+    {
+      "id": "S2",
+      "period": "中期",
+      "value_setting": "较大的固定数值相加",
+      "used_in": "乡、县，以及内视的大额常量",
+      "comment": "内视即使到了传说，也停在常量，不得改用 S3 到 S5。"
+    },
+    {
+      "id": "S3",
+      "period": "中期",
+      "value_setting": "百分比相乘",
+      "used_in": "郡、国、组织的战斗秘籍",
+      "comment": "同一属性只取已学最高一档，不连乘。待调。"
+    },
+    {
+      "id": "S4",
+      "period": "后期",
+      "value_setting": "小百分比，再加一段固定值",
+      "used_in": "珍稀",
+      "comment": "固定部分按固定值相加，百分比部分仍只取最高一档。"
+    },
+    {
+      "id": "S5",
+      "period": "后期",
+      "value_setting": "小百分比相乘",
+      "used_in": "传说战斗秘籍",
+      "comment": "百分比要有上限意识，不宜膨胀。"
+    }
+  ],
+  "加成程度": [
+    {
+      "degree": "微弱",
+      "sort_order": 1,
+      "fixed_candidate": 1,
+      "percent_candidate": "1%",
+      "comment": "基础功法的起点"
+    },
+    {
+      "degree": "少许",
+      "sort_order": 2,
+      "fixed_candidate": 2,
+      "percent_candidate": "2%",
+      "comment": "基础功法里稍明显的一项"
+    },
+    {
+      "degree": "部分",
+      "sort_order": 3,
+      "fixed_candidate": 4,
+      "percent_candidate": "4%",
+      "comment": "通识常见强度"
+    },
+    {
+      "degree": "较多",
+      "sort_order": 4,
+      "fixed_candidate": 6,
+      "percent_candidate": "6%",
+      "comment": "县一级固定值"
+    },
+    {
+      "degree": "可观",
+      "sort_order": 5,
+      "fixed_candidate": 10,
+      "percent_candidate": "8%",
+      "comment": "固定值明显，百分比仍克制"
+    },
+    {
+      "degree": "大量",
+      "sort_order": 6,
+      "fixed_candidate": 15,
+      "percent_candidate": "12%",
+      "comment": "珍稀的固定段"
+    },
+    {
+      "degree": "巨量",
+      "sort_order": 7,
+      "fixed_candidate": 25,
+      "percent_candidate": "16%",
+      "comment": "百分比的巨量故意停在 16%，避免叠乘"
+    }
+  ],
+  "技能": [
+    {
+      "id": "K003",
+      "legacy_id": "K003",
+      "name": "闪身步",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "侧身让位的步法。闪避两点是全档最高，攻速一点。与游身是平替：闪身步偏基础，游身给闪避四点但移速只有一点。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "少许"
+        },
+        {
+          "attr": "攻速",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K004",
+      "legacy_id": "K004",
+      "name": "闪电五连鞭",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "连击套路。不靠单下重，靠手快。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "少许"
+        },
+        {
+          "attr": "攻速",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K005",
+      "legacy_id": "K005",
+      "name": "射箭",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "远距离的基本功。练箭的人出手更准。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "微弱"
+        },
+        {
+          "attr": "命中",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K007",
+      "legacy_id": "K007",
+      "name": "摔跤",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "贴身对抗。练的是挨摔不散架。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "少许"
+        },
+        {
+          "attr": "体力",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K009",
+      "legacy_id": "K009",
+      "name": "吐纳",
+      "category": "战斗",
+      "direction": "自愈",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "调息。伤后恢复快，久战也不先喘。",
+      "effects": [
+        {
+          "attr": "自愈",
+          "degree": "少许"
+        },
+        {
+          "attr": "耐力",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K010",
+      "legacy_id": "",
+      "name": "呼吸法",
+      "category": "战斗",
+      "direction": "体力",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "补的广谱包。体力耐力各两点加自愈一点，总量高于任何单条入门技能，但不含攻防。与药浴互为取舍：要量选这条，要自愈快选药浴。",
+      "effects": [
+        {
+          "attr": "体力",
+          "degree": "少许"
+        },
+        {
+          "attr": "耐力",
+          "degree": "少许"
+        },
+        {
+          "attr": "自愈",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K011",
+      "legacy_id": "K010",
+      "name": "混元太极",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "原来写「五条属性各取部分」，与桩功完全同构，会把桩功变成死内容。改为攻防双轴，不再支配桩功。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "部分"
+        },
+        {
+          "attr": "防御",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K012",
+      "legacy_id": "K011",
+      "name": "卸力",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "化劲。纯防守向的最高单点，但不给攻击。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "部分"
+        },
+        {
+          "attr": "耐力",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K013",
+      "legacy_id": "K012",
+      "name": "纵跃",
+      "category": "战斗",
+      "direction": "移速",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "越沟跨障。移速单点最高，与跑步是平替：跑步顺带耐力，纵跃顺带闪避。",
+      "effects": [
+        {
+          "attr": "移速",
+          "degree": "部分"
+        },
+        {
+          "attr": "闪避",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K014",
+      "legacy_id": "K013",
+      "name": "连打",
+      "category": "战斗",
+      "direction": "攻速",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "高频输出。攻速单点最高，与闪电五连鞭是平替。",
+      "effects": [
+        {
+          "attr": "攻速",
+          "degree": "部分"
+        },
+        {
+          "attr": "攻击",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K015",
+      "legacy_id": "K014",
+      "name": "游身",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "绕身游走。闪避单点最高，与闪身步是平替。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "部分"
+        },
+        {
+          "attr": "移速",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K016",
+      "legacy_id": "K015",
+      "name": "眼法",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "看招的路数。命中单点最高，与射箭是平替。",
+      "effects": [
+        {
+          "attr": "命中",
+          "degree": "部分"
+        },
+        {
+          "attr": "攻速",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K019",
+      "legacy_id": "K054",
+      "name": "写生",
+      "category": "内视",
+      "direction": "魅力",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "描摹人情风物。魅力两点，顺带一点专注。与博物是平替：写生自己画，博物靠见闻。",
+      "effects": [
+        {
+          "attr": "魅力",
+          "degree": "少许"
+        },
+        {
+          "attr": "专注",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K020",
+      "legacy_id": "",
+      "name": "识字",
+      "category": "内视",
+      "direction": "学识",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "识字是一切书的前置。原来通识六条全是拳法，与「通识是读书识字」的口径矛盾，本版改正。",
+      "effects": [
+        {
+          "attr": "学识",
+          "degree": "少许"
+        },
+        {
+          "attr": "专注",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K021",
+      "legacy_id": "",
+      "name": "律令",
+      "category": "内视",
+      "direction": "学识",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "读律。断事有据，谈吐也稳。与识字同为学识来源，但顺带的是魅力不是专注。",
+      "effects": [
+        {
+          "attr": "学识",
+          "degree": "少许"
+        },
+        {
+          "attr": "魅力",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K022",
+      "legacy_id": "",
+      "name": "星象",
+      "category": "内视",
+      "direction": "学识",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "观天象推历法。三条通识都主学识，顺带的副属性不同：识字顺专注、律令顺魅力、星象顺顿悟。",
+      "effects": [
+        {
+          "attr": "学识",
+          "degree": "少许"
+        },
+        {
+          "attr": "顿悟",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K025",
+      "legacy_id": "K062",
+      "name": "锻造",
+      "category": "专业",
+      "direction": "锻造",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：手艺、兵器修缮。",
+      "effects": [
+        {
+          "attr": "锻造",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K026",
+      "legacy_id": "K063",
+      "name": "农学",
+      "category": "专业",
+      "direction": "农学",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：种田、开荒。",
+      "effects": [
+        {
+          "attr": "农学",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K027",
+      "legacy_id": "K064",
+      "name": "贸易",
+      "category": "专业",
+      "direction": "贸易",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：买卖、经商。",
+      "effects": [
+        {
+          "attr": "贸易",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K028",
+      "legacy_id": "K065",
+      "name": "医术",
+      "category": "专业",
+      "direction": "医术",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：疗伤、辨认药材。",
+      "effects": [
+        {
+          "attr": "医术",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K029",
+      "legacy_id": "K066",
+      "name": "营造",
+      "category": "专业",
+      "direction": "营造",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：建筑、攻城器械。",
+      "effects": [
+        {
+          "attr": "营造",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K030",
+      "legacy_id": "K067",
+      "name": "兵学",
+      "category": "专业",
+      "direction": "兵学",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高相关行动的收益或降低失败。具体系数待调。影响：练兵、布防、会战指挥。",
+      "effects": [
+        {
+          "attr": "兵学",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "K031",
+      "legacy_id": "",
+      "name": "药理",
+      "category": "专业",
+      "direction": "医术",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "补的复合包。医术与农学各两点，采药种药一体的路子。与医术平替。",
+      "effects": [
+        {
+          "attr": "医术",
+          "degree": "少许"
+        },
+        {
+          "attr": "农学",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K032",
+      "legacy_id": "",
+      "name": "工造",
+      "category": "专业",
+      "direction": "营造",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "补的复合包。营造与锻造各两点。与营造平替，但给的是两头都用得上。",
+      "effects": [
+        {
+          "attr": "营造",
+          "degree": "少许"
+        },
+        {
+          "attr": "锻造",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K033",
+      "legacy_id": "K068",
+      "name": "行军",
+      "category": "团队",
+      "direction": "行军",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "降低行军损耗和耗时。个人先练会，有队伍才生效。",
+      "effects": [
+        {
+          "attr": "行军",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K034",
+      "legacy_id": "K069",
+      "name": "侦察",
+      "category": "团队",
+      "direction": "侦察",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "更容易提前发现伏击。有队伍才生效。",
+      "effects": [
+        {
+          "attr": "侦察",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K035",
+      "legacy_id": "K070",
+      "name": "扎营",
+      "category": "团队",
+      "direction": "驻营",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "野外停留时的恢复。有队伍才生效。",
+      "effects": [
+        {
+          "attr": "驻营",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K036",
+      "legacy_id": "K071",
+      "name": "列阵",
+      "category": "团队",
+      "direction": "阵型",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "会战开始时的阵型完整度。有队伍才生效。",
+      "effects": [
+        {
+          "attr": "阵型",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K037",
+      "legacy_id": "K072",
+      "name": "辎重",
+      "category": "团队",
+      "direction": "辎重",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高可携带的粮食。有队伍才生效。",
+      "effects": [
+        {
+          "attr": "辎重",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K038",
+      "legacy_id": "K073",
+      "name": "号令",
+      "category": "团队",
+      "direction": "号令",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高带兵上限。不加个人战斗属性。",
+      "effects": [
+        {
+          "attr": "号令",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K039",
+      "legacy_id": "K074",
+      "name": "演说",
+      "category": "团队",
+      "direction": "演说",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "降低募兵消耗的声望或铜钱。不加个人战斗属性。",
+      "effects": [
+        {
+          "attr": "演说",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K040",
+      "legacy_id": "K075",
+      "name": "筹粮",
+      "category": "团队",
+      "direction": "筹粮",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "降低调粮损耗，提高征粮效率。不加个人战斗属性。",
+      "effects": [
+        {
+          "attr": "筹粮",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K041",
+      "legacy_id": "K076",
+      "name": "用人",
+      "category": "团队",
+      "direction": "用人",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "提高委任的成功率。不加个人战斗属性。",
+      "effects": [
+        {
+          "attr": "用人",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K042",
+      "legacy_id": "K077",
+      "name": "治政",
+      "category": "团队",
+      "direction": "治政",
+      "manual_category": "基础功法",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "原表",
+      "comment": "放宽征收触发民变的阈值。不加个人战斗属性。",
+      "effects": [
+        {
+          "attr": "治政",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "K043",
+      "legacy_id": "",
+      "name": "治心",
+      "category": "内视",
+      "direction": "专注",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "收束心神的法子。专注给到四点，是内视里唯一的专注大项；顺带一点顿悟。与观摩是两回事：观摩是看别人做事，治心是管住自己。",
+      "effects": [
+        {
+          "attr": "专注",
+          "degree": "部分"
+        },
+        {
+          "attr": "顿悟",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K044",
+      "legacy_id": "",
+      "name": "参悟",
+      "category": "内视",
+      "direction": "顿悟",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "对着一个念头反复琢磨。顿悟给到四点，是内视里唯一的顿悟大项；顺带一点专注。与星象是平替：星象靠观天，参悟靠自省。",
+      "effects": [
+        {
+          "attr": "顿悟",
+          "degree": "部分"
+        },
+        {
+          "attr": "专注",
+          "degree": "微弱"
+        }
+      ]
+    },
+    {
+      "id": "K045",
+      "legacy_id": "",
+      "name": "博物",
+      "category": "内视",
+      "direction": "魅力",
+      "manual_category": "通识",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "无",
+      "source": "补全",
+      "comment": "见得多，谈资就多。魅力给到四点，是内视里唯一的魅力大项；顺带一点学识。与写生是平替：写生靠画，博物靠见闻。",
+      "effects": [
+        {
+          "attr": "魅力",
+          "degree": "部分"
+        },
+        {
+          "attr": "学识",
+          "degree": "微弱"
+        }
+      ]
+    }
+  ],
+  "平替": [
+    {
+      "a": "K003",
+      "b": "K015",
+      "note": "闪避：闪身步顺带攻速，游身顺带移速"
+    },
+    {
+      "a": "K004",
+      "b": "K014",
+      "note": "攻速：闪电五连鞭顺带攻击，连打顺带攻击但更偏速度"
+    },
+    {
+      "a": "K005",
+      "b": "K016",
+      "note": "命中：射箭顺带攻击，眼法顺带攻速"
+    },
+    {
+      "a": "K007",
+      "b": "K012",
+      "note": "防御：摔跤顺带体力，卸力顺带耐力"
+    },
+    {
+      "a": "K009",
+      "b": "K010",
+      "note": "自愈与耐力：吐纳偏恢复，呼吸法偏总量"
+    },
+    {
+      "a": "K019",
+      "b": "K021",
+      "note": "魅力：写生魅力两点，律令学识两点顺带魅力一点"
+    },
+    {
+      "a": "K020",
+      "b": "K021",
+      "note": "学识：都主两点，识字顺专注，律令顺魅力"
+    },
+    {
+      "a": "K020",
+      "b": "K022",
+      "note": "学识：都主两点，识字顺专注，星象顺顿悟"
+    },
+    {
+      "a": "K025",
+      "b": "K032",
+      "note": "锻造：锻造单点最高，工造两头都给"
+    },
+    {
+      "a": "K028",
+      "b": "K031",
+      "note": "医术：医术单点最高，药理兼农学"
+    },
+    {
+      "a": "K029",
+      "b": "K032",
+      "note": "营造：营造单点最高，工造兼锻造"
+    },
+    {
+      "a": "K026",
+      "b": "K031",
+      "note": "农学：农学单点最高，药理兼医术"
+    },
+    {
+      "a": "K044",
+      "b": "K022",
+      "note": "顿悟：参悟顿悟四点，星象学识两点顺带顿悟一点"
+    },
+    {
+      "a": "K045",
+      "b": "K019",
+      "note": "魅力：博物魅力四点，写生魅力两点顺带专注一点"
+    },
+    {
+      "a": "K043",
+      "b": "K020",
+      "note": "专注：治心专注四点，识字学识两点顺带专注一点"
+    }
+  ],
+  "待定": [
+    {
+      "项": "地域池（乡/县/郡/国）",
+      "说明": "4 本地方秘籍已迁出公共池，需要按郡县持有量铺开。数量目标见 公共池设计.md。"
+    },
+    {
+      "项": "职业池（玩家/英雄/领主）",
+      "说明": "组织、珍稀、传说三档与身份绑定，本版未设计。"
+    },
+    {
+      "项": "兵器专精",
+      "说明": "刀/枪/剑/弓/盾/马术六条入门在旧清单里存在，但依赖装备的兵器类型，等装备模块。"
+    },
+    {
+      "项": "槽位是否随阶段开放",
+      "说明": "现固定 9 槽。是否改为 S0 六槽、S3 九槽，待玩法验证。"
+    },
+    {
+      "项": "NPC 装备策略",
+      "说明": "英雄与 NPC 的自动配装规则（按主方向填槽）待定。"
+    }
+  ],
+  "其他池技能": [
+    {
+      "id": "M016",
+      "legacy_id": "K016",
+      "name": "石锁功",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M017",
+      "legacy_id": "K017",
+      "name": "破阵八式",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M018",
+      "legacy_id": "K018",
+      "name": "开山诀",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M019",
+      "legacy_id": "K019",
+      "name": "横练无双",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻击",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻击",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "legacy_id": "K020",
+      "name": "铁布衫",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "legacy_id": "K021",
+      "name": "金钟罩",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "legacy_id": "K022",
+      "name": "不坏身",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "legacy_id": "K023",
+      "name": "金刚定",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "防御",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "防御",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M024",
+      "legacy_id": "K024",
+      "name": "养气诀",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "体力",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "体力",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M025",
+      "legacy_id": "K025",
+      "name": "熊息功",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "体力",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "体力",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M026",
+      "legacy_id": "K026",
+      "name": "长生引",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "体力",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "体力",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M027",
+      "legacy_id": "K027",
+      "name": "镇海息",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "体力",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "体力",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M028",
+      "legacy_id": "K028",
+      "name": "长途功",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "耐力",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "耐力",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M029",
+      "legacy_id": "K029",
+      "name": "苦行功",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "耐力",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "耐力",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "legacy_id": "K030",
+      "name": "枯荣功",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "耐力",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "耐力",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "legacy_id": "K031",
+      "name": "不息功",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "耐力",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "耐力",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M032",
+      "legacy_id": "K032",
+      "name": "愈创术",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "自愈",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。不复活，不能把重伤最短时间减到零。",
+      "effects": [
+        {
+          "attr": "自愈",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M033",
+      "legacy_id": "K033",
+      "name": "金疮经",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "自愈",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。不复活，不能把重伤最短时间减到零。",
+      "effects": [
+        {
+          "attr": "自愈",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M034",
+      "legacy_id": "K034",
+      "name": "回春引",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "自愈",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。不复活，不能把重伤最短时间减到零。",
+      "effects": [
+        {
+          "attr": "自愈",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M035",
+      "legacy_id": "K035",
+      "name": "生息经",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "自愈",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。不复活，不能把重伤最短时间减到零。",
+      "effects": [
+        {
+          "attr": "自愈",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M036",
+      "legacy_id": "K036",
+      "name": "登萍步",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "移速",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "移速",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M037",
+      "legacy_id": "K037",
+      "name": "夜奔术",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "移速",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "移速",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M038",
+      "legacy_id": "K038",
+      "name": "缩地步",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "移速",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。只加移速，不能传送。",
+      "effects": [
+        {
+          "attr": "移速",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M039",
+      "legacy_id": "K039",
+      "name": "追风步",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "移速",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "移速",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "legacy_id": "K040",
+      "name": "连珠手",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻速",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻速",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "legacy_id": "K041",
+      "name": "快刀式",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻速",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻速",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "legacy_id": "K042",
+      "name": "电光手",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻速",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻速",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M043",
+      "legacy_id": "K043",
+      "name": "无影手",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "攻速",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。",
+      "effects": [
+        {
+          "attr": "攻速",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M044",
+      "legacy_id": "K044",
+      "name": "侧身法",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M045",
+      "legacy_id": "K045",
+      "name": "迷踪步",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M046",
+      "legacy_id": "K046",
+      "name": "虚步法",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M047",
+      "legacy_id": "K047",
+      "name": "烟波步",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "闪避",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "闪避",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M048",
+      "legacy_id": "K048",
+      "name": "瞄星法",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "县",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛，并且人在持有该本的县，或已有抄本",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "命中",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M049",
+      "legacy_id": "K049",
+      "name": "贯札式",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "组织",
+      "bonus_mode": "S3",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入对应组织，学识达到组织门槛",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "命中",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M050",
+      "legacy_id": "K050",
+      "name": "破空箭",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "珍稀",
+      "bonus_mode": "S4",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "事件发放，不能购买。学识达到珍稀门槛",
+      "source": "补全",
+      "comment": "名称是初稿。只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "命中",
+          "degree": "可观"
+        }
+      ]
+    },
+    {
+      "id": "M051",
+      "legacy_id": "K051",
+      "name": "百中法",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "战斗",
+      "direction": "命中",
+      "manual_category": "传说",
+      "bonus_mode": "S5",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "成就发放，不能购买。学识达到传说门槛。成就场次待补",
+      "source": "补全",
+      "comment": "名称是初稿。名字不是必中，仍和闪避互相牵制。 只改本属性，不另写一套命中公式。",
+      "effects": [
+        {
+          "attr": "命中",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M055",
+      "legacy_id": "K055",
+      "name": "乡饮",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "魅力",
+      "manual_category": "乡",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到乡本门槛",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "魅力",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M056",
+      "legacy_id": "K056",
+      "name": "县学札记",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "专注",
+      "manual_category": "县",
+      "bonus_mode": "S1",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到县本门槛",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "专注",
+          "degree": "少许"
+        }
+      ]
+    },
+    {
+      "id": "M057",
+      "legacy_id": "K057",
+      "name": "郡志残篇",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "学识",
+      "manual_category": "郡",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到郡本门槛",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "学识",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M058",
+      "legacy_id": "K058",
+      "name": "国史",
+      "pool": "REGION",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "学识",
+      "manual_category": "国",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "学识达到国本门槛",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "学识",
+          "degree": "较多"
+        }
+      ]
+    },
+    {
+      "id": "M059",
+      "legacy_id": "K059",
+      "name": "察言",
+      "pool": "GUILD",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "魅力",
+      "manual_category": "组织",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "已加入组织",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "魅力",
+          "degree": "部分"
+        }
+      ]
+    },
+    {
+      "id": "M060",
+      "legacy_id": "K060",
+      "name": "一见",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "魅力",
+      "manual_category": "珍稀",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "特定事件，不能购买",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "魅力",
+          "degree": "大量"
+        }
+      ]
+    },
+    {
+      "id": "M061",
+      "legacy_id": "K061",
+      "name": "心灯",
+      "pool": "LEGEND",
+      "status": "UNDESIGNED",
+      "category": "内视",
+      "direction": "顿悟",
+      "manual_category": "传说",
+      "bonus_mode": "S2",
+      "slot_cost": 1,
+      "cost": "时间",
+      "practice_limit": "特定成就，不能购买",
+      "source": "补全",
+      "comment": "只允许常量。加成方式若改成 S3、S4、S5，这行无效。",
+      "effects": [
+        {
+          "attr": "顿悟",
+          "degree": "巨量"
+        }
+      ]
+    }
+  ],
+  "其他池说明": "本段不属于本次公共池设计范围，从旧 Skill.json 原样迁入，只补了结构与池归属。status=UNDESIGNED 表示尚未按新框架重做：加成可能违反「不允许严格支配」，方向命名也可能与公共池不一致。设计对应模块时逐条重做。"
+}

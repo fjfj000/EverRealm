@@ -8,9 +8,9 @@
 
 ```
 模块生成器（各自独立）          统一导表工具            运行时
-generate_regions.py  ──xlsx──▶  export --all  ──json──▶ assets/resources/config/
-生成_npc.py                     按采纳清单                    ↑
-制表人工编辑 ──────────────────▶  校验 + 导出                 游戏读这里
+generate_*.py  ─────xlsx─────▶  export --all  ──json──▶ assets/resources/config/
+制表人工编辑 ─────────────────▶  按采纳清单                    ↑
+                                 校验 + 导出                 游戏读这里
 ```
 
 | 层 | 管什么 | 不管什么 |
@@ -28,8 +28,8 @@ generate_regions.py  ──xlsx──▶  export --all  ──json──▶ asse
 ```json
 {
   "adopted": [
-    { "module": "country·建筑", "source": "config/Building.xlsx", "output": "country" },
-    { "module": "country·行政区划", "source": "docs/.../十国行政区划_规范.xlsx", "output": "country" }
+    { "module": "示例·区域", "source": "config/Region.xlsx", "output": "region" },
+    { "module": "示例·生成器产物", "source": "docs/.../Xxx_规范.xlsx", "output": "region" }
   ],
   "pending": [
     { "module": "...", "source": "...", "reason": "为什么还没采纳" }
@@ -42,7 +42,7 @@ generate_regions.py  ──xlsx──▶  export --all  ──json──▶ asse
 | `module` | 功能模块，仅用于报告分组 |
 | `source` | xlsx 路径，相对项目根 |
 | `tables` | 要采纳的 sheet 名。空数组表示全部 |
-| `output` | 产物子目录，如 `country` → `assets/resources/config/country/` |
+| `output` | 产物子目录，如 `region` → `assets/resources/config/region/` |
 | `note` | 备注，进报告 |
 
 另外两个字段：
@@ -70,16 +70,16 @@ generate_regions.py  ──xlsx──▶  export --all  ──json──▶ asse
 
 ```ts
 import { loadTable, loadMap } from "../config/config-loader";
-import type { Building } from "../../tools/config/generated/country/Building";
+import type { Region } from "../../tools/config/generated/region/Region";
 
 // list 表
-const buildings = await loadTable<Building>("country", "Building");
+const regions = await loadTable<Region>("region", "Region");
 
 // map 表
-const byId = await loadMap<Building>("country", "Building");
+const byId = await loadMap<Region>("region", "Region");
 
 // 同步读已加载的
-const cached = cached<Building[]>("country", "Building");
+const cachedRows = cached<Region[]>("region", "Region");
 ```
 
 路径约定：`config/<模块>/<表名>`，不带扩展名。
@@ -112,13 +112,13 @@ from config_writer import Column, Sheet, write_workbook
 
 write_workbook("config/Region.xlsx", [
     Sheet(
-        name="Prefecture",
+        name="Region",
         columns=[
             Column("id", "编号", "string", "唯一标识"),
-            Column("country", "国家", "string"),
+            Column("area", "区域", "string"),
             Column("population", "人口", "int"),
         ],
-        rows=[["G1.1", "G1 青岚", 7245000]],
+        rows=[["R1.1", "示例区域甲", 7245000]],
     ),
 ])
 ```
@@ -137,13 +137,13 @@ npm install          # 首次
 npx tsc -p tsconfig.json
 
 # 导出单个工作簿
-node dist/src/cli.js export --input config/Building.xlsx
+node dist/src/cli.js export --input config/Region.xlsx
 
 # 只检查不写盘
-node dist/src/cli.js export --input config/Building.xlsx --dry-run
+node dist/src/cli.js export --input config/Region.xlsx --dry-run
 
 # 清空旧产物再导出（表名改动后必用）
-node dist/src/cli.js export --input config/Building.xlsx --clean
+node dist/src/cli.js export --input config/Region.xlsx --clean
 
 # 把旧 JSON 迁成规范 xlsx（迁移期用）
 node dist/src/cli.js migrate --input docs/xxx.json --output config/Xxx.xlsx
@@ -177,7 +177,7 @@ node dist/src/cli.js migrate --input docs/xxx.json --output config/Xxx.xlsx
 | `int` `float` `bool` `string` | 基础类型 |
 | `int[]` | 数组，值用竖线分隔 |
 | `int?` | 可空 |
-| `string#ref=Building` | 引用另一张表 |
+| `string#ref=Region` | 引用另一张表 |
 | `string#key` | 作为 map 的键 |
 | `#required` `#unique` `#range=1-100` | 校验器 |
 
@@ -193,9 +193,9 @@ node dist/src/cli.js migrate --input docs/xxx.json --output config/Xxx.xlsx
 | 集合 | `string#set=A,B,C` | warning | 值必须在集合内 |
 | 正则 | `string#regex=^A\d{3}$` | warning | 格式检查 |
 | 长度 | `string#size=1-3` | warning | 容器/字符串长度 |
-| 引用 | `string#ref=Building` | warning | 目标表须存在该键 |
+| 引用 | `string#ref=Region` | warning | 目标表须存在该键 |
 
-**多目标引用**：`string#ref=Building,Ministry`，任一表命中即通过。
+**多目标引用**：`string#ref=Region,Faction`，任一表命中即通过。
 
 **多值引用**：值用竖线分隔 `EC1|EC2`，逐项校验。
 
@@ -209,8 +209,8 @@ node dist/src/cli.js migrate --input docs/xxx.json --output config/Xxx.xlsx
 
 ### 字典表不做 id 唯一校验
 
-`group` / `key` / `position_total` 这类分组表，`id` 天然重复（同一个职位对应多个人格）。
-判据：表里有 `key` 或 `group` 或 `position_total` 列时跳过 id 唯一检查。
+`group` / `key` 这类分组表，`id` 天然重复（同一个分组对应多个条目）。
+判据：表里有 `key` 或 `group` 列时跳过 id 唯一检查。
 
 ## 生成器
 
@@ -259,7 +259,7 @@ npm run build:web    # 产出 dist/web/index.html
 | 格式 | 判定 | 用途 |
 | --- | --- | --- |
 | **五行表头** | 第 2 行全英文标识符、第 3 行全是类型名 | 人工配置表（`config/*.xlsx`）|
-| **单行表头** | 其余情况 | 算法产物（如 `十国行政区划.xlsx`）|
+| **单行表头** | 其余情况 | 算法产物（如 `Region_规范.xlsx`）|
 
 单行表头时第 1 行当字段名，类型按列值自动推断。所以任何 xlsx 都能打开编辑，不必先改成五行。
 
@@ -298,9 +298,9 @@ npm run build:web    # 产出 dist/web/index.html
 ## 目录
 
 ```
-config/NobleRoster_Override.xlsx        人工覆盖（可选）
-tools/config/generated/NobleRoster.json  生成结果（可重跑覆盖）
-assets/resources/config/NobleRoster.json 最终产物
+config/Roster_Override.xlsx        人工覆盖（可选）
+tools/config/generated/Roster.json  生成结果（可重跑覆盖）
+assets/resources/config/Roster.json 最终产物
 ```
 
 ### 三种模式
@@ -313,26 +313,26 @@ assets/resources/config/NobleRoster.json 最终产物
 
 ```bash
 # 先生成
-python3 docs/角色/NPC/工具/生成_npc.py
+python3 <你的生成器目录>/generate_roster.py
 
 # 再合并到运行时
-node dist/src/cli.js gen --name NobleRoster --data docs/角色/NPC/产出/npc.json --mode merge
+node dist/src/cli.js gen --name Roster --data <生成器输出目录>/roster.json --mode merge
 ```
 
 ### 覆盖表怎么写
 
 只写想改的字段，**留空表示保留生成值**：
 
-| 行 | 编号 | 姓名 | 人格 | 忠诚 |
+| 行 | 编号 | 名称 | 标签 | 分值 |
 | --- | --- | --- | --- | --- |
-| 1 | 编号 | 姓名 | 人格 | 忠诚 |
-| 2 | `id` | `name` | `persona` | `loyalty` |
+| 1 | 编号 | 名称 | 标签 | 分值 |
+| 2 | `id` | `name` | `tag` | `score` |
 | 3 | `string` | `string` | `string` | `int` |
 | 4 | 必填 | 留空保留 | 留空保留 | 留空保留 |
-| 5 | `N3ADA87A8` | 岳岑 | 正直 | 95 |
-| 6 | `N8CD292D0` | | 聪慧 | |
+| 5 | `R3ADA87A8` | 示例名 | 示例标签 | 95 |
+| 6 | `R8CD292D0` | | 另一标签 | |
 
-效果：第一个人的姓名、人格、忠诚都被覆盖；第二个人只改人格。
+效果：第一条的名称、标签、分值都被覆盖；第二条只改标签。
 
 ### 覆盖的校验
 
@@ -383,10 +383,10 @@ node dist/src/cli.js gen --name NobleRoster --data docs/角色/NPC/产出/npc.js
 
 | 第2行 | 第3行 | 值 |
 | --- | --- | --- |
-| `settlement.jun` | `int` | `4` |
-| `settlement.capital_county` | `int` | `2` |
+| `pos.x` | `int` | `4` |
+| `pos.y` | `int` | `2` |
 
-导出：`{"settlement": {"jun": 4, "capital_county": 2}}`
+导出：`{"pos": {"x": 4, "y": 2}}`
 
 ### 数组（竖线分隔）
 
@@ -398,16 +398,16 @@ node dist/src/cli.js gen --name NobleRoster --data docs/角色/NPC/产出/npc.js
 
 ### 字典（纵向行）
 
-不能横向铺开（20 个人格模板会变 20 列）。用三列纵向：
+不能横向铺开（20 个条目会变 20 列）。用三列纵向：
 
-| position_total | key | weight |
+| group | key | weight |
 | --- | --- | --- |
-| 君主 | 沉毅 | 20 |
-| 君主 | 聪慧 | 15 |
+| 分组甲 | 项一 | 20 |
+| 分组甲 | 项二 | 15 |
 
-导出：`{"君主": {"沉毅": 20, "聪慧": 15}}`
+导出：`{"分组甲": {"项一": 20, "项二": 15}}`
 
-判定规则：字典的键是英文标识符时按**嵌套对象**拍平；键是中文（人格名、属性名）时按**字典**展开成行。
+判定规则：字典的键是英文标识符时按**嵌套对象**拍平；键是中文（显示名、枚举中文名）时按**字典**展开成行。
 
 ## sheet 名映射
 
@@ -463,7 +463,7 @@ npm run build:web    # 产出 dist/web/index.html
 | 格式 | 判定 | 用途 |
 | --- | --- | --- |
 | **五行表头** | 第 2 行全英文标识符、第 3 行全是类型名 | 人工配置表（`config/*.xlsx`）|
-| **单行表头** | 其余情况 | 算法产物（如 `十国行政区划.xlsx`）|
+| **单行表头** | 其余情况 | 算法产物（如 `Region_规范.xlsx`）|
 
 单行表头时第 1 行当字段名，类型按列值自动推断。所以任何 xlsx 都能打开编辑，不必先改成五行。
 

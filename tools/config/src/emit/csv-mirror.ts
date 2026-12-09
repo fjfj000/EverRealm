@@ -80,7 +80,7 @@ export async function writeCsvMirror(tableSet: TableSet, dir: string): Promise<s
     await mkdir(dir, { recursive: true });
 
     for (const table of tableSet.tables) {
-        // 表名与 sheet 名相同时只留一个，避免 ActionNote_ActionNote.csv 这种冗余。
+        // 表名与 sheet 名相同时只留一个，避免 Note_Note.csv 这种冗余。
         // 不同时才用「表名_sheet名」，因为一个工作簿可能有同名表来自不同 sheet。
         const safeSheet = table.sheet.replace(/[\\/:*?"<>|]/g, "_");
         let base = table.name === table.sheet ? table.name : `${table.name}_${safeSheet}`;

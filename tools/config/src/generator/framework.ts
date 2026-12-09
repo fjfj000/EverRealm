@@ -324,7 +324,7 @@ function formatValue(value: unknown): string {
 /**
  * 目录辅助：由项目根推生成器相关路径。
  *
- * 运行时路径要跟 export 的产物对齐：产物按模块分目录（config/npc/NobleRoster.json），
+ * 运行时路径要跟 export 的产物对齐：产物按模块分目录（config/region/Roster.json），
  * 所以这里必须接收 module 参数，否则会写到根目录、和 export 的产物共存两份。
  */
 export function generatorPaths(

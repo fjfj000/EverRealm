@@ -33,7 +33,7 @@ export interface TypeSpec {
 /** 校验规则。从字段声明里的 `#xxx` 片段解析。 */
 export interface Validator {
     kind: "range" | "required" | "unique" | "ref" | "set" | "regex" | "size" | "key" | "inline";
-    /** 原始参数，如 `1-100`、`Building`、`A,B,C`。 */
+    /** 原始参数，如 `1-100`、`Region`、`A,B,C`。 */
     arg?: string;
 }
 

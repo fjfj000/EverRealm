@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "status": "RETIRED",
+  "retired_at": "2026-12-02",
+  "replaced_by": "config/Skill.xlsx 的 Skill 表（pool=PUBLIC 的行）",
+  "note": "本文件已退役，不再被任何脚本读取。保留只为归档历史口径，不要在上面继续改数据。",
+  "为什么退役": [
+    "它自带一份手写技能清单，与 assets/resources/config/actor/Skill.json 是两份数据。",
+    "两份清单已经漂移：本文件的 77 个名字里有 46 个在 Skill.json 中不存在，导致英雄池生成出一批空技能。",
+    "它把乡/郡/国当成「断层要补」，实际上那是地域池的档位，本就不该出现在公共池。",
+    "技能归属现在由 Skill 表的 pool 字段表达，不需要第二份文件。"
+  ],
+  "如果要用历史数据": "git log -- docs/角色/NPC/输入/英雄技能池.json",
+  "当前口径": "公共池 = Skill 表中 pool=PUBLIC 且 status=READY 的 40 条。零门槛，所有人物可装备。"
+}

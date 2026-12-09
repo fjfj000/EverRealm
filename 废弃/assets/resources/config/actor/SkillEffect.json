@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "SkillEffect": [
+    {
+      "skill_id": "K003",
+      "attr": "闪避",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K003",
+      "attr": "攻速",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K004",
+      "attr": "攻击",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K004",
+      "attr": "攻速",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K005",
+      "attr": "攻击",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K005",
+      "attr": "命中",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K007",
+      "attr": "防御",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K007",
+      "attr": "体力",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K009",
+      "attr": "自愈",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K009",
+      "attr": "耐力",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K010",
+      "attr": "体力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K010",
+      "attr": "耐力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K010",
+      "attr": "自愈",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K011",
+      "attr": "攻击",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K011",
+      "attr": "防御",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K012",
+      "attr": "防御",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K012",
+      "attr": "耐力",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K013",
+      "attr": "移速",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K013",
+      "attr": "闪避",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K014",
+      "attr": "攻速",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K014",
+      "attr": "攻击",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K015",
+      "attr": "闪避",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K015",
+      "attr": "移速",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K016",
+      "attr": "命中",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K016",
+      "attr": "攻速",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K019",
+      "attr": "魅力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K019",
+      "attr": "专注",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K020",
+      "attr": "学识",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K020",
+      "attr": "专注",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K021",
+      "attr": "学识",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K021",
+      "attr": "魅力",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K022",
+      "attr": "学识",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K022",
+      "attr": "顿悟",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K025",
+      "attr": "锻造",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K026",
+      "attr": "农学",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K027",
+      "attr": "贸易",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K028",
+      "attr": "医术",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K029",
+      "attr": "营造",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K030",
+      "attr": "兵学",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K031",
+      "attr": "医术",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K031",
+      "attr": "农学",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K032",
+      "attr": "营造",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K032",
+      "attr": "锻造",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K033",
+      "attr": "行军",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K034",
+      "attr": "侦察",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K035",
+      "attr": "驻营",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K036",
+      "attr": "阵型",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K037",
+      "attr": "辎重",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K038",
+      "attr": "号令",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K039",
+      "attr": "演说",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K040",
+      "attr": "筹粮",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K041",
+      "attr": "用人",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K042",
+      "attr": "治政",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "K043",
+      "attr": "专注",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K043",
+      "attr": "顿悟",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K044",
+      "attr": "顿悟",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K044",
+      "attr": "专注",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "K045",
+      "attr": "魅力",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "K045",
+      "attr": "学识",
+      "degree": "微弱",
+      "degree_value": 1,
+      "weight": 1,
+      "actual_value": 1
+    },
+    {
+      "skill_id": "M016",
+      "attr": "攻击",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M017",
+      "attr": "攻击",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M018",
+      "attr": "攻击",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M019",
+      "attr": "攻击",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M020",
+      "attr": "防御",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M021",
+      "attr": "防御",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M022",
+      "attr": "防御",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M023",
+      "attr": "防御",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M024",
+      "attr": "体力",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M025",
+      "attr": "体力",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M026",
+      "attr": "体力",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M027",
+      "attr": "体力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M028",
+      "attr": "耐力",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M029",
+      "attr": "耐力",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M030",
+      "attr": "耐力",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M031",
+      "attr": "耐力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M032",
+      "attr": "自愈",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M033",
+      "attr": "自愈",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M034",
+      "attr": "自愈",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M035",
+      "attr": "自愈",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M036",
+      "attr": "移速",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M037",
+      "attr": "移速",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M038",
+      "attr": "移速",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M039",
+      "attr": "移速",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M040",
+      "attr": "攻速",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M041",
+      "attr": "攻速",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M042",
+      "attr": "攻速",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M043",
+      "attr": "攻速",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M044",
+      "attr": "闪避",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M045",
+      "attr": "闪避",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M046",
+      "attr": "闪避",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M047",
+      "attr": "闪避",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M048",
+      "attr": "命中",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M049",
+      "attr": "命中",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M050",
+      "attr": "命中",
+      "degree": "可观",
+      "degree_value": 10,
+      "weight": 1,
+      "actual_value": 10
+    },
+    {
+      "skill_id": "M051",
+      "attr": "命中",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M055",
+      "attr": "魅力",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M056",
+      "attr": "专注",
+      "degree": "少许",
+      "degree_value": 2,
+      "weight": 1,
+      "actual_value": 2
+    },
+    {
+      "skill_id": "M057",
+      "attr": "学识",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M058",
+      "attr": "学识",
+      "degree": "较多",
+      "degree_value": 6,
+      "weight": 1,
+      "actual_value": 6
+    },
+    {
+      "skill_id": "M059",
+      "attr": "魅力",
+      "degree": "部分",
+      "degree_value": 4,
+      "weight": 1,
+      "actual_value": 4
+    },
+    {
+      "skill_id": "M060",
+      "attr": "魅力",
+      "degree": "大量",
+      "degree_value": 15,
+      "weight": 1,
+      "actual_value": 15
+    },
+    {
+      "skill_id": "M061",
+      "attr": "顿悟",
+      "degree": "巨量",
+      "degree_value": 25,
+      "weight": 1,
+      "actual_value": 25
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  * 类型声明解析。把 Excel 第 2 行（字段名）与第 3 行（类型）转成 Field。
  *
  * 第 2 行写法：`id`、`#remark`、`pos.x`、`[skills.id]`
- * 第 3 行写法：`string`、`int#required`、`string#ref=Building`、`map<string,int>`
+ * 第 3 行写法：`string`、`int#required`、`string#ref=Region`、`map<string,int>`
  *
  * 分隔符统一用 `#`，与规范一致。声明里不出现空格。
  */

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "SkillPool": [
+    {
+      "id": "PUBLIC",
+      "name": "公共池",
+      "gate": "无门槛",
+      "owner": "全部人物",
+      "slot_total": 9,
+      "comment": "所有人物都能装备，无任何学习与身份前提。本次设计的唯一对象。"
+    },
+    {
+      "id": "REGION",
+      "name": "地域池",
+      "gate": "需持有对应乡/县/郡/国的秘籍",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。乡本、县本、郡本、国本四档，靠走遍天下拿书。存量 13 条已迁入。"
+    },
+    {
+      "id": "GUILD",
+      "name": "门派池",
+      "gate": "需加入对应组织并有贡献",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。组织类秘籍，组织内部贡献换书。存量 10 条已迁入。"
+    },
+    {
+      "id": "LEGEND",
+      "name": "传说池",
+      "gate": "特定事件或成就发放，不能购买",
+      "owner": "全部人物",
+      "slot_total": 0,
+      "comment": "本次未设计。珍稀与传说两档，走事件与成就。存量 20 条已迁入。"
+    },
+    {
+      "id": "CLASS_PLAYER",
+      "name": "玩家职业池",
+      "gate": "待定",
+      "owner": "玩家",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    },
+    {
+      "id": "CLASS_HERO",
+      "name": "英雄职业池",
+      "gate": "待定",
+      "owner": "英雄",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    },
+    {
+      "id": "CLASS_LORD",
+      "name": "领主职业池",
+      "gate": "待定",
+      "owner": "领主与 NPC",
+      "slot_total": 0,
+      "comment": "本次未设计，尚未建表。"
+    }
+  ]
+}

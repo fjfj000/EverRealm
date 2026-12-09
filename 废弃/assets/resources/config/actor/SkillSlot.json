@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "SkillSlot": [
+    {
+      "pool_id": "PUBLIC",
+      "category": "战斗",
+      "cap": 4,
+      "comment": "四个战斗槽，从十六门里挑。纯输出与全能型的差别在这里。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "内视",
+      "cap": 3,
+      "comment": "专注、顿悟、魅力、学识四条属性共用三个槽。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "专业",
+      "cap": 3,
+      "comment": "锻造、农学、贸易、医术、营造、兵学，六选三。"
+    },
+    {
+      "pool_id": "PUBLIC",
+      "category": "团队",
+      "cap": 3,
+      "comment": "队伍五项与领袖五项共用三个槽，是个人技能与带兵之间的桥。"
+    }
+  ]
+}

@@ -191,7 +191,7 @@ function checkRule(
  * 跨表引用校验。
  *
  * 值可以是单个键，也可以是「键1|键2」这种竖线分隔的多引用。
- * `#ref=Building` 时只查一张表；`#ref=Building,Ministry` 时任一表命中即通过。
+ * `#ref=Region` 时只查一张表；`#ref=Region,Faction` 时任一表命中即通过。
  *
  * 默认把引用错误记为 warning：数据问题不该阻塞整批导出，
  * 但必须在报告里显眼地列出来。配置 blockingLevels 可改成 error。
@@ -206,7 +206,7 @@ function validateReferences(
         const refRule = field.validators.find((v) => v.kind === "ref");
         if (!refRule || !refRule.arg) continue;
 
-        // 支持多目标：`Building,Ministry`
+        // 支持多目标：`Region,Faction`
         const targets = refRule.arg.split(",").map((s) => s.trim()).filter(Boolean);
         const known = targets.filter((t) => indices.has(t));
         if (known.length === 0) {
