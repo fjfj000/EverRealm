@@ -60,11 +60,17 @@ function parseSheetMap(parsed: Record<string, unknown>): SheetMap {
 function tableNameOf(
     sheet: string,
     fallbackIndex: number,
+    viewOnly = false,
 ): { name: string; registered: boolean } {
     const entry = sheetMapCache?.[sheet];
     if (entry) return { name: entry.table, registered: true };
     if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(sheet)) {
         return { name: sheet.charAt(0).toUpperCase() + sheet.slice(1), registered: true };
+    }
+    // 视图页不导出，表名不会变成 JSON 键或 TS 类型名，
+    // 所以直接沿用中文原名，侧栏才认得出「_公共池40条」是哪张。
+    if (viewOnly) {
+        return { name: sheet.replace(/^[_#]+/, "") || `Table${fallbackIndex}`, registered: false };
     }
     return { name: `Table${fallbackIndex}`, registered: false };
 }
@@ -101,10 +107,10 @@ export function readWorkbookBuffer(
 
     for (const sheetName of workbook.SheetNames) {
         sheetIndex += 1;
-        if (SKIP_PREFIXES.some((p) => sheetName.startsWith(p))) {
-            skipped.push({ sheet: sheetName, reason: "名称以 # 或 _ 开头，视为非数据 sheet" });
-            continue;
-        }
+        // 以 _ 或 # 开头的 sheet 按规范不导出，但工作台要能看见它们：
+        // 它们是策划写的说明页、公共池视图等，内容有价值。
+        // 所以照样解析成表，只是标记为不导出（由调用方处理）。
+        const isViewOnly = SKIP_PREFIXES.some((p) => sheetName.startsWith(p));
         const sheet = workbook.Sheets[sheetName];
         if (!sheet) continue;
         const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
@@ -116,10 +122,13 @@ export function readWorkbookBuffer(
             skipped.push({ sheet: sheetName, reason: "行数不足表头五行，视为空表" });
             continue;
         }
-        const table = readSheet(sheetName, rows, sheetIndex, issues);
+        const table = readSheet(sheetName, rows, sheetIndex, issues, isViewOnly);
         if (table.fields.every((f) => !f.exported)) {
             skipped.push({ sheet: sheetName, reason: "没有任何导出字段" });
             continue;
+        }
+        if (isViewOnly) {
+            skipped.push({ sheet: sheetName, reason: "名称以 # 或 _ 开头，仅查看，不导出" });
         }
         tables.push(table);
     }
@@ -132,6 +141,7 @@ function readSheet(
     rows: unknown[][],
     sheetIndex: number,
     issues: Issue[],
+    viewOnly = false,
 ): Table {
     // 自动识别表头格式：
     //   五行表头 → 第 2 行是英文字段名、第 3 行是类型名
@@ -199,8 +209,9 @@ function readSheet(
         dataRows.push(row);
     }
 
-    const named = tableNameOf(sheetName, sheetIndex);
-    if (!named.registered) {
+    const named = tableNameOf(sheetName, sheetIndex, viewOnly);
+    // 视图页不导出，不必为它刷「未登记」警告，那只会淹掉真问题。
+    if (!named.registered && !viewOnly) {
         issues.push({
             level: "warning",
             table: named.name,

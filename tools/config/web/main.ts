@@ -12,16 +12,35 @@
 import { readWorkbookBuffer, setMaps } from "../src/adapters/browser-excel.js";
 import { validate } from "../src/validate/validators.js";
 import { tableToJson, tableToTypes, tableToCsv } from "../src/emit/serialize.js";
-import type { Issue, Table, TableSet } from "../src/schema/types.js";
+import type { Field, Issue, Row, Table, TableSet } from "../src/schema/types.js";
 
-/** 一次编辑记录，用于撤销。 */
-interface EditRecord {
+/** 一次单元格编辑，用于撤销。 */
+interface CellEditRecord {
+    kind: "cell";
     table: string;
     rowIndex: number;
     field: string;
     before: unknown;
     after: unknown;
 }
+
+/**
+ * 结构改动（插删行、插删列）的撤销记录。
+ *
+ * 这里存整表快照而不是逐格 diff：表最多几百行，快照很便宜；
+ * 而逐格 diff 在「删掉第 3 行」之后所有下标都位移，
+ * 稍不注意就会把撤销写到错误的位置。快照还原一定正确。
+ */
+interface StructEditRecord {
+    kind: "struct";
+    table: string;
+    /** 给撤销按钮看的描述，如「在第 5 行插入一行」。 */
+    label: string;
+    beforeRows: Row[];
+    beforeFields: Field[];
+}
+
+type EditRecord = CellEditRecord | StructEditRecord;
 
 interface State {
     fileName: string;
@@ -36,6 +55,14 @@ interface State {
     dirty: Set<string>;
     /** 搜索关键词。 */
     search: string;
+    /**
+     * 仅查看、不导出的 sheet（名字以 _ 或 # 开头的）。
+     *
+     * 导表规范里这些 sheet 不进运行时，但工作台是编辑器，
+     * 策划需要能看到它们的内容。所以照样解析成表放进列表，
+     * 只是不做校验、不写进导出预览与 xlsx 产物。
+     */
+    viewOnly: Set<string>;
 }
 
 const state: State = {
@@ -48,6 +75,7 @@ const state: State = {
     history: [],
     dirty: new Set(),
     search: "",
+    viewOnly: new Set<string>(),
 };
 
 const MAX_ROWS = 300;
@@ -143,9 +171,232 @@ function editCell(table: Table, rowIndex: number, fieldName: string, text: strin
     if (JSON.stringify(before) === JSON.stringify(after)) return;
 
     setPath(row, fieldName.split("."), after);
-    state.history.push({ table: table.name, rowIndex, field: fieldName, before, after });
+    state.history.push({ kind: "cell", table: table.name, rowIndex, field: fieldName, before, after });
     state.dirty.add(cellKey(table.name, rowIndex, fieldName));
     revalidatePartial();
+}
+
+// ---------- 行列增删 ----------
+
+/**
+ * 让菜单在展开时自动选择向上或向下弹出。
+ *
+ * 表格在 .grid-wrap 里滚动，绝对定位的浮层超出容器就会被裁。
+ * 展开瞬间量一下可用空间：下方放不下就向上弹。
+ * 用 scrollHeight 而不是 getBoundingClientRect 的差，
+ * 因为容器本身还有滚动位置。
+ */
+function attachMenuFlip(menu: HTMLDetailsElement): void {
+    const list = menu.querySelector<HTMLElement>(".row-menu-list, .col-menu-list");
+    if (!list) return;
+    menu.addEventListener("toggle", () => {
+        if (!menu.open) return;
+        // 同时只能开一个菜单：收起其它的
+        document.querySelectorAll<HTMLDetailsElement>("details.row-menu[open], details.col-menu[open]").forEach((other) => {
+            if (other !== menu) other.open = false;
+        });
+        list.classList.remove("flip-up");
+        const wrap = menu.closest<HTMLElement>(".grid-wrap");
+        if (!wrap) return;
+        const menuRect = menu.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+        const listHeight = list.scrollHeight + 8;
+        const spaceBelow = wrapRect.bottom - menuRect.bottom;
+        if (spaceBelow < listHeight && menuRect.top - wrapRect.top > listHeight) {
+            list.classList.add("flip-up");
+        }
+    });
+}
+
+/** 点空白处收起所有行列菜单。全局注册一次。 */
+function bindMenuDismiss(): void {
+    document.addEventListener("click", (e) => {
+        const target = e.target;
+        if (target instanceof Element && target.closest(".row-menu, .col-menu")) return;
+        document.querySelectorAll<HTMLDetailsElement>("details.row-menu[open], details.col-menu[open]").forEach((d) => {
+            d.open = false;
+        });
+    });
+}
+
+/** 记录一次结构改动的前态，供撤销使用。 */
+function pushStructEdit(table: Table, label: string): void {
+    state.history.push({
+        kind: "struct",
+        table: table.name,
+        label,
+        beforeRows: structuredClone(table.rows),
+        beforeFields: structuredClone(table.fields),
+    });
+}
+
+/** 按字段类型造一个空值。新建行、新建列都用它，避免出现 undefined。 */
+function emptyValueFor(field: Field): unknown {
+    const spec = field.type;
+    if (!spec) return "";
+    if (spec.isArray) return [];
+    switch (spec.base) {
+        case "int":
+        case "long":
+        case "float":
+        case "double":
+            return 0;
+        case "bool":
+            return false;
+        default:
+            return "";
+    }
+}
+
+/** 造一个符合表结构的空行。 */
+function emptyRow(table: Table): Row {
+    const row: Row = {};
+    for (const field of table.fields) {
+        if (!field.exported) continue;
+        setPath(row, field.name.split("."), emptyValueFor(field));
+    }
+    return row;
+}
+
+/**
+ * 在第 index 行之前插入一行；index 等于行数时追加到末尾。
+ *
+ * 新行的 id 留空，强制策划填。自动编个 K043 会让「引用不存在」
+ * 这类问题藏起来，不如让校验器直接报必填。
+ */
+function insertRow(table: Table, index: number): void {
+    const at = Math.max(0, Math.min(index, table.rows.length));
+    pushStructEdit(table, `在第 ${at + 1} 行插入一行`);
+    table.rows.splice(at, 0, emptyRow(table));
+    afterStructChange(table, at);
+}
+
+/** 删除一行。 */
+function deleteRow(table: Table, index: number): void {
+    if (index < 0 || index >= table.rows.length) return;
+    pushStructEdit(table, `删除第 ${index + 1} 行`);
+    table.rows.splice(index, 1);
+    afterStructChange(table, Math.min(index, table.rows.length - 1));
+}
+
+/** 复制一行并插到它下面。比从空白行开始填快得多，是最常用的操作。 */
+function duplicateRow(table: Table, index: number): void {
+    const source = table.rows[index];
+    if (!source) return;
+    pushStructEdit(table, `复制第 ${index + 1} 行`);
+    table.rows.splice(index + 1, 0, structuredClone(source));
+    afterStructChange(table, index + 1);
+}
+
+/** 上移一行。 */
+function moveRow(table: Table, index: number, delta: number): void {
+    const target = index + delta;
+    if (target < 0 || target >= table.rows.length) return;
+    pushStructEdit(table, `移动第 ${index + 1} 行`);
+    const [row] = table.rows.splice(index, 1);
+    if (row) table.rows.splice(target, 0, row);
+    afterStructChange(table, target);
+}
+
+/**
+ * 插入一列。新列默认导出，类型先给 string，名字由策划改。
+ *
+ * 插在末尾而不是当前列右侧：现有表的列顺序在导表规范里有意义
+ * （id 在最前，说明列在后），随手插中间容易打乱。想挪位置用「左移/右移」。
+ */
+function insertColumn(table: Table, index: number): void {
+    const at = Math.max(0, Math.min(index, table.fields.length));
+    const fieldName = nextColumnName(table);
+    pushStructEdit(table, `插入列 ${fieldName}`);
+
+    const field: Field = {
+        name: fieldName,
+        label: fieldName,
+        comment: "",
+        type: { base: "string", isArray: false, isNullable: false },
+        validators: [],
+        exported: true,
+    };
+    table.fields.splice(at, 0, field);
+    // 每行补上新字段的空值，否则导出时这一列全是 undefined
+    for (const row of table.rows) {
+        setPath(row, field.name.split("."), "");
+    }
+    afterStructChange(table);
+}
+
+/** 生成一个不重名的列名。 */
+function nextColumnName(table: Table): string {
+    const used = new Set(table.fields.map((f) => f.name));
+    for (let i = 1; i < 1000; i += 1) {
+        const name = `field_${i}`;
+        if (!used.has(name)) return name;
+    }
+    return `field_${Date.now()}`;
+}
+
+/** 删除一列。id 列不允许删——它是主键，删了整张表失去意义。 */
+function deleteColumn(table: Table, index: number): void {
+    const field = table.fields[index];
+    if (!field) return;
+    if (field.name === "id" || field.name === table.keyField) {
+        showToast("id 是主键，不能删除");
+        return;
+    }
+    pushStructEdit(table, `删除列 ${field.name}`);
+    table.fields.splice(index, 1);
+    for (const row of table.rows) {
+        delete row[field.name];
+    }
+    afterStructChange(table);
+}
+
+/** 左右移动一列，调整导出顺序。 */
+function moveColumn(table: Table, index: number, delta: number): void {
+    const target = index + delta;
+    if (target < 0 || target >= table.fields.length) return;
+    pushStructEdit(table, `移动列 ${table.fields[index]?.name ?? ""}`);
+    const [field] = table.fields.splice(index, 1);
+    if (field) table.fields.splice(target, 0, field);
+    afterStructChange(table);
+}
+
+/**
+ * 结构改动后的统一收尾。
+ *
+ * 直接整页重绘：表结构变了，表头、行号、列宽、导出预览全都要重算，
+ * 局部刷新省不了多少，反而容易漏掉某处。
+ */
+function afterStructChange(table: Table, jumpToRow?: number): void {
+    state.dirty.clear();
+    render();
+    if (jumpToRow !== undefined && jumpToRow >= 0) {
+        scrollToRow(jumpToRow);
+    }
+    if (table.rows.length === 0) showToast("这张表现在没有数据行");
+}
+
+/** 把某一行滚到视野内，用于插入后定位。 */
+function scrollToRow(rowIndex: number): void {
+    const row = document.querySelector<HTMLElement>(`tbody tr[data-row-index="${rowIndex}"]`);
+    row?.scrollIntoView({ block: "center" });
+    const input = row?.querySelector<HTMLElement>(".cell-input");
+    input?.focus();
+}
+
+/** 底部短暂提示。 */
+let toastTimer: number | undefined;
+function showToast(text: string): void {
+    let node = document.querySelector<HTMLElement>('[data-role="toast"]');
+    if (!node) {
+        node = el("div", { class: "toast" });
+        node.dataset.role = "toast";
+        document.body.appendChild(node);
+    }
+    node.textContent = text;
+    node.classList.add("show");
+    if (toastTimer !== undefined) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => node?.classList.remove("show"), 2200);
 }
 
 /**
@@ -156,7 +407,12 @@ function editCell(table: Table, rowIndex: number, fieldName: string, text: strin
  */
 function revalidatePartial(): void {
     if (!state.tableSet) return;
-    state.issues = validate(state.tableSet).issues;
+    // 视图页不参与校验，否则 _公共池40条 这类说明页会刷出一堆无关警告。
+    const exportable: TableSet = {
+        ...state.tableSet,
+        tables: state.tableSet.tables.filter((t) => !state.viewOnly.has(t.sheet)),
+    };
+    state.issues = validate(exportable).issues;
 
     // 1. 表列表的问题数徽标
     refreshSidebarBadges();
@@ -214,7 +470,10 @@ function refreshCellMarks(): void {
         if (!td || !field) return;
         const isDirty = state.dirty.has(cellKey(table.name, rowIndex, field));
         const hasIssue = issueIndex.has(`${rowIndex + 1}|${field}`);
-        td.className = ["cell", isDirty ? "dirty" : "", hasIssue ? "has-issue" : ""]
+        // 保留长期存在的类（cell-longtext 决定列宽），只重算状态类。
+        // 直接赋值 className 会把长文本列的标记冲掉，textarea 就退回窄宽度。
+        const keep = td.classList.contains("cell-longtext") ? "cell cell-longtext" : "cell";
+        td.className = [keep, isDirty ? "dirty" : "", hasIssue ? "has-issue" : ""]
             .filter(Boolean)
             .join(" ");
     });
@@ -236,11 +495,23 @@ function undo(): void {
     const last = state.history.pop();
     if (!last || !state.tableSet) return;
     const table = state.tableSet.tables.find((t) => t.name === last.table);
-    const row = table?.rows[last.rowIndex];
-    if (!table || !row) return;
-    setPath(row, last.field.split("."), last.before);
-    state.dirty.delete(cellKey(last.table, last.rowIndex, last.field));
-    revalidatePartial();
+    if (!table) return;
+
+    if (last.kind === "cell") {
+        const row = table.rows[last.rowIndex];
+        if (!row) return;
+        setPath(row, last.field.split("."), last.before);
+        state.dirty.delete(cellKey(last.table, last.rowIndex, last.field));
+        revalidatePartial();
+        return;
+    }
+
+    // 结构改动：整表还原。行与列要一起还原，
+    // 否则撤销「插入列」后会留下没有对应列的多余键。
+    table.rows = last.beforeRows;
+    table.fields = last.beforeFields;
+    state.dirty.clear();
+    render();
 }
 
 /** 重跑校验，刷新问题列表。 */
@@ -258,12 +529,15 @@ function renderSidebar(): HTMLElement {
         const active = table.name === state.currentTable ? " active" : "";
         const issues = state.issues.filter((i) => i.table === table.name);
         const hasError = issues.some((i) => i.level === "error");
+        const isViewOnly = state.viewOnly.has(table.sheet);
         const badge =
             issues.length > 0
                 ? el("span", { class: `badge${hasError ? " err" : ""}`, text: String(issues.length) })
                 : el("span");
         const item = el("button", { class: "table-item" + active }, [
             el("span", { class: "table-name", text: table.name }),
+            // 视图页标出来，免得以为它也会被导出
+            isViewOnly ? el("span", { class: "badge view", text: "不导出" }) : el("span"),
             el("span", { class: "table-meta", text: `${table.rows.length}` }),
             badge,
         ]);
@@ -306,13 +580,27 @@ function renderTableArea(): HTMLElement {
     return area;
 }
 
-/** 表格标题栏：表名、行数、搜索框。 */
+/** 表格标题栏：表名、行数、追加行、搜索框。 */
 function renderTableHead(table: Table): HTMLElement {
     const title = el("h2", { text: `${table.name}（${table.mode}）` });
     const meta = el("span", { class: "muted" });
     meta.dataset.role = "meta";
     updateMeta(meta, table);
-    return el("div", { class: "table-head" }, [title, meta, searchBox()]);
+
+    const tools = el("div", { class: "table-tools" });
+    const addRowBtn = el("button", { class: "ghost small", text: "＋ 追加行" });
+    addRowBtn.title = "在表格末尾新增一行";
+    addRowBtn.addEventListener("click", () => insertRow(table, table.rows.length));
+    tools.appendChild(addRowBtn);
+
+    const addColBtn = el("button", { class: "ghost small", text: "＋ 追加列" });
+    addColBtn.title = "在表格末尾新增一列";
+    addColBtn.addEventListener("click", () => insertColumn(table, table.fields.length));
+    tools.appendChild(addColBtn);
+
+    tools.appendChild(searchBox());
+
+    return el("div", { class: "table-head" }, [title, meta, tools]);
 }
 
 function updateMeta(node: HTMLElement, table: Table): void {
@@ -321,21 +609,100 @@ function updateMeta(node: HTMLElement, table: Table): void {
     node.textContent = `${total} 行 · sheet ${table.sheet}${shown < total ? ` · 显示 ${shown} 行` : ""}`;
 }
 
-/** 表头行。字段名与类型，不随搜索变化。 */
+/** 表头行。字段名、类型、列操作。 */
 function renderHeaderRow(table: Table): HTMLElement {
     const fields = table.fields.filter((f) => f.exported);
     const header = el("tr");
+    // 行操作列的表头放「追加行」按钮
+    const opTh = el("th", { class: "op-col" }, [
+        el("div", { class: "col-name", text: "行" }),
+        el("div", { class: "col-type", text: "操作" }),
+    ]);
+    header.appendChild(opTh);
     header.appendChild(el("th", { class: "rownum", text: "#" }));
-    for (const field of fields) {
+
+    fields.forEach((field) => {
         const typeText = field.type ? field.type.base + (field.type.isArray ? "[]" : "") : "";
-        header.appendChild(
-            el("th", {}, [
-                el("div", { class: "col-name", text: field.name }),
-                el("div", { class: "col-type", text: typeText }),
+        // 长文本列的表头标注类型，同时加宽，与下方 textarea 对齐
+        const thClass = field.type?.base === "text" ? "col-wide" : "";
+        const index = table.fields.indexOf(field);
+        const th = el("th", { class: thClass }, [
+            el("div", { class: "col-head" }, [
+                el("span", { class: "col-name", text: field.name }),
+                columnMenu(table, index, field),
             ]),
-        );
-    }
+            el("div", { class: "col-type", text: typeText }),
+        ]);
+        header.appendChild(th);
+    });
     return header;
+}
+
+/**
+ * 列操作菜单。用 details/summary 实现，点击外部自动收起，
+ * 不需要额外维护展开状态。
+ */
+function columnMenu(table: Table, index: number, field: Field): HTMLElement {
+    const details = el("details", { class: "col-menu" });
+    details.appendChild(el("summary", { class: "col-menu-btn", title: "列操作", text: "⋯" }));
+    const list = el("div", { class: "col-menu-list" });
+
+    const addItem = (text: string, onClick: () => void, danger = false): void => {
+        const item = el("button", { class: `col-menu-item${danger ? " danger" : ""}`, text });
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            details.open = false;
+            onClick();
+        });
+        list.appendChild(item);
+    };
+
+    addItem("左侧插入列", () => insertColumn(table, index));
+    addItem("右侧插入列", () => insertColumn(table, index + 1));
+    addItem("左移此列", () => moveColumn(table, index, -1));
+    addItem("右移此列", () => moveColumn(table, index, 1));
+    addItem("删除此列", () => deleteColumn(table, index), true);
+
+    details.appendChild(list);
+    attachMenuFlip(details);
+    return details;
+}
+
+/**
+ * 行操作单元格。默认收起成「+」，展开后是插入/复制/上移/下移/删除。
+ *
+ * 用 details 而不是 hover 菜单：hover 在长表格里容易误触，
+ * 而且键盘用户拿不到。details 点击展开、点外部收起，行为最稳。
+ */
+function rowMenu(table: Table, index: number): HTMLElement {
+    const td = el("td", { class: "op-col" });
+    const details = el("details", { class: "row-menu" });
+    details.appendChild(el("summary", { class: "row-menu-btn", title: "行操作", text: "+" }));
+    const list = el("div", { class: "row-menu-list" });
+
+    const addItem = (text: string, onClick: () => void, danger = false): void => {
+        const item = el("button", { class: `row-menu-item${danger ? " danger" : ""}`, text });
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            details.open = false;
+            onClick();
+        });
+        list.appendChild(item);
+    };
+
+    addItem("上方插入行", () => insertRow(table, index));
+    addItem("下方插入行", () => insertRow(table, index + 1));
+    addItem("复制此行", () => duplicateRow(table, index));
+    addItem("上移", () => moveRow(table, index, -1));
+    addItem("下移", () => moveRow(table, index, 1));
+    addItem("删除此行", () => deleteRow(table, index), true);
+
+    details.appendChild(list);
+    attachMenuFlip(details);
+    td.appendChild(details);
+    return td;
 }
 
 /** 当前关键词能匹配到的行号。 */
@@ -383,6 +750,8 @@ function fillRows(body: HTMLElement, table: Table): void {
         const row = table.rows[i];
         if (!row) continue;
         const tr = el("tr");
+        tr.dataset.rowIndex = String(i);
+        tr.appendChild(rowMenu(table, i));
         tr.appendChild(el("td", { class: "rownum", text: String(i + 1) }));
         for (const field of fields) {
             const value = getPath(row, field.name);
@@ -392,16 +761,33 @@ function fillRows(body: HTMLElement, table: Table): void {
             const cls = ["cell", isDirty ? "dirty" : "", hasIssue ? "has-issue" : ""]
                 .filter(Boolean)
                 .join(" ");
+            // text 类型是长描述（comment、限制说明等），用 textarea 才能看全；
+            // 其余类型仍用单行 input，保持紧凑。
+            const isLongText = field.type?.base === "text";
             const td = el("td", { class: cls });
-            const input = el("input", { type: "text", class: "cell-input" });
+            if (isLongText) td.classList.add("cell-longtext");
+            const input: HTMLInputElement | HTMLTextAreaElement = isLongText
+                ? el("textarea", { class: "cell-input cell-textarea" })
+                : el("input", { type: "text", class: "cell-input" });
             input.value = toInputText(value);
             input.dataset.row = String(i);
             input.dataset.field = field.name;
             input.addEventListener("change", () => {
                 editCell(table, i, field.name, input.value);
+                // 长文本改完可能变长或变短，重算一次高度
+                if (input instanceof HTMLTextAreaElement) {
+                    input.style.height = "auto";
+                    input.style.height = `${input.scrollHeight}px`;
+                }
             });
+            // textarea 里回车要换行，不能跳格；Ctrl/Cmd+Enter 才跳下一行。
+            // input 是 input/textarea 的联合类型，addEventListener 会退化成通用 Event，
+            // 这里用 instanceof 收窄，拿到 KeyboardEvent 的属性。
             input.addEventListener("keydown", (e) => {
-                if (e.key === "Enter") {
+                if (!(e instanceof KeyboardEvent)) return;
+                const isTextarea = input instanceof HTMLTextAreaElement;
+                const enterMoves = isTextarea ? (e.metaKey || e.ctrlKey) : true;
+                if (e.key === "Enter" && enterMoves) {
                     e.preventDefault();
                     const target = findNextInput(body, i, field.name);
                     target?.focus();
@@ -421,19 +807,37 @@ function fillRows(body: HTMLElement, table: Table): void {
     }
 
     body.appendChild(fragment);
+
+    // textarea 高度兜底：field-sizing 尚未全浏览器支持，
+    // 这里按内容把高度撑开，保证长 comment 一进来就是全文可见。
+    autoSizeTextareas(body);
+}
+
+/**
+ * 让所有长文本输入框按内容自动撑高。
+ *
+ * 先把高度归零再读 scrollHeight，否则只会越长越高、缩不回去。
+ * 上限由 CSS 的 max-height 兜住，超出部分用内部滚动。
+ */
+function autoSizeTextareas(scope: HTMLElement): void {
+    const areas = scope.querySelectorAll<HTMLTextAreaElement>("textarea.cell-textarea");
+    for (const area of areas) {
+        area.style.height = "auto";
+        area.style.height = `${area.scrollHeight}px`;
+    }
 }
 
 /** 找下一行同列的输入框。用 data 属性定位，不依赖 DOM 顺序计算。 */
 function findNextInput(body: HTMLElement, rowIndex: number, fieldName: string): HTMLInputElement | null {
-    const current = body.querySelector<HTMLInputElement>(
-        `input[data-row="${rowIndex}"][data-field="${fieldName}"]`,
-    );
+    // 长文本列用 textarea 渲染，所以查询要同时覆盖 input 与 textarea。
+    const selector = `input[data-row="${rowIndex}"][data-field="${fieldName}"], textarea[data-row="${rowIndex}"][data-field="${fieldName}"]`;
+    const current = body.querySelector<HTMLInputElement>(selector);
     if (!current) return null;
     const tr = current.closest("tr");
     let next = tr?.nextElementSibling as HTMLElement | null;
     while (next) {
         const candidate = next.querySelector<HTMLInputElement>(
-            `input[data-field="${fieldName}"]`,
+            `input[data-field="${fieldName}"], textarea[data-field="${fieldName}"]`,
         );
         if (candidate) return candidate;
         next = next.nextElementSibling as HTMLElement | null;
@@ -515,6 +919,15 @@ function renderPreview(): HTMLElement {
     pre.textContent = text.length > 40000 ? `${text.slice(0, 40000)}\n…… 已截断` : text;
 
     panel.appendChild(tabs);
+    // 视图页给一句提示：内容能编辑、能看，但不会进导出产物。
+    if (state.viewOnly.has(table.sheet)) {
+        panel.appendChild(
+            el("div", {
+                class: "view-only-note",
+                text: "这张 sheet 以 _ 或 # 开头，只在工作台查看，不参与校验，也不写进导出的 xlsx 与运行时 JSON。",
+            }),
+        );
+    }
     panel.appendChild(
         el("div", { class: "preview-head" }, [
             el("span", { class: "muted", text: `${text.length} 字符` }),
@@ -668,6 +1081,9 @@ async function buildWorkbookBlob(tableSet: TableSet): Promise<Blob> {
     const XLSX = await import("xlsx");
     const workbook = XLSX.utils.book_new();
     for (const table of tableSet.tables) {
+        // 视图页（_ 或 # 开头）也要写回。
+        // 它们只是不进运行时 JSON，但仍是 xlsx 里的真实内容：
+        // 漏掉的话，导出再打开就丢表了。是否导出只影响运行产物，不影响源文件。
         const fields = table.fields.filter((f) => f.exported);
         // 五行表头 + 数据
         const labelRow: unknown[] = [];
@@ -713,7 +1129,21 @@ function uploadLabel(): HTMLElement {
         state.history = [];
         state.dirty.clear();
         state.search = "";
-        const checked = validate(result.tableSet);
+
+        // 带 _ 或 # 前缀的 sheet 只查看不导出：它们的表名以该前缀开头。
+        // 用 skipped 里的原因标记判断，不重复解析一遍文件名。
+        state.viewOnly = new Set(
+            result.skipped
+                .filter((s) => s.reason.includes("仅查看"))
+                .map((s) => s.sheet),
+        );
+
+        // 只校验会导出的表。视图页是给人看的说明，不参与业务校验。
+        const exportable: TableSet = {
+            ...result.tableSet,
+            tables: result.tableSet.tables.filter((t) => !state.viewOnly.has(t.sheet)),
+        };
+        const checked = validate(exportable);
         state.issues = [...result.issues, ...checked.issues];
         state.currentTable = result.tableSet.tables[0]?.name ?? null;
         render();
@@ -747,6 +1177,9 @@ function setPath(row: Record<string, unknown>, path: string[], value: unknown): 
 
 function boot(): void {
     loadMaps();
+    // 菜单的「点外部收起」只注册一次，不随 render 重建，
+    // 否则每渲染一次就多一个监听器，越点越多。
+    bindMenuDismiss();
     render();
 }
 

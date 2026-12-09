@@ -97,25 +97,79 @@
     text-align: center;
   }
   .badge.err { background: #fbeae6; color: var(--accent); }
+  /* 视图页标记：不导出，用中性灰，不走错误红避免误读为问题 */
+  .badge.view {
+    background: #eef2f5;
+    color: #6b7c8c;
+    font-size: 9px;
+    padding: 0 5px;
+    line-height: 15px;
+  }
 
-  .main { flex: 1; display: grid; grid-template-columns: 1fr 420px; grid-template-rows: 1fr 220px; min-width: 0; }
-  .table-area { grid-column: 1; grid-row: 1; overflow: auto; padding: 12px; min-width: 0; }
+  .main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    /* 底部校验区按内容吃高度，但最多占三成，剩下的都给表格 */
+    grid-template-rows: minmax(0, 1fr) minmax(120px, auto);
+    min-width: 0;
+    min-height: 0;
+  }
+  /* 表格区自身不滚动，交给里面的 grid-wrap。
+     两层 overflow 会让横向滚动条落在外层的底部，看起来「滑不动」。 */
+  .table-area {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px;
+  }
   .right { grid-column: 2; grid-row: 1 / 3; border-left: 1px solid var(--line); overflow: auto; background: #fff; display: flex; flex-direction: column; }
-  .bottom { grid-column: 1; grid-row: 2; border-top: 1px solid var(--line); overflow: auto; padding: 8px 12px; background: #fff; }
+  .bottom {
+    grid-column: 1;
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    overflow: auto;
+    padding: 8px 12px;
+    background: #fff;
+    /* 校验列表多时自己滚，不要把表格挤扁 */
+    max-height: 34vh;
+  }
   .bottom h3 { font-size: 12px; margin: 0 0 6px; color: #52616e; font-weight: 600; }
 
-  .table-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .table-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-shrink: 0; }
   .table-head h2 { font-size: 14px; margin: 0; }
   .muted { color: #8b9aa8; font-size: 11px; }
 
+  /* 唯一的滚动容器：吃掉 table-area 剩下的全部高度，横竖都滚。
+     不再写死 max-height，高度由栅格给足，避免下方大片留白。 */
   .grid-wrap {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
     overflow: auto;
+    /* 横向滚动条常驻，列多时一眼能看出还能往右滑 */
+    scrollbar-gutter: stable;
     border: 1px solid var(--line);
     border-radius: 5px;
     background: #fff;
-    /* 给横向滚动条留高度，否则最后一列被压住 */
-    max-height: calc(100vh - 300px);
+    /* 表头里的列操作浮层要向下弹出，留出不被裁切的余量 */
+    padding-top: 2px;
   }
+  /* macOS 的浮层滚动条不滚动时是隐形的，列多也看不出来。
+     这里强制画一条常驻的横竖滚动条，让人一眼知道还能往右/往下滑。 */
+  .grid-wrap::-webkit-scrollbar { width: 13px; height: 13px; }
+  .grid-wrap::-webkit-scrollbar-track { background: #f1f4f7; }
+  .grid-wrap::-webkit-scrollbar-thumb {
+    background: #b9c4ce;
+    border-radius: 7px;
+    border: 3px solid #f1f4f7;
+  }
+  .grid-wrap::-webkit-scrollbar-thumb:hover { background: #8b9aa8; }
+  .grid-wrap::-webkit-scrollbar-corner { background: #f1f4f7; }
   /* 用 auto 而不是 100%：让表格按内容宽度撑开，容器滚动可看全列 */
   table.grid { border-collapse: separate; border-spacing: 0; width: auto; min-width: 100%; font-size: 12px; }
   table.grid th, table.grid td {
@@ -129,24 +183,122 @@
   /* 单元格内部输入框不设上限，随内容放宽 */
   table.grid th { min-width: 96px; max-width: 320px; }
   table.grid td { min-width: 96px; }
+  /* 长文本列的表头跟着内容列一起放宽，避免头窄身宽 */
+  table.grid th.col-wide { min-width: 360px; }
+  table.grid td.cell-longtext { min-width: 360px; }
   table.grid thead th {
     background: var(--alt);
     position: sticky;
     top: 0;
     z-index: 2;
   }
-  /* 行号列横向滚动时吸附在左侧 */
-  table.grid .rownum {
-    position: sticky;
-    left: 0;
-    background: #fafcfe;
-    z-index: 1;
-  }
-  table.grid thead .rownum { z-index: 3; }
   .col-name { font-size: 11px; color: var(--ink); font-weight: 600; }
   .col-type { font-size: 10px; color: #8b9aa8; font-weight: 400; }
   .rownum { color: #a9b6c1; font-size: 11px; width: 34px; }
   td.has-issue { background: #fdf4e3; }
+
+  /* ---- 行列操作 ---- */
+  .table-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .table-tools .search { margin-left: 0; }
+
+  /* 行操作列：窄，粘在左侧，横向滚动时始终可见 */
+  table.grid th.op-col,
+  table.grid td.op-col {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    padding: 0;
+    text-align: center;
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+  }
+  table.grid thead th.op-col { background: var(--alt); z-index: 4; }
+  /* 行号列跟着粘在操作列右边 */
+  table.grid .rownum { position: sticky; left: 30px; background: #fafcfe; z-index: 1; }
+  table.grid thead .rownum { z-index: 4; }
+
+  .row-menu, .col-menu { position: relative; display: inline-block; }
+  .row-menu-btn,
+  .col-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: #9aa8b5;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    list-style: none;
+    user-select: none;
+  }
+  .row-menu-btn::-webkit-details-marker,
+  .col-menu-btn::-webkit-details-marker { display: none; }
+  .row-menu-btn:hover,
+  .col-menu-btn:hover { background: #eef2f5; color: var(--ink); }
+  .row-menu[open] .row-menu-btn,
+  .col-menu[open] .col-menu-btn { background: var(--alt); color: var(--ink); }
+
+  /* 浮层菜单：绝对定位，靠 sticky 列的高 z-index 盖住表格 */
+  .row-menu-list,
+  .col-menu-list {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    min-width: 132px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 4px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  /* 下方空间不够时向上弹，避免被滚动容器裁掉 */
+  .row-menu-list.flip-up,
+  .col-menu-list.flip-up { top: auto; bottom: 24px; }
+  .col-menu-list { left: auto; right: 0; }
+  .row-menu-item,
+  .col-menu-item {
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px 9px;
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .row-menu-item:hover,
+  .col-menu-item:hover { background: var(--alt); }
+  .row-menu-item.danger:hover,
+  .col-menu-item.danger:hover { background: #fbeae6; color: var(--accent); }
+
+  .col-head { display: flex; align-items: center; gap: 2px; }
+
+  /* 底部提示条 */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 12px);
+    background: var(--title);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .preview { display: flex; flex-direction: column; height: 100%; padding: 8px 10px; }
   .tabs { display: flex; gap: 4px; margin-bottom: 6px; }
@@ -162,6 +314,17 @@
   }
   .tab.active { background: var(--title); color: #fff; border-color: var(--title); }
   .preview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  /* 视图页说明条：浅色，不抢镜 */
+  .view-only-note {
+    background: #f4f6f8;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #6b7c8c;
+  }
   button.ghost.small {
     background: transparent;
     border: 1px solid var(--line);
@@ -218,6 +381,23 @@
     font-size: 12px;
     color: var(--ink);
     outline: none;
+  }
+  /* 长文本列（text 类型）：换行显示全文，宽度放宽，纵向可伸展。
+     单行 input 会把 comment 这类描述截断，看不见后面写了什么。 */
+  td.cell-longtext { vertical-align: top; }
+  .cell-textarea {
+    display: block;
+    min-width: 260px;
+    max-width: 460px;
+    width: 360px;
+    min-height: 34px;
+    max-height: 220px;
+    resize: vertical;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    /* 让高度随内容自动长，避免默认 2 行把长段落压成滚动条 */
+    field-sizing: content;
   }
   .empty-row {
     text-align: center;
