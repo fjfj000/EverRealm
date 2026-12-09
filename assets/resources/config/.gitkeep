@@ -1,0 +1,8 @@
+运行时配置产物目录。
+
+导表工具（tools/config）会把采纳清单里登记的表导出到这里，按 output 分子目录：
+  assets/resources/config/<output>/<表名>.json
+
+这个空目录必须存在，因为同级的 config.meta 是目录 meta：
+目录若不存在，Cocos 编辑器会报「meta 找不到对应资源」。
+本文件以点开头，Cocos 的 asset-db 会忽略它，不会被当成游戏资源导入。
