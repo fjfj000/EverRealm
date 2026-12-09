@@ -53,8 +53,8 @@
 
 | 文件 | 原路径 | 为什么归档 |
 | --- | --- | --- |
-| `adopt.旧设定.json` | `tools/config/config/adopt.json` | 原采纳清单，登记的 9 个模块全部是旧表 |
-| `sheet-map.旧设定.json` | `tools/config/config/sheet-map.json` | 99 条中文 sheet 名映射，全部是旧表名 |
+| `adopt.旧设定.json` | `tools/config/config/adopt.json` | 原采纳清单，登记的 13 个模块全部是旧表 |
+| `sheet-map.旧设定.json` | `tools/config/config/sheet-map.json` | 98 条中文 sheet 名映射，全部是旧表名 |
 | `field-map.旧设定.json` | `tools/config/config/field-map.json` | 282 条中文列名映射，含大量旧治理结构词（郡县、京畿、留成链、家族、人格等） |
 | `migrate_require.py` | `tools/config/config/` | 一次性迁移脚本，输入是旧建筑 JSON |
 | `migrate_troop.py` | `tools/config/config/` | 一次性迁移脚本，输入是旧兵种设计 md |
