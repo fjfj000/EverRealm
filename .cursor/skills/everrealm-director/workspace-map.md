@@ -1,0 +1,133 @@
+# 工作区划分、文档同步矩阵与子 Skill 注册表
+
+本文件是 `everrealm-director` 的路由与信息治理参考，定义 EverRealm 的工作区边界、跨文档联动规则以及项目级子 Skill 的登记与派生模板。
+
+---
+
+## 一、工作区全景划分
+
+### W1 · 世界架构与核心引擎
+
+- **权威文档**：
+  - `docs/text_sandbox_war_game_technical_plan.md`（全游戏总体技术规划）
+  - `docs/世界架构/README.md`、`开发与验收.md`（口径冲突时以此为准）、`世界驱动架构.md`、`数据结构.md`
+  - `docs/评审文档/README.md`、`状态枚举/枚举状态选型.md`、`任务系统/*`
+- **代码与验收**：
+  - `assets/src/world/`（时钟、WorldDriver、状态、活动、存档 DTO）
+  - `assets/src/task/`（任务管线、两级 ScheduleIndex、仲裁与三段 Gate）
+  - `assets/src/framwork/`、`assets/src/runtime/`、`assets/src/common/`
+  - `scripts/check-task-engine.ts`（任务引擎验收脚本）
+- **核心约束**：不耦合具体世界观设定；时钟由 `WorldDriver` 原子推进；状态优先互斥枚举。
+
+### W2 · 战斗与出征系统
+
+- **权威文档**：
+  - `docs/战斗/出征与战斗系统策划设计文档_v2.1.md`（现行策划基线）
+  - `docs/战斗/出征与战斗系统技术设计文档_v2.1.md`（现行技术基线）
+  - 历史对照：`*_v2.0.md`（仅作历史版本留存，新改动以 v2.1 或更新基线为准）
+- **后续落位**：战斗领域代码、兵种/地形配置表、Monte Carlo 数值模拟与校准工具。
+- **核心约束**：自动与手动共用 Battle Runtime；仇恨/目标分配/命中/克制四者分离；同一 Tick 快照结算；可保存状态 PRNG；人数/HP/容量/资源守恒幂等。
+
+### W3 · 世界设定与数值模块
+
+- **入口与规范**：`docs/设定/README.md`
+- **目录结构**：每模块独立子目录，强制三段式：
+  ```text
+  docs/设定/<模块>/
+    README.md          模块口径、产出表清单与程序契约
+    <模块>设计.md       长文设计说明、取舍与边界
+    输入/              人工维护源数据（json / md）
+    工具/              生成脚本与自检（可选）
+    产出/              规范 xlsx / json 产物
+  ```
+- **核心约束**：层级结构与差异由配置表描述，禁止“新增层级或地区就要改代码”；严禁引用 `废弃/`。
+
+### W4 · 配置表与辅助工具
+
+- **权威规范**：`docs/导表方案.md`、`tools/config/README.md`
+- **核心路径**：
+  - 工具源码与工作台：`tools/config/src/`、`tools/config/web/`、`tools/config/lib/`
+  - 唯一权威配置清单：`tools/config/config/adopt.json`、`sheet-map.json`、`field-map.json`
+  - 源表与镜像：`config/*.xlsx`、`config/mirror/`
+  - 运行时产物与加载：`assets/resources/config/`、`tools/config/generated/`、`assets/src/config/config-loader.ts`
+- **扩展路径**：新增通用工具放 `tools/<tool-name>/`，引擎验收脚本放 `scripts/`。
+
+### W5 · 仓库治理与 GitHub 发布
+
+- **治理路径**：`docs/README.md`、`.cursor/rules/`、`.cursor/skills/`、`废弃/README.md`
+- **核心职责**：全项目信息索引、关联文档一致性审计、子 Skill 生命周期管理、合规 Git 提交与推送。
+
+---
+
+## 二、文档关联与同步矩阵
+
+每当发生左列变更，**必须**检查并同步右列全部关联文档，避免口径漂移：
+
+| 变更类型 | 必须检查与同步的关联目标 | 重点核对项 |
+| --- | --- | --- |
+| 新增 / 升版策划设计文档（如 W2 战斗、W3 设定） | 1. 同模块技术设计文档<br>2. 模块 `README.md`（若有）<br>3. `docs/README.md`<br>4. 若涉及数值配置，检查 W4 表结构/采纳清单 | 版本号、互链文件名、术语定义、规则与首版建议数值区分、状态基线标记 |
+| 新增 / 修订技术设计文档 | 1. 对应策划设计文档<br>2. `docs/世界架构/数据结构.md`（若改动核心实体/存档 DTO）<br>3. `docs/评审文档/`（若涉及架构/状态选型变化）<br>4. `docs/README.md` | 模块边界、时间换算口径、存档字段兼容性、接口契约一致 |
+| 改动时间引擎、TaskPipeline 或存档口径 | 1. `docs/世界架构/开发与验收.md`（最高准绳）<br>2. `docs/世界架构/README.md`、`世界驱动架构.md`、`数据结构.md`<br>3. `docs/评审文档/任务系统/README.md` 与最终方案<br>4. `docs/text_sandbox_war_game_technical_plan.md`（若涉及总体原则）<br>5. `docs/战斗/` 中与世界时间衔接的条款<br>6. `scripts/check-task-engine.ts` | 1 真实秒 = 100 游戏秒、PauseWorld 语义、验收编号、实现顺序描述 |
+| 新增 / 修改配置表或表结构 | 1. 对应模块 `README.md`（标明产出表名与程序读取字段）<br>2. `tools/config/config/adopt.json`（采纳/待定/拒绝状态）<br>3. `sheet-map.json` / `field-map.json`（若用中文 sheet 或列名）<br>4. 重新导表更新 `assets/resources/config/`、`tools/config/generated/`、`config/mirror/` 及 `.meta`<br>5. 消费该表的 `assets/src/` 代码与类型引用 | `config/<模块>/<表名>` 路径契约、字段命名下划线、无 error 退出码、无孤儿 `.meta` |
+| 修改导表规范或导表工具功能 | 1. `docs/导表方案.md`<br>2. `tools/config/README.md`<br>3. `docs/设定/README.md`（若改动摘要规范）<br>4. 本 Skill 的 `tools-playbook.md` | 命名/类型/校验器规则一致、CLI 参数与示例命令可运行 |
+| 新增或调整辅助工具 / 校验脚本 | 1. 工具自身 `README.md`<br>2. `docs/README.md`「辅助工具与校验入口」<br>3. 本 Skill 的 `tools-playbook.md` | 路径、依赖、运行命令、产物位置与是否入 git |
+| 封存旧内容或正式【解冻】迁出 | 1. `废弃/README.md`（更新 2.1 清单与文件计数）<br>2. `docs/README.md`<br>3. `tools/config/config/adopt.json`（确认不指向 `废弃/`） | 文件总数准确、无隐式相对链接指向 `废弃/` |
+| 新建 / 更新 / 退役项目级子 Skill | 1. 本文件「项目级子 Skill 注册表」<br>2. `SKILL.md` 工作区速查表<br>3. `docs/README.md`「项目级 Skill 清单」 | 路径严格在 `.cursor/skills/`、职责无重叠、触发词清晰 |
+
+### 同步收尾核对清单
+
+每次跨文档更新完成后逐项复核：
+- [ ] 所有相对路径链接指向真实存在的文件
+- [ ] 策划文档与技术文档头部版本号与互引文件名一致
+- [ ] 新增文件、新基线版本、新工具均已反映到 `docs/README.md`
+- [ ] 没有任何活文档以链接或配置方式隐式依赖 `废弃/`
+
+---
+
+## 三、项目级子 Skill 注册表
+
+> 规则：仅登记本仓库 `.cursor/skills/` 下的项目级 Skill。全局 Skill 严禁混入本表。
+
+| Skill 名称 | 路径 | 所属工作区 | 职责说明 | 状态 |
+| --- | --- | --- | --- | --- |
+| `everrealm-director` | `.cursor/skills/everrealm-director/` | 全项目（W1–W5） | 项目统筹总控、信息索引与文档同步、文档共创、工具与 GitHub 管理、子 Skill 治理 | 运行中 |
+
+### 未来可按需派生的子 Skill 候选（按需创建，勿提前过度拆分）
+
+- `everrealm-combat`（W2）：当战斗系统进入代码实现与 Monte Carlo 模拟校准阶段时拆分，固化仇恨/命中/克制/伤亡不变量与校准脚本流程。
+- `everrealm-world-setting`（W3）：当 `docs/设定/` 落地具体世界观模块（国家、经济、角色等）且产生专属生成器与业务口径时，按模块拆分（参考历史归档样本结构，但须遵守【解冻】协议）。
+- `everrealm-config-pipeline`（W4）：当配置表数量大幅增长、需要频繁批量生成与交叉业务校验时拆分。
+
+---
+
+## 四、派生项目级子 Skill 标准骨架
+
+新建子 Skill 时，必须在 `.cursor/skills/<sub-skill-name>/SKILL.md` 创建，结构如下：
+
+```markdown
+---
+name: <sub-skill-name>
+description: >-
+  <第三人称，写明做什么（WHAT）以及何时触发（WHEN），包含中文与路径关键词。>
+---
+
+# <子 Skill 中文名>
+
+所属工作区：<W1/W2/W3/W4/W5> · 权威目录：`<目录路径>` · 归属总控：`everrealm-director`。
+
+## 职责与目录边界
+- 管什么：...
+- 不管什么：...
+
+## 必须守住的口径与不变量
+- ...
+
+## 标准操作流程
+1. ...
+
+## 关联同步义务
+- 修改本区核心内容后，必须按 `everrealm-director` 的 `workspace-map.md` 同步上游/下游文档与 `docs/README.md`。
+
+## 项目红线继承
+- 仅本项目生效，严禁写全局 Skill；严禁未经【解冻】引用 `废弃/`；配置表以 Excel 为唯一权威。
+```
