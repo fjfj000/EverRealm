@@ -144,7 +144,7 @@ interface Battle {
 
 权威时间为累计游戏秒（`TotalGameTime`）；显示层再换成小时和日期。Task 最低结算粒度为游戏分钟。
 
--   播放器把真实增量或离线目标交给 WorldDriver；WorldClock 只被 Driver 原子推进。默认 1 真实秒 = 100 游戏秒。
+-   播放器把真实增量或离线目标交给 WorldDriver；WorldClock 只被 Driver 原子推进。默认 1 游戏日 = 2 真实秒（即 1 真实秒 = 43,200 游戏秒 = 0.5 游戏日）。
 -   时钟持续推进；**Waiting 默认不停世界**；仅 **PauseWorld**（及玩家速率 0）停止时间前进。
 -   Tick 与 `advance` 共用 `nextSettleAt / 日边界 / PauseWorld` 的统一循环；分级监听不参与权威调度。
 -   核心 `advanceSlice` 同步且不等待业务 Promise；达到边界/执行/毫秒预算返回 Yielded，异步 `advanceFully` 只负责跨帧续跑。
