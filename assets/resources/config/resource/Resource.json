@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "Resource": [
+    {
+      "id": "food",
+      "name": "食物",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "population_upkeep",
+        "building",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "维持全领地人口（每人每日1食物=0.5/真实秒），罐头原料"
+    },
+    {
+      "id": "wood",
+      "name": "木材",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "building",
+        "upkeep",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "前期核心建材、香料堂与火力发电站燃料"
+    },
+    {
+      "id": "gold",
+      "name": "黄金",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "交易/采集",
+      "trade_tier": 0,
+      "sink_tags": [
+        "building",
+        "upkeep",
+        "training",
+        "recipe",
+        "trade"
+      ],
+      "recipe_note": null,
+      "description": "通用货币，用于贸易、军事训练、科研建筑、防建与院校维护"
+    },
+    {
+      "id": "stone",
+      "name": "石头",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "building",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "基础建材、城防建材、陶窑与水泥原料"
+    },
+    {
+      "id": "coal",
+      "name": "煤",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "upkeep",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "冶金还原剂、火力发电燃料与塑料原料"
+    },
+    {
+      "id": "hemp",
+      "name": "麻",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "生产/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "recipe",
+        "trade"
+      ],
+      "recipe_note": null,
+      "description": "麻衣原料，中后期转入橡胶厂持续消化"
+    },
+    {
+      "id": "ore",
+      "name": "矿物",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "building",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "全周期冶金、火药、水泥、玉石、化肥与铀浓缩上游矿石"
+    },
+    {
+      "id": "herb",
+      "name": "草药",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "upkeep",
+        "recipe",
+        "civic"
+      ],
+      "recipe_note": null,
+      "description": "诊所治病消耗品、药材上游、医科大学培训耗材"
+    },
+    {
+      "id": "cotton",
+      "name": "棉花",
+      "domain": "INVENTORY",
+      "level": 1,
+      "stage": "EARLY",
+      "acquire_mode": "生产/交易",
+      "trade_tier": 1,
+      "sink_tags": [
+        "recipe",
+        "trade"
+      ],
+      "recipe_note": null,
+      "description": "棉衣原料与轻工贸易品"
+    },
+    {
+      "id": "iron",
+      "name": "铁",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "building",
+        "recipe"
+      ],
+      "recipe_note": "矿物冶炼",
+      "description": "钢厂与大型钢厂核心原料（全生命周期刚需）、建筑与罐头材料"
+    },
+    {
+      "id": "ceramic",
+      "name": "陶瓷",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "recipe",
+        "civic",
+        "trade"
+      ],
+      "recipe_note": "石头烧制",
+      "description": "节日消耗品、高价贸易物，中后期转入玻璃与奢侈品产线"
+    },
+    {
+      "id": "hemp_cloth",
+      "name": "麻衣",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "civic",
+        "trade"
+      ],
+      "recipe_note": "麻织造",
+      "description": "基础御寒消耗品（1单位减少0.5寒冷值）、可贸易"
+    },
+    {
+      "id": "cotton_cloth",
+      "name": "棉衣",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "civic",
+        "trade"
+      ],
+      "recipe_note": "麻+棉花织造",
+      "description": "冬日高效御寒消耗品（1单位减少1.0寒冷值）、可贸易"
+    },
+    {
+      "id": "science",
+      "name": "科学",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "采集",
+      "trade_tier": 0,
+      "sink_tags": [
+        "building",
+        "tech"
+      ],
+      "recipe_note": null,
+      "description": "全势力科技研究与高阶设施前置消耗"
+    },
+    {
+      "id": "culture",
+      "name": "文化",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "采集",
+      "trade_tier": 0,
+      "sink_tags": [
+        "building",
+        "culture_unlock"
+      ],
+      "recipe_note": null,
+      "description": "文化制度、传统技艺与节日解锁消耗"
+    },
+    {
+      "id": "jade",
+      "name": "玉石",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "recipe",
+        "civic",
+        "trade"
+      ],
+      "recipe_note": "矿物加工",
+      "description": "幸福度消耗品、黄金交易物、奢侈品核心原料"
+    },
+    {
+      "id": "spice",
+      "name": "香料",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "recipe",
+        "civic",
+        "trade"
+      ],
+      "recipe_note": "木材转化",
+      "description": "幸福度与节日消耗品、奢侈品核心原料"
+    },
+    {
+      "id": "medicine",
+      "name": "药材",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "building",
+        "upkeep",
+        "combat",
+        "recipe"
+      ],
+      "recipe_note": "草药转化",
+      "description": "卫生院治病、战地医疗兵治疗消耗、抗生素上游"
+    },
+    {
+      "id": "salt",
+      "name": "食盐",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "recipe",
+        "civic",
+        "trade"
+      ],
+      "recipe_note": null,
+      "description": "可贸易，持续消耗可提升幸福度，罐头原料"
+    },
+    {
+      "id": "cement",
+      "name": "水泥",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "building"
+      ],
+      "recipe_note": "矿物+石头",
+      "description": "中高级住宅、城防、电站与工厂核心建材"
+    },
+    {
+      "id": "gunpowder",
+      "name": "火药",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "building",
+        "recipe",
+        "civic"
+      ],
+      "recipe_note": "矿物+煤",
+      "description": "弹药、炮楼、导弹原料与节日耗材"
+    },
+    {
+      "id": "copper",
+      "name": "铜",
+      "domain": "INVENTORY",
+      "level": 2,
+      "stage": "EARLY",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 2,
+      "sink_tags": [
+        "recipe",
+        "trade"
+      ],
+      "recipe_note": "矿物+煤",
+      "description": "弹药、导弹与电子元件核心导电原料"
+    },
+    {
+      "id": "glass",
+      "name": "玻璃",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "upkeep",
+        "recipe"
+      ],
+      "recipe_note": "陶瓷+煤转化",
+      "description": "精密仪器原料，医院与医学中心日常消耗"
+    },
+    {
+      "id": "luxury",
+      "name": "奢侈品",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "upkeep",
+        "civic"
+      ],
+      "recipe_note": "玉石+陶瓷+香料",
+      "description": "住宅区与别墅持续维持消耗（断供按三段缓冲规则停机/坍塌）"
+    },
+    {
+      "id": "oil",
+      "name": "石油",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "采集/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "upkeep",
+        "recipe"
+      ],
+      "recipe_note": null,
+      "description": "塑料、橡胶、化肥上游与现代渔船提效燃料"
+    },
+    {
+      "id": "ammo",
+      "name": "弹药",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成",
+      "trade_tier": 0,
+      "sink_tags": [
+        "combat"
+      ],
+      "recipe_note": "火药+铜（科技后可改钢）",
+      "description": "战斗每轮攻防按实际攻击人数扣除的战备消耗品"
+    },
+    {
+      "id": "steel",
+      "name": "钢",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "building",
+        "recipe"
+      ],
+      "recipe_note": "铁+煤",
+      "description": "中后期工业与城防建材、合金与钢制子弹核心原料"
+    },
+    {
+      "id": "plastic",
+      "name": "塑料",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "building",
+        "recipe"
+      ],
+      "recipe_note": "石油+煤",
+      "description": "工业包装、医疗耗材、电子绝缘与化工上游材料"
+    },
+    {
+      "id": "rubber",
+      "name": "橡胶",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "recipe",
+        "trade"
+      ],
+      "recipe_note": "石油+麻",
+      "description": "让低阶麻在工业时代持续有消耗出口，用于化工与重型载具密封件"
+    },
+    {
+      "id": "canned_food",
+      "name": "罐头",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成",
+      "trade_tier": 0,
+      "sink_tags": [
+        "combat"
+      ],
+      "recipe_note": "食物+食盐+塑料（科技后可混入铁降塑料）",
+      "description": "出征战备口粮，提升远程远征补给效率"
+    },
+    {
+      "id": "fertilizer",
+      "name": "化肥",
+      "domain": "INVENTORY",
+      "level": 3,
+      "stage": "MID",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 3,
+      "sink_tags": [
+        "upkeep"
+      ],
+      "recipe_note": "石油+矿物",
+      "description": "消耗品，开启水稻田化肥开关持续消耗以大幅提升领地食物产量"
+    },
+    {
+      "id": "antibiotic",
+      "name": "抗生素",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "upkeep",
+        "combat"
+      ],
+      "recipe_note": "药材+塑料+黄金",
+      "description": "医院与医学中心日常消耗，高效抑制瘟疫并加速伤员康复"
+    },
+    {
+      "id": "precision_inst",
+      "name": "精密仪器",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "tech"
+      ],
+      "recipe_note": "玻璃+化工材料",
+      "description": "医院、医学中心、研究院、铀浓缩厂与高阶科技升级核心材料"
+    },
+    {
+      "id": "chemical",
+      "name": "化工材料",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "upkeep",
+        "recipe"
+      ],
+      "recipe_note": "橡胶+塑料",
+      "description": "高阶复合化工母材，用于精密仪器、铀浓缩、展览中心与渔场提效"
+    },
+    {
+      "id": "electronics",
+      "name": "电子元件",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "upkeep"
+      ],
+      "recipe_note": "铜+黄金+塑料",
+      "description": "现代自动化建筑、雷达、防空火炮、宙斯盾与导弹核心组件"
+    },
+    {
+      "id": "alloy",
+      "name": "合金",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "upkeep"
+      ],
+      "recipe_note": "钢+钛",
+      "description": "高级装甲、现代渔船、风电/光电、宙斯盾与导弹核心结构材"
+    },
+    {
+      "id": "titanium",
+      "name": "钛",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "recipe",
+        "upkeep"
+      ],
+      "recipe_note": "矿物+煤精炼",
+      "description": "稀缺高强金属，合金、雷达、核电站与导弹原料"
+    },
+    {
+      "id": "uranium",
+      "name": "铀",
+      "domain": "INVENTORY",
+      "level": 4,
+      "stage": "LATE",
+      "acquire_mode": "合成/交易",
+      "trade_tier": 4,
+      "sink_tags": [
+        "building",
+        "upkeep"
+      ],
+      "recipe_note": "矿物+化工材料浓缩",
+      "description": "核能与战略武器核心原料，核电站与导弹装配车间持续消耗"
+    },
+    {
+      "id": "missile",
+      "name": "导弹",
+      "domain": "INVENTORY",
+      "level": 5,
+      "stage": "LATE",
+      "acquire_mode": "合成",
+      "trade_tier": 0,
+      "sink_tags": [
+        "combat"
+      ],
+      "recipe_note": "铜+钛+火药+钢+黄金+铀+合金+电子元件",
+      "description": "终局战略打击武器，由导弹装配车间长周期合成"
+    },
+    {
+      "id": "power",
+      "name": "电力",
+      "domain": "REALTIME",
+      "level": 0,
+      "stage": "MID",
+      "acquire_mode": "实时发电",
+      "trade_tier": 0,
+      "sink_tags": [
+        "realtime_balance"
+      ],
+      "recipe_note": null,
+      "description": "实时供需平衡量（1W=1单位，负数为发电，正数为耗电，不囤积）"
+    },
+    {
+      "id": "scout_power",
+      "name": "侦查力",
+      "domain": "STRATEGIC",
+      "level": 5,
+      "stage": "MID",
+      "acquire_mode": "雷达/侦查生成",
+      "trade_tier": 0,
+      "sink_tags": [
+        "combat"
+      ],
+      "recipe_note": null,
+      "description": "战略能力值（实时生效，不按普通库存无限挂机囤积）"
+    },
+    {
+      "id": "combat_knowledge",
+      "name": "战斗知识",
+      "domain": "STRATEGIC",
+      "level": 5,
+      "stage": "MID",
+      "acquire_mode": "战斗/兵营/战争学院",
+      "trade_tier": 0,
+      "sink_tags": [
+        "building",
+        "tech",
+        "training"
+      ],
+      "recipe_note": null,
+      "description": "战略点数；对齐战斗v2.1口径：每永久阵亡1敌人基础得1点（胜利×1.2）"
+    },
+    {
+      "id": "prestige",
+      "name": "声望",
+      "domain": "STRATEGIC",
+      "level": 5,
+      "stage": "MID",
+      "acquire_mode": "繁荣度/事件/征服",
+      "trade_tier": 0,
+      "sink_tags": [
+        "diplomacy"
+      ],
+      "recipe_note": null,
+      "description": "外交战略点数，用于出征劝降与霸权吞并"
+    }
+  ]
+}

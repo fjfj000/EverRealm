@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "Building_CollapseRule": [
+    {
+      "id": "CR_STAGE_1",
+      "stage_order": 1,
+      "stage_name": "欠费停机",
+      "trigger_condition": "维持资源库存归零或领地实时电力不足",
+      "grace_days_normal": 0,
+      "grace_days_core": 0,
+      "collapse_count_per_cycle": 0,
+      "behavior": "建筑立即停机（停止产出、失效防御、住宅区停发额外人口上限），不立刻销毁"
+    },
+    {
+      "id": "CR_STAGE_2",
+      "stage_order": 2,
+      "stage_name": "宽限预警",
+      "trigger_condition": "建筑连续处于欠费停机状态",
+      "grace_days_normal": 30,
+      "grace_days_core": 60,
+      "collapse_count_per_cycle": 0,
+      "behavior": "按常规建筑30游戏日(60真实秒)/核心建筑60游戏日(120真实秒)倒计时并在事件栏预警，允许玩家关停止损或直传补货"
+    },
+    {
+      "id": "CR_STAGE_3",
+      "stage_order": 3,
+      "stage_name": "逐座坍塌",
+      "trigger_condition": "超过宽限期仍未补齐维持资源或恢复供电",
+      "grace_days_normal": 30,
+      "grace_days_core": 60,
+      "collapse_count_per_cycle": 1,
+      "behavior": "每个宽限周期仅销毁1座并重置下一座倒计时，防止离线挂机触发全城雪崩归零"
+    }
+  ]
+}

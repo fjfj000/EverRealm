@@ -7,9 +7,24 @@
     "output": "运行时产物子目录。留空表示放在 assets/resources/config/ 根下",
     "note": "备注，进报告"
   },
-  "_当前状态": "新世界设定尚未开始配置。清单为空是预期状态，不是错误。新增世界表时从下面 adopted 数组补条目。",
+  "_当前状态": "新世界设定首批接入：资源模块（Resource）与建筑模块（Building/Building_Cost/Building_Flow/Building_CollapseRule）。",
   "_旧设定": "上一版世界的完整采纳清单（13 个模块）已随设定归档到 废弃/tools/config/config/adopt.旧设定.json，仅在明确【解冻】时参考，不要直接拷贝回这里。",
-  "adopted": [],
+  "adopted": [
+    {
+      "module": "设定·资源",
+      "source": "docs/设定/资源/产出/Resource_规范.xlsx",
+      "tables": [],
+      "output": "resource",
+      "note": "43 项三域资源（库存物资/实时电力/战略点数）"
+    },
+    {
+      "module": "设定·建筑",
+      "source": "docs/设定/建筑/产出/Building_规范.xlsx",
+      "tables": [],
+      "output": "building",
+      "note": "111 座建筑主表、建造成本递增表、每秒产耗流表与三段坍塌规则表"
+    }
+  ],
   "pending": [],
   "rejected": []
 }

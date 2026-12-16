@@ -1,0 +1,1724 @@
+{
+  "version": 1,
+  "Building_Flow": [
+    {
+      "id": "BF_0001",
+      "building_id": "residential_zone",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "luxury",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0002",
+      "building_id": "villa",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "luxury",
+      "amount_per_sec": 0.005
+    },
+    {
+      "id": "BF_0003",
+      "building_id": "paddy",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 0.75
+    },
+    {
+      "id": "BF_0004",
+      "building_id": "paddy",
+      "mode": "SWITCH",
+      "switch_label": "化肥开关",
+      "direction": "IN",
+      "resource_id": "fertilizer",
+      "amount_per_sec": 0.008
+    },
+    {
+      "id": "BF_0005",
+      "building_id": "paddy",
+      "mode": "SWITCH",
+      "switch_label": "化肥开关",
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 1.25
+    },
+    {
+      "id": "BF_0006",
+      "building_id": "pond",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 2.5
+    },
+    {
+      "id": "BF_0007",
+      "building_id": "small_boat",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 1.25
+    },
+    {
+      "id": "BF_0008",
+      "building_id": "fishery",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 13.5
+    },
+    {
+      "id": "BF_0009",
+      "building_id": "fishery",
+      "mode": "SWITCH",
+      "switch_label": "化工开关",
+      "direction": "IN",
+      "resource_id": "chemical",
+      "amount_per_sec": 0.015
+    },
+    {
+      "id": "BF_0010",
+      "building_id": "fishery",
+      "mode": "SWITCH",
+      "switch_label": "化工开关",
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 18.5
+    },
+    {
+      "id": "BF_0011",
+      "building_id": "modern_boat",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 22
+    },
+    {
+      "id": "BF_0012",
+      "building_id": "modern_boat",
+      "mode": "SWITCH",
+      "switch_label": "石油开关",
+      "direction": "IN",
+      "resource_id": "oil",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0013",
+      "building_id": "modern_boat",
+      "mode": "SWITCH",
+      "switch_label": "石油开关",
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 30
+    },
+    {
+      "id": "BF_0014",
+      "building_id": "salt_pan",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "salt",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0015",
+      "building_id": "cannery",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "food",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0016",
+      "building_id": "cannery",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "salt",
+      "amount_per_sec": 0.015
+    },
+    {
+      "id": "BF_0017",
+      "building_id": "cannery",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0018",
+      "building_id": "cannery",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "canned_food",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0019",
+      "building_id": "cannery",
+      "mode": "SWITCH",
+      "switch_label": "战备口粮容器(铁塑混装)",
+      "direction": "IN",
+      "resource_id": "food",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0020",
+      "building_id": "cannery",
+      "mode": "SWITCH",
+      "switch_label": "战备口粮容器(铁塑混装)",
+      "direction": "IN",
+      "resource_id": "salt",
+      "amount_per_sec": 0.015
+    },
+    {
+      "id": "BF_0021",
+      "building_id": "cannery",
+      "mode": "SWITCH",
+      "switch_label": "战备口粮容器(铁塑混装)",
+      "direction": "IN",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0022",
+      "building_id": "cannery",
+      "mode": "SWITCH",
+      "switch_label": "战备口粮容器(铁塑混装)",
+      "direction": "IN",
+      "resource_id": "iron",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0023",
+      "building_id": "cannery",
+      "mode": "SWITCH",
+      "switch_label": "战备口粮容器(铁塑混装)",
+      "direction": "OUT",
+      "resource_id": "canned_food",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0024",
+      "building_id": "lumber_camp",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "wood",
+      "amount_per_sec": 1
+    },
+    {
+      "id": "BF_0025",
+      "building_id": "sawmill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "wood",
+      "amount_per_sec": 2.5
+    },
+    {
+      "id": "BF_0026",
+      "building_id": "auto_sawmill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "wood",
+      "amount_per_sec": 5
+    },
+    {
+      "id": "BF_0027",
+      "building_id": "open_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ore",
+      "amount_per_sec": 0.2
+    },
+    {
+      "id": "BF_0028",
+      "building_id": "open_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "coal",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0029",
+      "building_id": "shaft_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ore",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0030",
+      "building_id": "shaft_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "coal",
+      "amount_per_sec": 0.3
+    },
+    {
+      "id": "BF_0031",
+      "building_id": "coal_pit",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "coal",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0032",
+      "building_id": "auto_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ore",
+      "amount_per_sec": 2
+    },
+    {
+      "id": "BF_0033",
+      "building_id": "auto_mine",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "coal",
+      "amount_per_sec": 1
+    },
+    {
+      "id": "BF_0034",
+      "building_id": "quarry",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "stone",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0035",
+      "building_id": "furnace",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0036",
+      "building_id": "furnace",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "iron",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0037",
+      "building_id": "basic_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.6
+    },
+    {
+      "id": "BF_0038",
+      "building_id": "basic_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "iron",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0039",
+      "building_id": "basic_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "steel",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0040",
+      "building_id": "glass_kiln",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ceramic",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0041",
+      "building_id": "glass_kiln",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0042",
+      "building_id": "glass_kiln",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "glass",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0043",
+      "building_id": "copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0044",
+      "building_id": "copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0045",
+      "building_id": "copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "copper",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0046",
+      "building_id": "large_copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 1.2
+    },
+    {
+      "id": "BF_0047",
+      "building_id": "large_copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.45
+    },
+    {
+      "id": "BF_0048",
+      "building_id": "large_copper_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "copper",
+      "amount_per_sec": 0.45
+    },
+    {
+      "id": "BF_0049",
+      "building_id": "steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "iron",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0050",
+      "building_id": "steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0051",
+      "building_id": "steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "steel",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0052",
+      "building_id": "large_steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "iron",
+      "amount_per_sec": 0.6
+    },
+    {
+      "id": "BF_0053",
+      "building_id": "large_steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.6
+    },
+    {
+      "id": "BF_0054",
+      "building_id": "large_steel_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "steel",
+      "amount_per_sec": 0.35
+    },
+    {
+      "id": "BF_0055",
+      "building_id": "ti_slag_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0056",
+      "building_id": "ti_slag_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0057",
+      "building_id": "ti_slag_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "titanium",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0058",
+      "building_id": "ti_slag_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "iron",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0059",
+      "building_id": "sponge_ti_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 2.5
+    },
+    {
+      "id": "BF_0060",
+      "building_id": "sponge_ti_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0061",
+      "building_id": "sponge_ti_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "titanium",
+      "amount_per_sec": 0.18
+    },
+    {
+      "id": "BF_0062",
+      "building_id": "sponge_ti_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "iron",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0063",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 1.5
+    },
+    {
+      "id": "BF_0064",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.6
+    },
+    {
+      "id": "BF_0065",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "steel",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0066",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "copper",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0067",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gold",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0068",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "iron",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0069",
+      "building_id": "integrated_smelter",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "titanium",
+      "amount_per_sec": 0.015
+    },
+    {
+      "id": "BF_0070",
+      "building_id": "oil_well",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "oil",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0071",
+      "building_id": "cement_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0072",
+      "building_id": "cement_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "stone",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0073",
+      "building_id": "cement_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "cement",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0074",
+      "building_id": "assembly_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ceramic",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0075",
+      "building_id": "assembly_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "spice",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0076",
+      "building_id": "assembly_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "jade",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0077",
+      "building_id": "assembly_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "luxury",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0078",
+      "building_id": "plastic_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "oil",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0079",
+      "building_id": "plastic_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0080",
+      "building_id": "plastic_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0081",
+      "building_id": "rubber_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "oil",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0082",
+      "building_id": "rubber_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "hemp",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0083",
+      "building_id": "rubber_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "rubber",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0084",
+      "building_id": "fertilizer_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "oil",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0085",
+      "building_id": "fertilizer_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0086",
+      "building_id": "fertilizer_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "fertilizer",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0087",
+      "building_id": "chemical_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "rubber",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0088",
+      "building_id": "chemical_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0089",
+      "building_id": "chemical_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "chemical",
+      "amount_per_sec": 0.035
+    },
+    {
+      "id": "BF_0090",
+      "building_id": "herb_garden",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "herb",
+      "amount_per_sec": 0.125
+    },
+    {
+      "id": "BF_0091",
+      "building_id": "clinic",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "herb",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0092",
+      "building_id": "health_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "medicine",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0093",
+      "building_id": "pharma_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "medicine",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0094",
+      "building_id": "pharma_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0095",
+      "building_id": "pharma_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0096",
+      "building_id": "pharma_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "antibiotic",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0097",
+      "building_id": "hospital",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "antibiotic",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0098",
+      "building_id": "hospital",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "glass",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0099",
+      "building_id": "medical_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "antibiotic",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0100",
+      "building_id": "medical_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "glass",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0101",
+      "building_id": "orchard",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "food",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0102",
+      "building_id": "jade_shop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0103",
+      "building_id": "jade_shop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "jade",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0104",
+      "building_id": "curio_hall",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0105",
+      "building_id": "spice_hall",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "wood",
+      "amount_per_sec": 0.2
+    },
+    {
+      "id": "BF_0106",
+      "building_id": "spice_hall",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "spice",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0107",
+      "building_id": "apothecary",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "herb",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0108",
+      "building_id": "apothecary",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "medicine",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0109",
+      "building_id": "merchant_ship",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gold",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0110",
+      "building_id": "kiln",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "stone",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0111",
+      "building_id": "kiln",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ceramic",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0112",
+      "building_id": "tea_garden",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gold",
+      "amount_per_sec": 0.12
+    },
+    {
+      "id": "BF_0113",
+      "building_id": "hemp_field",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "hemp",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0114",
+      "building_id": "cotton_field",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "cotton",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0115",
+      "building_id": "weaver_home",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "hemp",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0116",
+      "building_id": "weaver_home",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "hemp_cloth",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0117",
+      "building_id": "weaving_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "hemp",
+      "amount_per_sec": 0.2
+    },
+    {
+      "id": "BF_0118",
+      "building_id": "weaving_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "cotton",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0119",
+      "building_id": "weaving_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "hemp_cloth",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0120",
+      "building_id": "weaving_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "cotton_cloth",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0121",
+      "building_id": "textile_bureau",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "hemp",
+      "amount_per_sec": 0.6
+    },
+    {
+      "id": "BF_0122",
+      "building_id": "textile_bureau",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "cotton",
+      "amount_per_sec": 0.35
+    },
+    {
+      "id": "BF_0123",
+      "building_id": "textile_bureau",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "hemp_cloth",
+      "amount_per_sec": 0.28
+    },
+    {
+      "id": "BF_0124",
+      "building_id": "textile_bureau",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "cotton_cloth",
+      "amount_per_sec": 0.16
+    },
+    {
+      "id": "BF_0125",
+      "building_id": "arrow_tower",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0126",
+      "building_id": "mg_bunker",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0127",
+      "building_id": "pillbox",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.2
+    },
+    {
+      "id": "BF_0128",
+      "building_id": "aa_gun",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0129",
+      "building_id": "aegis",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0130",
+      "building_id": "aegis",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "electronics",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0131",
+      "building_id": "barracks",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "combat_knowledge",
+      "amount_per_sec": 0.005
+    },
+    {
+      "id": "BF_0132",
+      "building_id": "ancestral_hall",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "culture",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0133",
+      "building_id": "temple",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "culture",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0134",
+      "building_id": "library",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0135",
+      "building_id": "library",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "culture",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0136",
+      "building_id": "museum",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "culture",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0137",
+      "building_id": "culture_palace",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "culture",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0138",
+      "building_id": "primary_school",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0139",
+      "building_id": "middle_school",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0140",
+      "building_id": "university",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 0.75
+    },
+    {
+      "id": "BF_0141",
+      "building_id": "research_inst",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 2
+    },
+    {
+      "id": "BF_0142",
+      "building_id": "war_college",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "combat_knowledge",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0143",
+      "building_id": "gunpowder_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.2
+    },
+    {
+      "id": "BF_0144",
+      "building_id": "gunpowder_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0145",
+      "building_id": "gunpowder_mill",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0146",
+      "building_id": "black_powder_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0147",
+      "building_id": "black_powder_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0148",
+      "building_id": "black_powder_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.18
+    },
+    {
+      "id": "BF_0149",
+      "building_id": "smokeless_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0150",
+      "building_id": "smokeless_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0151",
+      "building_id": "smokeless_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.35
+    },
+    {
+      "id": "BF_0152",
+      "building_id": "high_energy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 1.5
+    },
+    {
+      "id": "BF_0153",
+      "building_id": "high_energy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0154",
+      "building_id": "high_energy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.8
+    },
+    {
+      "id": "BF_0155",
+      "building_id": "ammo_shop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0156",
+      "building_id": "ammo_shop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "copper",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0157",
+      "building_id": "ammo_shop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ammo",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0158",
+      "building_id": "ammo_shop",
+      "mode": "SWITCH",
+      "switch_label": "钢制子弹配方",
+      "direction": "IN",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0159",
+      "building_id": "ammo_shop",
+      "mode": "SWITCH",
+      "switch_label": "钢制子弹配方",
+      "direction": "IN",
+      "resource_id": "steel",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0160",
+      "building_id": "ammo_shop",
+      "mode": "SWITCH",
+      "switch_label": "钢制子弹配方",
+      "direction": "OUT",
+      "resource_id": "ammo",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0161",
+      "building_id": "ammo_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.18
+    },
+    {
+      "id": "BF_0162",
+      "building_id": "ammo_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "copper",
+      "amount_per_sec": 0.18
+    },
+    {
+      "id": "BF_0163",
+      "building_id": "ammo_factory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ammo",
+      "amount_per_sec": 0.12
+    },
+    {
+      "id": "BF_0164",
+      "building_id": "ammo_complex",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.9
+    },
+    {
+      "id": "BF_0165",
+      "building_id": "ammo_complex",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "copper",
+      "amount_per_sec": 0.9
+    },
+    {
+      "id": "BF_0166",
+      "building_id": "ammo_complex",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "ammo",
+      "amount_per_sec": 0.75
+    },
+    {
+      "id": "BF_0167",
+      "building_id": "precision_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "glass",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0168",
+      "building_id": "precision_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "chemical",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0169",
+      "building_id": "precision_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "precision_inst",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0170",
+      "building_id": "electronics_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "copper",
+      "amount_per_sec": 0.06
+    },
+    {
+      "id": "BF_0171",
+      "building_id": "electronics_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0172",
+      "building_id": "electronics_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "plastic",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0173",
+      "building_id": "electronics_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "electronics",
+      "amount_per_sec": 0.025
+    },
+    {
+      "id": "BF_0174",
+      "building_id": "alloy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "steel",
+      "amount_per_sec": 0.08
+    },
+    {
+      "id": "BF_0175",
+      "building_id": "alloy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "titanium",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0176",
+      "building_id": "alloy_plant",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "alloy",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0177",
+      "building_id": "uranium_enrichment",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "ore",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0178",
+      "building_id": "uranium_enrichment",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "chemical",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0179",
+      "building_id": "uranium_enrichment",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "uranium",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0180",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "copper",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0181",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "titanium",
+      "amount_per_sec": 0.03
+    },
+    {
+      "id": "BF_0182",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gunpowder",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0183",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "steel",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0184",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0185",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "uranium",
+      "amount_per_sec": 0.005
+    },
+    {
+      "id": "BF_0186",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "alloy",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0187",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "electronics",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0188",
+      "building_id": "missile_workshop",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "missile",
+      "amount_per_sec": 0.00125
+    },
+    {
+      "id": "BF_0189",
+      "building_id": "coal_power",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "wood",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0190",
+      "building_id": "coal_power",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "coal",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0191",
+      "building_id": "nuclear_power",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "uranium",
+      "amount_per_sec": 0.002
+    }
+  ]
+}
