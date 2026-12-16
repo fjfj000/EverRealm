@@ -65,9 +65,9 @@
 
 | 变更类型 | 必须检查与同步的关联目标 | 重点核对项 |
 | --- | --- | --- |
-| 新增 / 升版策划设计文档（如 W2 战斗、W3 设定） | 1. 同模块技术设计文档<br>2. 模块 `README.md`（若有）<br>3. `docs/README.md`<br>4. 若涉及数值配置，检查 W4 表结构/采纳清单 | 版本号、互链文件名、术语定义、规则与首版建议数值区分、状态基线标记 |
-| 新增 / 修订技术设计文档 | 1. 对应策划设计文档<br>2. `docs/世界架构/数据结构.md`（若改动核心实体/存档 DTO）<br>3. `docs/评审文档/`（若涉及架构/状态选型变化）<br>4. `docs/README.md` | 模块边界、时间换算口径、存档字段兼容性、接口契约一致 |
-| 改动时间引擎、TaskPipeline 或存档口径 | 1. `docs/世界架构/开发与验收.md`（最高准绳）<br>2. `docs/世界架构/README.md`、`世界驱动架构.md`、`数据结构.md`<br>3. `docs/评审文档/任务系统/README.md` 与最终方案<br>4. `docs/text_sandbox_war_game_technical_plan.md`（若涉及总体原则）<br>5. `docs/战斗/` 中与世界时间衔接的条款<br>6. `scripts/check-task-engine.ts` | 1 真实秒 = 100 游戏秒、PauseWorld 语义、验收编号、实现顺序描述 |
+| 新增 / 升版策划设计文档（如 W2 战斗、W3 设定） | 1. 同模块技术设计文档<br>2. 模块 `README.md`（若有）<br>3. `docs/README.md`<br>4. [项目总设计文档初稿（Lark Sheets）](https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=Yy5IAp) 对应模块区域<br>5. 若涉及数值配置，检查 W4 表结构/采纳清单 | 版本号、互链文件名、术语定义、规则与首版建议数值区分、状态基线标记、云端表仅局部更新目标模块 |
+| 新增 / 修订技术设计文档 | 1. 对应策划设计文档<br>2. `docs/世界架构/数据结构.md`（若改动核心实体/存档 DTO）<br>3. `docs/评审文档/`（若涉及架构/状态选型变化）<br>4. `docs/README.md`<br>5. 若改动影响到模块核心规则/能力边界，同步 [项目总设计文档初稿（Lark Sheets）](https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=Yy5IAp) 对应模块 | 模块边界、时间换算口径、存档字段兼容性、接口契约一致、云端表无关模块 0 改动 |
+| 改动时间引擎、TaskPipeline 或存档口径 | 1. `docs/世界架构/开发与验收.md`（最高准绳）<br>2. `docs/世界架构/README.md`、`世界驱动架构.md`、`数据结构.md`<br>3. `docs/评审文档/任务系统/README.md` 与最终方案<br>4. `docs/text_sandbox_war_game_technical_plan.md`（若涉及总体原则）<br>5. `docs/战斗/` 中与世界时间衔接的条款<br>6. `docs/设定/资源/` 与 `docs/设定/建筑/` 中按游戏日/真实秒折算的产耗口径<br>7. `scripts/check-task-engine.ts` | 1 游戏日 = 2 真实秒（1 真实秒 = 43,200 游戏秒）、PauseWorld 语义、验收编号、实现顺序描述 |
 | 新增 / 修改配置表或表结构 | 1. 对应模块 `README.md`（标明产出表名与程序读取字段）<br>2. `tools/config/config/adopt.json`（采纳/待定/拒绝状态）<br>3. `sheet-map.json` / `field-map.json`（若用中文 sheet 或列名）<br>4. 重新导表更新 `assets/resources/config/`、`tools/config/generated/`、`config/mirror/` 及 `.meta`<br>5. 消费该表的 `assets/src/` 代码与类型引用 | `config/<模块>/<表名>` 路径契约、字段命名下划线、无 error 退出码、无孤儿 `.meta` |
 | 修改导表规范或导表工具功能 | 1. `docs/导表方案.md`<br>2. `tools/config/README.md`<br>3. `docs/设定/README.md`（若改动摘要规范）<br>4. 本 Skill 的 `tools-playbook.md` | 命名/类型/校验器规则一致、CLI 参数与示例命令可运行 |
 | 新增或调整辅助工具 / 校验脚本 | 1. 工具自身 `README.md`<br>2. `docs/README.md`「辅助工具与校验入口」<br>3. 本 Skill 的 `tools-playbook.md` | 路径、依赖、运行命令、产物位置与是否入 git |
@@ -79,8 +79,72 @@
 每次跨文档更新完成后逐项复核：
 - [ ] 所有相对路径链接指向真实存在的文件
 - [ ] 策划文档与技术文档头部版本号与互引文件名一致
+- [ ] 模块设计完善补充已按下方协议同步到云端 Lark 总设计初稿（且无关模块 0 改动）
 - [ ] 新增文件、新基线版本、新工具均已反映到 `docs/README.md`
 - [ ] 没有任何活文档以链接或配置方式隐式依赖 `废弃/`
+
+---
+
+## 二之补充、云端项目总设计初稿（Lark Sheets）局部安全同步协议
+
+| 项 | 值 |
+| --- | --- |
+| 云端文档 | [模拟框架（EverRealm 项目总设计文档初稿）](https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=Yy5IAp) |
+| Spreadsheet Token | `LvYismTv9hxqB4tYlHyuTiO9sVf` |
+| 读写方式 | 优先 Lark OpenAPI MCP（`user_access_token`）；保底使用 `query-lark-doc/scripts/sheet_crud.py`（配合本机 `lark-mcp` OAuth 会话，严禁打印 token） |
+
+### 已确认的工作表清单（按模块隔离，只写对应 sheet）
+
+| 序号 | `sheet_id` | 工作表名 | 归属工作区 / 状态 |
+| --- | --- | --- | --- |
+| 0 | `dyMmOf` | 领地层级 | W3（一级府 → 二级县 → 三级氏族及特色） |
+| 1 | `nQwvVd` | 资源 | W3（资源分级、获取方式与用途） |
+| 2 | `fsieDA` | 建筑 | W3（人口/食物/木材/矿物/基础/商业/军事/科学文化/工业/奇观，含「军事点」条目） |
+| 3 | `JgXv2R` | 状态 | W3（繁荣度/幸福度/健康度/士气/拥堵度/寒冷度/污染度/工作效率/声望） |
+| 4 | `ypU9X6` | 一次性行动 | W3（节日、探索等） |
+| 5 | `2rg43w` | 突发事件 | W3（天才诞生等） |
+| 6 | `OFJaGi` | 四季天气 | W3（季节与天气加成） |
+| 7 | `nDZTul` | 科技 | W3（待完善） |
+| 8 | `gxAm5e` | 每日消耗 | W3（各职业每日消耗） |
+| 9 | `ty1XvJ` | 职业 | W3（居民/工种/士兵军衔升级链） |
+| 10 | `Z75vlC` | 战斗 | W2（含 v2.1 指引、初始设计概念与嵌入图片；**严禁覆盖图片所在行**） |
+| 11 | `wjxoCJ` | 兵种 | W2（战斗/辅助兵种基础表） |
+| 12 | `VFdFMY` | 地形 | W2（五类地形容量与修正） |
+| 13 | `hD7eRq` | 领地管理 | W3（领地 vs 势力概念区分、三级领地管理页 6 Tab 交互） |
+| 14 | `KNJTET` | 世界 | W3（当前为空） |
+| 15 | `Yy5IAp` | Sheet17 | 预留空表 |
+
+### 防丢数据硬性操作规范（缺一不可）
+
+```text
+Lark 表局部更新检查清单：
+- [ ] 1. 先读后写：先拉取目标 sheet 最新快照，定位精确列头、嵌入图片行与目标模块的行号/单元格范围（A1 表示法）
+- [ ] 2. 边界隔离：仅针对目标模块的对应 sheet 与精确单元格执行 put，或在表尾 append 新增条目；严禁跨表误写或整表覆写
+- [ ] 3. 维度强校验：确认写入二维 JSON 数组的「行数 × 列数」与目标 A1 范围严格一致，防止越界覆盖相邻模块
+- [ ] 4. 禁止误删：严禁对非目标模块区域或含嵌入图片单元格执行 put / clear；若目标模块行结构需重排或删行，先向用户展示前后对照并获确认
+- [ ] 5. 写后回读校验：写入完成后立即再次 read，确认目标模块已更新且相邻/无关模块内容 0 改动
+```
+
+### 常用读写命令（保底脚本）
+
+```bash
+# 按目标模块的 sheet_id 拼 URL，避免写错工作表
+LARK_URL="https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=<目标sheet_id>"
+CRUD="$HOME/.cursor/skills/query-lark-doc/scripts/sheet_crud.py"
+
+# 1. 先读取目标 sheet 确认精确坐标
+python3 "$CRUD" read "$LARK_URL" --formatted
+
+# 2. 仅精确覆盖目标模块的对应单元格范围（示例：C12:E14，行列数必须严格匹配）
+python3 "$CRUD" put "$LARK_URL" "C12:E14" '[["...","...","..."]]'
+
+# 3. 新增未收录的条目时，在表尾追加（不覆写任何既有行）
+python3 "$CRUD" append "$LARK_URL" '[["...","..."]]'
+```
+
+### 权限异常处理
+
+- 若返回 `1310213`（`No view permission`）、token 过期或无编辑权限错误：**立即停止写入**，检查本机 `lark-mcp whoami` 用户 OAuth 会话是否有效（过期时重新执行 `lark-mcp login` 授权），严禁在未确认状态下强写或绕过检查。
 
 ---
 

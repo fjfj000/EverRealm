@@ -96,6 +96,7 @@
 
 - 检查所有可调参数与层级结构是否已抽离为规范配置表方案（遵守 `docs/导表方案.md`）。
 - 按 [workspace-map.md](workspace-map.md) 的「文档关联与同步矩阵」更新 `docs/README.md` 与所有关联文档。
+- 将本次完善补充的模块内容同步更新到云端 [项目总设计文档初稿（Lark Sheets）](https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=Yy5IAp) 对应模块区域；严格遵守 [workspace-map.md](workspace-map.md) 的局部安全同步协议，**绝不改动其他无关模块**。
 
 ---
 
@@ -122,7 +123,7 @@
 
 1. **纯程序驱动，不依赖 LLM**：所有 AI 决策、战斗、经济与世界演化必须由确定性程序完成。
 2. **时间体系统一**：
-   - 默认换算：`1 真实秒 = 100 游戏秒`，`1 游戏天 = 86400 游戏秒`（1440 游戏分钟）。
+   - 全局默认换算：**`1 游戏日 = 2 真实秒`**（即 `1 游戏天 = 86,400 游戏秒 = 1,440 游戏分钟`，`1 真实秒 = 43,200 游戏秒 = 0.5 游戏日`；`WorldConfig.TickRate = 43200`）。
    - 世界时钟由 `WorldDriver` 原子推进，禁止业务或回调私自拨动 `WorldClock` 或嵌套 `advance`。
    - 需要暂停世界时间的操作必须显式声明 `TimePolicy = PauseWorld`（如战斗期间暂停常规世界模拟，战后统一按实际战斗游戏时长推进世界时间）。
 3. **状态建模遵循选型结论**（`docs/评审文档/状态枚举/枚举状态选型.md`）：

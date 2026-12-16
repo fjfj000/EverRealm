@@ -8,6 +8,7 @@
 - **定位**：参考《骑马与砍杀》体验的文字沙盒战争游戏，涵盖个人冒险、军队战场与世界势力演化。
 - **技术栈**：Cocos Creator 3.8.8 + TypeScript，模块化单体、事件驱动模拟、纯程序 AI（不依赖 LLM）。
 - **核心架构原则**：世界程序内核（`assets/src/`）与具体世界观设定解耦；所有设定数值通过规范配置表驱动，不硬编码进引擎代码。
+- **云端项目总设计初稿**：[EverRealm 项目总设计文档初稿（Lark Sheets）](https://superxgr.larksuite.com/sheets/LvYismTv9hxqB4tYlHyuTiO9sVf?sheet=Yy5IAp)（Spreadsheet `LvYismTv9hxqB4tYlHyuTiO9sVf`，工作表 `Yy5IAp`）。当任一模块设计完善或补充时，须及时局部回写该表对应模块区域，严禁触碰其他无关模块以免丢失数据。
 
 ---
 
@@ -41,7 +42,13 @@
 
 | 文档 | 内容与定位 | 状态 |
 | --- | --- | --- |
-| [新世界设定入口](设定/README.md) | 新世界设定落位约定（三段式 `输入/工具/产出`）、起手清单与数据表驱动硬约束 | 等待新模块落位 |
+| [新世界设定入口](设定/README.md) | 新世界设定落位约定（三段式 `输入/工具/产出`）、起手清单与数据表驱动硬约束 | 现行 |
+| [领地模块总览](设定/领地/README.md) | 领地与势力层级边界、与 W2 战斗权限衔接及拟产出配置表 | 现行 |
+| [领地管理 UI 设计原稿 v1.0](设定/领地/领地管理UI设计文档_v1.0.md) | Kittens Game 风格四分区布局与六大 Tab（首页/部署/科学/贸易/文化/统计）完整 UI 原稿 | **现行初稿** |
+| [资源模块总览](设定/资源/README.md) | 资源三段式目录、生成器入口与 `config/resource/Resource` 运行时契约 | 现行（已接入导表） |
+| [资源体系设计文档 v1.0](设定/资源/资源体系设计文档_v1.0.md) | 统一 `1 游戏日 = 2 真实秒` 基准、三域 43 项资源完整闭环与无上限软制衡准则 | **现行基线** |
+| [建筑模块总览](设定/建筑/README.md) | 建筑三段式目录、4 表关系结构、跨模块自检脚本与 `config/building/Building*` 契约 | 现行（已接入导表） |
+| [建筑体系设计文档 v1.0](设定/建筑/建筑体系设计文档_v1.0.md) | 111 座建筑（完整保留原有 103 座 + 新增 8 座闭环工厂）、三档递增上限、三段坍塌缓冲与三阶段模拟 | **现行基线** |
 
 ### W4 · 配置表与导表规范
 
@@ -59,6 +66,8 @@
 | 统一导表工具 | `tools/config/` | 校验 `*.xlsx` 并导出运行时 JSON、TS 类型、CSV 镜像与 Cocos `.meta`；附带浏览器工作台 | `cd tools/config && node dist/src/cli.js export --all` / `npm run web:dev` |
 | Python 写表与读表库 | `tools/config/lib/` | `config_writer.py`（生成规范五行表头 xlsx）、`read_spec.py`（业务校验读表） | 由模块生成器/校验脚本 import |
 | 任务引擎验收脚本 | `scripts/check-task-engine.ts` | 验证时钟、调度索引、任务管线、PauseWorld 与存档恢复不变量 | 运行验收脚本回归核心引擎 |
+| 资源与建筑闭环校验脚本 | `docs/设定/建筑/工具/check_economy_balance.py` | 跨模块校验 43 项资源、111 座建筑产耗闭环、食物梯度与三阶段平衡 | `python3 docs/设定/建筑/工具/check_economy_balance.py` |
+| 资源 / 建筑规范表生成器 | `docs/设定/资源/工具/`、`docs/设定/建筑/工具/` | 从源 JSON 生成规范五行表头 `.xlsx` 并接入 `tools/config/` | `python3 docs/设定/资源/工具/generate_resource_xlsx.py` / `generate_building_xlsx.py` |
 
 ---
 
