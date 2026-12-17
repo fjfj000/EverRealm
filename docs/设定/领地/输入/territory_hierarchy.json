@@ -1,0 +1,2540 @@
+{
+  "version": "1.2",
+  "updated_at": "2026-12-17",
+  "design_rules": {
+    "entity_level": "仅三级领地为可管理的独立实体（独立资源/建筑/兵力与6Tab管理页）；二级县、一级府为战略概念层级",
+    "promotion_rule": "占领某二级县下全部5个三级领地即晋升该县之主，解锁县级成就与后续内容；占领某一级府下全部二级县即晋升该府之主",
+    "faction_rename_rule": "每个三级领地初始归属1个独立默认势力（130个互不重复XX氏）；玩家选定出生势力后可自定义势力名称，覆盖默认势力名，领地原名不变",
+    "prefecture_budget_range": [
+      95,
+      110
+    ],
+    "county_budget_range": [
+      92,
+      108
+    ],
+    "apex_county_id": "C_PZ_02",
+    "apex_county_budget_range": [
+      116,
+      128
+    ],
+    "max_generic_trait_pct": 0.18,
+    "max_cold_reduction_pct": 0.3,
+    "forbid_county_trait_target_overlap": true
+  },
+  "prefectures": [
+    {
+      "id": "P_CS",
+      "name": "朝山府",
+      "prototype": "潮汕地区",
+      "archetype": "人多爱生育（玩梗）+ 采集补偿",
+      "promotion_title": "朝山郡伯",
+      "promotion_desc": "统一朝山府全6县（30领地），解锁潮汕商帮与宗族大兴成就（具体数值后续扩展）",
+      "traits": [
+        {
+          "id": "TR_P_CS_1",
+          "name": "宗族繁衍",
+          "effect_type": "POP_GROWTH",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "POP_GROWTH"
+          ],
+          "value": 0.15,
+          "budget": 45,
+          "desc": "人口增长速度 +15%"
+        },
+        {
+          "id": "TR_P_CS_2",
+          "name": "广厦宗祠",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "hut",
+            "wooden_house",
+            "bungalow",
+            "small_building",
+            "high_rise",
+            "residential_zone"
+          ],
+          "value": -0.08,
+          "budget": 25,
+          "desc": "居住类建筑造价 -8%"
+        },
+        {
+          "id": "TR_P_CS_3",
+          "name": "人丁食繁",
+          "effect_type": "FOOD_UPKEEP",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "FOOD_UPKEEP"
+          ],
+          "value": 0.05,
+          "budget": -20,
+          "desc": "人口粮食消耗 +5%（人多玩梗轻负面，由采集补偿对冲）"
+        },
+        {
+          "id": "TR_P_CS_4",
+          "name": "精耕细采",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "food",
+            "wood",
+            "stone",
+            "ore",
+            "herb"
+          ],
+          "value": 0.1,
+          "budget": 52,
+          "desc": "基础采集产出（食物/木材/石头/矿物/草药）+10%"
+        }
+      ]
+    },
+    {
+      "id": "P_GH",
+      "name": "广和府",
+      "prototype": "广府珠三角",
+      "archetype": "经济繁荣 + 工艺发达 + 贸易补偿",
+      "promotion_title": "广和都督",
+      "promotion_desc": "统一广和府全5县（25领地），解锁千年商都与广府百工成就（具体数值后续扩展）",
+      "traits": [
+        {
+          "id": "TR_P_GH_1",
+          "name": "千年商都",
+          "effect_type": "TRADE_EFFICIENCY",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "TRADE_EFFICIENCY"
+          ],
+          "value": 0.12,
+          "budget": 42,
+          "desc": "全领地贸易效率 +12%"
+        },
+        {
+          "id": "TR_P_GH_2",
+          "name": "万商云集",
+          "effect_type": "PROSPERITY_GROWTH",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "PROSPERITY_GROWTH"
+          ],
+          "value": 0.1,
+          "budget": 18,
+          "desc": "领地繁荣度加成 +10%"
+        },
+        {
+          "id": "TR_P_GH_3",
+          "name": "百工精造",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "iron",
+            "steel",
+            "cement",
+            "glass",
+            "plastic",
+            "luxury",
+            "precision_inst",
+            "electronics"
+          ],
+          "value": 0.08,
+          "budget": 42,
+          "desc": "工业与精造加工产出（铁/钢/水泥/玻璃/塑料/奢侈品/精密仪器/电子元件）+8%"
+        }
+      ]
+    },
+    {
+      "id": "P_PZ",
+      "name": "潘洲府",
+      "prototype": "茂名高凉地区",
+      "archetype": "后期兵强马壮 + 食物充裕 + 唯一遗迹科技车大炮 + 攻击补偿",
+      "promotion_title": "高凉镇帅",
+      "promotion_desc": "统一潘洲府全5县（25领地），解锁高凉铁军与遗迹大炮完整权限（具体数值后续扩展）",
+      "traits": [
+        {
+          "id": "TR_P_PZ_1",
+          "name": "沃野丰饶",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "food"
+          ],
+          "value": 0.1,
+          "budget": 42,
+          "desc": "全领地食物产出 +10%"
+        },
+        {
+          "id": "TR_P_PZ_2",
+          "name": "百战锐师",
+          "effect_type": "COMBAT_ATTACK",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "COMBAT_ATTACK"
+          ],
+          "value": 0.08,
+          "budget": 40,
+          "desc": "全战斗兵种攻击力 +8%（百分比化，避免破坏兵种定位）"
+        },
+        {
+          "id": "TR_P_PZ_3",
+          "name": "遗迹大炮",
+          "effect_type": "RELIC_UNIT_UNLOCK",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "RELIC_UNIT_UNLOCK"
+          ],
+          "value": 1.0,
+          "budget": 20,
+          "desc": "解锁唯一【遗迹科技】特殊兵种：车大炮（攻城火力特化）"
+        }
+      ]
+    },
+    {
+      "id": "P_JY",
+      "name": "嘉应府",
+      "prototype": "梅州客家地区",
+      "archetype": "经济起步略弱（玩梗）+ 幸福度高 + 科技补偿",
+      "promotion_title": "嘉应学政",
+      "promotion_desc": "统一嘉应府全5县（25领地），解锁客都文枢与科研跃迁成就（具体数值后续扩展）",
+      "traits": [
+        {
+          "id": "TR_P_JY_1",
+          "name": "崇文重教",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "science"
+          ],
+          "value": 0.12,
+          "budget": 48,
+          "desc": "全领地科学产出 +12%"
+        },
+        {
+          "id": "TR_P_JY_2",
+          "name": "耕读传家",
+          "effect_type": "TECH_COST",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "TECH_COST"
+          ],
+          "value": -0.08,
+          "budget": 30,
+          "desc": "科技研究资源消耗 -8%"
+        },
+        {
+          "id": "TR_P_JY_3",
+          "name": "桃源客乡",
+          "effect_type": "HAPPINESS",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "HAPPINESS"
+          ],
+          "value": 0.1,
+          "budget": 36,
+          "desc": "基础幸福度 +10%（直接稳固居民工作效率）"
+        },
+        {
+          "id": "TR_P_JY_4",
+          "name": "山城商缓",
+          "effect_type": "TRADE_EFFICIENCY",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "TRADE_EFFICIENCY"
+          ],
+          "value": -0.05,
+          "budget": -14,
+          "desc": "贸易效率 -5%（经济起步略慢玩梗轻负面）"
+        }
+      ]
+    },
+    {
+      "id": "P_LY",
+      "name": "雷阳府",
+      "prototype": "雷州半岛湛江",
+      "archetype": "海洋文化 + 文化补偿 + 防御补偿",
+      "promotion_title": "雷海节度",
+      "promotion_desc": "统一雷阳府全5县（25领地），解锁南海古港与海疆铁壁成就（具体数值后续扩展）",
+      "traits": [
+        {
+          "id": "TR_P_LY_1",
+          "name": "海丝文脉",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "culture"
+          ],
+          "value": 0.12,
+          "budget": 38,
+          "desc": "全领地文化产出 +12%"
+        },
+        {
+          "id": "TR_P_LY_2",
+          "name": "沧海舟师",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "small_boat",
+            "modern_boat",
+            "merchant_ship",
+            "salt_pan"
+          ],
+          "value": 0.08,
+          "budget": 24,
+          "desc": "海洋类建筑（小渔船/现代渔船/小商船/滨海盐场）产出 +8%"
+        },
+        {
+          "id": "TR_P_LY_3",
+          "name": "铁壁海疆",
+          "effect_type": "DEFENSE_HP",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "wooden_palisade",
+            "earth_wall",
+            "city_wall",
+            "arrow_tower",
+            "mg_bunker",
+            "pillbox"
+          ],
+          "value": 0.15,
+          "budget": 20,
+          "desc": "防御建筑耐久 +15%"
+        },
+        {
+          "id": "TR_P_LY_4",
+          "name": "固守雷城",
+          "effect_type": "COMBAT_DEFENSE_REDUCE",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "COMBAT_DEFENSE_REDUCE"
+          ],
+          "value": -0.06,
+          "budget": 22,
+          "desc": "本领地作为防守方受到的战斗伤害 -6%"
+        }
+      ]
+    }
+  ],
+  "counties": [
+    {
+      "id": "C_CS_01",
+      "prefecture_id": "P_CS",
+      "name": "山县",
+      "prototype": "汕头",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_CS_01_1",
+          "name": "海舶之乡",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "small_boat",
+            "modern_boat",
+            "merchant_ship"
+          ],
+          "value": -0.15,
+          "budget": 48,
+          "desc": "船舶类建筑（小渔船/现代渔船/小商船）建造消耗 -15%"
+        },
+        {
+          "id": "TR_C_CS_01_2",
+          "name": "海商传统",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "merchant_ship"
+          ],
+          "value": 0.2,
+          "budget": 52,
+          "desc": "小商船黄金产出 +20%（百载商埠潮商出海）"
+        }
+      ]
+    },
+    {
+      "id": "C_CS_02",
+      "prefecture_id": "P_CS",
+      "name": "孑县",
+      "prototype": "揭阳",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_CS_02_1",
+          "name": "阳美玉艺",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "jade_shop"
+          ],
+          "value": 0.22,
+          "budget": 48,
+          "desc": "玉石加工厂产出 +22%（阳美玉都工艺）"
+        },
+        {
+          "id": "TR_C_CS_02_2",
+          "name": "五金精工",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "copper_plant",
+            "large_copper_plant",
+            "assembly_factory"
+          ],
+          "value": 0.18,
+          "budget": 52,
+          "desc": "铜厂/大型铜厂与流水线工厂（奢侈品）产出 +18%（揭阳五金与精工联动玉石）"
+        }
+      ]
+    },
+    {
+      "id": "C_CS_03",
+      "prefecture_id": "P_CS",
+      "name": "朝县",
+      "prototype": "潮州",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_CS_03_1",
+          "name": "潮瓷名窑",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "kiln"
+          ],
+          "value": 0.25,
+          "budget": 54,
+          "desc": "陶窑陶瓷产出 +25%（中国瓷都）"
+        },
+        {
+          "id": "TR_C_CS_03_2",
+          "name": "苎麻良种",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "hemp_field"
+          ],
+          "value": 0.25,
+          "budget": 46,
+          "desc": "麻园麻产出 +25%（前期织麻衣、中期供橡胶厂）"
+        }
+      ]
+    },
+    {
+      "id": "C_CS_04",
+      "prefecture_id": "P_CS",
+      "name": "晋丁县",
+      "prototype": "普宁",
+      "default_terrain": "BASIN",
+      "traits": [
+        {
+          "id": "TR_C_CS_04_1",
+          "name": "纺织之乡",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "weaver_home",
+            "weaving_mill",
+            "textile_bureau"
+          ],
+          "value": 0.2,
+          "budget": 48,
+          "desc": "织户/织布坊/织造局麻衣与棉衣产出 +20%（普宁纺织名城）"
+        },
+        {
+          "id": "TR_C_CS_04_2",
+          "name": "杏林悬壶",
+          "effect_type": "MEDICAL_EFFICACY",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "clinic",
+            "health_center",
+            "hospital",
+            "medical_center"
+          ],
+          "value": 0.2,
+          "budget": 52,
+          "desc": "诊所/卫生院/医院/医学中心消除生病值效率 +20%（康美医药诊疗集散）"
+        }
+      ]
+    },
+    {
+      "id": "C_CS_05",
+      "prefecture_id": "P_CS",
+      "name": "辉莱县",
+      "prototype": "惠来县",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_CS_05_1",
+          "name": "靖海港需",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "cannery"
+          ],
+          "value": 0.25,
+          "budget": 54,
+          "desc": "罐头厂产出 +25% 且火力发电站燃料消耗 -15%（惠来临港军需与电厂特色）"
+        },
+        {
+          "id": "TR_C_CS_05_2",
+          "name": "海岸熟路",
+          "effect_type": "TERRAIN_MORALE",
+          "target_scope": "TERRAIN",
+          "target_ids": [
+            "RIVERBANK"
+          ],
+          "value": 0.12,
+          "budget": 46,
+          "desc": "河滩地形战斗士气 +12%"
+        }
+      ]
+    },
+    {
+      "id": "C_CS_06",
+      "prefecture_id": "P_CS",
+      "name": "陈海县",
+      "prototype": "澄海县",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_CS_06_1",
+          "name": "巧匠塑艺",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "plastic_plant"
+          ],
+          "value": 0.22,
+          "budget": 54,
+          "desc": "塑料厂产出 +22%（中国玩具礼品塑胶精造之都）"
+        },
+        {
+          "id": "TR_C_CS_06_2",
+          "name": "侨乡商埠",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "bazaar",
+            "market",
+            "trade_post",
+            "expo_center"
+          ],
+          "value": -0.2,
+          "budget": 46,
+          "desc": "小市集/市场/贸易站/展览中心建造成本 -20%（红头船侨乡商贸）"
+        }
+      ]
+    },
+    {
+      "id": "C_GH_01",
+      "prefecture_id": "P_GH",
+      "name": "穗县",
+      "prototype": "广州",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_GH_01_1",
+          "name": "百工汇聚",
+          "effect_type": "WOODWORKER_TRAIN_COST",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "WOODWORKER_TRAIN_COST"
+          ],
+          "value": -0.25,
+          "budget": 44,
+          "desc": "东方科技训练伐木工与木匠消耗 -25%"
+        },
+        {
+          "id": "TR_C_GH_01_2",
+          "name": "南粤精工",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "precision_plant",
+            "electronics_plant"
+          ],
+          "value": 0.18,
+          "budget": 58,
+          "desc": "精密仪器厂与电子元件厂产出 +18%（广府现代高精制造枢纽）"
+        }
+      ]
+    },
+    {
+      "id": "C_GH_02",
+      "prefecture_id": "P_GH",
+      "name": "南顺县",
+      "prototype": "南海顺德",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_GH_02_1",
+          "name": "桑基鱼塘",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "pond",
+            "fishery"
+          ],
+          "value": 0.2,
+          "budget": 54,
+          "desc": "鱼塘与渔场内陆养殖产出 +20%"
+        },
+        {
+          "id": "TR_C_GH_02_2",
+          "name": "美食之都",
+          "effect_type": "TRADE_SELL_PRICE_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "food"
+          ],
+          "value": 0.18,
+          "budget": 48,
+          "desc": "食物贸易出售价格 +18%（世界美食之都）"
+        }
+      ]
+    },
+    {
+      "id": "C_GH_03",
+      "prefecture_id": "P_GH",
+      "name": "莞香县",
+      "prototype": "东莞",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_GH_03_1",
+          "name": "香木工艺",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "spice_hall"
+          ],
+          "value": 0.25,
+          "budget": 50,
+          "desc": "香料堂香料产出 +25%"
+        },
+        {
+          "id": "TR_C_GH_03_2",
+          "name": "水陆通衢",
+          "effect_type": "CONGESTION",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "CONGESTION"
+          ],
+          "value": -0.15,
+          "budget": 50,
+          "desc": "领地拥堵度 -15%"
+        }
+      ]
+    },
+    {
+      "id": "C_GH_04",
+      "prefecture_id": "P_GH",
+      "name": "香山县",
+      "prototype": "中山珠海",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_GH_04_1",
+          "name": "海岛远渔",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "small_boat",
+            "modern_boat"
+          ],
+          "value": 0.18,
+          "budget": 52,
+          "desc": "小渔船与现代渔船远洋产出 +18%（百岛海港）"
+        },
+        {
+          "id": "TR_C_GH_04_2",
+          "name": "珠江舟师",
+          "effect_type": "SAILOR_TRAIN_SPEED",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "SAILOR_TRAIN_SPEED"
+          ],
+          "value": 0.25,
+          "budget": 48,
+          "desc": "蓝翔技术水手训练速度 +25% 且资源消耗 -15%"
+        }
+      ]
+    },
+    {
+      "id": "C_GH_05",
+      "prefecture_id": "P_GH",
+      "name": "四邑县",
+      "prototype": "台山开平恩平新会",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_GH_05_1",
+          "name": "碉楼乡堡",
+          "effect_type": "DEFENSE_HP",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "wooden_palisade",
+            "earth_wall",
+            "city_wall"
+          ],
+          "value": 0.22,
+          "budget": 52,
+          "desc": "木栏/土墙/城墙防御耐久 +22%（开平碉楼独有防线）"
+        },
+        {
+          "id": "TR_C_GH_05_2",
+          "name": "侨乡营建",
+          "effect_type": "BUILDING_WOOD_COST",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "wood"
+          ],
+          "value": -0.12,
+          "budget": 48,
+          "desc": "全建筑建造所需木材 -12%"
+        }
+      ]
+    },
+    {
+      "id": "C_PZ_01",
+      "prefecture_id": "P_PZ",
+      "name": "言且县",
+      "prototype": "信宜",
+      "default_terrain": "FOREST",
+      "traits": [
+        {
+          "id": "TR_C_PZ_01_1",
+          "name": "山林采药",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "herb_garden"
+          ],
+          "value": 0.25,
+          "budget": 50,
+          "desc": "药圃草药采集产出 +25%（云开大山林药）"
+        },
+        {
+          "id": "TR_C_PZ_01_2",
+          "name": "岭南山道",
+          "effect_type": "TERRAIN_MORALE",
+          "target_scope": "TERRAIN",
+          "target_ids": [
+            "FOREST",
+            "HIGHLAND"
+          ],
+          "value": 0.12,
+          "budget": 50,
+          "desc": "山林与高地地形战斗士气 +12%"
+        }
+      ]
+    },
+    {
+      "id": "C_PZ_02",
+      "prefecture_id": "P_PZ",
+      "name": "高凉县",
+      "prototype": "高州",
+      "default_terrain": "HIGHLAND",
+      "traits": [
+        {
+          "id": "TR_C_PZ_02_1",
+          "name": "高凉丰仓",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "food"
+          ],
+          "value": 0.18,
+          "budget": 48,
+          "desc": "领地食物产出 +18%（岭南水果粮仓，撑起后期万级人口与远征军团底座）"
+        },
+        {
+          "id": "TR_C_PZ_02_2",
+          "name": "冼府铁军",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "ammo_shop",
+            "ammo_factory",
+            "ammo_complex",
+            "missile_workshop"
+          ],
+          "value": 0.2,
+          "budget": 44,
+          "desc": "全军工产线（弹药车间/弹药厂/弹药总厂/导弹装配车间）产出 +20% 且本领地出征战斗知识 +15%"
+        },
+        {
+          "id": "TR_C_PZ_02_3",
+          "name": "郡治重工",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "steel_plant",
+            "large_steel_plant",
+            "alloy_plant"
+          ],
+          "value": 0.15,
+          "budget": 30,
+          "desc": "钢厂/大型钢厂与合金厂产出 +15%（后期重装、宙斯盾与车大炮军工核心，全项目最高预算122分）"
+        }
+      ]
+    },
+    {
+      "id": "C_PZ_03",
+      "prefecture_id": "P_PZ",
+      "name": "必县",
+      "prototype": "化州",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_PZ_03_1",
+          "name": "橘红制药",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "apothecary",
+            "pharma_plant"
+          ],
+          "value": 0.22,
+          "budget": 52,
+          "desc": "百剂堂（药材）与制药厂（抗生素）产出 +22%（中国化橘红之乡）"
+        },
+        {
+          "id": "TR_C_PZ_03_2",
+          "name": "宵夜糖水",
+          "effect_type": "FOOD_UPKEEP",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "FOOD_UPKEEP"
+          ],
+          "value": -0.08,
+          "budget": 48,
+          "desc": "领地人口食物消耗 -8%"
+        }
+      ]
+    },
+    {
+      "id": "C_PZ_04",
+      "prefecture_id": "P_PZ",
+      "name": "申白县",
+      "prototype": "电白",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_PZ_04_1",
+          "name": "海盐之利",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "salt_pan"
+          ],
+          "value": 0.25,
+          "budget": 48,
+          "desc": "滨海盐场食盐产出 +25%（电白古盐场）"
+        },
+        {
+          "id": "TR_C_PZ_04_2",
+          "name": "渔港补给",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "fishery",
+            "salt_pan"
+          ],
+          "value": -0.18,
+          "budget": 50,
+          "desc": "渔场与滨海盐场建造及开关消耗 -18%"
+        }
+      ]
+    },
+    {
+      "id": "C_PZ_05",
+      "prefecture_id": "P_PZ",
+      "name": "茂县",
+      "prototype": "茂南",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_PZ_05_1",
+          "name": "南油重镇",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "oil_well",
+            "chemical_plant"
+          ],
+          "value": 0.22,
+          "budget": 58,
+          "desc": "油井（石油）与化工厂（化工材料）产出 +22%（南方油城石化基地）"
+        },
+        {
+          "id": "TR_C_PZ_05_2",
+          "name": "平原驿道",
+          "effect_type": "TERRAIN_MORALE",
+          "target_scope": "TERRAIN",
+          "target_ids": [
+            "PLAIN"
+          ],
+          "value": 0.12,
+          "budget": 46,
+          "desc": "平原地形战斗士气 +12%"
+        }
+      ]
+    },
+    {
+      "id": "C_JY_01",
+      "prefecture_id": "P_JY",
+      "name": "梅县",
+      "prototype": "梅州",
+      "default_terrain": "BASIN",
+      "traits": [
+        {
+          "id": "TR_C_JY_01_1",
+          "name": "客家文脉",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "primary_school",
+            "middle_school",
+            "university",
+            "research_inst"
+          ],
+          "value": 0.18,
+          "budget": 58,
+          "desc": "学术建筑（小学/中学/大学/研究院）科学产出 +18%（客都院士之乡）"
+        },
+        {
+          "id": "TR_C_JY_01_2",
+          "name": "围龙屋制",
+          "effect_type": "HOUSING_CAPACITY",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "hut",
+            "wooden_house",
+            "bungalow",
+            "small_building",
+            "high_rise",
+            "residential_zone"
+          ],
+          "value": 0.1,
+          "budget": 46,
+          "desc": "居住类建筑人口容量 +10%"
+        }
+      ]
+    },
+    {
+      "id": "C_JY_02",
+      "prefecture_id": "P_JY",
+      "name": "忻宁县",
+      "prototype": "兴宁",
+      "default_terrain": "BASIN",
+      "traits": [
+        {
+          "id": "TR_C_JY_02_1",
+          "name": "齐昌山歌",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "ancestral_hall",
+            "temple",
+            "library",
+            "museum",
+            "culture_palace"
+          ],
+          "value": -0.2,
+          "budget": 48,
+          "desc": "文化建筑造价 -20% 且领地基础幸福度额外 +6%（齐昌山歌乐土）"
+        },
+        {
+          "id": "TR_C_JY_02_2",
+          "name": "盆地净土",
+          "effect_type": "POLLUTION_REDUCE",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "POLLUTION_REDUCE"
+          ],
+          "value": -0.15,
+          "budget": 52,
+          "desc": "全领地建筑污染排放 -15%（全图唯一生态减污特色，稳固中后期健康度）"
+        }
+      ]
+    },
+    {
+      "id": "C_JY_03",
+      "prefecture_id": "P_JY",
+      "name": "无花县",
+      "prototype": "五华",
+      "default_terrain": "FOREST",
+      "traits": [
+        {
+          "id": "TR_C_JY_03_1",
+          "name": "百炼铁乡",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "furnace",
+            "basic_smelter"
+          ],
+          "value": 0.18,
+          "budget": 52,
+          "desc": "熔炉与基础冶炼厂铁产出 +18%（五华打铁匠之乡）"
+        },
+        {
+          "id": "TR_C_JY_03_2",
+          "name": "山地采矿",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "open_mine",
+            "shaft_mine",
+            "coal_pit",
+            "auto_mine"
+          ],
+          "value": 0.15,
+          "budget": 50,
+          "desc": "矿场/矿井/煤窑矿物与煤开采产出 +15%"
+        }
+      ]
+    },
+    {
+      "id": "C_JY_04",
+      "prefecture_id": "P_JY",
+      "name": "埔县",
+      "prototype": "大埔",
+      "default_terrain": "FOREST",
+      "traits": [
+        {
+          "id": "TR_C_JY_04_1",
+          "name": "三江木筏",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "wood"
+          ],
+          "value": 0.18,
+          "budget": 52,
+          "desc": "全领地木材产出 +18%（韩江上游林木放排）"
+        },
+        {
+          "id": "TR_C_JY_04_2",
+          "name": "山地窑炉",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "kiln",
+            "glass_kiln"
+          ],
+          "value": -0.25,
+          "budget": 48,
+          "desc": "陶窑与玻璃熔窑建造成本 -25%（大埔青花瓷窑传统）"
+        }
+      ]
+    },
+    {
+      "id": "C_JY_05",
+      "prefecture_id": "P_JY",
+      "name": "顺县",
+      "prototype": "丰顺",
+      "default_terrain": "HIGHLAND",
+      "traits": [
+        {
+          "id": "TR_C_JY_05_1",
+          "name": "茶山丰饶",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "tea_garden"
+          ],
+          "value": 0.25,
+          "budget": 50,
+          "desc": "茶园黄金产出 +25%（丰顺高山茶乡）"
+        },
+        {
+          "id": "TR_C_JY_05_2",
+          "name": "温泉地脉",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "hot_spring"
+          ],
+          "value": -0.25,
+          "budget": 48,
+          "desc": "温泉造价 -25% 且降不幸福度效果额外 +2%（中国温泉之城）"
+        }
+      ]
+    },
+    {
+      "id": "C_LY_01",
+      "prefecture_id": "P_LY",
+      "name": "海康县",
+      "prototype": "雷州雷城",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_LY_01_1",
+          "name": "古城底蕴",
+          "effect_type": "RESOURCE_OUTPUT_MOD",
+          "target_scope": "RESOURCE",
+          "target_ids": [
+            "culture"
+          ],
+          "value": 0.18,
+          "budget": 52,
+          "desc": "全领地文化产出 +18%（雷州国家历史文化名城）"
+        },
+        {
+          "id": "TR_C_LY_01_2",
+          "name": "古法城垣",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "wooden_palisade",
+            "earth_wall",
+            "city_wall"
+          ],
+          "value": -0.18,
+          "budget": 48,
+          "desc": "木栏/土墙/城墙建造资源消耗 -18%"
+        }
+      ]
+    },
+    {
+      "id": "C_LY_02",
+      "prefecture_id": "P_LY",
+      "name": "绥西县",
+      "prototype": "遂溪",
+      "default_terrain": "PLAIN",
+      "traits": [
+        {
+          "id": "TR_C_LY_02_1",
+          "name": "平原屯田",
+          "effect_type": "BUILDING_COST_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "paddy",
+            "hemp_field",
+            "cotton_field"
+          ],
+          "value": -0.18,
+          "budget": 50,
+          "desc": "水稻田/麻园/棉田建造成本 -18%"
+        },
+        {
+          "id": "TR_C_LY_02_2",
+          "name": "醒狮文俗",
+          "effect_type": "FESTIVAL_COST",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "FESTIVAL_COST"
+          ],
+          "value": -0.2,
+          "budget": 48,
+          "desc": "节日与文化活动资源消耗 -20%（中国醒狮之乡）"
+        }
+      ]
+    },
+    {
+      "id": "C_LY_03",
+      "prefecture_id": "P_LY",
+      "name": "虚文县",
+      "prototype": "徐闻",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_LY_03_1",
+          "name": "海丝古港",
+          "effect_type": "TRADE_BUY_PRICE_MOD",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "TRADE_BUY_PRICE_MOD"
+          ],
+          "value": -0.05,
+          "budget": 28,
+          "desc": "全可贸易资源买入价格 -5%（汉代海丝始发港进口枢纽，兼留海上探索遗迹钩子；后期折扣强度由-10%削减至-5%）"
+        },
+        {
+          "id": "TR_C_LY_03_2",
+          "name": "南风能源",
+          "effect_type": "POWER_OUTPUT",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "wind_power",
+            "solar_power"
+          ],
+          "value": 0.22,
+          "budget": 70,
+          "desc": "风力与太阳能发电站发电产能 +22%（徐闻风电基地，承接削减后的县域预算）"
+        }
+      ]
+    },
+    {
+      "id": "C_LY_04",
+      "prefecture_id": "P_LY",
+      "name": "怜疆县",
+      "prototype": "廉江",
+      "default_terrain": "HIGHLAND",
+      "traits": [
+        {
+          "id": "TR_C_LY_04_1",
+          "name": "石岭建材",
+          "effect_type": "BUILDING_OUTPUT_MOD",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "quarry",
+            "cement_plant"
+          ],
+          "value": 0.18,
+          "budget": 50,
+          "desc": "采石场（石头）与水泥厂（水泥）产出 +18%"
+        },
+        {
+          "id": "TR_C_LY_04_2",
+          "name": "鹤地丰灌",
+          "effect_type": "POWER_OUTPUT",
+          "target_scope": "BUILDING",
+          "target_ids": [
+            "hydro_power"
+          ],
+          "value": 0.25,
+          "budget": 50,
+          "desc": "水力发电站发电产能 +25% 且水稻田基础食物产出 +15%（鹤地水库与红橙灌区）"
+        }
+      ]
+    },
+    {
+      "id": "C_LY_05",
+      "prefecture_id": "P_LY",
+      "name": "天且县",
+      "prototype": "吴川",
+      "default_terrain": "RIVERBANK",
+      "traits": [
+        {
+          "id": "TR_C_LY_05_1",
+          "name": "飘色文风",
+          "effect_type": "FESTIVAL_DURATION",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "FESTIVAL_DURATION"
+          ],
+          "value": 0.2,
+          "budget": 46,
+          "desc": "节日增益持续时间 +20% 且文化解锁消耗 -10%（吴川飘色非遗）"
+        },
+        {
+          "id": "TR_C_LY_05_2",
+          "name": "羽绒名乡",
+          "effect_type": "COLD_RATE",
+          "target_scope": "SYSTEM",
+          "target_ids": [
+            "COLD_RATE"
+          ],
+          "value": -0.25,
+          "budget": 54,
+          "desc": "冬季与寒冷天气寒冷值产生 -25%（中国羽绒之乡独家抗寒特性）"
+        }
+      ]
+    }
+  ],
+  "territories": [
+    {
+      "id": "T_CS_01_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_01",
+      "name": "沧溟",
+      "faction_id": "F_001",
+      "default_faction_name": "澄澜氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_01_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_01",
+      "name": "归帆",
+      "faction_id": "F_002",
+      "default_faction_name": "望潮氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_01_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_01",
+      "name": "鲛绡",
+      "faction_id": "F_003",
+      "default_faction_name": "织浪氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_01_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_01",
+      "name": "通津",
+      "faction_id": "F_004",
+      "default_faction_name": "渡月氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_01_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_01",
+      "name": "星槎",
+      "faction_id": "F_005",
+      "default_faction_name": "霁帆氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_02_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_02",
+      "name": "榕荫",
+      "faction_id": "F_006",
+      "default_faction_name": "青榕氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_02_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_02",
+      "name": "砺山",
+      "faction_id": "F_007",
+      "default_faction_name": "翠微氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_02_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_02",
+      "name": "石泉",
+      "faction_id": "F_008",
+      "default_faction_name": "云溪氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_02_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_02",
+      "name": "鸣珂",
+      "faction_id": "F_009",
+      "default_faction_name": "鸣玉氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_02_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_02",
+      "name": "承露",
+      "faction_id": "F_010",
+      "default_faction_name": "清露氏",
+      "terrain": "BASIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_03_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_03",
+      "name": "凤栖",
+      "faction_id": "F_011",
+      "default_faction_name": "栖梧氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_03_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_03",
+      "name": "窑云",
+      "faction_id": "F_012",
+      "default_faction_name": "青窑氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_03_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_03",
+      "name": "绣川",
+      "faction_id": "F_013",
+      "default_faction_name": "景瓷氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_03_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_03",
+      "name": "书灯",
+      "faction_id": "F_014",
+      "default_faction_name": "芸窗氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_03_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_03",
+      "name": "茶烟",
+      "faction_id": "F_015",
+      "default_faction_name": "墨兰氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_04_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_04",
+      "name": "药畦",
+      "faction_id": "F_016",
+      "default_faction_name": "百草氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_04_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_04",
+      "name": "染青",
+      "faction_id": "F_017",
+      "default_faction_name": "采薇氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_04_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_04",
+      "name": "布泉",
+      "faction_id": "F_018",
+      "default_faction_name": "素纨氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_04_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_04",
+      "name": "丹灶",
+      "faction_id": "F_019",
+      "default_faction_name": "青囊氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_04_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_04",
+      "name": "辔铃",
+      "faction_id": "F_020",
+      "default_faction_name": "鸣鸾氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_05_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_05",
+      "name": "靖海",
+      "faction_id": "F_021",
+      "default_faction_name": "靖澜氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_05_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_05",
+      "name": "渔火",
+      "faction_id": "F_022",
+      "default_faction_name": "听涛氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_05_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_05",
+      "name": "盐雪",
+      "faction_id": "F_023",
+      "default_faction_name": "霜盐氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_05_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_05",
+      "name": "驿尘",
+      "faction_id": "F_024",
+      "default_faction_name": "烟驿氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_05_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_05",
+      "name": "碇泊",
+      "faction_id": "F_025",
+      "default_faction_name": "泊舟氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_06_1",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_06",
+      "name": "樟荫",
+      "faction_id": "F_026",
+      "default_faction_name": "楠轩氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_06_2",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_06",
+      "name": "糖霜",
+      "faction_id": "F_027",
+      "default_faction_name": "凝霜氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_06_3",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_06",
+      "name": "侨音",
+      "faction_id": "F_028",
+      "default_faction_name": "清渚氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_CS_06_4",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_06",
+      "name": "织苇",
+      "faction_id": "F_029",
+      "default_faction_name": "织云氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_CS_06_5",
+      "prefecture_id": "P_CS",
+      "county_id": "C_CS_06",
+      "name": "围沙",
+      "faction_id": "F_030",
+      "default_faction_name": "平沙氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_01_1",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_01",
+      "name": "五羊",
+      "faction_id": "F_031",
+      "default_faction_name": "云帆氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 2
+    },
+    {
+      "id": "T_GH_01_2",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_01",
+      "name": "濠畔",
+      "faction_id": "F_032",
+      "default_faction_name": "锦官氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_01_3",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_01",
+      "name": "花埭",
+      "faction_id": "F_033",
+      "default_faction_name": "花洲氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_01_4",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_01",
+      "name": "白鹅",
+      "faction_id": "F_034",
+      "default_faction_name": "晴潭氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_01_5",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_01",
+      "name": "丹荔",
+      "faction_id": "F_035",
+      "default_faction_name": "芳洲氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_02_1",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_02",
+      "name": "桑渚",
+      "faction_id": "F_036",
+      "default_faction_name": "桑榆氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_02_2",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_02",
+      "name": "鱼乐",
+      "faction_id": "F_037",
+      "default_faction_name": "濠梁氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_02_3",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_02",
+      "name": "锦鳞",
+      "faction_id": "F_038",
+      "default_faction_name": "澄波氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_02_4",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_02",
+      "name": "甘竹",
+      "faction_id": "F_039",
+      "default_faction_name": "翠篁氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_02_5",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_02",
+      "name": "凤岭",
+      "faction_id": "F_040",
+      "default_faction_name": "玉馔氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_03_1",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_03",
+      "name": "莞草",
+      "faction_id": "F_041",
+      "default_faction_name": "兰亭氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_03_2",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_03",
+      "name": "沉水",
+      "faction_id": "F_042",
+      "default_faction_name": "沉烟氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_03_3",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_03",
+      "name": "银瓶",
+      "faction_id": "F_043",
+      "default_faction_name": "翠柏氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_03_4",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_03",
+      "name": "蚝冈",
+      "faction_id": "F_044",
+      "default_faction_name": "珠贝氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_03_5",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_03",
+      "name": "茶岭",
+      "faction_id": "F_045",
+      "default_faction_name": "青芽氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_04_1",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_04",
+      "name": "菊坡",
+      "faction_id": "F_046",
+      "default_faction_name": "镜湖氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_04_2",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_04",
+      "name": "伶仃",
+      "faction_id": "F_047",
+      "default_faction_name": "碧屿氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_04_3",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_04",
+      "name": "五桂",
+      "faction_id": "F_048",
+      "default_faction_name": "扶桑氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_04_4",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_04",
+      "name": "沙涌",
+      "faction_id": "F_049",
+      "default_faction_name": "银汐氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_04_5",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_04",
+      "name": "蚝镜",
+      "faction_id": "F_050",
+      "default_faction_name": "明镜氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_05_1",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_05",
+      "name": "碉云",
+      "faction_id": "F_051",
+      "default_faction_name": "栖云氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_05_2",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_05",
+      "name": "潭江",
+      "faction_id": "F_052",
+      "default_faction_name": "沧浪氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_05_3",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_05",
+      "name": "圭峰",
+      "faction_id": "F_053",
+      "default_faction_name": "青崖氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_GH_05_4",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_05",
+      "name": "侨霜",
+      "faction_id": "F_054",
+      "default_faction_name": "归鸿氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_GH_05_5",
+      "prefecture_id": "P_GH",
+      "county_id": "C_GH_05",
+      "name": "榕洲",
+      "faction_id": "F_055",
+      "default_faction_name": "望楼氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_01_1",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_01",
+      "name": "云开",
+      "faction_id": "F_056",
+      "default_faction_name": "凌云氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_01_2",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_01",
+      "name": "玉都",
+      "faction_id": "F_057",
+      "default_faction_name": "琢玉氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_01_3",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_01",
+      "name": "雾岭",
+      "faction_id": "F_058",
+      "default_faction_name": "松岚氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_PZ_01_4",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_01",
+      "name": "三华",
+      "faction_id": "F_059",
+      "default_faction_name": "青李氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_01_5",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_01",
+      "name": "石印",
+      "faction_id": "F_060",
+      "default_faction_name": "金印氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_PZ_02_1",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_02",
+      "name": "宝光",
+      "faction_id": "F_061",
+      "default_faction_name": "紫檀氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 2
+    },
+    {
+      "id": "T_PZ_02_2",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_02",
+      "name": "谯国",
+      "faction_id": "F_062",
+      "default_faction_name": "靖远氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 2
+    },
+    {
+      "id": "T_PZ_02_3",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_02",
+      "name": "缅茄",
+      "faction_id": "F_063",
+      "default_faction_name": "玄雕氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_02_4",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_02",
+      "name": "鉴月",
+      "faction_id": "F_064",
+      "default_faction_name": "朗月氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_02_5",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_02",
+      "name": "浮青",
+      "faction_id": "F_065",
+      "default_faction_name": "浮岚氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_03_1",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_03",
+      "name": "橘红",
+      "faction_id": "F_066",
+      "default_faction_name": "丹橘氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_03_2",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_03",
+      "name": "罗江",
+      "faction_id": "F_067",
+      "default_faction_name": "清泉氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_03_3",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_03",
+      "name": "石龙",
+      "faction_id": "F_068",
+      "default_faction_name": "潜龙氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_03_4",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_03",
+      "name": "宝山",
+      "faction_id": "F_069",
+      "default_faction_name": "宝翠氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_PZ_03_5",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_03",
+      "name": "汤泉",
+      "faction_id": "F_070",
+      "default_faction_name": "暖溪氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_04_1",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_04",
+      "name": "博贺",
+      "faction_id": "F_071",
+      "default_faction_name": "瀚海氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_04_2",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_04",
+      "name": "水东",
+      "faction_id": "F_072",
+      "default_faction_name": "飞鸿氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_04_3",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_04",
+      "name": "沉香",
+      "faction_id": "F_073",
+      "default_faction_name": "凝香氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_PZ_04_4",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_04",
+      "name": "琅江",
+      "faction_id": "F_074",
+      "default_faction_name": "晴江氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_04_5",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_04",
+      "name": "晏镜",
+      "faction_id": "F_075",
+      "default_faction_name": "观海氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_PZ_05_1",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_05",
+      "name": "高凉",
+      "faction_id": "F_076",
+      "default_faction_name": "冼风氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_05_2",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_05",
+      "name": "袂花",
+      "faction_id": "F_077",
+      "default_faction_name": "赤焰氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_05_3",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_05",
+      "name": "鳌峰",
+      "faction_id": "F_078",
+      "default_faction_name": "峻岭氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_05_4",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_05",
+      "name": "金塘",
+      "faction_id": "F_079",
+      "default_faction_name": "丰年氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_PZ_05_5",
+      "prefecture_id": "P_PZ",
+      "county_id": "C_PZ_05",
+      "name": "荔乡",
+      "faction_id": "F_080",
+      "default_faction_name": "绛云氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_01_1",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_01",
+      "name": "梅溪",
+      "faction_id": "F_081",
+      "default_faction_name": "寒梅氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_01_2",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_01",
+      "name": "松口",
+      "faction_id": "F_082",
+      "default_faction_name": "书林氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_01_3",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_01",
+      "name": "雁洋",
+      "faction_id": "F_083",
+      "default_faction_name": "清吟氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_01_4",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_01",
+      "name": "阴那",
+      "faction_id": "F_084",
+      "default_faction_name": "灵峰氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_01_5",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_01",
+      "name": "程江",
+      "faction_id": "F_085",
+      "default_faction_name": "文澜氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_02_1",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_02",
+      "name": "罗岗",
+      "faction_id": "F_086",
+      "default_faction_name": "青岗氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_02_2",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_02",
+      "name": "神光",
+      "faction_id": "F_087",
+      "default_faction_name": "明德氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_02_3",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_02",
+      "name": "宁江",
+      "faction_id": "F_088",
+      "default_faction_name": "和风氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_02_4",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_02",
+      "name": "合水",
+      "faction_id": "F_089",
+      "default_faction_name": "汇川氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_02_5",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_02",
+      "name": "墨池",
+      "faction_id": "F_090",
+      "default_faction_name": "砚池氏",
+      "terrain": "BASIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_03_1",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_03",
+      "name": "长乐",
+      "faction_id": "F_091",
+      "default_faction_name": "玄铁氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_03_2",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_03",
+      "name": "琴江",
+      "faction_id": "F_092",
+      "default_faction_name": "抚琴氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_03_3",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_03",
+      "name": "石马",
+      "faction_id": "F_093",
+      "default_faction_name": "铁骏氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_03_4",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_03",
+      "name": "安流",
+      "faction_id": "F_094",
+      "default_faction_name": "安澜氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_03_5",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_03",
+      "name": "华城",
+      "faction_id": "F_095",
+      "default_faction_name": "磐石氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_04_1",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_04",
+      "name": "茶阳",
+      "faction_id": "F_096",
+      "default_faction_name": "茗香氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_04_2",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_04",
+      "name": "三河",
+      "faction_id": "F_097",
+      "default_faction_name": "竹韵氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_04_3",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_04",
+      "name": "百侯",
+      "faction_id": "F_098",
+      "default_faction_name": "青釉氏",
+      "terrain": "BASIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_04_4",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_04",
+      "name": "清溪",
+      "faction_id": "F_099",
+      "default_faction_name": "碧涧氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_04_5",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_04",
+      "name": "枫朗",
+      "faction_id": "F_100",
+      "default_faction_name": "丹枫氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_05_1",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_05",
+      "name": "汤湖",
+      "faction_id": "F_101",
+      "default_faction_name": "温玉氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_05_2",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_05",
+      "name": "龙鲸",
+      "faction_id": "F_102",
+      "default_faction_name": "鸣凤氏",
+      "terrain": "FOREST",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_05_3",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_05",
+      "name": "八乡",
+      "faction_id": "F_103",
+      "default_faction_name": "苍岭氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_JY_05_4",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_05",
+      "name": "铜鼓",
+      "faction_id": "F_104",
+      "default_faction_name": "云岫氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_JY_05_5",
+      "prefecture_id": "P_JY",
+      "county_id": "C_JY_05",
+      "name": "火龙",
+      "faction_id": "F_105",
+      "default_faction_name": "赤龙氏",
+      "terrain": "BASIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_01_1",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_01",
+      "name": "雷阳",
+      "faction_id": "F_106",
+      "default_faction_name": "擎霄氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 2
+    },
+    {
+      "id": "T_LY_01_2",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_01",
+      "name": "擎雷",
+      "faction_id": "F_107",
+      "default_faction_name": "震雷氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_01_3",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_01",
+      "name": "石狗",
+      "faction_id": "F_108",
+      "default_faction_name": "玄石氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_01_4",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_01",
+      "name": "天宁",
+      "faction_id": "F_109",
+      "default_faction_name": "镇海氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_01_5",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_01",
+      "name": "西湖",
+      "faction_id": "F_110",
+      "default_faction_name": "漱玉氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_02_1",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_02",
+      "name": "螺岗",
+      "faction_id": "F_111",
+      "default_faction_name": "青螺氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_02_2",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_02",
+      "name": "江洪",
+      "faction_id": "F_112",
+      "default_faction_name": "碧涛氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_02_3",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_02",
+      "name": "黄略",
+      "faction_id": "F_113",
+      "default_faction_name": "青禾氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_02_4",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_02",
+      "name": "遂水",
+      "faction_id": "F_114",
+      "default_faction_name": "兰泽氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_02_5",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_02",
+      "name": "蚝乡",
+      "faction_id": "F_115",
+      "default_faction_name": "潮生氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_03_1",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_03",
+      "name": "汉津",
+      "faction_id": "F_116",
+      "default_faction_name": "远帆氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_03_2",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_03",
+      "name": "珠崖",
+      "faction_id": "F_117",
+      "default_faction_name": "玄珠氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_03_3",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_03",
+      "name": "海安",
+      "faction_id": "F_118",
+      "default_faction_name": "南溟氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_03_4",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_03",
+      "name": "迈陈",
+      "faction_id": "F_119",
+      "default_faction_name": "星海氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_03_5",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_03",
+      "name": "曲界",
+      "faction_id": "F_120",
+      "default_faction_name": "翠原氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_04_1",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_04",
+      "name": "廉江",
+      "faction_id": "F_121",
+      "default_faction_name": "青峰氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_04_2",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_04",
+      "name": "鹤地",
+      "faction_id": "F_122",
+      "default_faction_name": "鹤鸣氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_04_3",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_04",
+      "name": "安铺",
+      "faction_id": "F_123",
+      "default_faction_name": "古埠氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_04_4",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_04",
+      "name": "石城",
+      "faction_id": "F_124",
+      "default_faction_name": "丹霞氏",
+      "terrain": "HIGHLAND",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_04_5",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_04",
+      "name": "谢鞋",
+      "faction_id": "F_125",
+      "default_faction_name": "荔林氏",
+      "terrain": "FOREST",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_05_1",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_05",
+      "name": "吴阳",
+      "faction_id": "F_126",
+      "default_faction_name": "流霞氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_05_2",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_05",
+      "name": "梅菉",
+      "faction_id": "F_127",
+      "default_faction_name": "霜羽氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_05_3",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_05",
+      "name": "飘色",
+      "faction_id": "F_128",
+      "default_faction_name": "彩云氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 1
+    },
+    {
+      "id": "T_LY_05_4",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_05",
+      "name": "长岐",
+      "faction_id": "F_129",
+      "default_faction_name": "长风氏",
+      "terrain": "PLAIN",
+      "init_normal_points": 0
+    },
+    {
+      "id": "T_LY_05_5",
+      "prefecture_id": "P_LY",
+      "county_id": "C_LY_05",
+      "name": "鉴湾",
+      "faction_id": "F_130",
+      "default_faction_name": "碧湾氏",
+      "terrain": "RIVERBANK",
+      "init_normal_points": 0
+    }
+  ]
+}
