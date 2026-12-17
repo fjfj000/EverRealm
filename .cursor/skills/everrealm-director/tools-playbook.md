@@ -95,6 +95,7 @@ npm run build:web                # 打包自包含单文件 dist/web/index.html
 | 资源与建筑闭环校验脚本 | `docs/设定/建筑/工具/check_economy_balance.py` | 跨模块校验 43 项资源、111 座建筑产耗闭环、食物梯度、19 条产业链配套比与三阶段领地平衡 |
 | 资源规范表生成器 | `docs/设定/资源/工具/generate_resource_xlsx.py` | 从 `resources.json` 生成 `Resource_规范.xlsx` 供导表工具采纳 |
 | 建筑规范表生成器 | `docs/设定/建筑/工具/generate_building_xlsx.py` | 从 `buildings.json` 生成 `Building_规范.xlsx`（4 张关系表）并跨校资源外键 |
+| 领地层级校验与生成器 | `docs/设定/领地/工具/check_territory_hierarchy.py`、`generate_territory_xlsx.py` | 校验 5 府 / 26 县 / 130 领地（每县 5 个）与独立势力跨表外键与预算均衡，生成 `Territory_规范.xlsx`（4 张关系表） |
 
 ---
 

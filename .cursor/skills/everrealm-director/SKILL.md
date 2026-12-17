@@ -82,7 +82,7 @@ description: >-
 ### 4. GitHub 仓库上传管理
 
 - **执行边界**：
-  - 用户**明确要求提交 / 上传 / 推送**时：完成提交前门禁检查，无阻断问题后直接按 `vv_ciki` 环境变量身份 `git commit` 并 `GIT_TERMINAL_PROMPT=0 git push origin master`。
+  - 用户**明确要求提交 / 上传 / 推送**时：完成提交前门禁检查，无阻断问题后**默认按逻辑主题分批**以 `vv_ciki` 环境变量身份 `git commit`（无需用户重复说明「按主题分批」）并 `GIT_TERMINAL_PROMPT=0 git push origin master`。
   - 用户**未明确要求提交**时：只盘点 `git status` 与建议的提交清单，不擅自 commit/push。
   - 若门禁发现敏感文件、`.DS_Store` 误入、与当前任务无关的脏改动、孤儿 `.meta` 或冲突，**立即暂停并向用户确认**。
 
