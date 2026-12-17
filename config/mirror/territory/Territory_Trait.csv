@@ -1,0 +1,72 @@
+id,owner_level,owner_id,name,effect_type,target_scope,target_ids,value,budget_score,description
+TR_C_CS_01_1,COUNTY,C_CS_01,海舶之乡,BUILDING_COST_MOD,BUILDING,small_boat|modern_boat|merchant_ship,-0.15,48,船舶类建筑（小渔船/现代渔船/小商船）建造消耗 -15%
+TR_C_CS_01_2,COUNTY,C_CS_01,海商传统,BUILDING_OUTPUT_MOD,BUILDING,merchant_ship,0.2,52,小商船黄金产出 +20%（百载商埠潮商出海）
+TR_C_CS_02_1,COUNTY,C_CS_02,阳美玉艺,BUILDING_OUTPUT_MOD,BUILDING,jade_shop,0.22,48,玉石加工厂产出 +22%（阳美玉都工艺）
+TR_C_CS_02_2,COUNTY,C_CS_02,五金精工,BUILDING_OUTPUT_MOD,BUILDING,copper_plant|large_copper_plant|assembly_factory,0.18,52,铜厂/大型铜厂与流水线工厂（奢侈品）产出 +18%（揭阳五金与精工联动玉石）
+TR_C_CS_03_1,COUNTY,C_CS_03,潮瓷名窑,BUILDING_OUTPUT_MOD,BUILDING,kiln,0.25,54,陶窑陶瓷产出 +25%（中国瓷都）
+TR_C_CS_03_2,COUNTY,C_CS_03,苎麻良种,BUILDING_OUTPUT_MOD,BUILDING,hemp_field,0.25,46,麻园麻产出 +25%（前期织麻衣、中期供橡胶厂）
+TR_C_CS_04_1,COUNTY,C_CS_04,纺织之乡,BUILDING_OUTPUT_MOD,BUILDING,weaver_home|weaving_mill|textile_bureau,0.2,48,织户/织布坊/织造局麻衣与棉衣产出 +20%（普宁纺织名城）
+TR_C_CS_04_2,COUNTY,C_CS_04,杏林悬壶,MEDICAL_EFFICACY,BUILDING,clinic|health_center|hospital|medical_center,0.2,52,诊所/卫生院/医院/医学中心消除生病值效率 +20%（康美医药诊疗集散）
+TR_C_CS_05_1,COUNTY,C_CS_05,靖海港需,BUILDING_OUTPUT_MOD,BUILDING,cannery,0.25,54,罐头厂产出 +25% 且火力发电站燃料消耗 -15%（惠来临港军需与电厂特色）
+TR_C_CS_05_2,COUNTY,C_CS_05,海岸熟路,TERRAIN_MORALE,TERRAIN,RIVERBANK,0.12,46,河滩地形战斗士气 +12%
+TR_C_CS_06_1,COUNTY,C_CS_06,巧匠塑艺,BUILDING_OUTPUT_MOD,BUILDING,plastic_plant,0.22,54,塑料厂产出 +22%（中国玩具礼品塑胶精造之都）
+TR_C_CS_06_2,COUNTY,C_CS_06,侨乡商埠,BUILDING_COST_MOD,BUILDING,bazaar|market|trade_post|expo_center,-0.2,46,小市集/市场/贸易站/展览中心建造成本 -20%（红头船侨乡商贸）
+TR_C_GH_01_1,COUNTY,C_GH_01,百工汇聚,WOODWORKER_TRAIN_COST,SYSTEM,WOODWORKER_TRAIN_COST,-0.25,44,东方科技训练伐木工与木匠消耗 -25%
+TR_C_GH_01_2,COUNTY,C_GH_01,南粤精工,BUILDING_OUTPUT_MOD,BUILDING,precision_plant|electronics_plant,0.18,58,精密仪器厂与电子元件厂产出 +18%（广府现代高精制造枢纽）
+TR_C_GH_02_1,COUNTY,C_GH_02,桑基鱼塘,BUILDING_OUTPUT_MOD,BUILDING,pond|fishery,0.2,54,鱼塘与渔场内陆养殖产出 +20%
+TR_C_GH_02_2,COUNTY,C_GH_02,美食之都,TRADE_SELL_PRICE_MOD,RESOURCE,food,0.18,48,食物贸易出售价格 +18%（世界美食之都）
+TR_C_GH_03_1,COUNTY,C_GH_03,香木工艺,BUILDING_OUTPUT_MOD,BUILDING,spice_hall,0.25,50,香料堂香料产出 +25%
+TR_C_GH_03_2,COUNTY,C_GH_03,水陆通衢,CONGESTION,SYSTEM,CONGESTION,-0.15,50,领地拥堵度 -15%
+TR_C_GH_04_1,COUNTY,C_GH_04,海岛远渔,BUILDING_OUTPUT_MOD,BUILDING,small_boat|modern_boat,0.18,52,小渔船与现代渔船远洋产出 +18%（百岛海港）
+TR_C_GH_04_2,COUNTY,C_GH_04,珠江舟师,SAILOR_TRAIN_SPEED,SYSTEM,SAILOR_TRAIN_SPEED,0.25,48,蓝翔技术水手训练速度 +25% 且资源消耗 -15%
+TR_C_GH_05_1,COUNTY,C_GH_05,碉楼乡堡,DEFENSE_HP,BUILDING,wooden_palisade|earth_wall|city_wall,0.22,52,木栏/土墙/城墙防御耐久 +22%（开平碉楼独有防线）
+TR_C_GH_05_2,COUNTY,C_GH_05,侨乡营建,BUILDING_WOOD_COST,RESOURCE,wood,-0.12,48,全建筑建造所需木材 -12%
+TR_C_JY_01_1,COUNTY,C_JY_01,客家文脉,BUILDING_OUTPUT_MOD,BUILDING,primary_school|middle_school|university|research_inst,0.18,58,学术建筑（小学/中学/大学/研究院）科学产出 +18%（客都院士之乡）
+TR_C_JY_01_2,COUNTY,C_JY_01,围龙屋制,HOUSING_CAPACITY,BUILDING,hut|wooden_house|bungalow|small_building|high_rise|residential_zone,0.1,46,居住类建筑人口容量 +10%
+TR_C_JY_02_1,COUNTY,C_JY_02,齐昌山歌,BUILDING_COST_MOD,BUILDING,ancestral_hall|temple|library|museum|culture_palace,-0.2,48,文化建筑造价 -20% 且领地基础幸福度额外 +6%（齐昌山歌乐土）
+TR_C_JY_02_2,COUNTY,C_JY_02,盆地净土,POLLUTION_REDUCE,SYSTEM,POLLUTION_REDUCE,-0.15,52,全领地建筑污染排放 -15%（全图唯一生态减污特色，稳固中后期健康度）
+TR_C_JY_03_1,COUNTY,C_JY_03,百炼铁乡,BUILDING_OUTPUT_MOD,BUILDING,furnace|basic_smelter,0.18,52,熔炉与基础冶炼厂铁产出 +18%（五华打铁匠之乡）
+TR_C_JY_03_2,COUNTY,C_JY_03,山地采矿,BUILDING_OUTPUT_MOD,BUILDING,open_mine|shaft_mine|coal_pit|auto_mine,0.15,50,矿场/矿井/煤窑矿物与煤开采产出 +15%
+TR_C_JY_04_1,COUNTY,C_JY_04,三江木筏,RESOURCE_OUTPUT_MOD,RESOURCE,wood,0.18,52,全领地木材产出 +18%（韩江上游林木放排）
+TR_C_JY_04_2,COUNTY,C_JY_04,山地窑炉,BUILDING_COST_MOD,BUILDING,kiln|glass_kiln,-0.25,48,陶窑与玻璃熔窑建造成本 -25%（大埔青花瓷窑传统）
+TR_C_JY_05_1,COUNTY,C_JY_05,茶山丰饶,BUILDING_OUTPUT_MOD,BUILDING,tea_garden,0.25,50,茶园黄金产出 +25%（丰顺高山茶乡）
+TR_C_JY_05_2,COUNTY,C_JY_05,温泉地脉,BUILDING_COST_MOD,BUILDING,hot_spring,-0.25,48,温泉造价 -25% 且降不幸福度效果额外 +2%（中国温泉之城）
+TR_C_LY_01_1,COUNTY,C_LY_01,古城底蕴,RESOURCE_OUTPUT_MOD,RESOURCE,culture,0.18,52,全领地文化产出 +18%（雷州国家历史文化名城）
+TR_C_LY_01_2,COUNTY,C_LY_01,古法城垣,BUILDING_COST_MOD,BUILDING,wooden_palisade|earth_wall|city_wall,-0.18,48,木栏/土墙/城墙建造资源消耗 -18%
+TR_C_LY_02_1,COUNTY,C_LY_02,平原屯田,BUILDING_COST_MOD,BUILDING,paddy|hemp_field|cotton_field,-0.18,50,水稻田/麻园/棉田建造成本 -18%
+TR_C_LY_02_2,COUNTY,C_LY_02,醒狮文俗,FESTIVAL_COST,SYSTEM,FESTIVAL_COST,-0.2,48,节日与文化活动资源消耗 -20%（中国醒狮之乡）
+TR_C_LY_03_1,COUNTY,C_LY_03,海丝古港,TRADE_BUY_PRICE_MOD,SYSTEM,TRADE_BUY_PRICE_MOD,-0.05,28,全可贸易资源买入价格 -5%（汉代海丝始发港进口枢纽，兼留海上探索遗迹钩子；后期折扣强度由-10%削减至-5%）
+TR_C_LY_03_2,COUNTY,C_LY_03,南风能源,POWER_OUTPUT,BUILDING,wind_power|solar_power,0.22,70,风力与太阳能发电站发电产能 +22%（徐闻风电基地，承接削减后的县域预算）
+TR_C_LY_04_1,COUNTY,C_LY_04,石岭建材,BUILDING_OUTPUT_MOD,BUILDING,quarry|cement_plant,0.18,50,采石场（石头）与水泥厂（水泥）产出 +18%
+TR_C_LY_04_2,COUNTY,C_LY_04,鹤地丰灌,POWER_OUTPUT,BUILDING,hydro_power,0.25,50,水力发电站发电产能 +25% 且水稻田基础食物产出 +15%（鹤地水库与红橙灌区）
+TR_C_LY_05_1,COUNTY,C_LY_05,飘色文风,FESTIVAL_DURATION,SYSTEM,FESTIVAL_DURATION,0.2,46,节日增益持续时间 +20% 且文化解锁消耗 -10%（吴川飘色非遗）
+TR_C_LY_05_2,COUNTY,C_LY_05,羽绒名乡,COLD_RATE,SYSTEM,COLD_RATE,-0.25,54,冬季与寒冷天气寒冷值产生 -25%（中国羽绒之乡独家抗寒特性）
+TR_C_PZ_01_1,COUNTY,C_PZ_01,山林采药,BUILDING_OUTPUT_MOD,BUILDING,herb_garden,0.25,50,药圃草药采集产出 +25%（云开大山林药）
+TR_C_PZ_01_2,COUNTY,C_PZ_01,岭南山道,TERRAIN_MORALE,TERRAIN,FOREST|HIGHLAND,0.12,50,山林与高地地形战斗士气 +12%
+TR_C_PZ_02_1,COUNTY,C_PZ_02,高凉丰仓,RESOURCE_OUTPUT_MOD,RESOURCE,food,0.18,48,领地食物产出 +18%（岭南水果粮仓，撑起后期万级人口与远征军团底座）
+TR_C_PZ_02_2,COUNTY,C_PZ_02,冼府铁军,BUILDING_OUTPUT_MOD,BUILDING,ammo_shop|ammo_factory|ammo_complex|missile_workshop,0.2,44,全军工产线（弹药车间/弹药厂/弹药总厂/导弹装配车间）产出 +20% 且本领地出征战斗知识 +15%
+TR_C_PZ_02_3,COUNTY,C_PZ_02,郡治重工,BUILDING_OUTPUT_MOD,BUILDING,steel_plant|large_steel_plant|alloy_plant,0.15,30,钢厂/大型钢厂与合金厂产出 +15%（后期重装、宙斯盾与车大炮军工核心，全项目最高预算122分）
+TR_C_PZ_03_1,COUNTY,C_PZ_03,橘红制药,BUILDING_OUTPUT_MOD,BUILDING,apothecary|pharma_plant,0.22,52,百剂堂（药材）与制药厂（抗生素）产出 +22%（中国化橘红之乡）
+TR_C_PZ_03_2,COUNTY,C_PZ_03,宵夜糖水,FOOD_UPKEEP,SYSTEM,FOOD_UPKEEP,-0.08,48,领地人口食物消耗 -8%
+TR_C_PZ_04_1,COUNTY,C_PZ_04,海盐之利,BUILDING_OUTPUT_MOD,BUILDING,salt_pan,0.25,48,滨海盐场食盐产出 +25%（电白古盐场）
+TR_C_PZ_04_2,COUNTY,C_PZ_04,渔港补给,BUILDING_COST_MOD,BUILDING,fishery|salt_pan,-0.18,50,渔场与滨海盐场建造及开关消耗 -18%
+TR_C_PZ_05_1,COUNTY,C_PZ_05,南油重镇,BUILDING_OUTPUT_MOD,BUILDING,oil_well|chemical_plant,0.22,58,油井（石油）与化工厂（化工材料）产出 +22%（南方油城石化基地）
+TR_C_PZ_05_2,COUNTY,C_PZ_05,平原驿道,TERRAIN_MORALE,TERRAIN,PLAIN,0.12,46,平原地形战斗士气 +12%
+TR_P_CS_1,PREFECTURE,P_CS,宗族繁衍,POP_GROWTH,SYSTEM,POP_GROWTH,0.15,45,人口增长速度 +15%
+TR_P_CS_2,PREFECTURE,P_CS,广厦宗祠,BUILDING_COST_MOD,BUILDING,hut|wooden_house|bungalow|small_building|high_rise|residential_zone,-0.08,25,居住类建筑造价 -8%
+TR_P_CS_3,PREFECTURE,P_CS,人丁食繁,FOOD_UPKEEP,SYSTEM,FOOD_UPKEEP,0.05,-20,人口粮食消耗 +5%（人多玩梗轻负面，由采集补偿对冲）
+TR_P_CS_4,PREFECTURE,P_CS,精耕细采,RESOURCE_OUTPUT_MOD,RESOURCE,food|wood|stone|ore|herb,0.1,52,基础采集产出（食物/木材/石头/矿物/草药）+10%
+TR_P_GH_1,PREFECTURE,P_GH,千年商都,TRADE_EFFICIENCY,SYSTEM,TRADE_EFFICIENCY,0.12,42,全领地贸易效率 +12%
+TR_P_GH_2,PREFECTURE,P_GH,万商云集,PROSPERITY_GROWTH,SYSTEM,PROSPERITY_GROWTH,0.1,18,领地繁荣度加成 +10%
+TR_P_GH_3,PREFECTURE,P_GH,百工精造,RESOURCE_OUTPUT_MOD,RESOURCE,iron|steel|cement|glass|plastic|luxury|precision_inst|electronics,0.08,42,工业与精造加工产出（铁/钢/水泥/玻璃/塑料/奢侈品/精密仪器/电子元件）+8%
+TR_P_JY_1,PREFECTURE,P_JY,崇文重教,RESOURCE_OUTPUT_MOD,RESOURCE,science,0.12,48,全领地科学产出 +12%
+TR_P_JY_2,PREFECTURE,P_JY,耕读传家,TECH_COST,SYSTEM,TECH_COST,-0.08,30,科技研究资源消耗 -8%
+TR_P_JY_3,PREFECTURE,P_JY,桃源客乡,HAPPINESS,SYSTEM,HAPPINESS,0.1,36,基础幸福度 +10%（直接稳固居民工作效率）
+TR_P_JY_4,PREFECTURE,P_JY,山城商缓,TRADE_EFFICIENCY,SYSTEM,TRADE_EFFICIENCY,-0.05,-14,贸易效率 -5%（经济起步略慢玩梗轻负面）
+TR_P_LY_1,PREFECTURE,P_LY,海丝文脉,RESOURCE_OUTPUT_MOD,RESOURCE,culture,0.12,38,全领地文化产出 +12%
+TR_P_LY_2,PREFECTURE,P_LY,沧海舟师,BUILDING_OUTPUT_MOD,BUILDING,small_boat|modern_boat|merchant_ship|salt_pan,0.08,24,海洋类建筑（小渔船/现代渔船/小商船/滨海盐场）产出 +8%
+TR_P_LY_3,PREFECTURE,P_LY,铁壁海疆,DEFENSE_HP,BUILDING,wooden_palisade|earth_wall|city_wall|arrow_tower|mg_bunker|pillbox,0.15,20,防御建筑耐久 +15%
+TR_P_LY_4,PREFECTURE,P_LY,固守雷城,COMBAT_DEFENSE_REDUCE,SYSTEM,COMBAT_DEFENSE_REDUCE,-0.06,22,本领地作为防守方受到的战斗伤害 -6%
+TR_P_PZ_1,PREFECTURE,P_PZ,沃野丰饶,RESOURCE_OUTPUT_MOD,RESOURCE,food,0.1,42,全领地食物产出 +10%
+TR_P_PZ_2,PREFECTURE,P_PZ,百战锐师,COMBAT_ATTACK,SYSTEM,COMBAT_ATTACK,0.08,40,全战斗兵种攻击力 +8%（百分比化，避免破坏兵种定位）
+TR_P_PZ_3,PREFECTURE,P_PZ,遗迹大炮,RELIC_UNIT_UNLOCK,SYSTEM,RELIC_UNIT_UNLOCK,1,20,解锁唯一【遗迹科技】特殊兵种：车大炮（攻城火力特化）

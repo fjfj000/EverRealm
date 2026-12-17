@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "Territory_County": [
+    {
+      "id": "C_CS_01",
+      "prefecture_id": "P_CS",
+      "name": "山县",
+      "prototype": "汕头",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "山县之主"
+    },
+    {
+      "id": "C_CS_02",
+      "prefecture_id": "P_CS",
+      "name": "孑县",
+      "prototype": "揭阳",
+      "default_terrain": "PLAIN",
+      "promotion_title": "孑县之主"
+    },
+    {
+      "id": "C_CS_03",
+      "prefecture_id": "P_CS",
+      "name": "朝县",
+      "prototype": "潮州",
+      "default_terrain": "PLAIN",
+      "promotion_title": "朝县之主"
+    },
+    {
+      "id": "C_CS_04",
+      "prefecture_id": "P_CS",
+      "name": "晋丁县",
+      "prototype": "普宁",
+      "default_terrain": "BASIN",
+      "promotion_title": "晋丁县之主"
+    },
+    {
+      "id": "C_CS_05",
+      "prefecture_id": "P_CS",
+      "name": "辉莱县",
+      "prototype": "惠来县",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "辉莱县之主"
+    },
+    {
+      "id": "C_CS_06",
+      "prefecture_id": "P_CS",
+      "name": "陈海县",
+      "prototype": "澄海县",
+      "default_terrain": "PLAIN",
+      "promotion_title": "陈海县之主"
+    },
+    {
+      "id": "C_GH_01",
+      "prefecture_id": "P_GH",
+      "name": "穗县",
+      "prototype": "广州",
+      "default_terrain": "PLAIN",
+      "promotion_title": "穗县之主"
+    },
+    {
+      "id": "C_GH_02",
+      "prefecture_id": "P_GH",
+      "name": "南顺县",
+      "prototype": "南海顺德",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "南顺县之主"
+    },
+    {
+      "id": "C_GH_03",
+      "prefecture_id": "P_GH",
+      "name": "莞香县",
+      "prototype": "东莞",
+      "default_terrain": "PLAIN",
+      "promotion_title": "莞香县之主"
+    },
+    {
+      "id": "C_GH_04",
+      "prefecture_id": "P_GH",
+      "name": "香山县",
+      "prototype": "中山珠海",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "香山县之主"
+    },
+    {
+      "id": "C_GH_05",
+      "prefecture_id": "P_GH",
+      "name": "四邑县",
+      "prototype": "台山开平恩平新会",
+      "default_terrain": "PLAIN",
+      "promotion_title": "四邑县之主"
+    },
+    {
+      "id": "C_PZ_01",
+      "prefecture_id": "P_PZ",
+      "name": "言且县",
+      "prototype": "信宜",
+      "default_terrain": "FOREST",
+      "promotion_title": "言且县之主"
+    },
+    {
+      "id": "C_PZ_02",
+      "prefecture_id": "P_PZ",
+      "name": "高凉县",
+      "prototype": "高州",
+      "default_terrain": "HIGHLAND",
+      "promotion_title": "高凉县之主"
+    },
+    {
+      "id": "C_PZ_03",
+      "prefecture_id": "P_PZ",
+      "name": "必县",
+      "prototype": "化州",
+      "default_terrain": "PLAIN",
+      "promotion_title": "必县之主"
+    },
+    {
+      "id": "C_PZ_04",
+      "prefecture_id": "P_PZ",
+      "name": "申白县",
+      "prototype": "电白",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "申白县之主"
+    },
+    {
+      "id": "C_PZ_05",
+      "prefecture_id": "P_PZ",
+      "name": "茂县",
+      "prototype": "茂南",
+      "default_terrain": "PLAIN",
+      "promotion_title": "茂县之主"
+    },
+    {
+      "id": "C_JY_01",
+      "prefecture_id": "P_JY",
+      "name": "梅县",
+      "prototype": "梅州",
+      "default_terrain": "BASIN",
+      "promotion_title": "梅县之主"
+    },
+    {
+      "id": "C_JY_02",
+      "prefecture_id": "P_JY",
+      "name": "忻宁县",
+      "prototype": "兴宁",
+      "default_terrain": "BASIN",
+      "promotion_title": "忻宁县之主"
+    },
+    {
+      "id": "C_JY_03",
+      "prefecture_id": "P_JY",
+      "name": "无花县",
+      "prototype": "五华",
+      "default_terrain": "FOREST",
+      "promotion_title": "无花县之主"
+    },
+    {
+      "id": "C_JY_04",
+      "prefecture_id": "P_JY",
+      "name": "埔县",
+      "prototype": "大埔",
+      "default_terrain": "FOREST",
+      "promotion_title": "埔县之主"
+    },
+    {
+      "id": "C_JY_05",
+      "prefecture_id": "P_JY",
+      "name": "顺县",
+      "prototype": "丰顺",
+      "default_terrain": "HIGHLAND",
+      "promotion_title": "顺县之主"
+    },
+    {
+      "id": "C_LY_01",
+      "prefecture_id": "P_LY",
+      "name": "海康县",
+      "prototype": "雷州雷城",
+      "default_terrain": "PLAIN",
+      "promotion_title": "海康县之主"
+    },
+    {
+      "id": "C_LY_02",
+      "prefecture_id": "P_LY",
+      "name": "绥西县",
+      "prototype": "遂溪",
+      "default_terrain": "PLAIN",
+      "promotion_title": "绥西县之主"
+    },
+    {
+      "id": "C_LY_03",
+      "prefecture_id": "P_LY",
+      "name": "虚文县",
+      "prototype": "徐闻",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "虚文县之主"
+    },
+    {
+      "id": "C_LY_04",
+      "prefecture_id": "P_LY",
+      "name": "怜疆县",
+      "prototype": "廉江",
+      "default_terrain": "HIGHLAND",
+      "promotion_title": "怜疆县之主"
+    },
+    {
+      "id": "C_LY_05",
+      "prefecture_id": "P_LY",
+      "name": "天且县",
+      "prototype": "吴川",
+      "default_terrain": "RIVERBANK",
+      "promotion_title": "天且县之主"
+    }
+  ]
+}

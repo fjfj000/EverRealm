@@ -1,0 +1,1072 @@
+{
+  "version": 1,
+  "Territory_Trait": [
+    {
+      "id": "TR_P_CS_1",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_CS",
+      "name": "宗族繁衍",
+      "effect_type": "POP_GROWTH",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "POP_GROWTH"
+      ],
+      "value": 0.15,
+      "budget_score": 45,
+      "description": "人口增长速度 +15%"
+    },
+    {
+      "id": "TR_P_CS_2",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_CS",
+      "name": "广厦宗祠",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "hut",
+        "wooden_house",
+        "bungalow",
+        "small_building",
+        "high_rise",
+        "residential_zone"
+      ],
+      "value": -0.08,
+      "budget_score": 25,
+      "description": "居住类建筑造价 -8%"
+    },
+    {
+      "id": "TR_P_CS_3",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_CS",
+      "name": "人丁食繁",
+      "effect_type": "FOOD_UPKEEP",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "FOOD_UPKEEP"
+      ],
+      "value": 0.05,
+      "budget_score": -20,
+      "description": "人口粮食消耗 +5%（人多玩梗轻负面，由采集补偿对冲）"
+    },
+    {
+      "id": "TR_P_CS_4",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_CS",
+      "name": "精耕细采",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "food",
+        "wood",
+        "stone",
+        "ore",
+        "herb"
+      ],
+      "value": 0.1,
+      "budget_score": 52,
+      "description": "基础采集产出（食物/木材/石头/矿物/草药）+10%"
+    },
+    {
+      "id": "TR_P_GH_1",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_GH",
+      "name": "千年商都",
+      "effect_type": "TRADE_EFFICIENCY",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "TRADE_EFFICIENCY"
+      ],
+      "value": 0.12,
+      "budget_score": 42,
+      "description": "全领地贸易效率 +12%"
+    },
+    {
+      "id": "TR_P_GH_2",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_GH",
+      "name": "万商云集",
+      "effect_type": "PROSPERITY_GROWTH",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "PROSPERITY_GROWTH"
+      ],
+      "value": 0.1,
+      "budget_score": 18,
+      "description": "领地繁荣度加成 +10%"
+    },
+    {
+      "id": "TR_P_GH_3",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_GH",
+      "name": "百工精造",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "iron",
+        "steel",
+        "cement",
+        "glass",
+        "plastic",
+        "luxury",
+        "precision_inst",
+        "electronics"
+      ],
+      "value": 0.08,
+      "budget_score": 42,
+      "description": "工业与精造加工产出（铁/钢/水泥/玻璃/塑料/奢侈品/精密仪器/电子元件）+8%"
+    },
+    {
+      "id": "TR_P_PZ_1",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_PZ",
+      "name": "沃野丰饶",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "food"
+      ],
+      "value": 0.1,
+      "budget_score": 42,
+      "description": "全领地食物产出 +10%"
+    },
+    {
+      "id": "TR_P_PZ_2",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_PZ",
+      "name": "百战锐师",
+      "effect_type": "COMBAT_ATTACK",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "COMBAT_ATTACK"
+      ],
+      "value": 0.08,
+      "budget_score": 40,
+      "description": "全战斗兵种攻击力 +8%（百分比化，避免破坏兵种定位）"
+    },
+    {
+      "id": "TR_P_PZ_3",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_PZ",
+      "name": "遗迹大炮",
+      "effect_type": "RELIC_UNIT_UNLOCK",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "RELIC_UNIT_UNLOCK"
+      ],
+      "value": 1,
+      "budget_score": 20,
+      "description": "解锁唯一【遗迹科技】特殊兵种：车大炮（攻城火力特化）"
+    },
+    {
+      "id": "TR_P_JY_1",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_JY",
+      "name": "崇文重教",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "science"
+      ],
+      "value": 0.12,
+      "budget_score": 48,
+      "description": "全领地科学产出 +12%"
+    },
+    {
+      "id": "TR_P_JY_2",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_JY",
+      "name": "耕读传家",
+      "effect_type": "TECH_COST",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "TECH_COST"
+      ],
+      "value": -0.08,
+      "budget_score": 30,
+      "description": "科技研究资源消耗 -8%"
+    },
+    {
+      "id": "TR_P_JY_3",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_JY",
+      "name": "桃源客乡",
+      "effect_type": "HAPPINESS",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "HAPPINESS"
+      ],
+      "value": 0.1,
+      "budget_score": 36,
+      "description": "基础幸福度 +10%（直接稳固居民工作效率）"
+    },
+    {
+      "id": "TR_P_JY_4",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_JY",
+      "name": "山城商缓",
+      "effect_type": "TRADE_EFFICIENCY",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "TRADE_EFFICIENCY"
+      ],
+      "value": -0.05,
+      "budget_score": -14,
+      "description": "贸易效率 -5%（经济起步略慢玩梗轻负面）"
+    },
+    {
+      "id": "TR_P_LY_1",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_LY",
+      "name": "海丝文脉",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "culture"
+      ],
+      "value": 0.12,
+      "budget_score": 38,
+      "description": "全领地文化产出 +12%"
+    },
+    {
+      "id": "TR_P_LY_2",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_LY",
+      "name": "沧海舟师",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "small_boat",
+        "modern_boat",
+        "merchant_ship",
+        "salt_pan"
+      ],
+      "value": 0.08,
+      "budget_score": 24,
+      "description": "海洋类建筑（小渔船/现代渔船/小商船/滨海盐场）产出 +8%"
+    },
+    {
+      "id": "TR_P_LY_3",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_LY",
+      "name": "铁壁海疆",
+      "effect_type": "DEFENSE_HP",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "wooden_palisade",
+        "earth_wall",
+        "city_wall",
+        "arrow_tower",
+        "mg_bunker",
+        "pillbox"
+      ],
+      "value": 0.15,
+      "budget_score": 20,
+      "description": "防御建筑耐久 +15%"
+    },
+    {
+      "id": "TR_P_LY_4",
+      "owner_level": "PREFECTURE",
+      "owner_id": "P_LY",
+      "name": "固守雷城",
+      "effect_type": "COMBAT_DEFENSE_REDUCE",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "COMBAT_DEFENSE_REDUCE"
+      ],
+      "value": -0.06,
+      "budget_score": 22,
+      "description": "本领地作为防守方受到的战斗伤害 -6%"
+    },
+    {
+      "id": "TR_C_CS_01_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_01",
+      "name": "海舶之乡",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "small_boat",
+        "modern_boat",
+        "merchant_ship"
+      ],
+      "value": -0.15,
+      "budget_score": 48,
+      "description": "船舶类建筑（小渔船/现代渔船/小商船）建造消耗 -15%"
+    },
+    {
+      "id": "TR_C_CS_01_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_01",
+      "name": "海商传统",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "merchant_ship"
+      ],
+      "value": 0.2,
+      "budget_score": 52,
+      "description": "小商船黄金产出 +20%（百载商埠潮商出海）"
+    },
+    {
+      "id": "TR_C_CS_02_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_02",
+      "name": "阳美玉艺",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "jade_shop"
+      ],
+      "value": 0.22,
+      "budget_score": 48,
+      "description": "玉石加工厂产出 +22%（阳美玉都工艺）"
+    },
+    {
+      "id": "TR_C_CS_02_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_02",
+      "name": "五金精工",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "copper_plant",
+        "large_copper_plant",
+        "assembly_factory"
+      ],
+      "value": 0.18,
+      "budget_score": 52,
+      "description": "铜厂/大型铜厂与流水线工厂（奢侈品）产出 +18%（揭阳五金与精工联动玉石）"
+    },
+    {
+      "id": "TR_C_CS_03_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_03",
+      "name": "潮瓷名窑",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "kiln"
+      ],
+      "value": 0.25,
+      "budget_score": 54,
+      "description": "陶窑陶瓷产出 +25%（中国瓷都）"
+    },
+    {
+      "id": "TR_C_CS_03_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_03",
+      "name": "苎麻良种",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "hemp_field"
+      ],
+      "value": 0.25,
+      "budget_score": 46,
+      "description": "麻园麻产出 +25%（前期织麻衣、中期供橡胶厂）"
+    },
+    {
+      "id": "TR_C_CS_04_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_04",
+      "name": "纺织之乡",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "weaver_home",
+        "weaving_mill",
+        "textile_bureau"
+      ],
+      "value": 0.2,
+      "budget_score": 48,
+      "description": "织户/织布坊/织造局麻衣与棉衣产出 +20%（普宁纺织名城）"
+    },
+    {
+      "id": "TR_C_CS_04_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_04",
+      "name": "杏林悬壶",
+      "effect_type": "MEDICAL_EFFICACY",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "clinic",
+        "health_center",
+        "hospital",
+        "medical_center"
+      ],
+      "value": 0.2,
+      "budget_score": 52,
+      "description": "诊所/卫生院/医院/医学中心消除生病值效率 +20%（康美医药诊疗集散）"
+    },
+    {
+      "id": "TR_C_CS_05_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_05",
+      "name": "靖海港需",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "cannery"
+      ],
+      "value": 0.25,
+      "budget_score": 54,
+      "description": "罐头厂产出 +25% 且火力发电站燃料消耗 -15%（惠来临港军需与电厂特色）"
+    },
+    {
+      "id": "TR_C_CS_05_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_05",
+      "name": "海岸熟路",
+      "effect_type": "TERRAIN_MORALE",
+      "target_scope": "TERRAIN",
+      "target_ids": [
+        "RIVERBANK"
+      ],
+      "value": 0.12,
+      "budget_score": 46,
+      "description": "河滩地形战斗士气 +12%"
+    },
+    {
+      "id": "TR_C_CS_06_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_06",
+      "name": "巧匠塑艺",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "plastic_plant"
+      ],
+      "value": 0.22,
+      "budget_score": 54,
+      "description": "塑料厂产出 +22%（中国玩具礼品塑胶精造之都）"
+    },
+    {
+      "id": "TR_C_CS_06_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_CS_06",
+      "name": "侨乡商埠",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "bazaar",
+        "market",
+        "trade_post",
+        "expo_center"
+      ],
+      "value": -0.2,
+      "budget_score": 46,
+      "description": "小市集/市场/贸易站/展览中心建造成本 -20%（红头船侨乡商贸）"
+    },
+    {
+      "id": "TR_C_GH_01_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_01",
+      "name": "百工汇聚",
+      "effect_type": "WOODWORKER_TRAIN_COST",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "WOODWORKER_TRAIN_COST"
+      ],
+      "value": -0.25,
+      "budget_score": 44,
+      "description": "东方科技训练伐木工与木匠消耗 -25%"
+    },
+    {
+      "id": "TR_C_GH_01_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_01",
+      "name": "南粤精工",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "precision_plant",
+        "electronics_plant"
+      ],
+      "value": 0.18,
+      "budget_score": 58,
+      "description": "精密仪器厂与电子元件厂产出 +18%（广府现代高精制造枢纽）"
+    },
+    {
+      "id": "TR_C_GH_02_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_02",
+      "name": "桑基鱼塘",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "pond",
+        "fishery"
+      ],
+      "value": 0.2,
+      "budget_score": 54,
+      "description": "鱼塘与渔场内陆养殖产出 +20%"
+    },
+    {
+      "id": "TR_C_GH_02_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_02",
+      "name": "美食之都",
+      "effect_type": "TRADE_SELL_PRICE_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "food"
+      ],
+      "value": 0.18,
+      "budget_score": 48,
+      "description": "食物贸易出售价格 +18%（世界美食之都）"
+    },
+    {
+      "id": "TR_C_GH_03_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_03",
+      "name": "香木工艺",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "spice_hall"
+      ],
+      "value": 0.25,
+      "budget_score": 50,
+      "description": "香料堂香料产出 +25%"
+    },
+    {
+      "id": "TR_C_GH_03_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_03",
+      "name": "水陆通衢",
+      "effect_type": "CONGESTION",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "CONGESTION"
+      ],
+      "value": -0.15,
+      "budget_score": 50,
+      "description": "领地拥堵度 -15%"
+    },
+    {
+      "id": "TR_C_GH_04_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_04",
+      "name": "海岛远渔",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "small_boat",
+        "modern_boat"
+      ],
+      "value": 0.18,
+      "budget_score": 52,
+      "description": "小渔船与现代渔船远洋产出 +18%（百岛海港）"
+    },
+    {
+      "id": "TR_C_GH_04_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_04",
+      "name": "珠江舟师",
+      "effect_type": "SAILOR_TRAIN_SPEED",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "SAILOR_TRAIN_SPEED"
+      ],
+      "value": 0.25,
+      "budget_score": 48,
+      "description": "蓝翔技术水手训练速度 +25% 且资源消耗 -15%"
+    },
+    {
+      "id": "TR_C_GH_05_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_05",
+      "name": "碉楼乡堡",
+      "effect_type": "DEFENSE_HP",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "wooden_palisade",
+        "earth_wall",
+        "city_wall"
+      ],
+      "value": 0.22,
+      "budget_score": 52,
+      "description": "木栏/土墙/城墙防御耐久 +22%（开平碉楼独有防线）"
+    },
+    {
+      "id": "TR_C_GH_05_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_GH_05",
+      "name": "侨乡营建",
+      "effect_type": "BUILDING_WOOD_COST",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "wood"
+      ],
+      "value": -0.12,
+      "budget_score": 48,
+      "description": "全建筑建造所需木材 -12%"
+    },
+    {
+      "id": "TR_C_PZ_01_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_01",
+      "name": "山林采药",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "herb_garden"
+      ],
+      "value": 0.25,
+      "budget_score": 50,
+      "description": "药圃草药采集产出 +25%（云开大山林药）"
+    },
+    {
+      "id": "TR_C_PZ_01_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_01",
+      "name": "岭南山道",
+      "effect_type": "TERRAIN_MORALE",
+      "target_scope": "TERRAIN",
+      "target_ids": [
+        "FOREST",
+        "HIGHLAND"
+      ],
+      "value": 0.12,
+      "budget_score": 50,
+      "description": "山林与高地地形战斗士气 +12%"
+    },
+    {
+      "id": "TR_C_PZ_02_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_02",
+      "name": "高凉丰仓",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "food"
+      ],
+      "value": 0.18,
+      "budget_score": 48,
+      "description": "领地食物产出 +18%（岭南水果粮仓，撑起后期万级人口与远征军团底座）"
+    },
+    {
+      "id": "TR_C_PZ_02_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_02",
+      "name": "冼府铁军",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "ammo_shop",
+        "ammo_factory",
+        "ammo_complex",
+        "missile_workshop"
+      ],
+      "value": 0.2,
+      "budget_score": 44,
+      "description": "全军工产线（弹药车间/弹药厂/弹药总厂/导弹装配车间）产出 +20% 且本领地出征战斗知识 +15%"
+    },
+    {
+      "id": "TR_C_PZ_02_3",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_02",
+      "name": "郡治重工",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "steel_plant",
+        "large_steel_plant",
+        "alloy_plant"
+      ],
+      "value": 0.15,
+      "budget_score": 30,
+      "description": "钢厂/大型钢厂与合金厂产出 +15%（后期重装、宙斯盾与车大炮军工核心，全项目最高预算122分）"
+    },
+    {
+      "id": "TR_C_PZ_03_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_03",
+      "name": "橘红制药",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "apothecary",
+        "pharma_plant"
+      ],
+      "value": 0.22,
+      "budget_score": 52,
+      "description": "百剂堂（药材）与制药厂（抗生素）产出 +22%（中国化橘红之乡）"
+    },
+    {
+      "id": "TR_C_PZ_03_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_03",
+      "name": "宵夜糖水",
+      "effect_type": "FOOD_UPKEEP",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "FOOD_UPKEEP"
+      ],
+      "value": -0.08,
+      "budget_score": 48,
+      "description": "领地人口食物消耗 -8%"
+    },
+    {
+      "id": "TR_C_PZ_04_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_04",
+      "name": "海盐之利",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "salt_pan"
+      ],
+      "value": 0.25,
+      "budget_score": 48,
+      "description": "滨海盐场食盐产出 +25%（电白古盐场）"
+    },
+    {
+      "id": "TR_C_PZ_04_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_04",
+      "name": "渔港补给",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "fishery",
+        "salt_pan"
+      ],
+      "value": -0.18,
+      "budget_score": 50,
+      "description": "渔场与滨海盐场建造及开关消耗 -18%"
+    },
+    {
+      "id": "TR_C_PZ_05_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_05",
+      "name": "南油重镇",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "oil_well",
+        "chemical_plant"
+      ],
+      "value": 0.22,
+      "budget_score": 58,
+      "description": "油井（石油）与化工厂（化工材料）产出 +22%（南方油城石化基地）"
+    },
+    {
+      "id": "TR_C_PZ_05_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_PZ_05",
+      "name": "平原驿道",
+      "effect_type": "TERRAIN_MORALE",
+      "target_scope": "TERRAIN",
+      "target_ids": [
+        "PLAIN"
+      ],
+      "value": 0.12,
+      "budget_score": 46,
+      "description": "平原地形战斗士气 +12%"
+    },
+    {
+      "id": "TR_C_JY_01_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_01",
+      "name": "客家文脉",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "primary_school",
+        "middle_school",
+        "university",
+        "research_inst"
+      ],
+      "value": 0.18,
+      "budget_score": 58,
+      "description": "学术建筑（小学/中学/大学/研究院）科学产出 +18%（客都院士之乡）"
+    },
+    {
+      "id": "TR_C_JY_01_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_01",
+      "name": "围龙屋制",
+      "effect_type": "HOUSING_CAPACITY",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "hut",
+        "wooden_house",
+        "bungalow",
+        "small_building",
+        "high_rise",
+        "residential_zone"
+      ],
+      "value": 0.1,
+      "budget_score": 46,
+      "description": "居住类建筑人口容量 +10%"
+    },
+    {
+      "id": "TR_C_JY_02_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_02",
+      "name": "齐昌山歌",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "ancestral_hall",
+        "temple",
+        "library",
+        "museum",
+        "culture_palace"
+      ],
+      "value": -0.2,
+      "budget_score": 48,
+      "description": "文化建筑造价 -20% 且领地基础幸福度额外 +6%（齐昌山歌乐土）"
+    },
+    {
+      "id": "TR_C_JY_02_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_02",
+      "name": "盆地净土",
+      "effect_type": "POLLUTION_REDUCE",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "POLLUTION_REDUCE"
+      ],
+      "value": -0.15,
+      "budget_score": 52,
+      "description": "全领地建筑污染排放 -15%（全图唯一生态减污特色，稳固中后期健康度）"
+    },
+    {
+      "id": "TR_C_JY_03_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_03",
+      "name": "百炼铁乡",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "furnace",
+        "basic_smelter"
+      ],
+      "value": 0.18,
+      "budget_score": 52,
+      "description": "熔炉与基础冶炼厂铁产出 +18%（五华打铁匠之乡）"
+    },
+    {
+      "id": "TR_C_JY_03_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_03",
+      "name": "山地采矿",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "open_mine",
+        "shaft_mine",
+        "coal_pit",
+        "auto_mine"
+      ],
+      "value": 0.15,
+      "budget_score": 50,
+      "description": "矿场/矿井/煤窑矿物与煤开采产出 +15%"
+    },
+    {
+      "id": "TR_C_JY_04_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_04",
+      "name": "三江木筏",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "wood"
+      ],
+      "value": 0.18,
+      "budget_score": 52,
+      "description": "全领地木材产出 +18%（韩江上游林木放排）"
+    },
+    {
+      "id": "TR_C_JY_04_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_04",
+      "name": "山地窑炉",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "kiln",
+        "glass_kiln"
+      ],
+      "value": -0.25,
+      "budget_score": 48,
+      "description": "陶窑与玻璃熔窑建造成本 -25%（大埔青花瓷窑传统）"
+    },
+    {
+      "id": "TR_C_JY_05_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_05",
+      "name": "茶山丰饶",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "tea_garden"
+      ],
+      "value": 0.25,
+      "budget_score": 50,
+      "description": "茶园黄金产出 +25%（丰顺高山茶乡）"
+    },
+    {
+      "id": "TR_C_JY_05_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_JY_05",
+      "name": "温泉地脉",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "hot_spring"
+      ],
+      "value": -0.25,
+      "budget_score": 48,
+      "description": "温泉造价 -25% 且降不幸福度效果额外 +2%（中国温泉之城）"
+    },
+    {
+      "id": "TR_C_LY_01_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_01",
+      "name": "古城底蕴",
+      "effect_type": "RESOURCE_OUTPUT_MOD",
+      "target_scope": "RESOURCE",
+      "target_ids": [
+        "culture"
+      ],
+      "value": 0.18,
+      "budget_score": 52,
+      "description": "全领地文化产出 +18%（雷州国家历史文化名城）"
+    },
+    {
+      "id": "TR_C_LY_01_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_01",
+      "name": "古法城垣",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "wooden_palisade",
+        "earth_wall",
+        "city_wall"
+      ],
+      "value": -0.18,
+      "budget_score": 48,
+      "description": "木栏/土墙/城墙建造资源消耗 -18%"
+    },
+    {
+      "id": "TR_C_LY_02_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_02",
+      "name": "平原屯田",
+      "effect_type": "BUILDING_COST_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "paddy",
+        "hemp_field",
+        "cotton_field"
+      ],
+      "value": -0.18,
+      "budget_score": 50,
+      "description": "水稻田/麻园/棉田建造成本 -18%"
+    },
+    {
+      "id": "TR_C_LY_02_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_02",
+      "name": "醒狮文俗",
+      "effect_type": "FESTIVAL_COST",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "FESTIVAL_COST"
+      ],
+      "value": -0.2,
+      "budget_score": 48,
+      "description": "节日与文化活动资源消耗 -20%（中国醒狮之乡）"
+    },
+    {
+      "id": "TR_C_LY_03_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_03",
+      "name": "海丝古港",
+      "effect_type": "TRADE_BUY_PRICE_MOD",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "TRADE_BUY_PRICE_MOD"
+      ],
+      "value": -0.05,
+      "budget_score": 28,
+      "description": "全可贸易资源买入价格 -5%（汉代海丝始发港进口枢纽，兼留海上探索遗迹钩子；后期折扣强度由-10%削减至-5%）"
+    },
+    {
+      "id": "TR_C_LY_03_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_03",
+      "name": "南风能源",
+      "effect_type": "POWER_OUTPUT",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "wind_power",
+        "solar_power"
+      ],
+      "value": 0.22,
+      "budget_score": 70,
+      "description": "风力与太阳能发电站发电产能 +22%（徐闻风电基地，承接削减后的县域预算）"
+    },
+    {
+      "id": "TR_C_LY_04_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_04",
+      "name": "石岭建材",
+      "effect_type": "BUILDING_OUTPUT_MOD",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "quarry",
+        "cement_plant"
+      ],
+      "value": 0.18,
+      "budget_score": 50,
+      "description": "采石场（石头）与水泥厂（水泥）产出 +18%"
+    },
+    {
+      "id": "TR_C_LY_04_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_04",
+      "name": "鹤地丰灌",
+      "effect_type": "POWER_OUTPUT",
+      "target_scope": "BUILDING",
+      "target_ids": [
+        "hydro_power"
+      ],
+      "value": 0.25,
+      "budget_score": 50,
+      "description": "水力发电站发电产能 +25% 且水稻田基础食物产出 +15%（鹤地水库与红橙灌区）"
+    },
+    {
+      "id": "TR_C_LY_05_1",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_05",
+      "name": "飘色文风",
+      "effect_type": "FESTIVAL_DURATION",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "FESTIVAL_DURATION"
+      ],
+      "value": 0.2,
+      "budget_score": 46,
+      "description": "节日增益持续时间 +20% 且文化解锁消耗 -10%（吴川飘色非遗）"
+    },
+    {
+      "id": "TR_C_LY_05_2",
+      "owner_level": "COUNTY",
+      "owner_id": "C_LY_05",
+      "name": "羽绒名乡",
+      "effect_type": "COLD_RATE",
+      "target_scope": "SYSTEM",
+      "target_ids": [
+        "COLD_RATE"
+      ],
+      "value": -0.25,
+      "budget_score": 54,
+      "description": "冬季与寒冷天气寒冷值产生 -25%（中国羽绒之乡独家抗寒特性）"
+    }
+  ]
+}

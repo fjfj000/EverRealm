@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "Territory_Prefecture": [
+    {
+      "id": "P_CS",
+      "name": "朝山府",
+      "prototype": "潮汕地区",
+      "archetype": "人多爱生育（玩梗）+ 采集补偿",
+      "county_count": 6,
+      "promotion_title": "朝山郡伯",
+      "promotion_desc": "统一朝山府全6县（30领地），解锁潮汕商帮与宗族大兴成就（具体数值后续扩展）"
+    },
+    {
+      "id": "P_GH",
+      "name": "广和府",
+      "prototype": "广府珠三角",
+      "archetype": "经济繁荣 + 工艺发达 + 贸易补偿",
+      "county_count": 5,
+      "promotion_title": "广和都督",
+      "promotion_desc": "统一广和府全5县（25领地），解锁千年商都与广府百工成就（具体数值后续扩展）"
+    },
+    {
+      "id": "P_PZ",
+      "name": "潘洲府",
+      "prototype": "茂名高凉地区",
+      "archetype": "后期兵强马壮 + 食物充裕 + 唯一遗迹科技车大炮 + 攻击补偿",
+      "county_count": 5,
+      "promotion_title": "高凉镇帅",
+      "promotion_desc": "统一潘洲府全5县（25领地），解锁高凉铁军与遗迹大炮完整权限（具体数值后续扩展）"
+    },
+    {
+      "id": "P_JY",
+      "name": "嘉应府",
+      "prototype": "梅州客家地区",
+      "archetype": "经济起步略弱（玩梗）+ 幸福度高 + 科技补偿",
+      "county_count": 5,
+      "promotion_title": "嘉应学政",
+      "promotion_desc": "统一嘉应府全5县（25领地），解锁客都文枢与科研跃迁成就（具体数值后续扩展）"
+    },
+    {
+      "id": "P_LY",
+      "name": "雷阳府",
+      "prototype": "雷州半岛湛江",
+      "archetype": "海洋文化 + 文化补偿 + 防御补偿",
+      "county_count": 5,
+      "promotion_title": "雷海节度",
+      "promotion_desc": "统一雷阳府全5县（25领地），解锁南海古港与海疆铁壁成就（具体数值后续扩展）"
+    }
+  ]
+}

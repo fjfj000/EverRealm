@@ -7,7 +7,7 @@
     "output": "运行时产物子目录。留空表示放在 assets/resources/config/ 根下",
     "note": "备注，进报告"
   },
-  "_当前状态": "新世界设定首批接入：资源模块（Resource）与建筑模块（Building/Building_Cost/Building_Flow/Building_CollapseRule）。",
+  "_当前状态": "新世界设定已接入 3 个模块：资源（Resource）、建筑（Building*4）、领地层级（Territory*4）。",
   "_旧设定": "上一版世界的完整采纳清单（13 个模块）已随设定归档到 废弃/tools/config/config/adopt.旧设定.json，仅在明确【解冻】时参考，不要直接拷贝回这里。",
   "adopted": [
     {
@@ -23,6 +23,13 @@
       "tables": [],
       "output": "building",
       "note": "111 座建筑主表、建造成本递增表、每秒产耗流表与三段坍塌规则表"
+    },
+    {
+      "module": "设定·领地",
+      "source": "docs/设定/领地/产出/Territory_规范.xlsx",
+      "tables": [],
+      "output": "territory",
+      "note": "5 一级府、26 二级县（0 重叠，高凉县最高预算 122 分）、130 三级领地（每县 5 个）与独立势力(XX氏)、71 条结构化特色"
     }
   ],
   "pending": [],
