@@ -41,7 +41,7 @@
             "POP_GROWTH"
           ],
           "value": 0.15,
-          "budget": 45,
+          "budget": 54,
           "desc": "人口增长速度 +15%"
         },
         {
@@ -58,7 +58,7 @@
             "residential_zone"
           ],
           "value": -0.08,
-          "budget": 25,
+          "budget": 30,
           "desc": "居住类建筑造价 -8%"
         },
         {
@@ -79,15 +79,11 @@
           "effect_type": "RESOURCE_OUTPUT_MOD",
           "target_scope": "RESOURCE",
           "target_ids": [
-            "food",
-            "wood",
-            "stone",
-            "ore",
-            "herb"
+            "wood"
           ],
           "value": 0.1,
-          "budget": 52,
-          "desc": "基础采集产出（食物/木材/石头/矿物/草药）+10%"
+          "budget": 32,
+          "desc": "木材产出 +10%（原五项基础采集全加对开局提升过强，现削减为仅木材采集补偿）"
         }
       ]
     },
