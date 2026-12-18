@@ -52,10 +52,10 @@ TR_C_PZ_04_1,COUNTY,C_PZ_04,海盐之利,BUILDING_OUTPUT_MOD,BUILDING,salt_pan,0
 TR_C_PZ_04_2,COUNTY,C_PZ_04,渔港补给,BUILDING_COST_MOD,BUILDING,fishery|salt_pan,-0.18,50,渔场与滨海盐场建造及开关消耗 -18%
 TR_C_PZ_05_1,COUNTY,C_PZ_05,南油重镇,BUILDING_OUTPUT_MOD,BUILDING,oil_well|chemical_plant,0.22,58,油井（石油）与化工厂（化工材料）产出 +22%（南方油城石化基地）
 TR_C_PZ_05_2,COUNTY,C_PZ_05,平原驿道,TERRAIN_MORALE,TERRAIN,PLAIN,0.12,46,平原地形战斗士气 +12%
-TR_P_CS_1,PREFECTURE,P_CS,宗族繁衍,POP_GROWTH,SYSTEM,POP_GROWTH,0.15,45,人口增长速度 +15%
-TR_P_CS_2,PREFECTURE,P_CS,广厦宗祠,BUILDING_COST_MOD,BUILDING,hut|wooden_house|bungalow|small_building|high_rise|residential_zone,-0.08,25,居住类建筑造价 -8%
+TR_P_CS_1,PREFECTURE,P_CS,宗族繁衍,POP_GROWTH,SYSTEM,POP_GROWTH,0.15,54,人口增长速度 +15%
+TR_P_CS_2,PREFECTURE,P_CS,广厦宗祠,BUILDING_COST_MOD,BUILDING,hut|wooden_house|bungalow|small_building|high_rise|residential_zone,-0.08,30,居住类建筑造价 -8%
 TR_P_CS_3,PREFECTURE,P_CS,人丁食繁,FOOD_UPKEEP,SYSTEM,FOOD_UPKEEP,0.05,-20,人口粮食消耗 +5%（人多玩梗轻负面，由采集补偿对冲）
-TR_P_CS_4,PREFECTURE,P_CS,精耕细采,RESOURCE_OUTPUT_MOD,RESOURCE,food|wood|stone|ore|herb,0.1,52,基础采集产出（食物/木材/石头/矿物/草药）+10%
+TR_P_CS_4,PREFECTURE,P_CS,精耕细采,RESOURCE_OUTPUT_MOD,RESOURCE,wood,0.1,32,木材产出 +10%（原五项基础采集全加对开局提升过强，现削减为仅木材采集补偿）
 TR_P_GH_1,PREFECTURE,P_GH,千年商都,TRADE_EFFICIENCY,SYSTEM,TRADE_EFFICIENCY,0.12,42,全领地贸易效率 +12%
 TR_P_GH_2,PREFECTURE,P_GH,万商云集,PROSPERITY_GROWTH,SYSTEM,PROSPERITY_GROWTH,0.1,18,领地繁荣度加成 +10%
 TR_P_GH_3,PREFECTURE,P_GH,百工精造,RESOURCE_OUTPUT_MOD,RESOURCE,iron|steel|cement|glass|plastic|luxury|precision_inst|electronics,0.08,42,工业与精造加工产出（铁/钢/水泥/玻璃/塑料/奢侈品/精密仪器/电子元件）+8%
