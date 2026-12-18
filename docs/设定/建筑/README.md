@@ -4,7 +4,7 @@
 
 ## 模块职责与边界
 
-- **管什么**：全游戏 111 座建筑（完整保留原《模拟框架》103 座 + 新增 8 座闭环工厂）的分类、人口/电力/污染正负号契约、建造成本与递增系数、默认/开关模式每秒产耗流、单领地上限与建筑坍塌三段缓冲机制。
+- **管什么**：全游戏 113 座建筑（原 103 座 + 8 座闭环工厂 + 2 座中后期军事培养建筑 `tactical_camp / ordnance_factory`）的分类、人口/电力/污染正负号契约、建造成本与递增系数、默认/开关模式每秒产耗流、单领地上限、军事点升级驻兵与建筑坍塌三段缓冲机制。
 - **不管什么**：资源自身的三域分类、稀有等级与贸易层级定义归属 `docs/设定/资源/`；运行时不直接读取 `.xlsx`，只通过 `assets/src/config/config-loader.ts` 读取导表产物。
 
 ## 目录结构
@@ -34,7 +34,7 @@ cd tools/config && node dist/src/cli.js export --all
 
 | 表名 | 运行时路径 | 说明 |
 | --- | --- | --- |
-| `Building` | `config/building/Building` | 111 座建筑主属性（人口/电力/污染/宽限日/上限/开关与防建标记） |
+| `Building` | `config/building/Building` | 113 座建筑主属性（人口/电力/污染/宽限日/上限/开关与防建标记） |
 | `Building_Cost` | `config/building/Building_Cost` | 纵向建造成本与递增系数（`RESOURCE` / `BUILDING` / `PROFESSION`） |
 | `Building_Flow` | `config/building/Building_Flow` | 纵向每秒输入/输出流（`DEFAULT` / `SWITCH`） |
 | `Building_CollapseRule` | `config/building/Building_CollapseRule` | 建筑坍塌三段缓冲保护规则 |

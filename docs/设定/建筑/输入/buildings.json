@@ -2104,7 +2104,7 @@
         "wood": 600
       },
       "growth": {
-        "wood": 1.3
+        "wood": 1.35
       },
       "sec_in": {},
       "sec_out": {},
@@ -2128,7 +2128,7 @@
         "stone": 600
       },
       "growth": {
-        "stone": 1.3
+        "stone": 1.35
       },
       "sec_in": {},
       "sec_out": {},
@@ -2153,8 +2153,8 @@
         "cement": 160
       },
       "growth": {
-        "stone": 1.32,
-        "cement": 1.3
+        "stone": 1.35,
+        "cement": 1.35
       },
       "sec_in": {},
       "sec_out": {},
@@ -2179,8 +2179,8 @@
         "steel": 60
       },
       "growth": {
-        "stone": 1.28,
-        "steel": 1.25
+        "stone": 1.33,
+        "steel": 1.32
       },
       "sec_in": {
         "gold": 0.05
@@ -2208,9 +2208,9 @@
         "cement": 120
       },
       "growth": {
-        "stone": 1.28,
-        "steel": 1.25,
-        "cement": 1.25
+        "stone": 1.33,
+        "steel": 1.32,
+        "cement": 1.32
       },
       "sec_in": {
         "gold": 0.1
@@ -2239,10 +2239,10 @@
         "gunpowder": 250
       },
       "growth": {
-        "stone": 1.35,
-        "steel": 1.32,
-        "cement": 1.32,
-        "gunpowder": 1.35
+        "stone": 1.45,
+        "steel": 1.42,
+        "cement": 1.42,
+        "gunpowder": 1.45
       },
       "sec_in": {
         "gold": 0.2
@@ -2271,10 +2271,10 @@
         "science": 300
       },
       "growth": {
-        "steel": 1.4,
-        "titanium": 1.4,
-        "electronics": 1.4,
-        "science": 1.45
+        "steel": 1.48,
+        "titanium": 1.48,
+        "electronics": 1.48,
+        "science": 1.52
       },
       "sec_in": {},
       "sec_out": {},
@@ -2303,9 +2303,9 @@
         "pillbox": 1
       },
       "growth": {
-        "combat_knowledge": 1.45,
-        "electronics": 1.4,
-        "science": 1.4
+        "combat_knowledge": 1.52,
+        "electronics": 1.48,
+        "science": 1.48
       },
       "sec_in": {
         "gold": 0.15
@@ -2338,11 +2338,11 @@
         "aa_gun": 10
       },
       "growth": {
-        "combat_knowledge": 1.6,
-        "science": 1.55,
-        "gold": 1.5,
-        "electronics": 1.5,
-        "alloy": 1.5
+        "combat_knowledge": 1.68,
+        "science": 1.62,
+        "gold": 1.58,
+        "electronics": 1.58,
+        "alloy": 1.58
       },
       "sec_in": {
         "gold": 0.8,
@@ -2370,15 +2370,77 @@
         "wood": 150
       },
       "growth": {
-        "gold": 1.3,
-        "wood": 1.2
+        "gold": 1.35,
+        "wood": 1.32
       },
       "sec_in": {},
       "sec_out": {
-        "combat_knowledge": 0.005
+        "combat_knowledge": 0.0005
       },
-      "special": "提供25人列兵训练槽，安排闲置居民每秒转化0.125%/人",
-      "desc": "占用5名教官人口，缓慢把闲置居民训练转化为列兵并积累微量战斗知识"
+      "special": "T1基础动员建筑：每座提供10个训练队列；可训练民兵(0弹药反山贼)、突击兵、工兵与后勤兵，缓慢产出微弱战斗知识(0.0005/s=1.8点/真实小时)作为前期100~200h冷启动阀门",
+      "desc": "T1基础军事培养建筑，占5名教官人口，训练民兵/突击兵/工兵/后勤兵并缓慢积累战斗知识"
+    },
+    {
+      "id": "tactical_camp",
+      "cat": "军事",
+      "name": "战术训练营",
+      "tier": "MID_INDUSTRIAL",
+      "stage": "MID",
+      "pop": 15,
+      "power": 1,
+      "pollution": 0,
+      "grace_days": 0,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "steel": 150,
+        "gold": 400,
+        "science": 600,
+        "combat_knowledge": 150
+      },
+      "growth": {
+        "steel": 1.33,
+        "gold": 1.33,
+        "science": 1.3,
+        "combat_knowledge": 1.35
+      },
+      "sec_in": {},
+      "sec_out": {},
+      "special": "T2专业战术训练建筑：需兵营前置，每座提供10个并发训练队列；解锁机枪兵、狙击兵、通讯兵与医疗兵（支持现役突击兵转职或居民一键连训）",
+      "desc": "T2专业战术培养建筑，解锁并训练机枪兵、狙击兵、通讯兵与医疗兵，拉开中期兵种克制与伤员轮换博弈"
+    },
+    {
+      "id": "ordnance_factory",
+      "cat": "军事",
+      "name": "重装军工厂",
+      "tier": "STRATEGIC",
+      "stage": "LATE",
+      "pop": 30,
+      "power": 4,
+      "pollution": 8,
+      "grace_days": 0,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "steel": 350,
+        "alloy": 40,
+        "electronics": 20,
+        "science": 1800,
+        "combat_knowledge": 500
+      },
+      "growth": {
+        "steel": 1.65,
+        "alloy": 1.65,
+        "electronics": 1.65,
+        "science": 1.6,
+        "combat_knowledge": 1.68
+      },
+      "sec_in": {},
+      "sec_out": {},
+      "special": "T3重装军工培养建筑：不设单领地硬上限，但下一座资源消耗大幅递增(1.60~1.68)形成自然软上限；每座提供10个并发队列；解锁反装甲兵、炮兵、战争机器及潘洲府遗迹科技专属车大炮",
+      "desc": "T3重装军工装配与培养建筑，解锁反装甲兵、炮兵、战争机器与潘洲遗迹车大炮，深度咬合后期高精工业产线"
     },
     {
       "id": "military_point",
@@ -2831,21 +2893,23 @@
       "defense": false,
       "first_cost": {
         "combat_knowledge": 200,
+        "science": 1500,
         "gold": 400
       },
       "cost_buildings": {
         "research_inst": 1
       },
       "growth": {
-        "combat_knowledge": 1.45,
-        "gold": 1.35
+        "combat_knowledge": 1.55,
+        "science": 1.45,
+        "gold": 1.45
       },
       "sec_in": {},
       "sec_out": {
-        "combat_knowledge": 0.02
+        "combat_knowledge": 0.002
       },
-      "special": "训练军事人才、解锁军事科技",
-      "desc": "训练军事人才，解锁军事科技并持续产出战斗知识"
+      "special": "T4指挥与精锐院校（建造成本同时消耗战斗知识、科学与黄金）：解锁高阶军事科技、开放士兵高阶军阶上限(上士/军士长)、培养指挥军官(少尉~上将；每三级领地硬限1顶级将官+5次顶级校官，基层尉官每座学院+3上限15)并缓慢产出战斗知识(0.002/s=7.2点/h)",
+      "desc": "T4指挥与精锐院校，解锁军事科技、士兵高阶军阶与军官培养(战场技能卡)，持续产出战斗知识"
     },
     {
       "id": "dongfang_tech",
