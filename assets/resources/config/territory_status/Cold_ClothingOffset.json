@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "Cold_ClothingOffset": [
+    {
+      "id": "COLD_HEMP_CLOTH",
+      "resource_id": "hemp_cloth",
+      "resource_name": "麻衣",
+      "cold_offset_per_unit": 200,
+      "consume_priority": 1,
+      "status": "CALIBRATE",
+      "description": "成批基础冬衣补给：仅消耗本领地库存（他领地须先直传调拨），1单位抵消200寒冷值，优先消耗"
+    },
+    {
+      "id": "COLD_COTTON_CLOTH",
+      "resource_id": "cotton_cloth",
+      "resource_name": "棉衣",
+      "cold_offset_per_unit": 400,
+      "consume_priority": 2,
+      "status": "CALIBRATE",
+      "description": "成批高效冬衣补给：仅消耗本领地库存，1单位抵消400寒冷值（保持棉衣=2×麻衣梯度）"
+    }
+  ]
+}

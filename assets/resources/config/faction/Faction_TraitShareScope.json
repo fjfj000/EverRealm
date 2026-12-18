@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "Faction_TraitShareScope": [
+    {
+      "id": "SCOPE_TERRITORY",
+      "code": "TERRITORY",
+      "name": "三级领地本地生效（默认）",
+      "unlock_tech_id": "",
+      "description": "吞并或初始持有三级领地后，其所属府/县特色默认仅在该三级领地本地生效"
+    },
+    {
+      "id": "SCOPE_COUNTY",
+      "code": "COUNTY",
+      "name": "二级县域互通共享（科技解锁）",
+      "unlock_tech_id": "TECH_COUNTY_TRAIT_LINK",
+      "description": "解锁指定势力科技后，同二级县内本势力控制的三级领地特色可相互打通生效（同源特色去重不叠乘）"
+    }
+  ]
+}

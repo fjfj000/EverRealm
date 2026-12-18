@@ -1,0 +1,5 @@
+id,tier,building_id,building_name,treat_per_real_sec,treat_per_game_day,tier1_equivalent,status,description
+MED_LV1,1,clinic,诊所,0.1,0.2,1,CALIBRATE,仅治疗本领地：占5人，耗0.05草药/s，欠费停机归0；晋丁县内×1.20
+MED_LV2,2,health_center,卫生院,0.5,1,5,CALIBRATE,仅治疗本领地：占10人（全科医生），耗0.04药材/s，欠费停机归0；晋丁县内×1.20
+MED_LV3,3,hospital,医院,5,10,50,CALIBRATE,仅治疗本领地：占30人（全科+专科），耗2W电+0.02抗生素+0.03玻璃/s，停机归0；晋丁县内×1.20
+MED_LV4,4,medical_center,医学中心,15,30,150,CALIBRATE,仅治疗本领地：占60人（专科+医疗专家），耗5W电+0.06抗生素+0.08玻璃/s，停机归0；晋丁县内×1.20

@@ -1582,32 +1582,32 @@
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
-      "first_amount": 800,
-      "growth_rate": 1.45
+      "first_amount": 1200,
+      "growth_rate": 1.7
     },
     {
       "id": "BC_0199",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
-      "first_amount": 200,
-      "growth_rate": 1.4
+      "first_amount": 520,
+      "growth_rate": 1.7
     },
     {
       "id": "BC_0200",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
-      "first_amount": 150,
-      "growth_rate": 1.4
+      "first_amount": 2800,
+      "growth_rate": 1.7
     },
     {
       "id": "BC_0201",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
-      "first_amount": 500,
-      "growth_rate": 1.45
+      "first_amount": 2400,
+      "growth_rate": 1.7
     },
     {
       "id": "BC_0202",

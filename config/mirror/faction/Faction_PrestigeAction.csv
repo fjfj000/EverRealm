@@ -1,0 +1,9 @@
+id,code,name,direction,resource_id,base_amount,status,description
+PA_BATTLE_VICTORY,BATTLE_VICTORY,大战胜利,GAIN,prestige,10,ACTIVE_PLANNED,赢得重大战役或攻克敌方领地本体后按战役规模折算获得声望
+PA_EVENT_REWARD,EVENT_REWARD,世界事件与任务奖惩,BOTH,prestige,0,ACTIVE_PLANNED,由世界事件、突发奇观或势力任务按事件配置动态增减声望
+PA_HEGEMONY,HEGEMONY,霸权行动,SPEND,prestige,300,ACTIVE_PLANNED,消耗高额声望宣示区域霸权或强制合并从属势力（由外交与世界事件系统细化）
+PA_PERSUASION,PERSUASION,外交劝降,SPEND,prestige,150,ACTIVE_PLANNED,消耗声望向弱势势力发起劝降，成功可低战损吞并领地（具体成功率由外交系统判定）
+PA_PROMOTION_COUNTY,PROMOTION_COUNTY,晋升二级县之主,GAIN,prestige,100,ACTIVE_PLANNED,控制某二级县全部5个三级领地时获得县主称号与声望奖励
+PA_PROMOTION_PREFECTURE,PROMOTION_PREFECTURE,晋升一级府之主,GAIN,prestige,500,ACTIVE_PLANNED,统一某一级府下属全部二级县时获得府主称号与高额声望奖励
+PA_PROSPERITY_MILESTONE,PROSPERITY_MILESTONE,繁荣度里程碑,GAIN,prestige,25,ACTIVE_PLANNED,旗下领地首次达到特定繁荣等级或全势力繁荣总指数突破档位时获得声望（同一里程碑幂等只发一次）
+PA_TRIBUTE,TRIBUTE,朝贡索取（后期预留）,SPEND,prestige,80,RESERVED_FUTURE,后期备选外交玩法：消耗声望要求目标势力定期或一次性进贡指定资源，当前仅预留枚举与账本接口

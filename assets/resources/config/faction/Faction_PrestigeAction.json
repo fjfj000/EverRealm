@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "Faction_PrestigeAction": [
+    {
+      "id": "PA_PROSPERITY_MILESTONE",
+      "code": "PROSPERITY_MILESTONE",
+      "name": "繁荣度里程碑",
+      "direction": "GAIN",
+      "resource_id": "prestige",
+      "base_amount": 25,
+      "status": "ACTIVE_PLANNED",
+      "description": "旗下领地首次达到特定繁荣等级或全势力繁荣总指数突破档位时获得声望（同一里程碑幂等只发一次）"
+    },
+    {
+      "id": "PA_PROMOTION_COUNTY",
+      "code": "PROMOTION_COUNTY",
+      "name": "晋升二级县之主",
+      "direction": "GAIN",
+      "resource_id": "prestige",
+      "base_amount": 100,
+      "status": "ACTIVE_PLANNED",
+      "description": "控制某二级县全部5个三级领地时获得县主称号与声望奖励"
+    },
+    {
+      "id": "PA_PROMOTION_PREFECTURE",
+      "code": "PROMOTION_PREFECTURE",
+      "name": "晋升一级府之主",
+      "direction": "GAIN",
+      "resource_id": "prestige",
+      "base_amount": 500,
+      "status": "ACTIVE_PLANNED",
+      "description": "统一某一级府下属全部二级县时获得府主称号与高额声望奖励"
+    },
+    {
+      "id": "PA_BATTLE_VICTORY",
+      "code": "BATTLE_VICTORY",
+      "name": "大战胜利",
+      "direction": "GAIN",
+      "resource_id": "prestige",
+      "base_amount": 10,
+      "status": "ACTIVE_PLANNED",
+      "description": "赢得重大战役或攻克敌方领地本体后按战役规模折算获得声望"
+    },
+    {
+      "id": "PA_EVENT_REWARD",
+      "code": "EVENT_REWARD",
+      "name": "世界事件与任务奖惩",
+      "direction": "BOTH",
+      "resource_id": "prestige",
+      "base_amount": 0,
+      "status": "ACTIVE_PLANNED",
+      "description": "由世界事件、突发奇观或势力任务按事件配置动态增减声望"
+    },
+    {
+      "id": "PA_PERSUASION",
+      "code": "PERSUASION",
+      "name": "外交劝降",
+      "direction": "SPEND",
+      "resource_id": "prestige",
+      "base_amount": 150,
+      "status": "ACTIVE_PLANNED",
+      "description": "消耗声望向弱势势力发起劝降，成功可低战损吞并领地（具体成功率由外交系统判定）"
+    },
+    {
+      "id": "PA_HEGEMONY",
+      "code": "HEGEMONY",
+      "name": "霸权行动",
+      "direction": "SPEND",
+      "resource_id": "prestige",
+      "base_amount": 300,
+      "status": "ACTIVE_PLANNED",
+      "description": "消耗高额声望宣示区域霸权或强制合并从属势力（由外交与世界事件系统细化）"
+    },
+    {
+      "id": "PA_TRIBUTE",
+      "code": "TRIBUTE",
+      "name": "朝贡索取（后期预留）",
+      "direction": "SPEND",
+      "resource_id": "prestige",
+      "base_amount": 80,
+      "status": "RESERVED_FUTURE",
+      "description": "后期备选外交玩法：消耗声望要求目标势力定期或一次性进贡指定资源，当前仅预留枚举与账本接口"
+    }
+  ]
+}

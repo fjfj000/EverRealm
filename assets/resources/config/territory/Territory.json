@@ -10,7 +10,7 @@
       "default_faction_name": "澄澜氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_01_2",
@@ -21,7 +21,7 @@
       "default_faction_name": "望潮氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_01_3",
@@ -32,7 +32,7 @@
       "default_faction_name": "织浪氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_01_4",
@@ -54,7 +54,7 @@
       "default_faction_name": "霁帆氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_02_1",
@@ -65,7 +65,7 @@
       "default_faction_name": "青榕氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_02_2",
@@ -76,7 +76,7 @@
       "default_faction_name": "翠微氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_02_3",
@@ -98,7 +98,7 @@
       "default_faction_name": "鸣玉氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_02_5",
@@ -120,7 +120,7 @@
       "default_faction_name": "栖梧氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_03_2",
@@ -131,7 +131,7 @@
       "default_faction_name": "青窑氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_03_3",
@@ -142,7 +142,7 @@
       "default_faction_name": "景瓷氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_03_4",
@@ -164,7 +164,7 @@
       "default_faction_name": "墨兰氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_04_1",
@@ -175,7 +175,7 @@
       "default_faction_name": "百草氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_04_2",
@@ -186,7 +186,7 @@
       "default_faction_name": "采薇氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_04_3",
@@ -197,7 +197,7 @@
       "default_faction_name": "素纨氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_04_4",
@@ -230,7 +230,7 @@
       "default_faction_name": "靖澜氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_05_2",
@@ -241,7 +241,7 @@
       "default_faction_name": "听涛氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_05_3",
@@ -263,7 +263,7 @@
       "default_faction_name": "烟驿氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_05_5",
@@ -285,7 +285,7 @@
       "default_faction_name": "楠轩氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_06_2",
@@ -296,7 +296,7 @@
       "default_faction_name": "凝霜氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_06_3",
@@ -307,7 +307,7 @@
       "default_faction_name": "清渚氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_CS_06_4",
@@ -340,7 +340,7 @@
       "default_faction_name": "云帆氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 2
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_01_2",
@@ -351,7 +351,7 @@
       "default_faction_name": "锦官氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_01_3",
@@ -362,7 +362,7 @@
       "default_faction_name": "花洲氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_01_4",
@@ -373,7 +373,7 @@
       "default_faction_name": "晴潭氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_01_5",
@@ -384,7 +384,7 @@
       "default_faction_name": "芳洲氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_02_1",
@@ -395,7 +395,7 @@
       "default_faction_name": "桑榆氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_02_2",
@@ -406,7 +406,7 @@
       "default_faction_name": "濠梁氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_02_3",
@@ -417,7 +417,7 @@
       "default_faction_name": "澄波氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_02_4",
@@ -439,7 +439,7 @@
       "default_faction_name": "玉馔氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_03_1",
@@ -450,7 +450,7 @@
       "default_faction_name": "兰亭氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_03_2",
@@ -461,7 +461,7 @@
       "default_faction_name": "沉烟氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_03_3",
@@ -494,7 +494,7 @@
       "default_faction_name": "青芽氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_04_1",
@@ -505,7 +505,7 @@
       "default_faction_name": "镜湖氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_04_2",
@@ -516,7 +516,7 @@
       "default_faction_name": "碧屿氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_04_3",
@@ -527,7 +527,7 @@
       "default_faction_name": "扶桑氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_04_4",
@@ -549,7 +549,7 @@
       "default_faction_name": "明镜氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_05_1",
@@ -560,7 +560,7 @@
       "default_faction_name": "栖云氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_05_2",
@@ -571,7 +571,7 @@
       "default_faction_name": "沧浪氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_05_3",
@@ -582,7 +582,7 @@
       "default_faction_name": "青崖氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_GH_05_4",
@@ -604,7 +604,7 @@
       "default_faction_name": "望楼氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_01_1",
@@ -615,7 +615,7 @@
       "default_faction_name": "凌云氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_01_2",
@@ -626,7 +626,7 @@
       "default_faction_name": "琢玉氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_01_3",
@@ -648,7 +648,7 @@
       "default_faction_name": "青李氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_01_5",
@@ -670,7 +670,7 @@
       "default_faction_name": "紫檀氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 2
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_02_2",
@@ -681,7 +681,7 @@
       "default_faction_name": "靖远氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 2
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_02_3",
@@ -692,7 +692,7 @@
       "default_faction_name": "玄雕氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_02_4",
@@ -703,7 +703,7 @@
       "default_faction_name": "朗月氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_02_5",
@@ -714,7 +714,7 @@
       "default_faction_name": "浮岚氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_03_1",
@@ -725,7 +725,7 @@
       "default_faction_name": "丹橘氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_03_2",
@@ -736,7 +736,7 @@
       "default_faction_name": "清泉氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_03_3",
@@ -747,7 +747,7 @@
       "default_faction_name": "潜龙氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_03_4",
@@ -769,7 +769,7 @@
       "default_faction_name": "暖溪氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_04_1",
@@ -780,7 +780,7 @@
       "default_faction_name": "瀚海氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_04_2",
@@ -791,7 +791,7 @@
       "default_faction_name": "飞鸿氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_04_3",
@@ -813,7 +813,7 @@
       "default_faction_name": "晴江氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_04_5",
@@ -835,7 +835,7 @@
       "default_faction_name": "冼风氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_05_2",
@@ -846,7 +846,7 @@
       "default_faction_name": "赤焰氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_05_3",
@@ -857,7 +857,7 @@
       "default_faction_name": "峻岭氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_05_4",
@@ -868,7 +868,7 @@
       "default_faction_name": "丰年氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_PZ_05_5",
@@ -890,7 +890,7 @@
       "default_faction_name": "寒梅氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_01_2",
@@ -901,7 +901,7 @@
       "default_faction_name": "书林氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_01_3",
@@ -912,7 +912,7 @@
       "default_faction_name": "清吟氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_01_4",
@@ -923,7 +923,7 @@
       "default_faction_name": "灵峰氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_01_5",
@@ -945,7 +945,7 @@
       "default_faction_name": "青岗氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_02_2",
@@ -956,7 +956,7 @@
       "default_faction_name": "明德氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_02_3",
@@ -967,7 +967,7 @@
       "default_faction_name": "和风氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_02_4",
@@ -1000,7 +1000,7 @@
       "default_faction_name": "玄铁氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_03_2",
@@ -1011,7 +1011,7 @@
       "default_faction_name": "抚琴氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_03_3",
@@ -1022,7 +1022,7 @@
       "default_faction_name": "铁骏氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_03_4",
@@ -1044,7 +1044,7 @@
       "default_faction_name": "磐石氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_04_1",
@@ -1055,7 +1055,7 @@
       "default_faction_name": "茗香氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_04_2",
@@ -1066,7 +1066,7 @@
       "default_faction_name": "竹韵氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_04_3",
@@ -1099,7 +1099,7 @@
       "default_faction_name": "丹枫氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_05_1",
@@ -1110,7 +1110,7 @@
       "default_faction_name": "温玉氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_05_2",
@@ -1121,7 +1121,7 @@
       "default_faction_name": "鸣凤氏",
       "allow_player_rename": true,
       "terrain": "FOREST",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_05_3",
@@ -1132,7 +1132,7 @@
       "default_faction_name": "苍岭氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_JY_05_4",
@@ -1154,7 +1154,7 @@
       "default_faction_name": "赤龙氏",
       "allow_player_rename": true,
       "terrain": "BASIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_01_1",
@@ -1165,7 +1165,7 @@
       "default_faction_name": "擎霄氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 2
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_01_2",
@@ -1176,7 +1176,7 @@
       "default_faction_name": "震雷氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_01_3",
@@ -1198,7 +1198,7 @@
       "default_faction_name": "镇海氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_01_5",
@@ -1209,7 +1209,7 @@
       "default_faction_name": "漱玉氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_02_1",
@@ -1220,7 +1220,7 @@
       "default_faction_name": "青螺氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_02_2",
@@ -1231,7 +1231,7 @@
       "default_faction_name": "碧涛氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_02_3",
@@ -1242,7 +1242,7 @@
       "default_faction_name": "青禾氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_02_4",
@@ -1275,7 +1275,7 @@
       "default_faction_name": "远帆氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_03_2",
@@ -1286,7 +1286,7 @@
       "default_faction_name": "玄珠氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_03_3",
@@ -1297,7 +1297,7 @@
       "default_faction_name": "南溟氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_03_4",
@@ -1319,7 +1319,7 @@
       "default_faction_name": "翠原氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_04_1",
@@ -1330,7 +1330,7 @@
       "default_faction_name": "青峰氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_04_2",
@@ -1341,7 +1341,7 @@
       "default_faction_name": "鹤鸣氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_04_3",
@@ -1352,7 +1352,7 @@
       "default_faction_name": "古埠氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_04_4",
@@ -1363,7 +1363,7 @@
       "default_faction_name": "丹霞氏",
       "allow_player_rename": true,
       "terrain": "HIGHLAND",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_04_5",
@@ -1385,7 +1385,7 @@
       "default_faction_name": "流霞氏",
       "allow_player_rename": true,
       "terrain": "RIVERBANK",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_05_2",
@@ -1396,7 +1396,7 @@
       "default_faction_name": "霜羽氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_05_3",
@@ -1407,7 +1407,7 @@
       "default_faction_name": "彩云氏",
       "allow_player_rename": true,
       "terrain": "PLAIN",
-      "init_normal_points": 1
+      "init_normal_points": 0
     },
     {
       "id": "T_LY_05_4",

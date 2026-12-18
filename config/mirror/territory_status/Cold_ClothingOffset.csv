@@ -1,0 +1,3 @@
+id,resource_id,resource_name,cold_offset_per_unit,consume_priority,status,description
+COLD_COTTON_CLOTH,cotton_cloth,棉衣,400,2,CALIBRATE,成批高效冬衣补给：仅消耗本领地库存，1单位抵消400寒冷值（保持棉衣=2×麻衣梯度）
+COLD_HEMP_CLOTH,hemp_cloth,麻衣,200,1,CALIBRATE,成批基础冬衣补给：仅消耗本领地库存（他领地须先直传调拨），1单位抵消200寒冷值，优先消耗

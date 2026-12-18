@@ -1,0 +1,10 @@
+id,group,value,unit,status,description
+conquest_building_intact_ratio,CONQUEST,0.6,比例,CALIBRATE,武力吞并领地时可运行建筑完好保留比例（其余损毁需战后重建，待校准）
+conquest_persuasion_building_intact_ratio,CONQUEST,0.95,比例,CALIBRATE,和平劝降吞并时建筑完好保留比例
+conquest_persuasion_resource_retain_ratio,CONQUEST,0.85,比例,CALIBRATE,和平劝降吞并时资源保留比例（显著高于强攻战损，凸显声望外交价值）
+conquest_resource_retain_ratio,CONQUEST,0.35,比例,CALIBRATE,武力吞并领地时原库存资源默认保留比例（体现较大战损，待战斗/征服校准）
+prestige_county_promotion_reward,PRESTIGE,100,声望,CALIBRATE,占领某二级县全部5个三级领地晋升县主的一次性声望奖励
+prestige_init_balance,PRESTIGE,0,声望,FIXED_BASELINE,新势力开局初始声望余额
+prestige_min_balance,PRESTIGE,0,声望,FIXED_BASELINE,势力声望余额下限（严禁透支为负）
+prestige_prefecture_promotion_reward,PRESTIGE,500,声望,CALIBRATE,统一某一级府全部二级县晋升府主的一次性声望奖励
+prestige_prosperity_milestone_step,PRESTIGE,10,级,CALIBRATE,势力下属领地繁荣度每跨过10级里程碑可触发一次声望奖励参考步长

@@ -186,7 +186,7 @@
         "trade"
       ],
       "recipe_note": "麻织造",
-      "description": "基础御寒消耗品（1单位减少0.5寒冷值）、可贸易"
+      "description": "成批基础冬衣补给（1单位抵消本领地200寒冷值，见领地状态Cold_ClothingOffset）、可贸易"
     },
     {
       "id": "cotton_cloth",
@@ -201,7 +201,7 @@
         "trade"
       ],
       "recipe_note": "麻+棉花织造",
-      "description": "冬日高效御寒消耗品（1单位减少1.0寒冷值）、可贸易"
+      "description": "成批高效冬衣补给（1单位抵消本领地400寒冷值，棉衣=2×麻衣）、可贸易"
     },
     {
       "id": "science",
@@ -652,7 +652,7 @@
         "diplomacy"
       ],
       "recipe_note": null,
-      "description": "外交战略点数，用于出征劝降与霸权吞并"
+      "description": "全势力外交战略点数，用于劝降、霸权吞并及后期预留朝贡索取"
     }
   ]
 }

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "Building_MilitaryPointUpgrade": [
+    {
+      "id": "MPU_LV01",
+      "level": 1,
+      "garrison_capacity": 200,
+      "cost_stone": 0,
+      "cost_cement": 0,
+      "cost_steel": 0,
+      "cost_gold": 0,
+      "description": "建成即 Lv.1：基础普通军事点驻兵上限 200 人（建造成本按 Building_Cost 单领地递增计算）"
+    },
+    {
+      "id": "MPU_LV02",
+      "level": 2,
+      "garrison_capacity": 400,
+      "cost_stone": 300,
+      "cost_cement": 120,
+      "cost_steel": 500,
+      "cost_gold": 400,
+      "description": "由 Lv.1 升级至 Lv.2：消耗资源扩建营垒，单点驻兵人数上限提升至 400 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV03",
+      "level": 3,
+      "garrison_capacity": 700,
+      "cost_stone": 500,
+      "cost_cement": 200,
+      "cost_steel": 820,
+      "cost_gold": 660,
+      "description": "由 Lv.2 升级至 Lv.3：消耗资源扩建营垒，单点驻兵人数上限提升至 700 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV04",
+      "level": 4,
+      "garrison_capacity": 1100,
+      "cost_stone": 820,
+      "cost_cement": 330,
+      "cost_steel": 1360,
+      "cost_gold": 1090,
+      "description": "由 Lv.3 升级至 Lv.4：消耗资源扩建营垒，单点驻兵人数上限提升至 1,100 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV05",
+      "level": 5,
+      "garrison_capacity": 1600,
+      "cost_stone": 1350,
+      "cost_cement": 540,
+      "cost_steel": 2250,
+      "cost_gold": 1800,
+      "description": "由 Lv.4 升级至 Lv.5：消耗资源扩建营垒，单点驻兵人数上限提升至 1,600 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV06",
+      "level": 6,
+      "garrison_capacity": 2200,
+      "cost_stone": 2220,
+      "cost_cement": 890,
+      "cost_steel": 3710,
+      "cost_gold": 2960,
+      "description": "由 Lv.5 升级至 Lv.6：消耗资源扩建营垒，单点驻兵人数上限提升至 2,200 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV07",
+      "level": 7,
+      "garrison_capacity": 3000,
+      "cost_stone": 3670,
+      "cost_cement": 1470,
+      "cost_steel": 6110,
+      "cost_gold": 4890,
+      "description": "由 Lv.6 升级至 Lv.7：消耗资源扩建营垒，单点驻兵人数上限提升至 3,000 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV08",
+      "level": 8,
+      "garrison_capacity": 4000,
+      "cost_stone": 6050,
+      "cost_cement": 2420,
+      "cost_steel": 10090,
+      "cost_gold": 8070,
+      "description": "由 Lv.7 升级至 Lv.8：消耗资源扩建营垒，单点驻兵人数上限提升至 4,000 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV09",
+      "level": 9,
+      "garrison_capacity": 5200,
+      "cost_stone": 9990,
+      "cost_cement": 4000,
+      "cost_steel": 16650,
+      "cost_gold": 13320,
+      "description": "由 Lv.8 升级至 Lv.9：消耗资源扩建营垒，单点驻兵人数上限提升至 5,200 人（待模拟校准）"
+    },
+    {
+      "id": "MPU_LV10",
+      "level": 10,
+      "garrison_capacity": 6500,
+      "cost_stone": 16480,
+      "cost_cement": 6590,
+      "cost_steel": 27470,
+      "cost_gold": 21980,
+      "description": "由 Lv.9 升级至 Lv.10：消耗资源扩建营垒，单点驻兵人数上限提升至 6,500 人（待模拟校准）"
+    }
+  ]
+}

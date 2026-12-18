@@ -1,0 +1,13 @@
+id,season,weather,duration_game_days,paddy_mult,herb_mult,boat_mult,hydro_power_mult,wind_power_mult,cold_per_person_per_day,description
+SW_AUTUMN_COLD,AUTUMN,COLD,100,1.02,1,1,1,1,0.25,秋季寒冷：农田1.20×0.85=1.02，风电满产，产寒0.25/人/日
+SW_AUTUMN_NORMAL,AUTUMN,NORMAL,100,1.2,1,1,1,1,0,秋季普通：农田+20%，风电满产，无产寒
+SW_AUTUMN_WARM,AUTUMN,WARM,100,1.38,1,1,1,1,0,秋季温暖：农田1.20×1.15=1.38，风电满产，无产寒
+SW_SPRING_COLD,SPRING,COLD,100,0.85,1.5,1,1,0.5,0.25,春季寒冷：草药+50%，农田×0.85，风电50%，产寒0.25/人/日
+SW_SPRING_NORMAL,SPRING,NORMAL,100,1,1.5,1,1,0.5,0,春季普通：草药+50%，风电50%，无产寒
+SW_SPRING_WARM,SPRING,WARM,100,1.15,1.5,1,1,0.5,0,春季温暖：草药+50%，农田×1.15，风电50%，无产寒
+SW_SUMMER_COLD,SUMMER,COLD,100,0.85,1,1.2,1,0.5,0.25,夏季寒冷：渔船+20%，农田×0.85，风电50%，产寒0.25/人/日
+SW_SUMMER_NORMAL,SUMMER,NORMAL,100,1,1,1.2,1,0.5,0,夏季普通：渔船+20%，风电50%，无产寒
+SW_SUMMER_WARM,SUMMER,WARM,100,1.15,1,1.2,1,0.5,0,夏季温暖：渔船+20%，农田×1.15，风电50%，无产寒
+SW_WINTER_COLD,WINTER,COLD,100,0.2125,1,1,0,1,1,冬季寒冷：农田0.25×0.85=0.2125，水电停发(0%)，产寒1.00/人/日
+SW_WINTER_NORMAL,WINTER,NORMAL,100,0.25,1,1,0,1,0.5,冬季普通：农田×0.25，水电停发(0%)，产寒0.50/人/日
+SW_WINTER_WARM,WINTER,WARM,100,0.2875,1,1,0,1,0.1,冬季温暖：农田0.25×1.15=0.2875，水电停发(0%)，产寒0.10/人/日

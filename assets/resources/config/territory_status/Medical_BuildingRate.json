@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "Medical_BuildingRate": [
+    {
+      "id": "MED_LV1",
+      "tier": 1,
+      "building_id": "clinic",
+      "building_name": "诊所",
+      "treat_per_real_sec": 0.1,
+      "treat_per_game_day": 0.2,
+      "tier1_equivalent": 1,
+      "status": "CALIBRATE",
+      "description": "仅治疗本领地：占5人，耗0.05草药/s，欠费停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV2",
+      "tier": 2,
+      "building_id": "health_center",
+      "building_name": "卫生院",
+      "treat_per_real_sec": 0.5,
+      "treat_per_game_day": 1,
+      "tier1_equivalent": 5,
+      "status": "CALIBRATE",
+      "description": "仅治疗本领地：占10人（全科医生），耗0.04药材/s，欠费停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV3",
+      "tier": 3,
+      "building_id": "hospital",
+      "building_name": "医院",
+      "treat_per_real_sec": 5,
+      "treat_per_game_day": 10,
+      "tier1_equivalent": 50,
+      "status": "CALIBRATE",
+      "description": "仅治疗本领地：占30人（全科+专科），耗2W电+0.02抗生素+0.03玻璃/s，停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV4",
+      "tier": 4,
+      "building_id": "medical_center",
+      "building_name": "医学中心",
+      "treat_per_real_sec": 15,
+      "treat_per_game_day": 30,
+      "tier1_equivalent": 150,
+      "status": "CALIBRATE",
+      "description": "仅治疗本领地：占60人（专科+医疗专家），耗5W电+0.06抗生素+0.08玻璃/s，停机归0；晋丁县内×1.20"
+    }
+  ]
+}
