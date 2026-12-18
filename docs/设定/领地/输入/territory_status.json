@@ -1,0 +1,150 @@
+{
+  "version": "1.2",
+  "updated_at": "2026-12-18",
+  "scope": "TERRITORY",
+  "scope_note": "本表承载与单个三级领地人口、建筑、资源强绑定的 9 项【领地状态】（严禁跨领地共享或抵消，杜绝在低人口领地建廉价医院/温泉套利）；声望等宏观政治状态归属独立【势力】模块 docs/设定/势力/",
+  "time_benchmark": {
+    "game_days_per_real_second": 0.5,
+    "real_seconds_per_game_day": 2.0,
+    "world_seconds_per_real_second": 43200,
+    "world_seconds_per_game_day": 86400,
+    "game_minutes_per_game_day": 1440,
+    "season_game_days": 100,
+    "season_real_seconds": 200,
+    "year_game_days": 400,
+    "year_real_seconds": 800
+  },
+  "status_params": [
+    { "id": "prosperity_max_pop", "group": "PROSPERITY", "value": 100000000, "unit": "人", "status": "FIXED_BASELINE", "desc": "单领地繁荣度人口上限锚点（1亿达到100级）" },
+    { "id": "prosperity_max_level", "group": "PROSPERITY", "value": 100, "unit": "级", "status": "FIXED_BASELINE", "desc": "领地繁荣度最大等级" },
+    { "id": "prosperity_pop_scale", "group": "PROSPERITY", "value": 1000, "unit": "人", "status": "FIXED_BASELINE", "desc": "领地繁荣度对数缩放基数" },
+    { "id": "prosperity_trade_max_bonus", "group": "PROSPERITY", "value": 0.50, "unit": "倍率", "status": "CALIBRATE", "desc": "本领地繁荣度100级时的最大贸易效率加成（+50%）" },
+
+    { "id": "happiness_min", "group": "HAPPINESS", "value": 0.20, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地幸福度下限保底（20%）" },
+    { "id": "happiness_max", "group": "HAPPINESS", "value": 1.50, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地幸福度上限（150%）" },
+    { "id": "happiness_pop_start", "group": "HAPPINESS", "value": 50, "unit": "人", "status": "FIXED_BASELINE", "desc": "本领地人口惩罚起始阈值（<=50人无惩罚）" },
+    { "id": "happiness_pop_penalty_coeff", "group": "HAPPINESS", "value": 0.04, "unit": "系数", "status": "FIXED_BASELINE", "desc": "本领地幸福度人口对数惩罚系数" },
+    { "id": "hot_spring_unhappiness_reduce", "group": "HAPPINESS", "value": 0.04, "unit": "倍率/座", "status": "BUILDING_BOUND", "desc": "本领地单座运行中温泉降低不幸福度4%（仅作用于本领地，顺县特色额外+2%）" },
+
+    { "id": "health_min", "group": "HEALTH", "value": 0.20, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地健康度下限保底（20%）" },
+    { "id": "health_cold_weight", "group": "HEALTH", "value": 0.30, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地寒冷度对健康度的扣减权重" },
+    { "id": "health_pollution_weight", "group": "HEALTH", "value": 0.30, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地污染度对健康度的扣减权重" },
+    { "id": "health_illness_weight", "group": "HEALTH", "value": 0.40, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地患病率对健康度的扣减权重（三权重合计1.0）" },
+
+    { "id": "morale_min", "group": "MORALE", "value": 0.50, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地战斗士气倍率下限" },
+    { "id": "morale_max", "group": "MORALE", "value": 1.50, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地战斗士气倍率上限" },
+    { "id": "morale_health_weight", "group": "MORALE", "value": 0.40, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地健康度偏离1.0对士气的权重" },
+    { "id": "morale_happiness_weight", "group": "MORALE", "value": 0.30, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地幸福度偏离1.0对士气的权重" },
+
+    { "id": "congestion_pop_divisor", "group": "CONGESTION", "value": 5, "unit": "人/点", "status": "FIXED_BASELINE", "desc": "本领地拥堵值人口除数（本领地<=500人对应拥堵值<=100、拥堵度0%）" },
+    { "id": "congestion_zero_threshold", "group": "CONGESTION", "value": 100, "unit": "拥堵值", "status": "FIXED_BASELINE", "desc": "本领地拥堵度为0的拥堵值上限" },
+    { "id": "congestion_full_threshold", "group": "CONGESTION", "value": 100000000, "unit": "拥堵值", "status": "FIXED_BASELINE", "desc": "本领地拥堵度为1的拥堵值下限" },
+    { "id": "congestion_max_trade_penalty", "group": "CONGESTION", "value": 0.50, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地拥堵度100%时的最大贸易效率惩罚（-50%）" },
+
+    { "id": "pollution_stock_cap", "group": "POLLUTION", "value": 10000000000, "unit": "存量", "status": "FIXED_BASELINE", "desc": "单领地污染存量上限（100亿）" },
+    { "id": "pollution_scale", "group": "POLLUTION", "value": 100000, "unit": "存量", "status": "FIXED_BASELINE", "desc": "单领地污染度对数缩放锚点（100,000）" },
+    { "id": "pollution_natural_decay_per_real_sec", "group": "POLLUTION", "value": 0.0005, "unit": "1/真实秒", "status": "CALIBRATE", "desc": "单领地污染比例自然衰减率（每真实秒0.05%，半衰期约693游戏日≈1.73游戏年，连续指数解析解保证T02分段一致）" },
+
+    { "id": "cold_reference_load_per_person", "group": "COLD", "value": 20.0, "unit": "寒冷值/人", "status": "CALIBRATE", "desc": "本领地满寒度参考负荷（无御寒下寒冬约20游戏日打满寒冷度1.0，对应40真实秒）" },
+    { "id": "cold_natural_thaw_per_game_day", "group": "COLD", "value": 0.15, "unit": "1/游戏日", "status": "CALIBRATE", "desc": "本领地非寒冷回暖自然消散率（每游戏日15%，春暖后渐消）" },
+
+    { "id": "work_eff_min", "group": "WORK_EFFICIENCY", "value": 0.10, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地工作效率下限" },
+    { "id": "work_eff_max", "group": "WORK_EFFICIENCY", "value": 2.00, "unit": "倍率", "status": "FIXED_BASELINE", "desc": "本领地工作效率上限" },
+    { "id": "work_eff_happiness_weight", "group": "WORK_EFFICIENCY", "value": 0.50, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地幸福度在基础工作效率中的权重" },
+    { "id": "work_eff_health_weight", "group": "WORK_EFFICIENCY", "value": 0.50, "unit": "权重", "status": "FIXED_BASELINE", "desc": "本领地健康度在基础工作效率中的权重" },
+
+    { "id": "disease_base_pop_per_tier1", "group": "DISEASE", "value": 250, "unit": "人", "status": "CALIBRATE", "desc": "本领地一级诊所等效基准人口（200~300人约需1座诊所）" },
+    { "id": "disease_growth_start_pop", "group": "DISEASE", "value": 300, "unit": "人", "status": "CALIBRATE", "desc": "单领地单位人口医疗需求开始递增的起点人口" },
+    { "id": "disease_mid_power_exp", "group": "DISEASE", "value": 0.90, "unit": "指数", "status": "CALIBRATE", "desc": "前中期（<=2,000人）幂函数递增指数（2,000人达每200人4.41座诊所等效）" },
+    { "id": "disease_log_pivot_pop", "group": "DISEASE", "value": 2000, "unit": "人", "status": "CALIBRATE", "desc": "由幂函数平滑转为温和对数递增的拐点人口（防止后期超大领地医疗死锁）" },
+    { "id": "disease_tail_log_coeff", "group": "DISEASE", "value": 2.80, "unit": "系数", "status": "CALIBRATE", "desc": "单领地>2,000人温和对数递增系数（保持单调递增逼迫升三/四级医院，同时10万~1亿超大城全链可控）" },
+    { "id": "disease_env_pollution_weight", "group": "DISEASE", "value": 0.0, "unit": "权重", "status": "CALIBRATE", "desc": "本领地污染度对疾病生成速率的环境放大权重（首轮模拟默认0）" },
+    { "id": "disease_env_cold_weight", "group": "DISEASE", "value": 0.0, "unit": "权重", "status": "CALIBRATE", "desc": "本领地寒冷度对疾病生成速率的环境放大权重（首轮模拟默认0）" },
+    { "id": "illness_half_saturation", "group": "DISEASE", "value": 2.0, "unit": "生病值/人", "status": "CALIBRATE", "desc": "本领地患病率半饱和人均疾病负荷（人均=2.0时患病率=50%）" },
+    { "id": "low_health_death_threshold", "group": "DISEASE", "value": 0.40, "unit": "健康度", "status": "CALIBRATE", "desc": "本领地向事件/人口系统发出死亡风险信号的健康度阈值" },
+    { "id": "max_daily_death_ratio", "group": "DISEASE", "value": 0.02, "unit": "比例/游戏日", "status": "CALIBRATE", "desc": "本领地极端低健康下每游戏日死亡上限比例（交给人口/事件系统结算）" }
+  ],
+  "season_weather_matrix": [
+    { "id": "SW_SPRING_COLD",   "season": "SPRING", "weather": "COLD",   "duration_game_days": 100, "paddy_mult": 0.85,   "herb_mult": 1.50, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.25, "desc": "春季寒冷：草药+50%，农田×0.85，风电50%，产寒0.25/人/日" },
+    { "id": "SW_SPRING_NORMAL", "season": "SPRING", "weather": "NORMAL", "duration_game_days": 100, "paddy_mult": 1.00,   "herb_mult": 1.50, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.00, "desc": "春季普通：草药+50%，风电50%，无产寒" },
+    { "id": "SW_SPRING_WARM",   "season": "SPRING", "weather": "WARM",   "duration_game_days": 100, "paddy_mult": 1.15,   "herb_mult": 1.50, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.00, "desc": "春季温暖：草药+50%，农田×1.15，风电50%，无产寒" },
+
+    { "id": "SW_SUMMER_COLD",   "season": "SUMMER", "weather": "COLD",   "duration_game_days": 100, "paddy_mult": 0.85,   "herb_mult": 1.00, "boat_mult": 1.20, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.25, "desc": "夏季寒冷：渔船+20%，农田×0.85，风电50%，产寒0.25/人/日" },
+    { "id": "SW_SUMMER_NORMAL", "season": "SUMMER", "weather": "NORMAL", "duration_game_days": 100, "paddy_mult": 1.00,   "herb_mult": 1.00, "boat_mult": 1.20, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.00, "desc": "夏季普通：渔船+20%，风电50%，无产寒" },
+    { "id": "SW_SUMMER_WARM",   "season": "SUMMER", "weather": "WARM",   "duration_game_days": 100, "paddy_mult": 1.15,   "herb_mult": 1.00, "boat_mult": 1.20, "hydro_power_mult": 1.00, "wind_power_mult": 0.50, "cold_per_person_per_day": 0.00, "desc": "夏季温暖：渔船+20%，农田×1.15，风电50%，无产寒" },
+
+    { "id": "SW_AUTUMN_COLD",   "season": "AUTUMN", "weather": "COLD",   "duration_game_days": 100, "paddy_mult": 1.02,   "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 0.25, "desc": "秋季寒冷：农田1.20×0.85=1.02，风电满产，产寒0.25/人/日" },
+    { "id": "SW_AUTUMN_NORMAL", "season": "AUTUMN", "weather": "NORMAL", "duration_game_days": 100, "paddy_mult": 1.20,   "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 0.00, "desc": "秋季普通：农田+20%，风电满产，无产寒" },
+    { "id": "SW_AUTUMN_WARM",   "season": "AUTUMN", "weather": "WARM",   "duration_game_days": 100, "paddy_mult": 1.38,   "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 1.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 0.00, "desc": "秋季温暖：农田1.20×1.15=1.38，风电满产，无产寒" },
+
+    { "id": "SW_WINTER_COLD",   "season": "WINTER", "weather": "COLD",   "duration_game_days": 100, "paddy_mult": 0.2125, "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 0.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 1.00, "desc": "冬季寒冷：农田0.25×0.85=0.2125，水电停发(0%)，产寒1.00/人/日" },
+    { "id": "SW_WINTER_NORMAL", "season": "WINTER", "weather": "NORMAL", "duration_game_days": 100, "paddy_mult": 0.25,   "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 0.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 0.50, "desc": "冬季普通：农田×0.25，水电停发(0%)，产寒0.50/人/日" },
+    { "id": "SW_WINTER_WARM",   "season": "WINTER", "weather": "WARM",   "duration_game_days": 100, "paddy_mult": 0.2875, "herb_mult": 1.00, "boat_mult": 1.00, "hydro_power_mult": 0.00, "wind_power_mult": 1.00, "cold_per_person_per_day": 0.10, "desc": "冬季温暖：农田0.25×1.15=0.2875，水电停发(0%)，产寒0.10/人/日" }
+  ],
+  "medical_building_rates": [
+    {
+      "id": "MED_LV1",
+      "tier": 1,
+      "building_id": "clinic",
+      "building_name": "诊所",
+      "treat_per_real_sec": 0.1,
+      "treat_per_game_day": 0.2,
+      "tier1_equivalent": 1,
+      "status": "CALIBRATE",
+      "desc": "仅治疗本领地：占5人，耗0.05草药/s，欠费停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV2",
+      "tier": 2,
+      "building_id": "health_center",
+      "building_name": "卫生院",
+      "treat_per_real_sec": 0.5,
+      "treat_per_game_day": 1.0,
+      "tier1_equivalent": 5,
+      "status": "CALIBRATE",
+      "desc": "仅治疗本领地：占10人（全科医生），耗0.04药材/s，欠费停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV3",
+      "tier": 3,
+      "building_id": "hospital",
+      "building_name": "医院",
+      "treat_per_real_sec": 5.0,
+      "treat_per_game_day": 10.0,
+      "tier1_equivalent": 50,
+      "status": "CALIBRATE",
+      "desc": "仅治疗本领地：占30人（全科+专科），耗2W电+0.02抗生素+0.03玻璃/s，停机归0；晋丁县内×1.20"
+    },
+    {
+      "id": "MED_LV4",
+      "tier": 4,
+      "building_id": "medical_center",
+      "building_name": "医学中心",
+      "treat_per_real_sec": 15.0,
+      "treat_per_game_day": 30.0,
+      "tier1_equivalent": 150,
+      "status": "CALIBRATE",
+      "desc": "仅治疗本领地：占60人（专科+医疗专家），耗5W电+0.06抗生素+0.08玻璃/s，停机归0；晋丁县内×1.20"
+    }
+  ],
+  "cold_clothing_offsets": [
+    {
+      "id": "COLD_HEMP_CLOTH",
+      "resource_id": "hemp_cloth",
+      "resource_name": "麻衣",
+      "cold_offset_per_unit": 200.0,
+      "consume_priority": 1,
+      "status": "CALIBRATE",
+      "desc": "成批基础冬衣补给：仅消耗本领地库存（他领地须先直传调拨），1单位抵消200寒冷值，优先消耗"
+    },
+    {
+      "id": "COLD_COTTON_CLOTH",
+      "resource_id": "cotton_cloth",
+      "resource_name": "棉衣",
+      "cold_offset_per_unit": 400.0,
+      "consume_priority": 2,
+      "status": "CALIBRATE",
+      "desc": "成批高效冬衣补给：仅消耗本领地库存，1单位抵消400寒冷值（保持棉衣=2×麻衣梯度）"
+    }
+  ]
+}

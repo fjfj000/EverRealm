@@ -87,8 +87,8 @@ def main() -> int:
             errors.append(f"领地 {t['name']} 引用未知 county_id: {t['county_id']}")
         elif county_to_pref[t["county_id"]] != t["prefecture_id"]:
             errors.append(f"领地 {t['name']} prefecture_id 与所属县不一致")
-        if t["init_normal_points"] < 0:
-            errors.append(f"领地 {t['name']} 普通军事点数不能为负")
+        if t["init_normal_points"] != 0:
+            errors.append(f"标准开局领地 {t['name']} init_normal_points={t['init_normal_points']}（普通军事点非出生自带，应为 0）")
 
     # 3. 特色跨表外键与预算区间校验
     def validate_traits(owner_label: str, traits: list[dict], budget_range: list[int]) -> int:

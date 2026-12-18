@@ -142,7 +142,7 @@ def main() -> int:
                 Column("default_faction_name", "默认势力名称", "string", "文雅XX氏模板，130个互不重复", ["required", "unique"]),
                 Column("allow_player_rename", "允许玩家自定义名", "bool", "玩家选中出生势力后可改名覆盖默认名", ["required"]),
                 Column("terrain", "本体地形", "string", "领地本体绑定地形", ["required", "set=PLAIN,FOREST,HIGHLAND,RIVERBANK,BASIN"]),
-                Column("init_normal_points", "初始普通军事点数", "int", "0个或多个，对齐战斗v2.1前置攻占规则", ["required", "range=0-5"]),
+                Column("init_normal_points", "初始普通军事点数", "int", "标准开局统一为0（非出生自带，须耗资源建造；预留特殊剧本0-10）", ["required", "range=0-10"]),
             ],
             rows=terr_rows,
         ),
