@@ -142,9 +142,10 @@ python3 "$CRUD" put "$LARK_URL" "C12:E14" '[["...","...","..."]]'
 python3 "$CRUD" append "$LARK_URL" '[["...","..."]]'
 ```
 
-### 权限异常处理
+### 权限异常处理与持久自动续期
 
-- 若返回 `1310213`（`No view permission`）、token 过期或无编辑权限错误：**立即停止写入**，检查本机 `lark-mcp whoami` 用户 OAuth 会话是否有效（过期时重新执行 `lark-mcp login` 授权），严禁在未确认状态下强写或绕过检查。
+- **自动续期优先（免重复授权）**：`lark-mcp login` 获取的是 **OIDC v1** 会话（`refresh_token` 有效期 30 天，单次轮换）。当 `access_token`（2 小时有效）过期时，**必须调用 OIDC v1 刷新接口** `POST /open-apis/authen/v1/oidc/refresh_access_token`（鉴权头携带 `POST /open-apis/auth/v3/app_access_token/internal` 换取的 `app_access_token`），并将新 `access_token` 与轮换后的新 `refresh_token` **同步写回本地 `AuthStore`**（禁止误调 OAuth v2 `/authen/v2/oauth/token`，否则会误报 `invalid_grant 20026` 导致反复弹窗授权）。
+- **真正失效兜底**：仅当返回 `1310213`（`No view permission`）或 OIDC v1 `refresh_token` 确实超过 30 天失效时，才暂停写入并重新执行 `lark-mcp login` 授权，严禁在未确认状态下强写或打印任何密钥/令牌。
 
 ---
 
