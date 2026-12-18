@@ -1178,7 +1178,7 @@
       "switch_label": null,
       "direction": "OUT",
       "resource_id": "combat_knowledge",
-      "amount_per_sec": 0.005
+      "amount_per_sec": 0.0005
     },
     {
       "id": "BF_0132",
@@ -1277,7 +1277,7 @@
       "switch_label": null,
       "direction": "OUT",
       "resource_id": "combat_knowledge",
-      "amount_per_sec": 0.02
+      "amount_per_sec": 0.002
     },
     {
       "id": "BF_0143",

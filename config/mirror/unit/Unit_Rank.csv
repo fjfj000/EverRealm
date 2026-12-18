@@ -1,0 +1,5 @@
+id,rank_tier,name,legacy_mapping,attack_mult,hp_mult,survival_bonus,daily_upkeep_mult,exp_to_next,unlock_tech_id,description
+SR_0,0,列兵,列兵,1,1,0,1,100,,新训正规士兵基础档位；民兵与战争机器固定锁定此档
+SR_1,1,士官,合并原下士/中士,1.15,1.15,0.03,1.25,300,,经实战历练晋升的老兵骨干，攻血+15%，消耗+25%
+SR_2,2,上士,合并原一/二级上士,1.35,1.3,0.06,1.6,800,TECH_NCO_CORPS,战争学院解锁精锐士官编制后可晋升，攻+35%/血+30%，消耗+60%
+SR_3,3,军士长,合并原一~三级军士长,1.6,1.5,0.1,2.1,0,TECH_MASTER_SERGEANT,百战传奇老兵终极档，攻+60%/血+50%/生存+10%，维持费2.1倍

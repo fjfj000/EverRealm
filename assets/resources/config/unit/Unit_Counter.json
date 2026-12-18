@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "Unit_Counter": [
+    {
+      "id": "CNT_01",
+      "attacker_id": "anti_armor",
+      "target_id": "war_machine",
+      "counter_multiplier": 50,
+      "description": "反装甲兵命中战争机器触发50倍伤害（待Monte Carlo校准）"
+    },
+    {
+      "id": "CNT_02",
+      "attacker_id": "sniper",
+      "target_id": "machine_gunner",
+      "counter_multiplier": 10,
+      "description": "狙击兵命中机枪兵触发10倍伤害"
+    },
+    {
+      "id": "CNT_03",
+      "attacker_id": "sniper",
+      "target_id": "sniper",
+      "counter_multiplier": 10,
+      "description": "狙击兵互克触发10倍伤害"
+    },
+    {
+      "id": "CNT_04",
+      "attacker_id": "artillery",
+      "target_id": "FIXED_DEFENSE",
+      "counter_multiplier": 1.5,
+      "description": "常规炮兵对固定防御设施(城墙/炮楼/机枪堡)1.5倍攻城伤害"
+    },
+    {
+      "id": "CNT_05",
+      "attacker_id": "chariot_cannon",
+      "target_id": "FIXED_DEFENSE",
+      "counter_multiplier": 2.2,
+      "description": "潘洲遗迹车大炮对固定防御设施2.2倍攻城特化伤害"
+    },
+    {
+      "id": "CNT_06",
+      "attacker_id": "chariot_cannon",
+      "target_id": "war_machine",
+      "counter_multiplier": 2,
+      "description": "车大炮重型穿甲弹对战争机器2.0倍压制伤害"
+    }
+  ]
+}

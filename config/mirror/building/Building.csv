@@ -11,7 +11,7 @@ arrow_tower,箭塔,军事,MID,MID_INDUSTRIAL,5,0,0,30,0,true,true,参与攻防�
 assembly_factory,流水线工厂,矿物,MID,MID_INDUSTRIAL,10,1,3,30,0,true,false,,消耗陶瓷、香料与玉石合成奢侈品，供住宅区与别墅维持
 auto_mine,自动矿井,矿物,LATE,MID_INDUSTRIAL,20,2,10,30,0,true,false,接入电子元件建造,竖矿井升级而来，高产矿物与煤，持续消耗电力与排放污染
 auto_sawmill,自动伐木厂,木材,LATE,MID_INDUSTRIAL,15,1,1,30,0,true,false,接入电子元件建造,快速生产木材，持续消耗电力
-barracks,兵营,军事,EARLY,MID_INDUSTRIAL,5,0,0,0,0,true,false,提供25人列兵训练槽，安排闲置居民每秒转化0.125%/人,占用5名教官人口，缓慢把闲置居民训练转化为列兵并积累微量战斗知识
+barracks,兵营,军事,EARLY,MID_INDUSTRIAL,5,0,0,0,0,true,false,T1基础动员建筑：每座提供10个训练队列；可训练民兵(0弹药反山贼)、突击兵、工兵与后勤兵，缓慢产出微弱战斗知识(0.0005/s=1.8点/真实小时)作为前期100~200h冷启动阀门,T1基础军事培养建筑，占5名教官人口，训练民兵/突击兵/工兵/后勤兵并缓慢积累战斗知识
 basic_smelter,基础冶炼厂,矿物,EARLY,STACKABLE,10,0,5,30,0,true,false,解锁后副产微量钢,熔炉升级版，消耗矿物高产铁
 bazaar,小市集,商业,EARLY,STACKABLE,5,0,0,0,0,true,false,解锁1级资源自由流通；每座贸易效率+1.5%,开放一级资源贸易，提升贸易效率
 black_powder_plant,黑火药厂,工业,MID,MID_INDUSTRIAL,10,0,15,30,0,true,false,,火药磨坊升级而来
@@ -69,6 +69,7 @@ nuclear_power,核发电站,能源,LATE,STRATEGIC,20,-25,2,60,0,true,false,研究
 oil_well,油井,矿物,MID,STACKABLE,10,0,8,0,0,true,false,,开采石油，支撑塑料/橡胶/化肥与现代渔船
 open_mine,露天矿场,矿物,EARLY,STACKABLE,10,0,1,0,0,true,false,解锁科技后兼产煤,缓慢产出矿物，增加污染物，解锁科技后产出煤
 orchard,小果园,基础,EARLY,STACKABLE,0,0,0,0,0,false,false,零占人起步食物源,极其缓慢产生食物，不占人口
+ordnance_factory,重装军工厂,军事,LATE,STRATEGIC,30,4,8,0,0,true,false,T3重装军工培养建筑：不设单领地硬上限，但下一座资源消耗大幅递增(1.60~1.68)形成自然软上限；每座提供10个并发队列；解锁反装甲兵、炮兵、战争机器及潘洲府遗迹科技专属车大炮,T3重装军工装配与培养建筑，解锁反装甲兵、炮兵、战争机器与潘洲遗迹车大炮，深度咬合后期高精工业产线
 paddy,水稻田,食物,EARLY,STACKABLE,1,0,0,0,0,true,false,可开化肥开关提产至1.25食物/s,缓慢生产食物，可开启化肥开关持续消耗化肥提升效率
 pharma_plant,制药厂,民生,LATE,MID_INDUSTRIAL,15,3,5,30,0,true,false,新增闭环厂；供医院/医学中心,消耗药材、塑料与黄金合成抗生素
 pillbox,炮楼,军事,MID,STRATEGIC,10,0,0,30,0,true,true,重火力防建，防空火炮前置；日常维护消耗黄金,重型防御建筑，参与攻防消耗弹药，日常维护消耗黄金
@@ -94,6 +95,7 @@ spice_hall,香料堂,商业,EARLY,STACKABLE,6,0,0,30,0,true,false,,木材转化�
 sponge_ti_plant,海绵钛厂,矿物,LATE,MID_INDUSTRIAL,20,5,18,30,0,true,false,,钛渣炼厂升级版，高产钛与部分铁，高耗电
 steel_plant,钢厂,矿物,MID,STACKABLE,10,0,5,30,0,true,false,已修正为耗铁+煤,消耗铁与煤冶炼产出钢，确保铁全周期刚需
 suidu_med_univ,穗都医科大学,科学&文化,MID,MID_INDUSTRIAL,50,1,0,0,0,true,false,训练全科医生（队列上限10人；训练每人在队耗5草药+0.1黄金，转化率0.5%）,加入闲置居民，可训练产生全科医生，一次队列最多10人
+tactical_camp,战术训练营,军事,MID,MID_INDUSTRIAL,15,1,0,0,0,true,false,T2专业战术训练建筑：需兵营前置，每座提供10个并发训练队列；解锁机枪兵、狙击兵、通讯兵与医疗兵（支持现役突击兵转职或居民一键连训）,T2专业战术培养建筑，解锁并训练机枪兵、狙击兵、通讯兵与医疗兵，拉开中期兵种克制与伤员轮换博弈
 tea_garden,茶园,商业,EARLY,STACKABLE,10,0,0,0,0,true,false,,产茶换金，持续产出黄金
 temple,寺庙,科学&文化,EARLY,STACKABLE,5,0,0,0,0,true,false,,文化缓慢增加
 textile_bureau,织造局,商业,MID,MID_INDUSTRIAL,20,1,2,30,0,true,false,,规模化制作麻衣与棉衣，可升级制衣厂
@@ -102,7 +104,7 @@ trade_post,贸易站,商业,MID,MID_INDUSTRIAL,20,0,0,0,0,true,false,解锁3级�
 university,大学,科学&文化,MID,MID_INDUSTRIAL,40,1,0,30,0,true,false,,科学增加，高等院校前置
 uranium_enrichment,铀矿浓缩厂,工业,LATE,STRATEGIC,25,8,25,30,0,true,false,新增闭环厂；补齐铀产出供核电与导弹,消耗矿物与化工材料浓缩提炼铀
 villa,别墅,人口,LATE,MID_INDUSTRIAL,-5,0,0,60,0,true,false,人口上限+5，增加0.01%天才诞生触发,增加5人口上限，提升天才诞生概率，持续消耗奢侈品维持
-war_college,战争学院,科学&文化,MID,STRATEGIC,40,1,0,0,10,true,false,训练军事人才、解锁军事科技,训练军事人才，解锁军事科技并持续产出战斗知识
+war_college,战争学院,科学&文化,MID,STRATEGIC,40,1,0,0,10,true,false,T4指挥与精锐院校（建造成本同时消耗战斗知识、科学与黄金）：解锁高阶军事科技、开放士兵高阶军阶上限(上士/军士长)、培养指挥军官(少尉~上将；每三级领地硬限1顶级将官+5次顶级校官，基层尉官每座学院+3上限15)并缓慢产出战斗知识(0.002/s=7.2点/h),T4指挥与精锐院校，解锁军事科技、士兵高阶军阶与军官培养(战场技能卡)，持续产出战斗知识
 weaver_home,织户,商业,EARLY,STACKABLE,5,0,0,30,0,true,false,,缓慢制作麻衣，可升级成织布坊
 weaving_mill,织布坊,商业,EARLY,STACKABLE,10,0,0,30,0,true,false,,制作麻衣与棉衣，可升级成织造局
 wind_power,风力发电站,能源,LATE,MID_INDUSTRIAL,10,-4,0,0,0,true,false,发电4W，无污染；春夏季效率降为50%,提供清洁电力，春夏季节发电效率降低为50%

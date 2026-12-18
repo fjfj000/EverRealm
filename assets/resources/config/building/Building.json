@@ -1198,8 +1198,40 @@
       "max_per_territory": 0,
       "is_toggleable": true,
       "is_defense": false,
-      "special_effect": "提供25人列兵训练槽，安排闲置居民每秒转化0.125%/人",
-      "description": "占用5名教官人口，缓慢把闲置居民训练转化为列兵并积累微量战斗知识"
+      "special_effect": "T1基础动员建筑：每座提供10个训练队列；可训练民兵(0弹药反山贼)、突击兵、工兵与后勤兵，缓慢产出微弱战斗知识(0.0005/s=1.8点/真实小时)作为前期100~200h冷启动阀门",
+      "description": "T1基础军事培养建筑，占5名教官人口，训练民兵/突击兵/工兵/后勤兵并缓慢积累战斗知识"
+    },
+    {
+      "id": "tactical_camp",
+      "name": "战术训练营",
+      "category": "军事",
+      "stage": "MID",
+      "growth_tier": "MID_INDUSTRIAL",
+      "population_cost": 15,
+      "power_cost": 1,
+      "pollution_per_sec": 0,
+      "grace_days": 0,
+      "max_per_territory": 0,
+      "is_toggleable": true,
+      "is_defense": false,
+      "special_effect": "T2专业战术训练建筑：需兵营前置，每座提供10个并发训练队列；解锁机枪兵、狙击兵、通讯兵与医疗兵（支持现役突击兵转职或居民一键连训）",
+      "description": "T2专业战术培养建筑，解锁并训练机枪兵、狙击兵、通讯兵与医疗兵，拉开中期兵种克制与伤员轮换博弈"
+    },
+    {
+      "id": "ordnance_factory",
+      "name": "重装军工厂",
+      "category": "军事",
+      "stage": "LATE",
+      "growth_tier": "STRATEGIC",
+      "population_cost": 30,
+      "power_cost": 4,
+      "pollution_per_sec": 8,
+      "grace_days": 0,
+      "max_per_territory": 0,
+      "is_toggleable": true,
+      "is_defense": false,
+      "special_effect": "T3重装军工培养建筑：不设单领地硬上限，但下一座资源消耗大幅递增(1.60~1.68)形成自然软上限；每座提供10个并发队列；解锁反装甲兵、炮兵、战争机器及潘洲府遗迹科技专属车大炮",
+      "description": "T3重装军工装配与培养建筑，解锁反装甲兵、炮兵、战争机器与潘洲遗迹车大炮，深度咬合后期高精工业产线"
     },
     {
       "id": "military_point",
@@ -1454,8 +1486,8 @@
       "max_per_territory": 10,
       "is_toggleable": true,
       "is_defense": false,
-      "special_effect": "训练军事人才、解锁军事科技",
-      "description": "训练军事人才，解锁军事科技并持续产出战斗知识"
+      "special_effect": "T4指挥与精锐院校（建造成本同时消耗战斗知识、科学与黄金）：解锁高阶军事科技、开放士兵高阶军阶上限(上士/军士长)、培养指挥军官(少尉~上将；每三级领地硬限1顶级将官+5次顶级校官，基层尉官每座学院+3上限15)并缓慢产出战斗知识(0.002/s=7.2点/h)",
+      "description": "T4指挥与精锐院校，解锁军事科技、士兵高阶军阶与军官培养(战场技能卡)，持续产出战斗知识"
     },
     {
       "id": "dongfang_tech",

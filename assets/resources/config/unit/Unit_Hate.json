@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "Unit_Hate": [
+    {
+      "id": "UH_001",
+      "attacker_id": "militia",
+      "target_group": "militia",
+      "hate_weight": 1.3
+    },
+    {
+      "id": "UH_002",
+      "attacker_id": "militia",
+      "target_group": "infantry",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_003",
+      "attacker_id": "militia",
+      "target_group": "machine_gunner",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_004",
+      "attacker_id": "militia",
+      "target_group": "sniper",
+      "hate_weight": 0.6
+    },
+    {
+      "id": "UH_005",
+      "attacker_id": "militia",
+      "target_group": "anti_armor",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_006",
+      "attacker_id": "militia",
+      "target_group": "artillery",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_007",
+      "attacker_id": "militia",
+      "target_group": "chariot_cannon",
+      "hate_weight": 0.7
+    },
+    {
+      "id": "UH_008",
+      "attacker_id": "militia",
+      "target_group": "war_machine",
+      "hate_weight": 0.4
+    },
+    {
+      "id": "UH_009",
+      "attacker_id": "militia",
+      "target_group": "auxiliary",
+      "hate_weight": 0.3
+    },
+    {
+      "id": "UH_010",
+      "attacker_id": "infantry",
+      "target_group": "militia",
+      "hate_weight": 1.3
+    },
+    {
+      "id": "UH_011",
+      "attacker_id": "infantry",
+      "target_group": "infantry",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_012",
+      "attacker_id": "infantry",
+      "target_group": "machine_gunner",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_013",
+      "attacker_id": "infantry",
+      "target_group": "sniper",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_014",
+      "attacker_id": "infantry",
+      "target_group": "anti_armor",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_015",
+      "attacker_id": "infantry",
+      "target_group": "artillery",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_016",
+      "attacker_id": "infantry",
+      "target_group": "chariot_cannon",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_017",
+      "attacker_id": "infantry",
+      "target_group": "war_machine",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_018",
+      "attacker_id": "infantry",
+      "target_group": "auxiliary",
+      "hate_weight": 0.3
+    },
+    {
+      "id": "UH_019",
+      "attacker_id": "machine_gunner",
+      "target_group": "militia",
+      "hate_weight": 5
+    },
+    {
+      "id": "UH_020",
+      "attacker_id": "machine_gunner",
+      "target_group": "infantry",
+      "hate_weight": 5
+    },
+    {
+      "id": "UH_021",
+      "attacker_id": "machine_gunner",
+      "target_group": "machine_gunner",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_022",
+      "attacker_id": "machine_gunner",
+      "target_group": "sniper",
+      "hate_weight": 0.35
+    },
+    {
+      "id": "UH_023",
+      "attacker_id": "machine_gunner",
+      "target_group": "anti_armor",
+      "hate_weight": 2.5
+    },
+    {
+      "id": "UH_024",
+      "attacker_id": "machine_gunner",
+      "target_group": "artillery",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_025",
+      "attacker_id": "machine_gunner",
+      "target_group": "chariot_cannon",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_026",
+      "attacker_id": "machine_gunner",
+      "target_group": "war_machine",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_027",
+      "attacker_id": "machine_gunner",
+      "target_group": "auxiliary",
+      "hate_weight": 0.3
+    },
+    {
+      "id": "UH_028",
+      "attacker_id": "sniper",
+      "target_group": "militia",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_029",
+      "attacker_id": "sniper",
+      "target_group": "infantry",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_030",
+      "attacker_id": "sniper",
+      "target_group": "machine_gunner",
+      "hate_weight": 8
+    },
+    {
+      "id": "UH_031",
+      "attacker_id": "sniper",
+      "target_group": "sniper",
+      "hate_weight": 6
+    },
+    {
+      "id": "UH_032",
+      "attacker_id": "sniper",
+      "target_group": "anti_armor",
+      "hate_weight": 2
+    },
+    {
+      "id": "UH_033",
+      "attacker_id": "sniper",
+      "target_group": "artillery",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_034",
+      "attacker_id": "sniper",
+      "target_group": "chariot_cannon",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_035",
+      "attacker_id": "sniper",
+      "target_group": "war_machine",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_036",
+      "attacker_id": "sniper",
+      "target_group": "auxiliary",
+      "hate_weight": 0.3
+    },
+    {
+      "id": "UH_037",
+      "attacker_id": "anti_armor",
+      "target_group": "militia",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_038",
+      "attacker_id": "anti_armor",
+      "target_group": "infantry",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_039",
+      "attacker_id": "anti_armor",
+      "target_group": "machine_gunner",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_040",
+      "attacker_id": "anti_armor",
+      "target_group": "sniper",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_041",
+      "attacker_id": "anti_armor",
+      "target_group": "anti_armor",
+      "hate_weight": 0.5
+    },
+    {
+      "id": "UH_042",
+      "attacker_id": "anti_armor",
+      "target_group": "artillery",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_043",
+      "attacker_id": "anti_armor",
+      "target_group": "chariot_cannon",
+      "hate_weight": 2
+    },
+    {
+      "id": "UH_044",
+      "attacker_id": "anti_armor",
+      "target_group": "war_machine",
+      "hate_weight": 10
+    },
+    {
+      "id": "UH_045",
+      "attacker_id": "anti_armor",
+      "target_group": "auxiliary",
+      "hate_weight": 0.2
+    },
+    {
+      "id": "UH_046",
+      "attacker_id": "artillery",
+      "target_group": "militia",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_047",
+      "attacker_id": "artillery",
+      "target_group": "infantry",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_048",
+      "attacker_id": "artillery",
+      "target_group": "machine_gunner",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_049",
+      "attacker_id": "artillery",
+      "target_group": "sniper",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_050",
+      "attacker_id": "artillery",
+      "target_group": "anti_armor",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_051",
+      "attacker_id": "artillery",
+      "target_group": "artillery",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_052",
+      "attacker_id": "artillery",
+      "target_group": "chariot_cannon",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_053",
+      "attacker_id": "artillery",
+      "target_group": "war_machine",
+      "hate_weight": 5
+    },
+    {
+      "id": "UH_054",
+      "attacker_id": "artillery",
+      "target_group": "auxiliary",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_055",
+      "attacker_id": "war_machine",
+      "target_group": "militia",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_056",
+      "attacker_id": "war_machine",
+      "target_group": "infantry",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_057",
+      "attacker_id": "war_machine",
+      "target_group": "machine_gunner",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_058",
+      "attacker_id": "war_machine",
+      "target_group": "sniper",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_059",
+      "attacker_id": "war_machine",
+      "target_group": "anti_armor",
+      "hate_weight": 1.8
+    },
+    {
+      "id": "UH_060",
+      "attacker_id": "war_machine",
+      "target_group": "artillery",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_061",
+      "attacker_id": "war_machine",
+      "target_group": "chariot_cannon",
+      "hate_weight": 1.5
+    },
+    {
+      "id": "UH_062",
+      "attacker_id": "war_machine",
+      "target_group": "war_machine",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_063",
+      "attacker_id": "war_machine",
+      "target_group": "auxiliary",
+      "hate_weight": 0.3
+    },
+    {
+      "id": "UH_064",
+      "attacker_id": "chariot_cannon",
+      "target_group": "militia",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_065",
+      "attacker_id": "chariot_cannon",
+      "target_group": "infantry",
+      "hate_weight": 1
+    },
+    {
+      "id": "UH_066",
+      "attacker_id": "chariot_cannon",
+      "target_group": "machine_gunner",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_067",
+      "attacker_id": "chariot_cannon",
+      "target_group": "sniper",
+      "hate_weight": 0.8
+    },
+    {
+      "id": "UH_068",
+      "attacker_id": "chariot_cannon",
+      "target_group": "anti_armor",
+      "hate_weight": 1.2
+    },
+    {
+      "id": "UH_069",
+      "attacker_id": "chariot_cannon",
+      "target_group": "artillery",
+      "hate_weight": 2
+    },
+    {
+      "id": "UH_070",
+      "attacker_id": "chariot_cannon",
+      "target_group": "chariot_cannon",
+      "hate_weight": 2
+    },
+    {
+      "id": "UH_071",
+      "attacker_id": "chariot_cannon",
+      "target_group": "war_machine",
+      "hate_weight": 6
+    },
+    {
+      "id": "UH_072",
+      "attacker_id": "chariot_cannon",
+      "target_group": "auxiliary",
+      "hate_weight": 0.8
+    }
+  ]
+}

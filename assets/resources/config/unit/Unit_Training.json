@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "Unit_Training": [
+    {
+      "id": "UT_001",
+      "unit_id": "militia",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "wood",
+      "amount": 15
+    },
+    {
+      "id": "UT_002",
+      "unit_id": "militia",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 8
+    },
+    {
+      "id": "UT_003",
+      "unit_id": "militia",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 1.5
+    },
+    {
+      "id": "UT_004",
+      "unit_id": "militia",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.05
+    },
+    {
+      "id": "UT_005",
+      "unit_id": "infantry",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "iron",
+      "amount": 12
+    },
+    {
+      "id": "UT_006",
+      "unit_id": "infantry",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 25
+    },
+    {
+      "id": "UT_007",
+      "unit_id": "infantry",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2
+    },
+    {
+      "id": "UT_008",
+      "unit_id": "infantry",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.1
+    },
+    {
+      "id": "UT_009",
+      "unit_id": "engineer",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "wood",
+      "amount": 25
+    },
+    {
+      "id": "UT_010",
+      "unit_id": "engineer",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "iron",
+      "amount": 18
+    },
+    {
+      "id": "UT_011",
+      "unit_id": "engineer",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 30
+    },
+    {
+      "id": "UT_012",
+      "unit_id": "engineer",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2
+    },
+    {
+      "id": "UT_013",
+      "unit_id": "engineer",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.12
+    },
+    {
+      "id": "UT_014",
+      "unit_id": "logistics",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "food",
+      "amount": 40
+    },
+    {
+      "id": "UT_015",
+      "unit_id": "logistics",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "wood",
+      "amount": 20
+    },
+    {
+      "id": "UT_016",
+      "unit_id": "logistics",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 25
+    },
+    {
+      "id": "UT_017",
+      "unit_id": "logistics",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2
+    },
+    {
+      "id": "UT_018",
+      "unit_id": "logistics",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.1
+    },
+    {
+      "id": "UT_019",
+      "unit_id": "machine_gunner",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 20
+    },
+    {
+      "id": "UT_020",
+      "unit_id": "machine_gunner",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "copper",
+      "amount": 15
+    },
+    {
+      "id": "UT_021",
+      "unit_id": "machine_gunner",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "ammo",
+      "amount": 20
+    },
+    {
+      "id": "UT_022",
+      "unit_id": "machine_gunner",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 55
+    },
+    {
+      "id": "UT_023",
+      "unit_id": "machine_gunner",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2.2
+    },
+    {
+      "id": "UT_024",
+      "unit_id": "machine_gunner",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.18
+    },
+    {
+      "id": "UT_025",
+      "unit_id": "sniper",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 18
+    },
+    {
+      "id": "UT_026",
+      "unit_id": "sniper",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "glass",
+      "amount": 8
+    },
+    {
+      "id": "UT_027",
+      "unit_id": "sniper",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "ammo",
+      "amount": 15
+    },
+    {
+      "id": "UT_028",
+      "unit_id": "sniper",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 70
+    },
+    {
+      "id": "UT_029",
+      "unit_id": "sniper",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2.2
+    },
+    {
+      "id": "UT_030",
+      "unit_id": "sniper",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.22
+    },
+    {
+      "id": "UT_031",
+      "unit_id": "signaler",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "copper",
+      "amount": 18
+    },
+    {
+      "id": "UT_032",
+      "unit_id": "signaler",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "glass",
+      "amount": 6
+    },
+    {
+      "id": "UT_033",
+      "unit_id": "signaler",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 45
+    },
+    {
+      "id": "UT_034",
+      "unit_id": "signaler",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2
+    },
+    {
+      "id": "UT_035",
+      "unit_id": "signaler",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.16
+    },
+    {
+      "id": "UT_036",
+      "unit_id": "medic",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "medicine",
+      "amount": 15
+    },
+    {
+      "id": "UT_037",
+      "unit_id": "medic",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 50
+    },
+    {
+      "id": "UT_038",
+      "unit_id": "medic",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2
+    },
+    {
+      "id": "UT_039",
+      "unit_id": "medic",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.18
+    },
+    {
+      "id": "UT_040",
+      "unit_id": "anti_armor",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 35
+    },
+    {
+      "id": "UT_041",
+      "unit_id": "anti_armor",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gunpowder",
+      "amount": 25
+    },
+    {
+      "id": "UT_042",
+      "unit_id": "anti_armor",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "chemical",
+      "amount": 8
+    },
+    {
+      "id": "UT_043",
+      "unit_id": "anti_armor",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 95
+    },
+    {
+      "id": "UT_044",
+      "unit_id": "anti_armor",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 2.5
+    },
+    {
+      "id": "UT_045",
+      "unit_id": "anti_armor",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.3
+    },
+    {
+      "id": "UT_046",
+      "unit_id": "artillery",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 90
+    },
+    {
+      "id": "UT_047",
+      "unit_id": "artillery",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gunpowder",
+      "amount": 50
+    },
+    {
+      "id": "UT_048",
+      "unit_id": "artillery",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "cement",
+      "amount": 20
+    },
+    {
+      "id": "UT_049",
+      "unit_id": "artillery",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 180
+    },
+    {
+      "id": "UT_050",
+      "unit_id": "artillery",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 4
+    },
+    {
+      "id": "UT_051",
+      "unit_id": "artillery",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 0.6
+    },
+    {
+      "id": "UT_052",
+      "unit_id": "artillery",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "steel",
+      "amount": 0.05
+    },
+    {
+      "id": "UT_053",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "alloy",
+      "amount": 35
+    },
+    {
+      "id": "UT_054",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 140
+    },
+    {
+      "id": "UT_055",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "electronics",
+      "amount": 12
+    },
+    {
+      "id": "UT_056",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "precision_inst",
+      "amount": 10
+    },
+    {
+      "id": "UT_057",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "oil",
+      "amount": 40
+    },
+    {
+      "id": "UT_058",
+      "unit_id": "war_machine",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 380
+    },
+    {
+      "id": "UT_059",
+      "unit_id": "war_machine",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 4
+    },
+    {
+      "id": "UT_060",
+      "unit_id": "war_machine",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 1.2
+    },
+    {
+      "id": "UT_061",
+      "unit_id": "war_machine",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "oil",
+      "amount": 0.15
+    },
+    {
+      "id": "UT_062",
+      "unit_id": "war_machine",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "steel",
+      "amount": 0.1
+    },
+    {
+      "id": "UT_063",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "alloy",
+      "amount": 20
+    },
+    {
+      "id": "UT_064",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 120
+    },
+    {
+      "id": "UT_065",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "chemical",
+      "amount": 18
+    },
+    {
+      "id": "UT_066",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gunpowder",
+      "amount": 80
+    },
+    {
+      "id": "UT_067",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "gold",
+      "amount": 320
+    },
+    {
+      "id": "UT_068",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "combat_knowledge",
+      "amount": 15
+    },
+    {
+      "id": "UT_069",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "food",
+      "amount": 4.5
+    },
+    {
+      "id": "UT_070",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "gold",
+      "amount": 1
+    },
+    {
+      "id": "UT_071",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "oil",
+      "amount": 0.1
+    },
+    {
+      "id": "UT_072",
+      "unit_id": "chariot_cannon",
+      "cost_scope": "DAILY_UPKEEP",
+      "resource_id": "steel",
+      "amount": 0.08
+    }
+  ]
+}

@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/建筑/产出/Building_规范.xlsx / Building
  */
 
-/** Building（来自 sheet Building，111 行） */
+/** Building（来自 sheet Building，113 行） */
 export interface Building {
   /** 建筑编号 */
   id: string;

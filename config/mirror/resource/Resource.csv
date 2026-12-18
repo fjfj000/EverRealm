@@ -7,7 +7,7 @@ cement,水泥,INVENTORY,2,EARLY,合成/交易,2,building,矿物+石头,中高级
 ceramic,陶瓷,INVENTORY,2,EARLY,合成/交易,2,recipe|civic|trade,石头烧制,节日消耗品、高价贸易物，中后期转入玻璃与奢侈品产线
 chemical,化工材料,INVENTORY,4,LATE,合成/交易,4,building|upkeep|recipe,橡胶+塑料,高阶复合化工母材，用于精密仪器、铀浓缩、展览中心与渔场提效
 coal,煤,INVENTORY,1,EARLY,采集/交易,1,upkeep|recipe,,冶金还原剂、火力发电燃料与塑料原料
-combat_knowledge,战斗知识,STRATEGIC,5,MID,战斗/兵营/战争学院,0,building|tech|training,,战略点数；对齐战斗v2.1口径：每永久阵亡1敌人基础得1点（胜利×1.2）
+combat_knowledge,战斗知识,STRATEGIC,5,MID,战斗/兵营/战争学院,0,building|tech|training,,战略点数；对齐战斗v2.2口径：每永久阵亡1敌人基础期望得0.1点（胜利×1.2），兵营早期微弱产1.8点/真实小时冷启动
 copper,铜,INVENTORY,2,EARLY,合成/交易,2,recipe|trade,矿物+煤,弹药、导弹与电子元件核心导电原料
 cotton,棉花,INVENTORY,1,EARLY,生产/交易,1,recipe|trade,,棉衣原料与轻工贸易品
 cotton_cloth,棉衣,INVENTORY,2,EARLY,合成/交易,2,civic|trade,麻+棉花织造,成批高效冬衣补给（1单位抵消本领地400寒冷值，棉衣=2×麻衣）、可贸易

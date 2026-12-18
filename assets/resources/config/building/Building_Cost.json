@@ -1351,7 +1351,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "wood",
       "first_amount": 600,
-      "growth_rate": 1.3
+      "growth_rate": 1.35
     },
     {
       "id": "BC_0170",
@@ -1359,7 +1359,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "stone",
       "first_amount": 600,
-      "growth_rate": 1.3
+      "growth_rate": 1.35
     },
     {
       "id": "BC_0171",
@@ -1367,7 +1367,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "stone",
       "first_amount": 1000,
-      "growth_rate": 1.32
+      "growth_rate": 1.35
     },
     {
       "id": "BC_0172",
@@ -1375,7 +1375,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "cement",
       "first_amount": 160,
-      "growth_rate": 1.3
+      "growth_rate": 1.35
     },
     {
       "id": "BC_0173",
@@ -1383,7 +1383,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "stone",
       "first_amount": 200,
-      "growth_rate": 1.28
+      "growth_rate": 1.33
     },
     {
       "id": "BC_0174",
@@ -1391,7 +1391,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "steel",
       "first_amount": 60,
-      "growth_rate": 1.25
+      "growth_rate": 1.32
     },
     {
       "id": "BC_0175",
@@ -1399,7 +1399,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "stone",
       "first_amount": 200,
-      "growth_rate": 1.28
+      "growth_rate": 1.33
     },
     {
       "id": "BC_0176",
@@ -1407,7 +1407,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "steel",
       "first_amount": 80,
-      "growth_rate": 1.25
+      "growth_rate": 1.32
     },
     {
       "id": "BC_0177",
@@ -1415,7 +1415,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "cement",
       "first_amount": 120,
-      "growth_rate": 1.25
+      "growth_rate": 1.32
     },
     {
       "id": "BC_0178",
@@ -1423,7 +1423,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "stone",
       "first_amount": 300,
-      "growth_rate": 1.35
+      "growth_rate": 1.45
     },
     {
       "id": "BC_0179",
@@ -1431,7 +1431,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "steel",
       "first_amount": 120,
-      "growth_rate": 1.32
+      "growth_rate": 1.42
     },
     {
       "id": "BC_0180",
@@ -1439,7 +1439,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "cement",
       "first_amount": 150,
-      "growth_rate": 1.32
+      "growth_rate": 1.42
     },
     {
       "id": "BC_0181",
@@ -1447,7 +1447,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "gunpowder",
       "first_amount": 250,
-      "growth_rate": 1.35
+      "growth_rate": 1.45
     },
     {
       "id": "BC_0182",
@@ -1455,7 +1455,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "steel",
       "first_amount": 200,
-      "growth_rate": 1.4
+      "growth_rate": 1.48
     },
     {
       "id": "BC_0183",
@@ -1463,7 +1463,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "titanium",
       "first_amount": 60,
-      "growth_rate": 1.4
+      "growth_rate": 1.48
     },
     {
       "id": "BC_0184",
@@ -1471,7 +1471,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "electronics",
       "first_amount": 30,
-      "growth_rate": 1.4
+      "growth_rate": 1.48
     },
     {
       "id": "BC_0185",
@@ -1479,7 +1479,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "science",
       "first_amount": 300,
-      "growth_rate": 1.45
+      "growth_rate": 1.52
     },
     {
       "id": "BC_0186",
@@ -1487,7 +1487,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
       "first_amount": 600,
-      "growth_rate": 1.45
+      "growth_rate": 1.52
     },
     {
       "id": "BC_0187",
@@ -1495,7 +1495,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "electronics",
       "first_amount": 25,
-      "growth_rate": 1.4
+      "growth_rate": 1.48
     },
     {
       "id": "BC_0188",
@@ -1503,7 +1503,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "science",
       "first_amount": 2000,
-      "growth_rate": 1.4
+      "growth_rate": 1.48
     },
     {
       "id": "BC_0189",
@@ -1519,7 +1519,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
       "first_amount": 5000,
-      "growth_rate": 1.6
+      "growth_rate": 1.68
     },
     {
       "id": "BC_0191",
@@ -1527,7 +1527,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "science",
       "first_amount": 8000,
-      "growth_rate": 1.55
+      "growth_rate": 1.62
     },
     {
       "id": "BC_0192",
@@ -1535,7 +1535,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "gold",
       "first_amount": 3000,
-      "growth_rate": 1.5
+      "growth_rate": 1.58
     },
     {
       "id": "BC_0193",
@@ -1543,7 +1543,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "electronics",
       "first_amount": 100,
-      "growth_rate": 1.5
+      "growth_rate": 1.58
     },
     {
       "id": "BC_0194",
@@ -1551,7 +1551,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "alloy",
       "first_amount": 80,
-      "growth_rate": 1.5
+      "growth_rate": 1.58
     },
     {
       "id": "BC_0195",
@@ -1567,7 +1567,7 @@
       "cost_kind": "RESOURCE",
       "target_id": "gold",
       "first_amount": 300,
-      "growth_rate": 1.3
+      "growth_rate": 1.35
     },
     {
       "id": "BC_0197",
@@ -1575,10 +1575,82 @@
       "cost_kind": "RESOURCE",
       "target_id": "wood",
       "first_amount": 150,
-      "growth_rate": 1.2
+      "growth_rate": 1.32
     },
     {
       "id": "BC_0198",
+      "building_id": "tactical_camp",
+      "cost_kind": "RESOURCE",
+      "target_id": "steel",
+      "first_amount": 150,
+      "growth_rate": 1.33
+    },
+    {
+      "id": "BC_0199",
+      "building_id": "tactical_camp",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 400,
+      "growth_rate": 1.33
+    },
+    {
+      "id": "BC_0200",
+      "building_id": "tactical_camp",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 600,
+      "growth_rate": 1.3
+    },
+    {
+      "id": "BC_0201",
+      "building_id": "tactical_camp",
+      "cost_kind": "RESOURCE",
+      "target_id": "combat_knowledge",
+      "first_amount": 150,
+      "growth_rate": 1.35
+    },
+    {
+      "id": "BC_0202",
+      "building_id": "ordnance_factory",
+      "cost_kind": "RESOURCE",
+      "target_id": "steel",
+      "first_amount": 350,
+      "growth_rate": 1.65
+    },
+    {
+      "id": "BC_0203",
+      "building_id": "ordnance_factory",
+      "cost_kind": "RESOURCE",
+      "target_id": "alloy",
+      "first_amount": 40,
+      "growth_rate": 1.65
+    },
+    {
+      "id": "BC_0204",
+      "building_id": "ordnance_factory",
+      "cost_kind": "RESOURCE",
+      "target_id": "electronics",
+      "first_amount": 20,
+      "growth_rate": 1.65
+    },
+    {
+      "id": "BC_0205",
+      "building_id": "ordnance_factory",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 1800,
+      "growth_rate": 1.6
+    },
+    {
+      "id": "BC_0206",
+      "building_id": "ordnance_factory",
+      "cost_kind": "RESOURCE",
+      "target_id": "combat_knowledge",
+      "first_amount": 500,
+      "growth_rate": 1.68
+    },
+    {
+      "id": "BC_0207",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -1586,7 +1658,7 @@
       "growth_rate": 1.7
     },
     {
-      "id": "BC_0199",
+      "id": "BC_0208",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
@@ -1594,7 +1666,7 @@
       "growth_rate": 1.7
     },
     {
-      "id": "BC_0200",
+      "id": "BC_0209",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -1602,7 +1674,7 @@
       "growth_rate": 1.7
     },
     {
-      "id": "BC_0201",
+      "id": "BC_0210",
       "building_id": "military_point",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -1610,7 +1682,7 @@
       "growth_rate": 1.7
     },
     {
-      "id": "BC_0202",
+      "id": "BC_0211",
       "building_id": "ancestral_hall",
       "cost_kind": "RESOURCE",
       "target_id": "wood",
@@ -1618,7 +1690,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0203",
+      "id": "BC_0212",
       "building_id": "ancestral_hall",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -1626,7 +1698,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0204",
+      "id": "BC_0213",
       "building_id": "temple",
       "cost_kind": "RESOURCE",
       "target_id": "culture",
@@ -1634,88 +1706,16 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0205",
-      "building_id": "temple",
-      "cost_kind": "RESOURCE",
-      "target_id": "stone",
-      "first_amount": 80,
-      "growth_rate": 1.18
-    },
-    {
-      "id": "BC_0206",
-      "building_id": "temple",
-      "cost_kind": "BUILDING",
-      "target_id": "ancestral_hall",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0207",
-      "building_id": "library",
-      "cost_kind": "RESOURCE",
-      "target_id": "wood",
-      "first_amount": 80,
-      "growth_rate": 1.18
-    },
-    {
-      "id": "BC_0208",
-      "building_id": "library",
-      "cost_kind": "RESOURCE",
-      "target_id": "stone",
-      "first_amount": 60,
-      "growth_rate": 1.18
-    },
-    {
-      "id": "BC_0209",
-      "building_id": "museum",
-      "cost_kind": "RESOURCE",
-      "target_id": "gold",
-      "first_amount": 250,
-      "growth_rate": 1.22
-    },
-    {
-      "id": "BC_0210",
-      "building_id": "museum",
-      "cost_kind": "RESOURCE",
-      "target_id": "stone",
-      "first_amount": 150,
-      "growth_rate": 1.2
-    },
-    {
-      "id": "BC_0211",
-      "building_id": "museum",
-      "cost_kind": "BUILDING",
-      "target_id": "curio_hall",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0212",
-      "building_id": "culture_palace",
-      "cost_kind": "RESOURCE",
-      "target_id": "wood",
-      "first_amount": 250,
-      "growth_rate": 1.22
-    },
-    {
-      "id": "BC_0213",
-      "building_id": "culture_palace",
-      "cost_kind": "RESOURCE",
-      "target_id": "cement",
-      "first_amount": 120,
-      "growth_rate": 1.22
-    },
-    {
       "id": "BC_0214",
-      "building_id": "culture_palace",
+      "building_id": "temple",
       "cost_kind": "RESOURCE",
-      "target_id": "gold",
-      "first_amount": 300,
-      "growth_rate": 1.25
+      "target_id": "stone",
+      "first_amount": 80,
+      "growth_rate": 1.18
     },
     {
       "id": "BC_0215",
-      "building_id": "culture_palace",
+      "building_id": "temple",
       "cost_kind": "BUILDING",
       "target_id": "ancestral_hall",
       "first_amount": 1,
@@ -1723,6 +1723,78 @@
     },
     {
       "id": "BC_0216",
+      "building_id": "library",
+      "cost_kind": "RESOURCE",
+      "target_id": "wood",
+      "first_amount": 80,
+      "growth_rate": 1.18
+    },
+    {
+      "id": "BC_0217",
+      "building_id": "library",
+      "cost_kind": "RESOURCE",
+      "target_id": "stone",
+      "first_amount": 60,
+      "growth_rate": 1.18
+    },
+    {
+      "id": "BC_0218",
+      "building_id": "museum",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 250,
+      "growth_rate": 1.22
+    },
+    {
+      "id": "BC_0219",
+      "building_id": "museum",
+      "cost_kind": "RESOURCE",
+      "target_id": "stone",
+      "first_amount": 150,
+      "growth_rate": 1.2
+    },
+    {
+      "id": "BC_0220",
+      "building_id": "museum",
+      "cost_kind": "BUILDING",
+      "target_id": "curio_hall",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0221",
+      "building_id": "culture_palace",
+      "cost_kind": "RESOURCE",
+      "target_id": "wood",
+      "first_amount": 250,
+      "growth_rate": 1.22
+    },
+    {
+      "id": "BC_0222",
+      "building_id": "culture_palace",
+      "cost_kind": "RESOURCE",
+      "target_id": "cement",
+      "first_amount": 120,
+      "growth_rate": 1.22
+    },
+    {
+      "id": "BC_0223",
+      "building_id": "culture_palace",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 300,
+      "growth_rate": 1.25
+    },
+    {
+      "id": "BC_0224",
+      "building_id": "culture_palace",
+      "cost_kind": "BUILDING",
+      "target_id": "ancestral_hall",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0225",
       "building_id": "primary_school",
       "cost_kind": "RESOURCE",
       "target_id": "wood",
@@ -1730,7 +1802,7 @@
       "growth_rate": 1.18
     },
     {
-      "id": "BC_0217",
+      "id": "BC_0226",
       "building_id": "middle_school",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -1738,7 +1810,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0218",
+      "id": "BC_0227",
       "building_id": "middle_school",
       "cost_kind": "BUILDING",
       "target_id": "primary_school",
@@ -1746,7 +1818,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0219",
+      "id": "BC_0228",
       "building_id": "university",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -1754,7 +1826,7 @@
       "growth_rate": 1.28
     },
     {
-      "id": "BC_0220",
+      "id": "BC_0229",
       "building_id": "university",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1762,7 +1834,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0221",
+      "id": "BC_0230",
       "building_id": "university",
       "cost_kind": "BUILDING",
       "target_id": "middle_school",
@@ -1770,7 +1842,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0222",
+      "id": "BC_0231",
       "building_id": "research_inst",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1778,7 +1850,7 @@
       "growth_rate": 1.45
     },
     {
-      "id": "BC_0223",
+      "id": "BC_0232",
       "building_id": "research_inst",
       "cost_kind": "RESOURCE",
       "target_id": "precision_inst",
@@ -1786,7 +1858,7 @@
       "growth_rate": 1.35
     },
     {
-      "id": "BC_0224",
+      "id": "BC_0233",
       "building_id": "research_inst",
       "cost_kind": "BUILDING",
       "target_id": "university",
@@ -1794,7 +1866,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0225",
+      "id": "BC_0234",
       "building_id": "suidu_med_univ",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1802,7 +1874,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0226",
+      "id": "BC_0235",
       "building_id": "suidu_med_univ",
       "cost_kind": "BUILDING",
       "target_id": "university",
@@ -1810,7 +1882,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0227",
+      "id": "BC_0236",
       "building_id": "south_med_college",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1818,88 +1890,16 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0228",
-      "building_id": "south_med_college",
-      "cost_kind": "RESOURCE",
-      "target_id": "gold",
-      "first_amount": 2000,
-      "growth_rate": 1.35
-    },
-    {
-      "id": "BC_0229",
-      "building_id": "south_med_college",
-      "cost_kind": "BUILDING",
-      "target_id": "research_inst",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0230",
-      "building_id": "cosmic_ind_inst",
-      "cost_kind": "RESOURCE",
-      "target_id": "science",
-      "first_amount": 2000,
-      "growth_rate": 1.55
-    },
-    {
-      "id": "BC_0231",
-      "building_id": "cosmic_ind_inst",
-      "cost_kind": "BUILDING",
-      "target_id": "research_inst",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0232",
-      "building_id": "nanhua_agri_inst",
-      "cost_kind": "RESOURCE",
-      "target_id": "science",
-      "first_amount": 2500,
-      "growth_rate": 1.55
-    },
-    {
-      "id": "BC_0233",
-      "building_id": "nanhua_agri_inst",
-      "cost_kind": "BUILDING",
-      "target_id": "research_inst",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0234",
-      "building_id": "finance_inst",
-      "cost_kind": "RESOURCE",
-      "target_id": "science",
-      "first_amount": 1500,
-      "growth_rate": 1.55
-    },
-    {
-      "id": "BC_0235",
-      "building_id": "finance_inst",
-      "cost_kind": "BUILDING",
-      "target_id": "research_inst",
-      "first_amount": 1,
-      "growth_rate": 1
-    },
-    {
-      "id": "BC_0236",
-      "building_id": "war_college",
-      "cost_kind": "RESOURCE",
-      "target_id": "combat_knowledge",
-      "first_amount": 200,
-      "growth_rate": 1.45
-    },
-    {
       "id": "BC_0237",
-      "building_id": "war_college",
+      "building_id": "south_med_college",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
-      "first_amount": 400,
+      "first_amount": 2000,
       "growth_rate": 1.35
     },
     {
       "id": "BC_0238",
-      "building_id": "war_college",
+      "building_id": "south_med_college",
       "cost_kind": "BUILDING",
       "target_id": "research_inst",
       "first_amount": 1,
@@ -1907,22 +1907,102 @@
     },
     {
       "id": "BC_0239",
-      "building_id": "dongfang_tech",
+      "building_id": "cosmic_ind_inst",
       "cost_kind": "RESOURCE",
       "target_id": "science",
-      "first_amount": 500,
-      "growth_rate": 1.2
+      "first_amount": 2000,
+      "growth_rate": 1.55
     },
     {
       "id": "BC_0240",
-      "building_id": "dongfang_tech",
+      "building_id": "cosmic_ind_inst",
       "cost_kind": "BUILDING",
-      "target_id": "primary_school",
+      "target_id": "research_inst",
       "first_amount": 1,
       "growth_rate": 1
     },
     {
       "id": "BC_0241",
+      "building_id": "nanhua_agri_inst",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 2500,
+      "growth_rate": 1.55
+    },
+    {
+      "id": "BC_0242",
+      "building_id": "nanhua_agri_inst",
+      "cost_kind": "BUILDING",
+      "target_id": "research_inst",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0243",
+      "building_id": "finance_inst",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 1500,
+      "growth_rate": 1.55
+    },
+    {
+      "id": "BC_0244",
+      "building_id": "finance_inst",
+      "cost_kind": "BUILDING",
+      "target_id": "research_inst",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0245",
+      "building_id": "war_college",
+      "cost_kind": "RESOURCE",
+      "target_id": "combat_knowledge",
+      "first_amount": 200,
+      "growth_rate": 1.55
+    },
+    {
+      "id": "BC_0246",
+      "building_id": "war_college",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 1500,
+      "growth_rate": 1.45
+    },
+    {
+      "id": "BC_0247",
+      "building_id": "war_college",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 400,
+      "growth_rate": 1.45
+    },
+    {
+      "id": "BC_0248",
+      "building_id": "war_college",
+      "cost_kind": "BUILDING",
+      "target_id": "research_inst",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0249",
+      "building_id": "dongfang_tech",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 500,
+      "growth_rate": 1.2
+    },
+    {
+      "id": "BC_0250",
+      "building_id": "dongfang_tech",
+      "cost_kind": "BUILDING",
+      "target_id": "primary_school",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0251",
       "building_id": "lanxiang_tech",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1930,7 +2010,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0242",
+      "id": "BC_0252",
       "building_id": "lanxiang_tech",
       "cost_kind": "BUILDING",
       "target_id": "primary_school",
@@ -1938,7 +2018,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0243",
+      "id": "BC_0253",
       "building_id": "lanxiang_tech",
       "cost_kind": "BUILDING",
       "target_id": "small_pool",
@@ -1946,7 +2026,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0244",
+      "id": "BC_0254",
       "building_id": "xiehe_medical",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -1954,7 +2034,7 @@
       "growth_rate": 1.65
     },
     {
-      "id": "BC_0245",
+      "id": "BC_0255",
       "building_id": "xiehe_medical",
       "cost_kind": "BUILDING",
       "target_id": "research_inst",
@@ -1962,7 +2042,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0246",
+      "id": "BC_0256",
       "building_id": "xiehe_medical",
       "cost_kind": "BUILDING",
       "target_id": "hospital",
@@ -1970,7 +2050,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0247",
+      "id": "BC_0257",
       "building_id": "gunpowder_mill",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -1978,7 +2058,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0248",
+      "id": "BC_0258",
       "building_id": "gunpowder_mill",
       "cost_kind": "RESOURCE",
       "target_id": "wood",
@@ -1986,7 +2066,7 @@
       "growth_rate": 1.18
     },
     {
-      "id": "BC_0249",
+      "id": "BC_0259",
       "building_id": "gunpowder_mill",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -1994,7 +2074,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0250",
+      "id": "BC_0260",
       "building_id": "black_powder_plant",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2002,7 +2082,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0251",
+      "id": "BC_0261",
       "building_id": "black_powder_plant",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -2010,7 +2090,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0252",
+      "id": "BC_0262",
       "building_id": "black_powder_plant",
       "cost_kind": "BUILDING",
       "target_id": "gunpowder_mill",
@@ -2018,7 +2098,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0253",
+      "id": "BC_0263",
       "building_id": "smokeless_plant",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2026,7 +2106,7 @@
       "growth_rate": 1.3
     },
     {
-      "id": "BC_0254",
+      "id": "BC_0264",
       "building_id": "smokeless_plant",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2034,7 +2114,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0255",
+      "id": "BC_0265",
       "building_id": "smokeless_plant",
       "cost_kind": "BUILDING",
       "target_id": "black_powder_plant",
@@ -2042,7 +2122,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0256",
+      "id": "BC_0266",
       "building_id": "high_energy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2050,7 +2130,7 @@
       "growth_rate": 1.32
     },
     {
-      "id": "BC_0257",
+      "id": "BC_0267",
       "building_id": "high_energy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2058,7 +2138,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0258",
+      "id": "BC_0268",
       "building_id": "high_energy_plant",
       "cost_kind": "BUILDING",
       "target_id": "smokeless_plant",
@@ -2066,7 +2146,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0259",
+      "id": "BC_0269",
       "building_id": "ammo_shop",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2074,7 +2154,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0260",
+      "id": "BC_0270",
       "building_id": "ammo_shop",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2082,7 +2162,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0261",
+      "id": "BC_0271",
       "building_id": "ammo_shop",
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
@@ -2090,7 +2170,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0262",
+      "id": "BC_0272",
       "building_id": "ammo_shop",
       "cost_kind": "BUILDING",
       "target_id": "wooden_house",
@@ -2098,7 +2178,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0263",
+      "id": "BC_0273",
       "building_id": "ammo_factory",
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
@@ -2106,7 +2186,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0264",
+      "id": "BC_0274",
       "building_id": "ammo_factory",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2114,7 +2194,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0265",
+      "id": "BC_0275",
       "building_id": "ammo_factory",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2122,7 +2202,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0266",
+      "id": "BC_0276",
       "building_id": "ammo_factory",
       "cost_kind": "BUILDING",
       "target_id": "ammo_shop",
@@ -2130,7 +2210,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0267",
+      "id": "BC_0277",
       "building_id": "ammo_complex",
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
@@ -2138,7 +2218,7 @@
       "growth_rate": 1.4
     },
     {
-      "id": "BC_0268",
+      "id": "BC_0278",
       "building_id": "ammo_complex",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2146,7 +2226,7 @@
       "growth_rate": 1.35
     },
     {
-      "id": "BC_0269",
+      "id": "BC_0279",
       "building_id": "ammo_complex",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2154,7 +2234,7 @@
       "growth_rate": 1.3
     },
     {
-      "id": "BC_0270",
+      "id": "BC_0280",
       "building_id": "ammo_complex",
       "cost_kind": "BUILDING",
       "target_id": "ammo_factory",
@@ -2162,7 +2242,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0271",
+      "id": "BC_0281",
       "building_id": "precision_plant",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2170,7 +2250,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0272",
+      "id": "BC_0282",
       "building_id": "precision_plant",
       "cost_kind": "RESOURCE",
       "target_id": "glass",
@@ -2178,7 +2258,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0273",
+      "id": "BC_0283",
       "building_id": "precision_plant",
       "cost_kind": "RESOURCE",
       "target_id": "chemical",
@@ -2186,7 +2266,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0274",
+      "id": "BC_0284",
       "building_id": "precision_plant",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2194,7 +2274,7 @@
       "growth_rate": 1.28
     },
     {
-      "id": "BC_0275",
+      "id": "BC_0285",
       "building_id": "electronics_plant",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2202,7 +2282,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0276",
+      "id": "BC_0286",
       "building_id": "electronics_plant",
       "cost_kind": "RESOURCE",
       "target_id": "copper",
@@ -2210,7 +2290,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0277",
+      "id": "BC_0287",
       "building_id": "electronics_plant",
       "cost_kind": "RESOURCE",
       "target_id": "plastic",
@@ -2218,7 +2298,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0278",
+      "id": "BC_0288",
       "building_id": "electronics_plant",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2226,7 +2306,7 @@
       "growth_rate": 1.28
     },
     {
-      "id": "BC_0279",
+      "id": "BC_0289",
       "building_id": "alloy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2234,7 +2314,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0280",
+      "id": "BC_0290",
       "building_id": "alloy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "titanium",
@@ -2242,7 +2322,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0281",
+      "id": "BC_0291",
       "building_id": "alloy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
@@ -2250,7 +2330,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0282",
+      "id": "BC_0292",
       "building_id": "alloy_plant",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2258,7 +2338,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0283",
+      "id": "BC_0293",
       "building_id": "uranium_enrichment",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2266,7 +2346,7 @@
       "growth_rate": 1.3
     },
     {
-      "id": "BC_0284",
+      "id": "BC_0294",
       "building_id": "uranium_enrichment",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
@@ -2274,7 +2354,7 @@
       "growth_rate": 1.3
     },
     {
-      "id": "BC_0285",
+      "id": "BC_0295",
       "building_id": "uranium_enrichment",
       "cost_kind": "RESOURCE",
       "target_id": "precision_inst",
@@ -2282,7 +2362,7 @@
       "growth_rate": 1.35
     },
     {
-      "id": "BC_0286",
+      "id": "BC_0296",
       "building_id": "uranium_enrichment",
       "cost_kind": "RESOURCE",
       "target_id": "electronics",
@@ -2290,7 +2370,7 @@
       "growth_rate": 1.35
     },
     {
-      "id": "BC_0287",
+      "id": "BC_0297",
       "building_id": "uranium_enrichment",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2298,7 +2378,7 @@
       "growth_rate": 1.4
     },
     {
-      "id": "BC_0288",
+      "id": "BC_0298",
       "building_id": "missile_workshop",
       "cost_kind": "RESOURCE",
       "target_id": "combat_knowledge",
@@ -2306,7 +2386,7 @@
       "growth_rate": 1.55
     },
     {
-      "id": "BC_0289",
+      "id": "BC_0299",
       "building_id": "missile_workshop",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2314,7 +2394,7 @@
       "growth_rate": 1.5
     },
     {
-      "id": "BC_0290",
+      "id": "BC_0300",
       "building_id": "missile_workshop",
       "cost_kind": "RESOURCE",
       "target_id": "electronics",
@@ -2322,7 +2402,7 @@
       "growth_rate": 1.45
     },
     {
-      "id": "BC_0291",
+      "id": "BC_0301",
       "building_id": "missile_workshop",
       "cost_kind": "RESOURCE",
       "target_id": "alloy",
@@ -2330,7 +2410,7 @@
       "growth_rate": 1.45
     },
     {
-      "id": "BC_0292",
+      "id": "BC_0302",
       "building_id": "missile_workshop",
       "cost_kind": "BUILDING",
       "target_id": "ammo_factory",
@@ -2338,7 +2418,7 @@
       "growth_rate": 1
     },
     {
-      "id": "BC_0293",
+      "id": "BC_0303",
       "building_id": "coal_power",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -2346,7 +2426,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0294",
+      "id": "BC_0304",
       "building_id": "coal_power",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2354,7 +2434,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0295",
+      "id": "BC_0305",
       "building_id": "coal_power",
       "cost_kind": "RESOURCE",
       "target_id": "wood",
@@ -2362,7 +2442,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0296",
+      "id": "BC_0306",
       "building_id": "coal_power",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2370,7 +2450,7 @@
       "growth_rate": 1.15
     },
     {
-      "id": "BC_0297",
+      "id": "BC_0307",
       "building_id": "hydro_power",
       "cost_kind": "RESOURCE",
       "target_id": "stone",
@@ -2378,7 +2458,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0298",
+      "id": "BC_0308",
       "building_id": "hydro_power",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2386,7 +2466,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0299",
+      "id": "BC_0309",
       "building_id": "hydro_power",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2394,7 +2474,7 @@
       "growth_rate": 1.18
     },
     {
-      "id": "BC_0300",
+      "id": "BC_0310",
       "building_id": "hydro_power",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
@@ -2402,7 +2482,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0301",
+      "id": "BC_0311",
       "building_id": "wind_power",
       "cost_kind": "RESOURCE",
       "target_id": "alloy",
@@ -2410,7 +2490,7 @@
       "growth_rate": 1.25
     },
     {
-      "id": "BC_0302",
+      "id": "BC_0312",
       "building_id": "wind_power",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2418,7 +2498,7 @@
       "growth_rate": 1.22
     },
     {
-      "id": "BC_0303",
+      "id": "BC_0313",
       "building_id": "wind_power",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2426,7 +2506,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0304",
+      "id": "BC_0314",
       "building_id": "solar_power",
       "cost_kind": "RESOURCE",
       "target_id": "alloy",
@@ -2434,7 +2514,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0305",
+      "id": "BC_0315",
       "building_id": "solar_power",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2442,7 +2522,7 @@
       "growth_rate": 1.2
     },
     {
-      "id": "BC_0306",
+      "id": "BC_0316",
       "building_id": "solar_power",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2450,7 +2530,7 @@
       "growth_rate": 1.18
     },
     {
-      "id": "BC_0307",
+      "id": "BC_0317",
       "building_id": "solar_power",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2458,7 +2538,7 @@
       "growth_rate": 1.18
     },
     {
-      "id": "BC_0308",
+      "id": "BC_0318",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "titanium",
@@ -2466,7 +2546,7 @@
       "growth_rate": 1.32
     },
     {
-      "id": "BC_0309",
+      "id": "BC_0319",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "steel",
@@ -2474,7 +2554,7 @@
       "growth_rate": 1.32
     },
     {
-      "id": "BC_0310",
+      "id": "BC_0320",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "gold",
@@ -2482,7 +2562,7 @@
       "growth_rate": 1.3
     },
     {
-      "id": "BC_0311",
+      "id": "BC_0321",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "science",
@@ -2490,7 +2570,7 @@
       "growth_rate": 1.35
     },
     {
-      "id": "BC_0312",
+      "id": "BC_0322",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "cement",
@@ -2498,7 +2578,7 @@
       "growth_rate": 1.32
     },
     {
-      "id": "BC_0313",
+      "id": "BC_0323",
       "building_id": "nuclear_power",
       "cost_kind": "RESOURCE",
       "target_id": "uranium",

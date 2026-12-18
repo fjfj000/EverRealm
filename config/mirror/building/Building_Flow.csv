@@ -129,7 +129,7 @@ BF_0127,pillbox,DEFAULT,,IN,gold,0.2
 BF_0128,aa_gun,DEFAULT,,IN,gold,0.15
 BF_0129,aegis,DEFAULT,,IN,gold,0.8
 BF_0130,aegis,DEFAULT,,IN,electronics,0.01
-BF_0131,barracks,DEFAULT,,OUT,combat_knowledge,0.005
+BF_0131,barracks,DEFAULT,,OUT,combat_knowledge,0.0005
 BF_0132,ancestral_hall,DEFAULT,,OUT,culture,0.02
 BF_0133,temple,DEFAULT,,OUT,culture,0.08
 BF_0134,library,DEFAULT,,OUT,science,0.02
@@ -140,7 +140,7 @@ BF_0138,primary_school,DEFAULT,,OUT,science,0.025
 BF_0139,middle_school,DEFAULT,,OUT,science,0.08
 BF_0140,university,DEFAULT,,OUT,science,0.75
 BF_0141,research_inst,DEFAULT,,OUT,science,2
-BF_0142,war_college,DEFAULT,,OUT,combat_knowledge,0.02
+BF_0142,war_college,DEFAULT,,OUT,combat_knowledge,0.002
 BF_0143,gunpowder_mill,DEFAULT,,IN,ore,0.2
 BF_0144,gunpowder_mill,DEFAULT,,IN,coal,0.05
 BF_0145,gunpowder_mill,DEFAULT,,OUT,gunpowder,0.06

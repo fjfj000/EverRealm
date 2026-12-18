@@ -1,0 +1,13 @@
+id,name,category,training_building_id,prerequisite_unit_id,unlock_tech_id,unlock_trait_id,can_rank_up,max_rank_tier,attack,attack_interval_rounds,max_hp,ammo_per_round,battlefield_capacity,damage_taken_mult,is_morale_immune,survival_rate,train_pop,train_real_sec,description
+anti_armor,反装甲兵,COMBAT,ordnance_factory,infantry,,,true,3,2,2,100,2,1,1,false,0.28,1,42,高风险专职反甲单位，对战争机器50×克制（生存率约为突击兵一半）
+artillery,炮兵,COMBAT,ordnance_factory,infantry,,,true,3,100,10,70,10,4,1,false,0.45,2,60,低频超高单轮火力与攻城主力（对固定防建1.5×，盆地地形伤害×1.2）
+chariot_cannon,车大炮,COMBAT,ordnance_factory,infantry,TECH_RELIC_CHARIOT_CANNON,TR_P_PZ_3,true,3,135,8,260,12,5,0.9,false,0.5,2,90,潘洲府唯一【遗迹科技】特殊攻城重炮：高机动装甲与更快射速，对固定防建2.2×、对战争机器高仇恨6.0
+engineer,工兵,AUXILIARY,barracks,,,,true,3,0,0,120,0,1.5,0.7,false,0.65,1,20,前线构筑战壕（基础500+100/人，上限3000HP，转移30%伤害并减伤40%）
+infantry,突击兵,COMBAT,barracks,,,,true,3,5,2,100,1,1,1,false,0.55,1,16,常规正面主力步兵，需弹药维持火力；也是中阶战术兵种的优先转职底材
+logistics,后勤兵,AUXILIARY,barracks,,,,true,3,0,0,110,0,1,0.7,false,0.65,1,18,缓解后方补位拥堵（1:40配比消除5倍后方拥堵，效率封顶130%）
+machine_gunner,机枪兵,COMBAT,tactical_camp,infantry,,,true,3,5,1,65,2,1.5,1,false,0.5,1,28,高频火力压制突击兵与民兵（由突击兵转职，UI支持居民一键连训补差价）
+medic,医疗兵,AUXILIARY,tactical_camp,,,,true,3,0,0,100,0,1,0.6,false,0.68,1,30,按世界日持续救治伤员（轻1日/重2日/昏4日，完成时消耗药材）
+militia,民兵,COMBAT,barracks,,,,false,0,2,2,75,0,1,1.15,false,0.45,1,8,前期经济探索期零弹药自卫与反山贼主力，训练极快；不可转正、锁定0阶（无战斗知识门槛）
+signaler,通讯兵,AUXILIARY,tactical_camp,infantry,,,true,3,0,0,100,0,1,0.6,false,0.68,1,26,每1500战斗Tick(15秒)独立将1名前线伤员轮换至后方并补入健康人员
+sniper,狙击兵,COMBAT,tactical_camp,infantry,,,true,3,2,5,60,1,1,0.9,false,0.55,1,35,远程点杀机枪兵(10×)与狙击兵互克(10×)，保护己方火力核心
+war_machine,战争机器,COMBAT,ordnance_factory,,TECH_WAR_MACHINE,,false,0,8,1,1200,3,8,0.8,true,0.35,2,120,终局重甲机械肉盾，免疫士气波动（moraleImmune=true，机械体固定0阶），强消耗后期工业链

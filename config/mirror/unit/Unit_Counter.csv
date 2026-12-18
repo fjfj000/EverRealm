@@ -1,0 +1,7 @@
+id,attacker_id,target_id,counter_multiplier,description
+CNT_01,anti_armor,war_machine,50,反装甲兵命中战争机器触发50倍伤害（待Monte Carlo校准）
+CNT_02,sniper,machine_gunner,10,狙击兵命中机枪兵触发10倍伤害
+CNT_03,sniper,sniper,10,狙击兵互克触发10倍伤害
+CNT_04,artillery,FIXED_DEFENSE,1.5,常规炮兵对固定防御设施(城墙/炮楼/机枪堡)1.5倍攻城伤害
+CNT_05,chariot_cannon,FIXED_DEFENSE,2.2,潘洲遗迹车大炮对固定防御设施2.2倍攻城特化伤害
+CNT_06,chariot_cannon,war_machine,2,车大炮重型穿甲弹对战争机器2.0倍压制伤害

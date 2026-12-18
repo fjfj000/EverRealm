@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/建筑/产出/Building_规范.xlsx / Building_Cost
  */
 
-/** Building_Cost（来自 sheet Building_Cost，313 行） */
+/** Building_Cost（来自 sheet Building_Cost，323 行） */
 export interface Building_Cost {
   /** 条目编号 */
   id: string;
