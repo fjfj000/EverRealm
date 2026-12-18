@@ -94,8 +94,9 @@ npm run build:web                # 打包自包含单文件 dist/web/index.html
 | 任务引擎验收脚本 | `scripts/check-task-engine.ts` | 验证时钟、两级 ScheduleIndex、TaskPipeline、PauseWorld、并发提交与存档恢复等核心不变量 |
 | 资源与建筑闭环校验脚本 | `docs/设定/建筑/工具/check_economy_balance.py` | 跨模块校验 43 项资源、111 座建筑产耗闭环、食物梯度、19 条产业链配套比与三阶段领地平衡 |
 | 资源规范表生成器 | `docs/设定/资源/工具/generate_resource_xlsx.py` | 从 `resources.json` 生成 `Resource_规范.xlsx` 供导表工具采纳 |
-| 建筑规范表生成器 | `docs/设定/建筑/工具/generate_building_xlsx.py` | 从 `buildings.json` 生成 `Building_规范.xlsx`（4 张关系表）并跨校资源外键 |
-| 领地层级校验与生成器 | `docs/设定/领地/工具/check_territory_hierarchy.py`、`generate_territory_xlsx.py` | 校验 5 府 / 26 县 / 130 领地（每县 5 个）与独立势力跨表外键与预算均衡，生成 `Territory_规范.xlsx`（4 张关系表） |
+| 建筑规范表生成器 | `docs/设定/建筑/工具/generate_building_xlsx.py` | 从 `buildings.json` 生成 `Building_规范.xlsx`（5 张关系表，含军事点升级驻兵表）并跨校资源外键 |
+| 领地层级与领地状态脚本 | `docs/设定/领地/工具/check_territory_hierarchy.py`、`check_territory_status_sim.py`、`generate_territory*.py` | 校验 5 府 / 26 县 / 130 领地外键预算及 9 项单领地状态模拟（防死锁医疗/冬衣/稳态污染/T02分段一致），生成 `Territory_规范.xlsx` 与 `Territory_Status_规范.xlsx` |
+| 势力模块校验与生成器 | `docs/设定/势力/工具/check_faction_module.py`、`generate_faction_xlsx.py` | 校验势力声望动作、吞并战损梯度、特色作用域及与领地状态双层零重叠，生成 `Faction_规范.xlsx`（3 张关系表） |
 
 ---
 
