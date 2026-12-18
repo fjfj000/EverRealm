@@ -261,6 +261,63 @@ def simulate_stages(r_spec: dict, b_spec: dict) -> list[str]:
     return errors
 
 
+def check_military_point_curve(r_spec: dict, b_spec: dict) -> list[str]:
+    """校验军事点第 8 座在万级人口后期领地的建造时长（目标约 20 真实小时）及升级驻兵上限单调性。"""
+    errors: list[str] = []
+    bld_by_id = {b["id"]: b for b in b_spec["buildings"]}
+    mp = bld_by_id["military_point"]
+
+    # 计算后期万级人口领地（stage_presets 末项）黄金/水泥/钢净产出速率
+    late = b_spec["stage_presets"][-1]
+    switches = set(late.get("switches", []))
+    net: dict[str, float] = {r["id"]: 0.0 for r in r_spec["resources"] if r["domain"] == "INVENTORY"}
+    for bid, cnt in late["buildings"].items():
+        b = bld_by_id[bid]
+        if bid in switches and b.get("switch_mode"):
+            sec_in, sec_out = b["switch_mode"]["sec_in"], b["switch_mode"]["sec_out"]
+        else:
+            sec_in, sec_out = b["sec_in"], b["sec_out"]
+        for rk, v in sec_out.items():
+            if rk in net:
+                net[rk] += v * cnt
+        for rk, v in sec_in.items():
+            if rk in net:
+                net[rk] -= v * cnt
+
+    print("\n=== 五、军事点建造成本递增（第8座≈20h校准）与升级驻兵上限校验 ===")
+    cost8 = {
+        rk: mp["first_cost"][rk] * (mp["growth"][rk] ** 7)
+        for rk in mp["first_cost"]
+    }
+    hours_core = {
+        rk: (cost8[rk] / net[rk] / 3600.0)
+        for rk in ("gold", "cement", "steel")
+    }
+    bottleneck_h = max(hours_core.values())
+    print(
+        f"  第 8 座军事点成本: 黄金 {cost8['gold']:,.0f} ({hours_core['gold']:.2f}h) | "
+        f"水泥 {cost8['cement']:,.0f} ({hours_core['cement']:.2f}h) | "
+        f"钢 {cost8['steel']:,.0f} ({hours_core['steel']:.2f}h) | 石头 {cost8['stone']:,.0f}"
+    )
+    print(f"  万级人口后期领地瓶颈耗时: {bottleneck_h:.2f} 真实小时（目标 18~22h）")
+    if not (18.0 <= bottleneck_h <= 22.0):
+        errors.append(f"第 8 座军事点后期瓶颈时长 {bottleneck_h:.2f}h 偏离 20h 目标区间 [18, 22]")
+
+    upgrades = b_spec.get("military_point_upgrades", [])
+    if len(upgrades) < 5:
+        errors.append(f"military_point_upgrades 升级档位不足: {len(upgrades)}")
+    prev_cap = 0
+    for idx, u in enumerate(upgrades, start=1):
+        if u["level"] != idx:
+            errors.append(f"军事点升级表等级序号不连续: 期望 {idx}，实际 {u['level']}")
+        if u["garrison_capacity"] <= prev_cap:
+            errors.append(f"军事点 Lv.{u['level']} 驻兵上限 {u['garrison_capacity']} 未严格递增")
+        prev_cap = u["garrison_capacity"]
+    if upgrades:
+        print(f"  军事点升级阶梯: Lv.1 ({upgrades[0]['garrison_capacity']}人) -> Lv.{upgrades[-1]['level']} ({upgrades[-1]['garrison_capacity']:,d}人) 严格单调递增 OK")
+    return errors
+
+
 def main() -> int:
     r_spec, b_spec = load_specs()
     all_errors: list[str] = []
@@ -268,6 +325,7 @@ def main() -> int:
     all_errors.extend(check_food_ladder(b_spec))
     all_errors.extend(check_chain_ratios(b_spec))
     all_errors.extend(simulate_stages(r_spec, b_spec))
+    all_errors.extend(check_military_point_curve(r_spec, b_spec))
 
     print("\n=== 最终校验结论 ===")
     if all_errors:

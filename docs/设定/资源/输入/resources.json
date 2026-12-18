@@ -21,8 +21,8 @@
 
     { "id": "iron", "name": "铁", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["building", "recipe"], "recipe_note": "矿物冶炼", "desc": "钢厂与大型钢厂核心原料（全生命周期刚需）、建筑与罐头材料" },
     { "id": "ceramic", "name": "陶瓷", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["recipe", "civic", "trade"], "recipe_note": "石头烧制", "desc": "节日消耗品、高价贸易物，中后期转入玻璃与奢侈品产线" },
-    { "id": "hemp_cloth", "name": "麻衣", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["civic", "trade"], "recipe_note": "麻织造", "desc": "基础御寒消耗品（1单位减少0.5寒冷值）、可贸易" },
-    { "id": "cotton_cloth", "name": "棉衣", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["civic", "trade"], "recipe_note": "麻+棉花织造", "desc": "冬日高效御寒消耗品（1单位减少1.0寒冷值）、可贸易" },
+    { "id": "hemp_cloth", "name": "麻衣", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["civic", "trade"], "recipe_note": "麻织造", "desc": "成批基础冬衣补给（1单位抵消本领地200寒冷值，见领地状态Cold_ClothingOffset）、可贸易" },
+    { "id": "cotton_cloth", "name": "棉衣", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["civic", "trade"], "recipe_note": "麻+棉花织造", "desc": "成批高效冬衣补给（1单位抵消本领地400寒冷值，棉衣=2×麻衣）、可贸易" },
     { "id": "science", "name": "科学", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "采集", "trade_tier": 0, "sinks": ["building", "tech"], "recipe_note": "", "desc": "全势力科技研究与高阶设施前置消耗" },
     { "id": "culture", "name": "文化", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "采集", "trade_tier": 0, "sinks": ["building", "culture_unlock"], "recipe_note": "", "desc": "文化制度、传统技艺与节日解锁消耗" },
     { "id": "jade", "name": "玉石", "domain": "INVENTORY", "level": 2, "stage": "EARLY", "acquire": "合成/交易", "trade_tier": 2, "sinks": ["recipe", "civic", "trade"], "recipe_note": "矿物加工", "desc": "幸福度消耗品、黄金交易物、奢侈品核心原料" },
@@ -55,6 +55,6 @@
     { "id": "power", "name": "电力", "domain": "REALTIME", "level": 0, "stage": "MID", "acquire": "实时发电", "trade_tier": 0, "sinks": ["realtime_balance"], "recipe_note": "", "desc": "实时供需平衡量（1W=1单位，负数为发电，正数为耗电，不囤积）" },
     { "id": "scout_power", "name": "侦查力", "domain": "STRATEGIC", "level": 5, "stage": "MID", "acquire": "雷达/侦查生成", "trade_tier": 0, "sinks": ["combat"], "recipe_note": "", "desc": "战略能力值（实时生效，不按普通库存无限挂机囤积）" },
     { "id": "combat_knowledge", "name": "战斗知识", "domain": "STRATEGIC", "level": 5, "stage": "MID", "acquire": "战斗/兵营/战争学院", "trade_tier": 0, "sinks": ["building", "tech", "training"], "recipe_note": "", "desc": "战略点数；对齐战斗v2.1口径：每永久阵亡1敌人基础得1点（胜利×1.2）" },
-    { "id": "prestige", "name": "声望", "domain": "STRATEGIC", "level": 5, "stage": "MID", "acquire": "繁荣度/事件/征服", "trade_tier": 0, "sinks": ["diplomacy"], "recipe_note": "", "desc": "外交战略点数，用于出征劝降与霸权吞并" }
+    { "id": "prestige", "name": "声望", "domain": "STRATEGIC", "level": 5, "stage": "MID", "acquire": "繁荣度/事件/征服", "trade_tier": 0, "sinks": ["diplomacy"], "recipe_note": "", "desc": "全势力外交战略点数，用于劝降、霸权吞并及后期预留朝贡索取" }
   ]
 }

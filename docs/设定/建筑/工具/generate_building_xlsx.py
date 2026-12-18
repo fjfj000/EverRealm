@@ -7,12 +7,13 @@
   - docs/设定/建筑/输入/buildings.json
   - docs/设定/资源/输入/resources.json（跨模块外键强校验）
 
-输出规范五行表头 xlsx（4 张关系表）：
+输出规范五行表头 xlsx（5 张关系表）：
   docs/设定/建筑/产出/Building_规范.xlsx
-    1. Building              主表（111 座建筑基础属性、正负号与坍塌/上限参数）
-    2. Building_Cost         子表（建造成本与递增系数，含 RESOURCE / BUILDING / PROFESSION）
-    3. Building_Flow         子表（每真实秒输入/输出流，含 DEFAULT 与 SWITCH 模式）
-    4. Building_CollapseRule 子表（建筑坍塌三段缓冲保护规则）
+    1. Building                      主表（111 座建筑基础属性、正负号与坍塌/上限参数）
+    2. Building_Cost                 子表（建造成本与递增系数，含 RESOURCE / BUILDING / PROFESSION）
+    3. Building_Flow                 子表（每真实秒输入/输出流，含 DEFAULT 与 SWITCH 模式）
+    4. Building_CollapseRule         子表（建筑坍塌三段缓冲保护规则）
+    5. Building_MilitaryPointUpgrade 子表（普通军事点 Lv.1~Lv.10 资源升级与驻兵人数上限）
 
 用法：
   python3 docs/设定/建筑/工具/generate_building_xlsx.py
@@ -40,6 +41,7 @@ def main() -> int:
     res_ids = {r["id"] for r in r_data.get("resources", [])}
     buildings = b_data.get("buildings", [])
     collapse_rules = b_data.get("collapse_rules", [])
+    mp_upgrades = b_data.get("military_point_upgrades", [])
     growth_caps = b_data.get("growth_tier_caps", {})
 
     if not buildings:
@@ -198,6 +200,21 @@ def main() -> int:
         for cr in collapse_rules
     ]
 
+    # 5. Building_MilitaryPointUpgrade 子表（普通军事点升级增加驻兵上限）
+    mpu_rows = [
+        [
+            u["id"],
+            int(u["level"]),
+            int(u["garrison_capacity"]),
+            int(u["cost_stone"]),
+            int(u["cost_cement"]),
+            int(u["cost_steel"]),
+            int(u["cost_gold"]),
+            u["desc"],
+        ]
+        for u in mp_upgrades
+    ]
+
     sheets = [
         Sheet(
             name="Building",
@@ -258,12 +275,26 @@ def main() -> int:
             ],
             rows=cr_rows,
         ),
+        Sheet(
+            name="Building_MilitaryPointUpgrade",
+            columns=[
+                Column("id", "等级编号", "string", "唯一标识", ["required", "unique"]),
+                Column("level", "军事点等级", "int", "普通军事点等级（1=建成初始，2~10消耗资源升级）", ["required", "unique", "range=1-20"]),
+                Column("garrison_capacity", "驻兵人数上限", "int", "该军事点可进驻的最大士兵人数（含伤员）", ["required", "range=1-100000"]),
+                Column("cost_stone", "升级消耗石头", "int", "由上一级升至本级所需石头（Lv.1为0）", ["required"]),
+                Column("cost_cement", "升级消耗水泥", "int", "由上一级升至本级所需水泥（Lv.1为0）", ["required"]),
+                Column("cost_steel", "升级消耗钢", "int", "由上一级升至本级所需钢（Lv.1为0）", ["required"]),
+                Column("cost_gold", "升级消耗黄金", "int", "由上一级升至本级所需黄金（Lv.1为0）", ["required"]),
+                Column("description", "等级说明", "string", "升级效果与待校准说明", ["required"]),
+            ],
+            rows=mpu_rows,
+        ),
     ]
 
     write_workbook(str(OUTPUT_PATH), sheets)
     print(
         f"已生成规范建筑表: {OUTPUT_PATH.relative_to(ROOT)}"
-        f"（Building={len(bld_rows)}, Cost={len(cost_rows)}, Flow={len(flow_rows)}, CollapseRule={len(cr_rows)}）"
+        f"（Building={len(bld_rows)}, Cost={len(cost_rows)}, Flow={len(flow_rows)}, CollapseRule={len(cr_rows)}, MPUpgrade={len(mpu_rows)}）"
     )
     return 0
 

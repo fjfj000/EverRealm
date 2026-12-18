@@ -13,7 +13,7 @@
 | --- | --- |
 | [建筑体系设计文档_v1.0.md](建筑体系设计文档_v1.0.md) | 111 座建筑体系、8 座新增工厂、正负号规范、食物链梯度、三档递增上限、三段建筑坍塌缓冲与平衡模拟 |
 | `输入/buildings.json` | 111 座建筑、3 条坍塌规则与三阶段领地预设单一事实源 |
-| `工具/generate_building_xlsx.py` | 跨校验资源外键并调用 `config_writer.py` 生成 4 张规范关系表 |
+| `工具/generate_building_xlsx.py` | 跨校验资源外键并调用 `config_writer.py` 生成 5 张规范关系表（含军事点升级驻兵表） |
 | `工具/check_economy_balance.py` | 跨模块闭环自检脚本（联动 `docs/设定/资源/输入/resources.json`） |
 | `产出/Building_规范.xlsx` | 导表工具采纳的规范源表（登记于 `tools/config/config/adopt.json`） |
 
@@ -23,7 +23,7 @@
 # 1. 跨模块产耗闭环与平衡自检
 python3 docs/设定/建筑/工具/check_economy_balance.py
 
-# 2. 生成规范 xlsx（含 Building / Building_Cost / Building_Flow / Building_CollapseRule）
+# 2. 生成规范 xlsx（含 Building / Building_Cost / Building_Flow / Building_CollapseRule / Building_MilitaryPointUpgrade）
 python3 docs/设定/建筑/工具/generate_building_xlsx.py
 
 # 3. 执行全项目导表
@@ -38,3 +38,4 @@ cd tools/config && node dist/src/cli.js export --all
 | `Building_Cost` | `config/building/Building_Cost` | 纵向建造成本与递增系数（`RESOURCE` / `BUILDING` / `PROFESSION`） |
 | `Building_Flow` | `config/building/Building_Flow` | 纵向每秒输入/输出流（`DEFAULT` / `SWITCH`） |
 | `Building_CollapseRule` | `config/building/Building_CollapseRule` | 建筑坍塌三段缓冲保护规则 |
+| `Building_MilitaryPointUpgrade` | `config/building/Building_MilitaryPointUpgrade` | 普通军事点 Lv.1~Lv.10 资源升级消耗与驻兵人数上限 |
