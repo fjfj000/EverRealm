@@ -15,7 +15,9 @@
   "growth_tier_caps": {
     "STACKABLE": 1.22,
     "MID_INDUSTRIAL": 1.35,
-    "STRATEGIC": 1.7
+    "STRATEGIC": 1.7,
+    "SOFT_CAP_STRATEGIC": 2.4,
+    "WONDER_SOFT_CAP": 4.0
   },
   "collapse_rules": [
     {
@@ -2526,10 +2528,11 @@
       },
       "sec_in": {},
       "sec_out": {
-        "culture": 0.08
+        "culture": 0.08,
+        "faith": 0.0002
       },
-      "special": "",
-      "desc": "文化缓慢增加"
+      "special": "兼任政策v2.0全势力低效通用信仰底座（0.0002信仰/s=0.72/h）",
+      "desc": "文化缓慢增加，并附带极微弱通用信仰产出（区分于神权专属神庙）"
     },
     {
       "id": "library",
@@ -3590,6 +3593,196 @@
       "sec_out": {},
       "special": "研究【核裂变】解锁；发电25W，持续微耗铀并受坍塌缓冲约束",
       "desc": "高密度核能发电站，需持续维持微量铀燃料"
+    },
+    {
+      "id": "weather_observatory",
+      "cat": "科学&文化",
+      "name": "气象天文台",
+      "tier": "SOFT_CAP_STRATEGIC",
+      "stage": "EARLY",
+      "pop": 10,
+      "power": 1,
+      "pollution": 0,
+      "grace_days": 30,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "stone": 160,
+        "wood": 120,
+        "gold": 180,
+        "science": 300
+      },
+      "cost_buildings": {
+        "primary_school": 1
+      },
+      "growth": {
+        "stone": 2.2,
+        "wood": 2.2,
+        "gold": 2.2,
+        "science": 2.2
+      },
+      "sec_in": {
+        "gold": 0.1
+      },
+      "sec_out": {
+        "science": 0.12
+      },
+      "special": "科技【天文学】解锁；无领地硬上限（暂定增建2.20，待TD-12联调），支持关闭与自我拆除；放大流星科学收益，【气象学与天气预测】后提前预报下季天气并降本领地地震/阴雨损毁",
+      "desc": "观测天象与气候的科研设施，支持关闭与自我拆除"
+    },
+    {
+      "id": "eco_purifier",
+      "cat": "民生",
+      "name": "环保净化站",
+      "tier": "SOFT_CAP_STRATEGIC",
+      "stage": "LATE",
+      "pop": 20,
+      "power": 4,
+      "pollution": 0,
+      "grace_days": 30,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "steel": 240,
+        "cement": 180,
+        "precision_inst": 25,
+        "gold": 400
+      },
+      "growth": {
+        "steel": 2.0,
+        "cement": 2.0,
+        "precision_inst": 2.0,
+        "gold": 2.0
+      },
+      "sec_in": {
+        "chemical": 0.02,
+        "gold": 0.25
+      },
+      "sec_out": {},
+      "special": "科技【生态循环学】解锁；无领地硬上限（暂定增建2.00，待TD-12联调），支持关闭与自我拆除；每座运行中主动削减本领地80污染/s（对接领地状态v1.2治理项R_t，严禁跨城套利），同时使本领地工业与商业经济收益-2%（封顶-40%，高阶环保科技可缓解至-1.5%/-1.0%，关闭或拆除立即解除）",
+      "desc": "主动净化本领地污染存量的环保设施，需在经济收益与环境健康间权衡"
+    },
+    {
+      "id": "tech_arsenal",
+      "cat": "军事",
+      "name": "科技兵工厂",
+      "tier": "SOFT_CAP_STRATEGIC",
+      "stage": "LATE",
+      "pop": 50,
+      "power": 6,
+      "pollution": 6,
+      "grace_days": 30,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "science": 5000,
+        "combat_knowledge": 1200,
+        "steel": 400,
+        "electronics": 60
+      },
+      "cost_buildings": {
+        "war_college": 1,
+        "assembly_factory": 1
+      },
+      "growth": {
+        "science": 2.1,
+        "combat_knowledge": 2.1,
+        "steel": 2.1,
+        "electronics": 2.1
+      },
+      "sec_in": {
+        "gold": 0.5
+      },
+      "sec_out": {},
+      "special": "T5前沿无人军工培养建筑（科技【模块化武器】解锁）：无领地硬上限（暂定增建2.10，待TD-12联调），支持关闭与自我拆除；每座10个训练队列，生产【机械狗】与【侦察无人机】",
+      "desc": "T5前沿无人与高科军工装配设施，消化大后期钢与电子元件产能"
+    },
+    {
+      "id": "supercomputer_center",
+      "cat": "科学&文化",
+      "name": "国家超算中心",
+      "tier": "WONDER_SOFT_CAP",
+      "stage": "LATE",
+      "pop": 60,
+      "power": 40,
+      "pollution": 0,
+      "grace_days": 60,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "science": 80000,
+        "precision_inst": 180,
+        "electronics": 220,
+        "alloy": 120,
+        "gold": 5000
+      },
+      "cost_buildings": {
+        "research_inst": 1
+      },
+      "growth": {
+        "science": 2.8,
+        "precision_inst": 2.8,
+        "electronics": 2.8,
+        "alloy": 2.8,
+        "gold": 2.8
+      },
+      "sec_in": {
+        "gold": 1.5,
+        "electronics": 0.05
+      },
+      "sec_out": {
+        "science": 8.0
+      },
+      "special": "科技【人工智能】解锁；无领地硬上限（暂定增建2.80，待TD-12联调），支持关闭与自我拆除；耗40W巨额电力+黄金+电子元件(芯片)，过建将引发电网与财政副作用；单座产8.0科学/s并令本领地科研效率+5%，T5科技与高级运筹智能调度前置",
+      "desc": "T4→T5高耗电算力引擎，需权衡高额电费/黄金/芯片维持与科研收益"
+    },
+    {
+      "id": "particle_collider",
+      "cat": "奇观",
+      "name": "强子对撞机",
+      "tier": "WONDER_SOFT_CAP",
+      "stage": "LATE",
+      "pop": 100,
+      "power": 100,
+      "pollution": 2,
+      "grace_days": 60,
+      "max_per_territory": 0,
+      "toggleable": true,
+      "defense": false,
+      "first_cost": {
+        "science": 20000000,
+        "titanium": 2000,
+        "alloy": 2500,
+        "precision_inst": 1200,
+        "electronics": 1500,
+        "uranium": 300
+      },
+      "cost_buildings": {
+        "supercomputer_center": 1
+      },
+      "growth": {
+        "science": 4.0,
+        "titanium": 4.0,
+        "alloy": 4.0,
+        "precision_inst": 4.0,
+        "electronics": 4.0,
+        "uranium": 4.0
+      },
+      "sec_in": {
+        "gold": 5.0,
+        "electronics": 0.15,
+        "precision_inst": 0.04,
+        "uranium": 0.008
+      },
+      "sec_out": {
+        "science": 25.0
+      },
+      "special": "科技【高能粒子物理】解锁；无领地硬上限（暂定增建4.00，待TD-12联调），支持关闭与自我拆除；天文级电力(100W)+黄金+电子元件(芯片)+精密仪器+铀维持；单座产25.0科学/s并赋予全势力+3%科研微复利，T6纪元升华前置奇观",
+      "desc": "T5→T6终局大科学地标奇观，需多城直传输血供养并支持关闭与自我拆除"
     }
   ],
   "stage_presets": [

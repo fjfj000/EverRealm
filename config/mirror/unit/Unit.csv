@@ -6,8 +6,10 @@ engineer,工兵,AUXILIARY,barracks,,,,true,3,0,0,120,0,1.5,0.7,false,0.65,1,20,�
 infantry,突击兵,COMBAT,barracks,,,,true,3,5,2,100,1,1,1,false,0.55,1,16,常规正面主力步兵，需弹药维持火力；也是中阶战术兵种的优先转职底材
 logistics,后勤兵,AUXILIARY,barracks,,,,true,3,0,0,110,0,1,0.7,false,0.65,1,18,缓解后方补位拥堵（1:40配比消除5倍后方拥堵，效率封顶130%）
 machine_gunner,机枪兵,COMBAT,tactical_camp,infantry,,,true,3,5,1,65,2,1.5,1,false,0.5,1,28,高频火力压制突击兵与民兵（由突击兵转职，UI支持居民一键连训补差价）
+mech_dog,机械狗,COMBAT,tech_arsenal,,TECH_HT_MECH_DOG,,false,0,4,2,50,1,0.5,1,true,0.35,0,25,科技【机械狗】解锁（T5无人蜂群）：纯机械体0人口0食物0黄金日常维持，锁定0阶且免疫士气，仅占0.5战场容量，消化后期钢与电子元件产能
 medic,医疗兵,AUXILIARY,tactical_camp,,,,true,3,0,0,100,0,1,0.6,false,0.68,1,30,按世界日持续救治伤员（轻1日/重2日/昏4日，完成时消耗药材）
 militia,民兵,COMBAT,barracks,,,,false,0,2,2,75,0,1,1.15,false,0.45,1,8,前期经济探索期零弹药自卫与反山贼主力，训练极快；不可转正、锁定0阶（无战斗知识门槛）
+recon_drone,侦察无人机,AUXILIARY,tech_arsenal,,TECH_HT_RECON_DRONE,,false,0,0,0,45,0,0.5,0.85,true,0.4,0,35,科技【战场无人侦察网】解锁（高科辅助）：纯机械体0人口0粮0金0弹药，锁0阶免疫士气、占0.5容量；随军提供实时侦查力破除战斗UI三档情报迷雾，战中为全军提供基础命中缓冲（封顶+6%）
 signaler,通讯兵,AUXILIARY,tactical_camp,infantry,,,true,3,0,0,100,0,1,0.6,false,0.68,1,26,每1500战斗Tick(15秒)独立将1名前线伤员轮换至后方并补入健康人员
 sniper,狙击兵,COMBAT,tactical_camp,infantry,,,true,3,2,5,60,1,1,0.9,false,0.55,1,35,远程点杀机枪兵(10×)与狙击兵互克(10×)，保护己方火力核心
 war_machine,战争机器,COMBAT,ordnance_factory,,TECH_WAR_MACHINE,,false,0,8,1,1200,3,8,0.8,true,0.35,2,120,终局重甲机械肉盾，免疫士气波动（moraleImmune=true，机械体固定0阶），强消耗后期工业链

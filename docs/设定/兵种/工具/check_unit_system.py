@@ -92,15 +92,15 @@ def main() -> int:
     units = u_spec["units"]
     unit_by_id = {u["id"]: u for u in units}
 
-    # 1. 4 座培养建筑检查
-    required_blds = ("barracks", "tactical_camp", "ordnance_factory", "war_college")
+    # 1. 5 座培养建筑检查（含 T5 科技兵工厂）
+    required_blds = ("barracks", "tactical_camp", "ordnance_factory", "war_college", "tech_arsenal")
     for bid in required_blds:
         if bid not in bld_by_id:
             errors.append(f"buildings.json 缺少培养建筑: {bid}")
 
-    # 2. 12 兵种外键与基础数值不变量
-    if len(units) != 12:
-        errors.append(f"兵种数量应为 12（8战斗+4辅助），当前 {len(units)}")
+    # 2. 14 兵种外键与基础数值不变量（9战斗+5辅助，含科技机械狗与侦察无人机；僧侣兵待TD-01联调后入表）
+    if len(units) != 14:
+        errors.append(f"兵种数量应为 14（9战斗+5辅助），当前 {len(units)}")
     for u in units:
         uid = u["id"]
         if u["training_building_id"] not in bld_by_id:
@@ -127,6 +127,10 @@ def main() -> int:
         errors.append("民兵必须为 0 弹药且不可升军阶")
     if unit_by_id["war_machine"]["can_rank_up"] or not unit_by_id["war_machine"]["morale_immune"]:
         errors.append("战争机器必须锁定 0 阶且免疫士气")
+    for drone_id in ("mech_dog", "recon_drone"):
+        du = unit_by_id[drone_id]
+        if du["can_rank_up"] or not du["morale_immune"] or du["daily_upkeep"] or du["train_pop"] != 0:
+            errors.append(f"无人科技兵种 {drone_id} 必须为 0 人口、0 日常维持、锁 0 阶且免疫士气")
     if unit_by_id["chariot_cannon"]["unlock_trait_id"] != "TR_P_PZ_3":
         errors.append("车大炮必须绑定潘洲府遗迹特色 TR_P_PZ_3")
 
@@ -221,7 +225,7 @@ def main() -> int:
         for e in errors:
             print(f"  - [ERROR] {e}")
         return 1
-    print("全部通过！12兵种 / 4培养建筑 / 4档军阶 / 10级军官编制与技能卡 100% 跨表闭环自洽。")
+    print("全部通过！14兵种(含机械狗/侦察无人机) / 5培养建筑 / 4档军阶 / 10级军官编制与技能卡 100% 跨表闭环自洽。")
     return 0
 
 

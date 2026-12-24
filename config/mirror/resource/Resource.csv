@@ -13,6 +13,7 @@ cotton,棉花,INVENTORY,1,EARLY,生产/交易,1,recipe|trade,,棉衣原料与轻
 cotton_cloth,棉衣,INVENTORY,2,EARLY,合成/交易,2,civic|trade,麻+棉花织造,成批高效冬衣补给（1单位抵消本领地400寒冷值，棉衣=2×麻衣）、可贸易
 culture,文化,INVENTORY,2,EARLY,采集,0,building|culture_unlock,,文化制度、传统技艺与节日解锁消耗
 electronics,电子元件,INVENTORY,4,LATE,合成/交易,4,building|upkeep,铜+黄金+塑料,现代自动化建筑、雷达、防空火炮、宙斯盾与导弹核心组件
+faith,信仰,STRATEGIC,5,MID,寺庙微产/传统祭祀/僧侣/马克思学者/DBC传媒/战魂,0,policy|tech|event|combat,,势力级精神与意识形态战略点数：用于解锁宗教/意识形态政策、发动或抵消【颜色革命】、研发信仰特化科技（<=15%）及维持天赋皇权专属【僧侣兵】
 fertilizer,化肥,INVENTORY,3,MID,合成/交易,3,upkeep,石油+矿物,消耗品，开启水稻田化肥开关持续消耗以大幅提升领地食物产量
 food,食物,INVENTORY,1,EARLY,采集/交易,1,population_upkeep|building|recipe,,维持全领地人口（每人每日1食物=0.5/真实秒），罐头原料
 glass,玻璃,INVENTORY,3,MID,合成/交易,3,upkeep|recipe,陶瓷+煤转化,精密仪器原料，医院与医学中心日常消耗

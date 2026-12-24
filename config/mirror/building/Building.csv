@@ -30,6 +30,7 @@ culture_palace,文化宫,科学&文化,MID,MID_INDUSTRIAL,15,1,0,30,0,true,false
 curio_hall,奇珍堂,商业,MID,MID_INDUSTRIAL,6,0,0,30,0,true,false,放大本领地奢侈品与珍宝幸福度加成（与贸易站解耦）,消耗少量黄金维护，提升领地奢侈品幸福度收益
 dongfang_tech,东方科技,科学&文化,EARLY,STACKABLE,10,0,0,0,0,true,false,训练伐木工(100木/100天)、木匠(400木/400天)，队列上限10人，吃科技/地区加成,职业技能培训学校，可训练伐木工与木匠，一次队列最多10人
 earth_wall,土墙,军事,EARLY,MID_INDUSTRIAL,0,0,0,0,0,false,true,转伤30%，自身减伤40%，每座+75HP,木栏升级版，每轮战斗将30%伤害转由土墙吸收
+eco_purifier,环保净化站,民生,LATE,SOFT_CAP_STRATEGIC,20,4,0,30,0,true,false,科技【生态循环学】解锁；无领地硬上限（暂定增建2.00，待TD-12联调），支持关闭与自我拆除；每座运行中主动削减本领地80污染/s（对接领地状态v1.2治理项R_t，严禁跨城套利），同时使本领地工业与商业经济收益-2%（封顶-40%，高阶环保科技可缓解至-1.5%/-1.0%，关闭或拆除立即解除）,主动净化本领地污染存量的环保设施，需在经济收益与环境健康间权衡
 electronics_plant,电子元件厂,工业,LATE,MID_INDUSTRIAL,20,5,6,30,0,true,false,新增闭环厂；供雷达/防空/宙斯盾/自动化厂/导弹车间,消耗铜、黄金与塑料制造电子元件
 expo_center,展览中心,商业,LATE,MID_INDUSTRIAL,40,2,0,30,0,true,false,解锁4级资源自由流通；每座贸易效率+1.2%,开放四级资源贸易，提升贸易效率
 fertilizer_plant,化肥厂,矿物,MID,MID_INDUSTRIAL,10,2,8,30,0,true,false,新增闭环厂；1座供6.2座水稻田开化肥,消耗石油与矿物合成化肥，提升水稻田粮食产出
@@ -71,6 +72,7 @@ open_mine,露天矿场,矿物,EARLY,STACKABLE,10,0,1,0,0,true,false,解锁科技
 orchard,小果园,基础,EARLY,STACKABLE,0,0,0,0,0,false,false,零占人起步食物源,极其缓慢产生食物，不占人口
 ordnance_factory,重装军工厂,军事,LATE,STRATEGIC,30,4,8,0,0,true,false,T3重装军工培养建筑：不设单领地硬上限，但下一座资源消耗大幅递增(1.60~1.68)形成自然软上限；每座提供10个并发队列；解锁反装甲兵、炮兵、战争机器及潘洲府遗迹科技专属车大炮,T3重装军工装配与培养建筑，解锁反装甲兵、炮兵、战争机器与潘洲遗迹车大炮，深度咬合后期高精工业产线
 paddy,水稻田,食物,EARLY,STACKABLE,1,0,0,0,0,true,false,可开化肥开关提产至1.25食物/s,缓慢生产食物，可开启化肥开关持续消耗化肥提升效率
+particle_collider,强子对撞机,奇观,LATE,WONDER_SOFT_CAP,100,100,2,60,0,true,false,科技【高能粒子物理】解锁；无领地硬上限（暂定增建4.00，待TD-12联调），支持关闭与自我拆除；天文级电力(100W)+黄金+电子元件(芯片)+精密仪器+铀维持；单座产25.0科学/s并赋予全势力+3%科研微复利，T6纪元升华前置奇观,T5→T6终局大科学地标奇观，需多城直传输血供养并支持关闭与自我拆除
 pharma_plant,制药厂,民生,LATE,MID_INDUSTRIAL,15,3,5,30,0,true,false,新增闭环厂；供医院/医学中心,消耗药材、塑料与黄金合成抗生素
 pillbox,炮楼,军事,MID,STRATEGIC,10,0,0,30,0,true,true,重火力防建，防空火炮前置；日常维护消耗黄金,重型防御建筑，参与攻防消耗弹药，日常维护消耗黄金
 plastic_plant,塑料厂,矿物,MID,MID_INDUSTRIAL,10,3,10,30,0,true,false,,消耗石油与煤合成塑料
@@ -95,9 +97,11 @@ spice_hall,香料堂,商业,EARLY,STACKABLE,6,0,0,30,0,true,false,,木材转化�
 sponge_ti_plant,海绵钛厂,矿物,LATE,MID_INDUSTRIAL,20,5,18,30,0,true,false,,钛渣炼厂升级版，高产钛与部分铁，高耗电
 steel_plant,钢厂,矿物,MID,STACKABLE,10,0,5,30,0,true,false,已修正为耗铁+煤,消耗铁与煤冶炼产出钢，确保铁全周期刚需
 suidu_med_univ,穗都医科大学,科学&文化,MID,MID_INDUSTRIAL,50,1,0,0,0,true,false,训练全科医生（队列上限10人；训练每人在队耗5草药+0.1黄金，转化率0.5%）,加入闲置居民，可训练产生全科医生，一次队列最多10人
+supercomputer_center,国家超算中心,科学&文化,LATE,WONDER_SOFT_CAP,60,40,0,60,0,true,false,科技【人工智能】解锁；无领地硬上限（暂定增建2.80，待TD-12联调），支持关闭与自我拆除；耗40W巨额电力+黄金+电子元件(芯片)，过建将引发电网与财政副作用；单座产8.0科学/s并令本领地科研效率+5%，T5科技与高级运筹智能调度前置,T4→T5高耗电算力引擎，需权衡高额电费/黄金/芯片维持与科研收益
 tactical_camp,战术训练营,军事,MID,MID_INDUSTRIAL,15,1,0,0,0,true,false,T2专业战术训练建筑：需兵营前置，每座提供10个并发训练队列；解锁机枪兵、狙击兵、通讯兵与医疗兵（支持现役突击兵转职或居民一键连训）,T2专业战术培养建筑，解锁并训练机枪兵、狙击兵、通讯兵与医疗兵，拉开中期兵种克制与伤员轮换博弈
 tea_garden,茶园,商业,EARLY,STACKABLE,10,0,0,0,0,true,false,,产茶换金，持续产出黄金
-temple,寺庙,科学&文化,EARLY,STACKABLE,5,0,0,0,0,true,false,,文化缓慢增加
+tech_arsenal,科技兵工厂,军事,LATE,SOFT_CAP_STRATEGIC,50,6,6,30,0,true,false,T5前沿无人军工培养建筑（科技【模块化武器】解锁）：无领地硬上限（暂定增建2.10，待TD-12联调），支持关闭与自我拆除；每座10个训练队列，生产【机械狗】与【侦察无人机】,T5前沿无人与高科军工装配设施，消化大后期钢与电子元件产能
+temple,寺庙,科学&文化,EARLY,STACKABLE,5,0,0,0,0,true,false,兼任政策v2.0全势力低效通用信仰底座（0.0002信仰/s=0.72/h）,文化缓慢增加，并附带极微弱通用信仰产出（区分于神权专属神庙）
 textile_bureau,织造局,商业,MID,MID_INDUSTRIAL,20,1,2,30,0,true,false,,规模化制作麻衣与棉衣，可升级制衣厂
 ti_slag_plant,钛渣炼厂,矿物,LATE,MID_INDUSTRIAL,20,2,10,30,0,true,false,,基础冶炼厂升级，消耗矿物与煤产出钛及部分铁，消耗电力
 trade_post,贸易站,商业,MID,MID_INDUSTRIAL,20,0,0,0,0,true,false,解锁3级资源自由流通；每座贸易效率+1.2%,开放三级资源贸易，提升贸易效率
@@ -105,6 +109,7 @@ university,大学,科学&文化,MID,MID_INDUSTRIAL,40,1,0,30,0,true,false,,科�
 uranium_enrichment,铀矿浓缩厂,工业,LATE,STRATEGIC,25,8,25,30,0,true,false,新增闭环厂；补齐铀产出供核电与导弹,消耗矿物与化工材料浓缩提炼铀
 villa,别墅,人口,LATE,MID_INDUSTRIAL,-5,0,0,60,0,true,false,人口上限+5，增加0.01%天才诞生触发,增加5人口上限，提升天才诞生概率，持续消耗奢侈品维持
 war_college,战争学院,科学&文化,MID,STRATEGIC,40,1,0,0,10,true,false,T4指挥与精锐院校（建造成本同时消耗战斗知识、科学与黄金）：解锁高阶军事科技、开放士兵高阶军阶上限(上士/军士长)、培养指挥军官(少尉~上将；每三级领地硬限1顶级将官+5次顶级校官，基层尉官每座学院+3上限15)并缓慢产出战斗知识(0.002/s=7.2点/h),T4指挥与精锐院校，解锁军事科技、士兵高阶军阶与军官培养(战场技能卡)，持续产出战斗知识
+weather_observatory,气象天文台,科学&文化,EARLY,SOFT_CAP_STRATEGIC,10,1,0,30,0,true,false,科技【天文学】解锁；无领地硬上限（暂定增建2.20，待TD-12联调），支持关闭与自我拆除；放大流星科学收益，【气象学与天气预测】后提前预报下季天气并降本领地地震/阴雨损毁,观测天象与气候的科研设施，支持关闭与自我拆除
 weaver_home,织户,商业,EARLY,STACKABLE,5,0,0,30,0,true,false,,缓慢制作麻衣，可升级成织布坊
 weaving_mill,织布坊,商业,EARLY,STACKABLE,10,0,0,30,0,true,false,,制作麻衣与棉衣，可升级成织造局
 wind_power,风力发电站,能源,LATE,MID_INDUSTRIAL,10,-4,0,0,0,true,false,发电4W，无污染；春夏季效率降为50%,提供清洁电力，春夏季节发电效率降低为50%

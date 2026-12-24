@@ -223,7 +223,7 @@ def main() -> int:
                 Column("name", "名称", "string", "中文显示名", ["required"]),
                 Column("category", "分类", "string", "人口/食物/木材/矿物/民生/基础/商业/军事/科学&文化/工业/能源", ["required"]),
                 Column("stage", "主要阶段", "string", "EARLY前期/MID中期/LATE后期", ["required", "set=EARLY,MID,LATE"]),
-                Column("growth_tier", "递增档位", "string", "STACKABLE/MID_INDUSTRIAL/STRATEGIC", ["required", "set=STACKABLE,MID_INDUSTRIAL,STRATEGIC"]),
+                Column("growth_tier", "递增档位", "string", "STACKABLE/MID_INDUSTRIAL/STRATEGIC/SOFT_CAP_STRATEGIC/WONDER_SOFT_CAP", ["required", "set=STACKABLE,MID_INDUSTRIAL,STRATEGIC,SOFT_CAP_STRATEGIC,WONDER_SOFT_CAP"]),
                 Column("population_cost", "每座人口消耗", "int", "负数=提供人口上限，正数=占用人口", ["required"]),
                 Column("power_cost", "电力消耗W", "int", "1W=1单位，负数=发电，正数=耗电", ["required"]),
                 Column("pollution_per_sec", "每秒污染物", "float", "每真实秒排放污染值", ["required"]),

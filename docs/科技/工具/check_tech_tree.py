@@ -43,31 +43,37 @@ def main() -> int:
     era_rate = {e["id"]: e["typical_science_per_sec"] for e in tech_data["eras"]}
     valid_cats = {c["id"]: c for c in tech_data["categories"]}
 
-    # 有效资源集合（43 既有 + 云端新增 faith）
-    valid_resources = {r["id"] for r in res_data["resources"]} | {"faith"}
+    # 有效资源集合（必须已正式含 faith）
+    valid_resources = {r["id"] for r in res_data["resources"]}
+    if "faith" not in valid_resources:
+        errors.append("resources.json 尚未正式接入 faith(信仰) 资源")
 
-    # 有效建筑集合（113 既有 + 本模块新增 5 座）
+    # 有效建筑集合（校验科技新增的 5 座闭环建筑已正式合入 buildings.json 并保持关键口径一致）
     existing_blds = {b["id"]: b for b in bld_data["buildings"]}
     new_blds = {b["id"]: b for b in tech_data["new_buildings"]}
-    all_blds = {}
-    all_blds.update(existing_blds)
+    all_blds = dict(existing_blds)
     for bid, b in new_blds.items():
-        if bid in all_blds:
-            errors.append(f"新增建筑 ID 与既有建筑冲突: {bid}")
-        all_blds[bid] = b
+        if bid not in existing_blds:
+            errors.append(f"科技新增建筑 {bid} 尚未正式回写至 buildings.json")
+        else:
+            eb = existing_blds[bid]
+            if eb.get("max_per_territory") != 0 or eb.get("power") != b.get("power"):
+                errors.append(f"buildings.json 中的 {bid} 与 tech_tree.json 关键口径(max_per_territory/power)不一致")
+    # 校验科技新增的 2 个无人兵种已正式合入 units.json
+    existing_unit_ids = {u["id"] for u in unit_data["units"]}
+    for nu in tech_data.get("new_units", []):
+        if nu["id"] not in existing_unit_ids:
+            errors.append(f"科技新增兵种 {nu['id']} 尚未正式回写至 units.json")
 
     # 统计资源 -> 生产建筑映射（用于检测建造成本上游资源供应链死锁，如 研究院 <- 精密仪器 <- 精密仪器厂）
-    res_producers = defaultdict(list)
+    res_producers = defaultdict(set)
     for b in bld_data["buildings"]:
         for r in b.get("sec_out", {}).keys():
-            res_producers[r].append(b["id"])
+            res_producers[r].add(b["id"])
         sw = b.get("switch_mode")
         if sw:
             for r in sw.get("sec_out", {}).keys():
-                res_producers[r].append(b["id"])
-    for b in tech_data["new_buildings"]:
-        for r in b.get("sec_out", {}).keys():
-            res_producers[r].append(b["id"])
+                res_producers[r].add(b["id"])
 
     # 1. ID/名称唯一性与基础字段校验
     techs = {}

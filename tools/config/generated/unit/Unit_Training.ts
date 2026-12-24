@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/兵种/产出/Unit_规范.xlsx / Unit_Training
  */
 
-/** Unit_Training（来自 sheet Unit_Training，72 行） */
+/** Unit_Training（来自 sheet Unit_Training，77 行） */
 export interface Unit_Training {
   /** 消耗编号 */
   id: string;

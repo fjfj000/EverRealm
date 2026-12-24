@@ -504,6 +504,41 @@
       "cost_scope": "DAILY_UPKEEP",
       "resource_id": "steel",
       "amount": 0.08
+    },
+    {
+      "id": "UT_073",
+      "unit_id": "mech_dog",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "steel",
+      "amount": 25
+    },
+    {
+      "id": "UT_074",
+      "unit_id": "mech_dog",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "electronics",
+      "amount": 3
+    },
+    {
+      "id": "UT_075",
+      "unit_id": "recon_drone",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "electronics",
+      "amount": 8
+    },
+    {
+      "id": "UT_076",
+      "unit_id": "recon_drone",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "alloy",
+      "amount": 4
+    },
+    {
+      "id": "UT_077",
+      "unit_id": "recon_drone",
+      "cost_scope": "TRAIN_COST",
+      "resource_id": "precision_inst",
+      "amount": 2
     }
   ]
 }

@@ -7,7 +7,7 @@
   },
   "design_notes": {
     "early_protection_period": "前期约100~200真实小时为经济发育与探索保护期（锁定领地吞并战争，仅有山贼掠夺等突发事件；保护锁定机制待独立专题细化）。早期仅兵营微弱产出战斗知识，实战爆发后通过击杀敌军进入高速获取飞轮。",
-    "building_spine": "4座精简军事培养建筑：barracks(T1) -> tactical_camp(T2) -> ordnance_factory(T3) + war_college(T4指挥/科技/军官/军阶上限)",
+    "building_spine": "5座军事培养建筑主干：barracks(T1) -> tactical_camp(T2) -> ordnance_factory(T3) + war_college(T4指挥/科技/军官/军阶上限) + tech_arsenal(T5前沿无人军工：机械狗/侦察无人机)",
     "officer_territory_quota": "每个三级领地硬性限定：顶级将官(SUPREME)最多1名、次顶级校官(SENIOR)最多5名，未阵亡或未退役前无法新增或晋升入该档；基层尉官(JUNIOR)按领地战争学院座数提供编制（每座+3，单领地上限15）。"
   },
   "units": [
@@ -394,6 +394,61 @@
         "steel": 0.08
       },
       "desc": "潘洲府唯一【遗迹科技】特殊攻城重炮：高机动装甲与更快射速，对固定防建2.2×、对战争机器高仇恨6.0"
+    },
+    {
+      "id": "mech_dog",
+      "name": "机械狗",
+      "category": "COMBAT",
+      "training_building_id": "tech_arsenal",
+      "prerequisite_unit_id": "",
+      "unlock_tech_id": "TECH_HT_MECH_DOG",
+      "unlock_trait_id": "",
+      "can_rank_up": false,
+      "max_rank_tier": 0,
+      "attack": 4,
+      "attack_interval_rounds": 2,
+      "max_hp": 50,
+      "ammo_per_round": 1,
+      "battlefield_capacity": 0.5,
+      "damage_taken_mult": 1.0,
+      "morale_immune": true,
+      "survival_rate": 0.35,
+      "train_pop": 0,
+      "train_real_sec": 25,
+      "train_cost": {
+        "steel": 25,
+        "electronics": 3
+      },
+      "daily_upkeep": {},
+      "desc": "科技【机械狗】解锁（T5无人蜂群）：纯机械体0人口0食物0黄金日常维持，锁定0阶且免疫士气，仅占0.5战场容量，消化后期钢与电子元件产能"
+    },
+    {
+      "id": "recon_drone",
+      "name": "侦察无人机",
+      "category": "AUXILIARY",
+      "training_building_id": "tech_arsenal",
+      "prerequisite_unit_id": "",
+      "unlock_tech_id": "TECH_HT_RECON_DRONE",
+      "unlock_trait_id": "",
+      "can_rank_up": false,
+      "max_rank_tier": 0,
+      "attack": 0,
+      "attack_interval_rounds": 0,
+      "max_hp": 45,
+      "ammo_per_round": 0,
+      "battlefield_capacity": 0.5,
+      "damage_taken_mult": 0.85,
+      "morale_immune": true,
+      "survival_rate": 0.4,
+      "train_pop": 0,
+      "train_real_sec": 35,
+      "train_cost": {
+        "electronics": 8,
+        "alloy": 4,
+        "precision_inst": 2
+      },
+      "daily_upkeep": {},
+      "desc": "科技【战场无人侦察网】解锁（高科辅助）：纯机械体0人口0粮0金0弹药，锁0阶免疫士气、占0.5容量；随军提供实时侦查力破除战斗UI三档情报迷雾，战中为全军提供基础命中缓冲（封顶+6%）"
     }
   ],
   "hate_matrix": [
@@ -402,6 +457,7 @@
       "weights": {
         "militia": 1.3,
         "infantry": 1.2,
+        "mech_dog": 1.2,
         "machine_gunner": 0.8,
         "sniper": 0.6,
         "anti_armor": 0.8,
@@ -416,6 +472,7 @@
       "weights": {
         "militia": 1.3,
         "infantry": 1.2,
+        "mech_dog": 1.2,
         "machine_gunner": 1.0,
         "sniper": 0.8,
         "anti_armor": 1.0,
@@ -426,10 +483,26 @@
       }
     },
     {
+      "attacker": "mech_dog",
+      "weights": {
+        "militia": 1.3,
+        "infantry": 1.2,
+        "mech_dog": 1.2,
+        "machine_gunner": 1.0,
+        "sniper": 0.9,
+        "anti_armor": 1.1,
+        "artillery": 1.0,
+        "chariot_cannon": 0.9,
+        "war_machine": 0.4,
+        "auxiliary": 0.35
+      }
+    },
+    {
       "attacker": "machine_gunner",
       "weights": {
         "militia": 5.0,
         "infantry": 5.0,
+        "mech_dog": 4.0,
         "machine_gunner": 1.0,
         "sniper": 0.35,
         "anti_armor": 2.5,
@@ -444,6 +517,7 @@
       "weights": {
         "militia": 0.8,
         "infantry": 1.0,
+        "mech_dog": 0.7,
         "machine_gunner": 8.0,
         "sniper": 6.0,
         "anti_armor": 2.0,
@@ -458,6 +532,7 @@
       "weights": {
         "militia": 0.5,
         "infantry": 0.5,
+        "mech_dog": 1.2,
         "machine_gunner": 0.5,
         "sniper": 0.5,
         "anti_armor": 0.5,
@@ -472,6 +547,7 @@
       "weights": {
         "militia": 1.0,
         "infantry": 1.0,
+        "mech_dog": 1.0,
         "machine_gunner": 1.0,
         "sniper": 1.0,
         "anti_armor": 1.0,
@@ -486,6 +562,7 @@
       "weights": {
         "militia": 1.2,
         "infantry": 1.2,
+        "mech_dog": 1.2,
         "machine_gunner": 1.2,
         "sniper": 0.8,
         "anti_armor": 1.8,
@@ -500,6 +577,7 @@
       "weights": {
         "militia": 1.0,
         "infantry": 1.0,
+        "mech_dog": 1.0,
         "machine_gunner": 1.2,
         "sniper": 0.8,
         "anti_armor": 1.2,

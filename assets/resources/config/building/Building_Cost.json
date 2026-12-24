@@ -2584,6 +2584,230 @@
       "target_id": "uranium",
       "first_amount": 60,
       "growth_rate": 1.25
+    },
+    {
+      "id": "BC_0324",
+      "building_id": "weather_observatory",
+      "cost_kind": "RESOURCE",
+      "target_id": "stone",
+      "first_amount": 160,
+      "growth_rate": 2.2
+    },
+    {
+      "id": "BC_0325",
+      "building_id": "weather_observatory",
+      "cost_kind": "RESOURCE",
+      "target_id": "wood",
+      "first_amount": 120,
+      "growth_rate": 2.2
+    },
+    {
+      "id": "BC_0326",
+      "building_id": "weather_observatory",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 180,
+      "growth_rate": 2.2
+    },
+    {
+      "id": "BC_0327",
+      "building_id": "weather_observatory",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 300,
+      "growth_rate": 2.2
+    },
+    {
+      "id": "BC_0328",
+      "building_id": "weather_observatory",
+      "cost_kind": "BUILDING",
+      "target_id": "primary_school",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0329",
+      "building_id": "eco_purifier",
+      "cost_kind": "RESOURCE",
+      "target_id": "steel",
+      "first_amount": 240,
+      "growth_rate": 2
+    },
+    {
+      "id": "BC_0330",
+      "building_id": "eco_purifier",
+      "cost_kind": "RESOURCE",
+      "target_id": "cement",
+      "first_amount": 180,
+      "growth_rate": 2
+    },
+    {
+      "id": "BC_0331",
+      "building_id": "eco_purifier",
+      "cost_kind": "RESOURCE",
+      "target_id": "precision_inst",
+      "first_amount": 25,
+      "growth_rate": 2
+    },
+    {
+      "id": "BC_0332",
+      "building_id": "eco_purifier",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 400,
+      "growth_rate": 2
+    },
+    {
+      "id": "BC_0333",
+      "building_id": "tech_arsenal",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 5000,
+      "growth_rate": 2.1
+    },
+    {
+      "id": "BC_0334",
+      "building_id": "tech_arsenal",
+      "cost_kind": "RESOURCE",
+      "target_id": "combat_knowledge",
+      "first_amount": 1200,
+      "growth_rate": 2.1
+    },
+    {
+      "id": "BC_0335",
+      "building_id": "tech_arsenal",
+      "cost_kind": "RESOURCE",
+      "target_id": "steel",
+      "first_amount": 400,
+      "growth_rate": 2.1
+    },
+    {
+      "id": "BC_0336",
+      "building_id": "tech_arsenal",
+      "cost_kind": "RESOURCE",
+      "target_id": "electronics",
+      "first_amount": 60,
+      "growth_rate": 2.1
+    },
+    {
+      "id": "BC_0337",
+      "building_id": "tech_arsenal",
+      "cost_kind": "BUILDING",
+      "target_id": "war_college",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0338",
+      "building_id": "tech_arsenal",
+      "cost_kind": "BUILDING",
+      "target_id": "assembly_factory",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0339",
+      "building_id": "supercomputer_center",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 80000,
+      "growth_rate": 2.8
+    },
+    {
+      "id": "BC_0340",
+      "building_id": "supercomputer_center",
+      "cost_kind": "RESOURCE",
+      "target_id": "precision_inst",
+      "first_amount": 180,
+      "growth_rate": 2.8
+    },
+    {
+      "id": "BC_0341",
+      "building_id": "supercomputer_center",
+      "cost_kind": "RESOURCE",
+      "target_id": "electronics",
+      "first_amount": 220,
+      "growth_rate": 2.8
+    },
+    {
+      "id": "BC_0342",
+      "building_id": "supercomputer_center",
+      "cost_kind": "RESOURCE",
+      "target_id": "alloy",
+      "first_amount": 120,
+      "growth_rate": 2.8
+    },
+    {
+      "id": "BC_0343",
+      "building_id": "supercomputer_center",
+      "cost_kind": "RESOURCE",
+      "target_id": "gold",
+      "first_amount": 5000,
+      "growth_rate": 2.8
+    },
+    {
+      "id": "BC_0344",
+      "building_id": "supercomputer_center",
+      "cost_kind": "BUILDING",
+      "target_id": "research_inst",
+      "first_amount": 1,
+      "growth_rate": 1
+    },
+    {
+      "id": "BC_0345",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "science",
+      "first_amount": 20000000,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0346",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "titanium",
+      "first_amount": 2000,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0347",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "alloy",
+      "first_amount": 2500,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0348",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "precision_inst",
+      "first_amount": 1200,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0349",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "electronics",
+      "first_amount": 1500,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0350",
+      "building_id": "particle_collider",
+      "cost_kind": "RESOURCE",
+      "target_id": "uranium",
+      "first_amount": 300,
+      "growth_rate": 4
+    },
+    {
+      "id": "BC_0351",
+      "building_id": "particle_collider",
+      "cost_kind": "BUILDING",
+      "target_id": "supercomputer_center",
+      "first_amount": 1,
+      "growth_rate": 1
     }
   ]
 }

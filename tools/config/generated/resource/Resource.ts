@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/资源/产出/Resource_规范.xlsx / Resource
  */
 
-/** Resource（来自 sheet Resource，43 行） */
+/** Resource（来自 sheet Resource，44 行） */
 export interface Resource {
   /** 资源编号 */
   id: string;

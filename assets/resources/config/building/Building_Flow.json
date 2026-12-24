@@ -1200,6 +1200,15 @@
     },
     {
       "id": "BF_0134",
+      "building_id": "temple",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "faith",
+      "amount_per_sec": 0.0002
+    },
+    {
+      "id": "BF_0135",
       "building_id": "library",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1208,7 +1217,7 @@
       "amount_per_sec": 0.02
     },
     {
-      "id": "BF_0135",
+      "id": "BF_0136",
       "building_id": "library",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1217,7 +1226,7 @@
       "amount_per_sec": 0.04
     },
     {
-      "id": "BF_0136",
+      "id": "BF_0137",
       "building_id": "museum",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1226,7 +1235,7 @@
       "amount_per_sec": 0.25
     },
     {
-      "id": "BF_0137",
+      "id": "BF_0138",
       "building_id": "culture_palace",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1235,7 +1244,7 @@
       "amount_per_sec": 0.5
     },
     {
-      "id": "BF_0138",
+      "id": "BF_0139",
       "building_id": "primary_school",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1244,7 +1253,7 @@
       "amount_per_sec": 0.025
     },
     {
-      "id": "BF_0139",
+      "id": "BF_0140",
       "building_id": "middle_school",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1253,7 +1262,7 @@
       "amount_per_sec": 0.08
     },
     {
-      "id": "BF_0140",
+      "id": "BF_0141",
       "building_id": "university",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1262,7 +1271,7 @@
       "amount_per_sec": 0.75
     },
     {
-      "id": "BF_0141",
+      "id": "BF_0142",
       "building_id": "research_inst",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1271,7 +1280,7 @@
       "amount_per_sec": 2
     },
     {
-      "id": "BF_0142",
+      "id": "BF_0143",
       "building_id": "war_college",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1280,7 +1289,7 @@
       "amount_per_sec": 0.002
     },
     {
-      "id": "BF_0143",
+      "id": "BF_0144",
       "building_id": "gunpowder_mill",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1289,7 +1298,7 @@
       "amount_per_sec": 0.2
     },
     {
-      "id": "BF_0144",
+      "id": "BF_0145",
       "building_id": "gunpowder_mill",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1298,7 +1307,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0145",
+      "id": "BF_0146",
       "building_id": "gunpowder_mill",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1307,7 +1316,7 @@
       "amount_per_sec": 0.06
     },
     {
-      "id": "BF_0146",
+      "id": "BF_0147",
       "building_id": "black_powder_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1316,7 +1325,7 @@
       "amount_per_sec": 0.5
     },
     {
-      "id": "BF_0147",
+      "id": "BF_0148",
       "building_id": "black_powder_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1325,7 +1334,7 @@
       "amount_per_sec": 0.15
     },
     {
-      "id": "BF_0148",
+      "id": "BF_0149",
       "building_id": "black_powder_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1334,7 +1343,7 @@
       "amount_per_sec": 0.18
     },
     {
-      "id": "BF_0149",
+      "id": "BF_0150",
       "building_id": "smokeless_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1343,7 +1352,7 @@
       "amount_per_sec": 0.8
     },
     {
-      "id": "BF_0150",
+      "id": "BF_0151",
       "building_id": "smokeless_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1352,7 +1361,7 @@
       "amount_per_sec": 0.25
     },
     {
-      "id": "BF_0151",
+      "id": "BF_0152",
       "building_id": "smokeless_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1361,7 +1370,7 @@
       "amount_per_sec": 0.35
     },
     {
-      "id": "BF_0152",
+      "id": "BF_0153",
       "building_id": "high_energy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1370,7 +1379,7 @@
       "amount_per_sec": 1.5
     },
     {
-      "id": "BF_0153",
+      "id": "BF_0154",
       "building_id": "high_energy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1379,7 +1388,7 @@
       "amount_per_sec": 0.5
     },
     {
-      "id": "BF_0154",
+      "id": "BF_0155",
       "building_id": "high_energy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1388,7 +1397,7 @@
       "amount_per_sec": 0.8
     },
     {
-      "id": "BF_0155",
+      "id": "BF_0156",
       "building_id": "ammo_shop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1397,7 +1406,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0156",
+      "id": "BF_0157",
       "building_id": "ammo_shop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1406,7 +1415,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0157",
+      "id": "BF_0158",
       "building_id": "ammo_shop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1415,7 +1424,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0158",
+      "id": "BF_0159",
       "building_id": "ammo_shop",
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
@@ -1424,7 +1433,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0159",
+      "id": "BF_0160",
       "building_id": "ammo_shop",
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
@@ -1433,7 +1442,7 @@
       "amount_per_sec": 0.04
     },
     {
-      "id": "BF_0160",
+      "id": "BF_0161",
       "building_id": "ammo_shop",
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
@@ -1442,7 +1451,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0161",
+      "id": "BF_0162",
       "building_id": "ammo_factory",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1451,7 +1460,7 @@
       "amount_per_sec": 0.18
     },
     {
-      "id": "BF_0162",
+      "id": "BF_0163",
       "building_id": "ammo_factory",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1460,7 +1469,7 @@
       "amount_per_sec": 0.18
     },
     {
-      "id": "BF_0163",
+      "id": "BF_0164",
       "building_id": "ammo_factory",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1469,7 +1478,7 @@
       "amount_per_sec": 0.12
     },
     {
-      "id": "BF_0164",
+      "id": "BF_0165",
       "building_id": "ammo_complex",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1478,7 +1487,7 @@
       "amount_per_sec": 0.9
     },
     {
-      "id": "BF_0165",
+      "id": "BF_0166",
       "building_id": "ammo_complex",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1487,7 +1496,7 @@
       "amount_per_sec": 0.9
     },
     {
-      "id": "BF_0166",
+      "id": "BF_0167",
       "building_id": "ammo_complex",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1496,7 +1505,7 @@
       "amount_per_sec": 0.75
     },
     {
-      "id": "BF_0167",
+      "id": "BF_0168",
       "building_id": "precision_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1505,7 +1514,7 @@
       "amount_per_sec": 0.04
     },
     {
-      "id": "BF_0168",
+      "id": "BF_0169",
       "building_id": "precision_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1514,7 +1523,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0169",
+      "id": "BF_0170",
       "building_id": "precision_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1523,7 +1532,7 @@
       "amount_per_sec": 0.02
     },
     {
-      "id": "BF_0170",
+      "id": "BF_0171",
       "building_id": "electronics_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1532,7 +1541,7 @@
       "amount_per_sec": 0.06
     },
     {
-      "id": "BF_0171",
+      "id": "BF_0172",
       "building_id": "electronics_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1541,7 +1550,7 @@
       "amount_per_sec": 0.04
     },
     {
-      "id": "BF_0172",
+      "id": "BF_0173",
       "building_id": "electronics_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1550,7 +1559,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0173",
+      "id": "BF_0174",
       "building_id": "electronics_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1559,7 +1568,7 @@
       "amount_per_sec": 0.025
     },
     {
-      "id": "BF_0174",
+      "id": "BF_0175",
       "building_id": "alloy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1568,7 +1577,7 @@
       "amount_per_sec": 0.08
     },
     {
-      "id": "BF_0175",
+      "id": "BF_0176",
       "building_id": "alloy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1577,7 +1586,7 @@
       "amount_per_sec": 0.04
     },
     {
-      "id": "BF_0176",
+      "id": "BF_0177",
       "building_id": "alloy_plant",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1586,7 +1595,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0177",
+      "id": "BF_0178",
       "building_id": "uranium_enrichment",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1595,7 +1604,7 @@
       "amount_per_sec": 0.5
     },
     {
-      "id": "BF_0178",
+      "id": "BF_0179",
       "building_id": "uranium_enrichment",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1604,7 +1613,7 @@
       "amount_per_sec": 0.1
     },
     {
-      "id": "BF_0179",
+      "id": "BF_0180",
       "building_id": "uranium_enrichment",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1613,7 +1622,7 @@
       "amount_per_sec": 0.01
     },
     {
-      "id": "BF_0180",
+      "id": "BF_0181",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1622,7 +1631,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0181",
+      "id": "BF_0182",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1631,7 +1640,7 @@
       "amount_per_sec": 0.03
     },
     {
-      "id": "BF_0182",
+      "id": "BF_0183",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1640,7 +1649,7 @@
       "amount_per_sec": 0.15
     },
     {
-      "id": "BF_0183",
+      "id": "BF_0184",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1649,7 +1658,7 @@
       "amount_per_sec": 0.05
     },
     {
-      "id": "BF_0184",
+      "id": "BF_0185",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1658,7 +1667,7 @@
       "amount_per_sec": 0.1
     },
     {
-      "id": "BF_0185",
+      "id": "BF_0186",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1667,7 +1676,7 @@
       "amount_per_sec": 0.005
     },
     {
-      "id": "BF_0186",
+      "id": "BF_0187",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1676,7 +1685,7 @@
       "amount_per_sec": 0.02
     },
     {
-      "id": "BF_0187",
+      "id": "BF_0188",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1685,7 +1694,7 @@
       "amount_per_sec": 0.02
     },
     {
-      "id": "BF_0188",
+      "id": "BF_0189",
       "building_id": "missile_workshop",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1694,7 +1703,7 @@
       "amount_per_sec": 0.00125
     },
     {
-      "id": "BF_0189",
+      "id": "BF_0190",
       "building_id": "coal_power",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1703,7 +1712,7 @@
       "amount_per_sec": 0.5
     },
     {
-      "id": "BF_0190",
+      "id": "BF_0191",
       "building_id": "coal_power",
       "mode": "DEFAULT",
       "switch_label": null,
@@ -1712,13 +1721,130 @@
       "amount_per_sec": 0.25
     },
     {
-      "id": "BF_0191",
+      "id": "BF_0192",
       "building_id": "nuclear_power",
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
       "resource_id": "uranium",
       "amount_per_sec": 0.002
+    },
+    {
+      "id": "BF_0193",
+      "building_id": "weather_observatory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.1
+    },
+    {
+      "id": "BF_0194",
+      "building_id": "weather_observatory",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 0.12
+    },
+    {
+      "id": "BF_0195",
+      "building_id": "eco_purifier",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "chemical",
+      "amount_per_sec": 0.02
+    },
+    {
+      "id": "BF_0196",
+      "building_id": "eco_purifier",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.25
+    },
+    {
+      "id": "BF_0197",
+      "building_id": "tech_arsenal",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 0.5
+    },
+    {
+      "id": "BF_0198",
+      "building_id": "supercomputer_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 1.5
+    },
+    {
+      "id": "BF_0199",
+      "building_id": "supercomputer_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "electronics",
+      "amount_per_sec": 0.05
+    },
+    {
+      "id": "BF_0200",
+      "building_id": "supercomputer_center",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 8
+    },
+    {
+      "id": "BF_0201",
+      "building_id": "particle_collider",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "gold",
+      "amount_per_sec": 5
+    },
+    {
+      "id": "BF_0202",
+      "building_id": "particle_collider",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "electronics",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0203",
+      "building_id": "particle_collider",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "precision_inst",
+      "amount_per_sec": 0.04
+    },
+    {
+      "id": "BF_0204",
+      "building_id": "particle_collider",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "resource_id": "uranium",
+      "amount_per_sec": 0.008
+    },
+    {
+      "id": "BF_0205",
+      "building_id": "particle_collider",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "resource_id": "science",
+      "amount_per_sec": 25
     }
   ]
 }

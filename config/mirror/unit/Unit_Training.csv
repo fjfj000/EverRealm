@@ -71,3 +71,8 @@ UT_069,chariot_cannon,DAILY_UPKEEP,food,4.5
 UT_070,chariot_cannon,DAILY_UPKEEP,gold,1
 UT_071,chariot_cannon,DAILY_UPKEEP,oil,0.1
 UT_072,chariot_cannon,DAILY_UPKEEP,steel,0.08
+UT_073,mech_dog,TRAIN_COST,steel,25
+UT_074,mech_dog,TRAIN_COST,electronics,3
+UT_075,recon_drone,TRAIN_COST,electronics,8
+UT_076,recon_drone,TRAIN_COST,alloy,4
+UT_077,recon_drone,TRAIN_COST,precision_inst,2

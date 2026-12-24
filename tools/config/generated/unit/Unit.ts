@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/兵种/产出/Unit_规范.xlsx / Unit
  */
 
-/** Unit（来自 sheet Unit，12 行） */
+/** Unit（来自 sheet Unit，14 行） */
 export interface Unit {
   /** 兵种编号 */
   id: string;

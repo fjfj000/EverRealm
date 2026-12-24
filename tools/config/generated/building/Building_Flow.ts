@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/建筑/产出/Building_规范.xlsx / Building_Flow
  */
 
-/** Building_Flow（来自 sheet Building_Flow，191 行） */
+/** Building_Flow（来自 sheet Building_Flow，205 行） */
 export interface Building_Flow {
   /** 流条目编号 */
   id: string;

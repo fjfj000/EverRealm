@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/兵种/产出/Unit_规范.xlsx / Unit_Hate
  */
 
-/** Unit_Hate（来自 sheet Unit_Hate，72 行） */
+/** Unit_Hate（来自 sheet Unit_Hate，90 行） */
 export interface Unit_Hate {
   /** 条目编号 */
   id: string;

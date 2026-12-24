@@ -661,6 +661,23 @@
       ],
       "recipe_note": "",
       "desc": "全势力外交战略点数，用于劝降、霸权吞并及后期预留朝贡索取"
+    },
+    {
+      "id": "faith",
+      "name": "信仰",
+      "domain": "STRATEGIC",
+      "level": 5,
+      "stage": "MID",
+      "acquire": "寺庙微产/传统祭祀/僧侣/马克思学者/DBC传媒/战魂",
+      "trade_tier": 0,
+      "sinks": [
+        "policy",
+        "tech",
+        "event",
+        "combat"
+      ],
+      "recipe_note": "",
+      "desc": "势力级精神与意识形态战略点数：用于解锁宗教/意识形态政策、发动或抵消【颜色革命】、研发信仰特化科技（<=15%）及维持天赋皇权专属【僧侣兵】"
     }
   ]
 }
