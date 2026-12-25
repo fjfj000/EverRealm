@@ -1,0 +1,4126 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-25",
+  "time_benchmark": {
+    "real_seconds_per_game_day": 2.0,
+    "season_game_days": 100,
+    "year_game_days": 400
+  },
+  "design_rules": {
+    "target_total": 100,
+    "global_count": 80,
+    "exclusive_count": 20,
+    "exclusive_split": "5府×2项(10) + 10特色县×1项(10) = 20项",
+    "forbid_negative_only": true,
+    "buff_stacking": "同ID行动Buff再次触发仅刷新剩余时长不叠层；不同ID行动Buff共存局部加算",
+    "cost_scaling_formulas": {
+      "POP_LOG": "cost = round(base * (1 + 0.35 * ln(1 + max(pop - 100, 0) / 500)))（苦行斋戒为 10 × 人口对数系数）",
+      "COUNT_GROWTH": "cost = round(base * (growth_rate ^ uses_count))；冷却后连续 10×CD 未执行则 uses_count 自动 -1（可带单资源封顶）",
+      "BUILDING_COUNT": "cost = base * max(1, 本领地对应建筑数量)",
+      "SOLDIER_LINEAR": "cost = per_soldier_base * max(1, 参与/驻扎士兵人数)",
+      "SOLDIER_LOG": "cost = round(base * (1 + 0.35 * ln(1 + max(soldiers, 0) / 200)))",
+      "FIXED": "cost = base"
+    },
+    "duration_bounds_game_days": [
+      5,
+      400
+    ],
+    "prng_rule": "严禁Math.random()，统一使用可保存状态确定性PRNG，原子事务扣费与结算",
+    "status_reward_algorithms": {
+      "buff_diminishing_gamma_pos": 0.4,
+      "buff_diminishing_gamma_neg": 0.75,
+      "buff_saturation_formula": "B_eff = C_m * (1 - exp(-B_raw / C_m)), where B_raw = sum(b_i * gamma^(i-1)) sorted desc",
+      "soft_caps_by_status": {
+        "territory_happiness": 0.08,
+        "territory_health": 0.04,
+        "territory_morale": 0.06,
+        "territory_work_efficiency": 0.05,
+        "territory_congestion_reduce": 0.08,
+        "faction_trade_efficiency": 0.08,
+        "faction_science_rate": 0.06,
+        "faction_culture_rate": 0.08,
+        "faction_persuasion_discount": 0.08
+      },
+      "high_state_marginal_decay": {
+        "pivot": 1.05,
+        "slope": 1.5,
+        "floor": 0.35,
+        "low_state_boost_threshold": 0.7,
+        "low_state_boost_mult": 1.15,
+        "desc": "状态低谷(<0.70)雪中送炭放大至1.15×；状态高位(>1.05)锦上添花边际衰减，保底0.35×"
+      },
+      "load_intervention_fatigue": {
+        "formula": "eta_eff = eta_base / (1 + 0.8 * F_now); F_next = F_now + 1.0; F(t+dt) = F(t) * exp(-ln(2)/100 * dt_days)",
+        "fatigue_coeff": 0.8,
+        "half_life_game_days": 100.0,
+        "desc": "污染/寒冷/疾病存量瞬时急救按类型独立计疲劳，连续连点急剧衰减且乘性残余永不归零，T02分段一致"
+      },
+      "annual_repeatable_prestige_soft_cap": {
+        "cap_per_game_year": 5,
+        "year_game_days": 400,
+        "exclude_unique_milestones": true,
+        "desc": "每游戏年(400日)全势力通过可重复一次性行动累计获声望封顶5点，杜绝多行动轮流连点刷声望（终生唯一里程碑独立计算）"
+      },
+      "single_action_status_caps": {
+        "happiness_pct": 6,
+        "health_pct": 3,
+        "morale_pct": 5,
+        "work_efficiency_pct": 4,
+        "load_reduce_pct": 30,
+        "cold_rate_reduce_pct": 10
+      }
+    },
+    "scarce_resource_rules": {
+      "prestige_max_per_action": 5,
+      "prestige_note": "声望为全项目全局珍稀资源，单次一次性行动获得严格 <= 5 点（前期禁止获得）；全项目跨模块重标记入 TD-13",
+      "faith_note": "信仰为后期紧缺资源，前期禁止通过行动获得，中后期行动获取量极克制",
+      "combat_knowledge_note": "战斗知识在正式开战前紧缺，前期保护期行动严禁直接大额赠送，绝不绕过兵营1.8/h冷启动阀门",
+      "science_culture_note": "科学、文化为前期紧缺、后期消耗量大的核心成长资源，前期严禁轻易大额获取，后期按阶段克制发放",
+      "forbid_early_omnipotent_buff": "前期行动严禁设计全能型高效率长效加成（如同时高额加幸福+工作效率+大额战略点）"
+    },
+    "count_growth_decay": {
+      "idle_multiplier": 10,
+      "decay_step": 1,
+      "min_count": 0,
+      "desc": "所有按次数递增(COUNT_GROWTH)的行动，冷却完成后若连续 10×CD 游戏日未执行，则累计执行次数自动 -1（最低回落至 0；每多满 1 个 10×CD 再 -1）"
+    }
+  },
+  "categories": [
+    {
+      "id": "ACT_CIVIC",
+      "scope_group": "GLOBAL",
+      "name": "民生节庆与文化民俗",
+      "target": 14
+    },
+    {
+      "id": "ACT_EXPLORE",
+      "scope_group": "GLOBAL",
+      "name": "探索冒险与资源勘探",
+      "target": 12
+    },
+    {
+      "id": "ACT_ECON",
+      "scope_group": "GLOBAL",
+      "name": "经济生产与商贸投机",
+      "target": 12
+    },
+    {
+      "id": "ACT_SCIENCE",
+      "scope_group": "GLOBAL",
+      "name": "科研突破与工程实验",
+      "target": 10
+    },
+    {
+      "id": "ACT_FAITH",
+      "scope_group": "GLOBAL",
+      "name": "宗教信仰与思潮宣传",
+      "target": 10
+    },
+    {
+      "id": "ACT_MILITARY",
+      "scope_group": "GLOBAL",
+      "name": "军事演训与战备动员",
+      "target": 10
+    },
+    {
+      "id": "ACT_DIPLO",
+      "scope_group": "GLOBAL",
+      "name": "外交博弈与政权干涉",
+      "target": 6
+    },
+    {
+      "id": "ACT_ECO_RELIEF",
+      "scope_group": "GLOBAL",
+      "name": "生态治理与应急救灾",
+      "target": 6
+    },
+    {
+      "id": "ACT_EXCLUSIVE",
+      "scope_group": "TERRITORY_EXCLUSIVE",
+      "name": "领地专属行动（5府×2 + 10县×1）",
+      "target": 20
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT_CIV_HARVEST_FEST",
+      "name": "秋收丰年祭",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 100,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "AUTUMN"
+        ]
+      },
+      "cost": {
+        "food": 120,
+        "spice": 8
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "本领地幸福度+0.5%、农田产出+8%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_LANTERN_NIGHT",
+      "name": "上元焰火灯会",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "gunpowder_mill"
+        ]
+      },
+      "cost": {
+        "gunpowder": 25,
+        "ceramic": 15,
+        "gold": 40
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 35,
+          "desc": "本领地幸福度+3%（35日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_DRAGON_BOAT",
+      "name": "端阳竞渡盛会",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "SUMMER"
+        ],
+        "buildings": [
+          "small_boat"
+        ]
+      },
+      "cost": {
+        "food": 150,
+        "wood": 60,
+        "gold": 30
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 50,
+          "desc": "本领地幸福度+0.4%、渔船食物产出+10%（50日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_POETRY_STREAM",
+      "name": "曲水流觞诗会",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 90,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "library"
+        ]
+      },
+      "cost": {
+        "gold": 60,
+        "ceramic": 12,
+        "spice": 6
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 30,
+          "desc": "本领地幸福度+1%（30日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "EVENT_CATALYST",
+          "desc": "文风清雅：获微量文化+8并小幅提升【吟游诗人】到访机会"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.65,
+          "type": "NONE",
+          "desc": "雅集平淡散场，无额外收获"
+        }
+      ]
+    },
+    {
+      "id": "ACT_CIV_WINTER_CHARCOAL",
+      "name": "岁寒施粥送炭",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 80,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "WINTER"
+        ]
+      },
+      "cost": {
+        "food": 180,
+        "coal": 40,
+        "wood": 80
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "瞬间削减本领地当前寒冷负荷18%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 40,
+          "desc": "本领地幸福度+1%（40日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_ELDER_TEA",
+      "name": "乡贤敬老茶会",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 100,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "tea_garden",
+          "ancestral_hall"
+        ]
+      },
+      "cost": {
+        "gold": 50,
+        "ceramic": 10
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "本领地示威游行风险-10%、幸福度+1%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_MUSEUM_EXPO",
+      "name": "珍宝博物特展",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "museum"
+        ],
+        "techs": [
+          "TECH_CUL_PATRONAGE"
+        ]
+      },
+      "cost": {
+        "gold": 220,
+        "jade": 20,
+        "ceramic": 25
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "本领地文化产出+12%（90日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.01,
+          "type": "INSTANT_RESOURCE",
+          "desc": "海内外名流云集（1%极罕奇遇）：额外获黄金+300、声望+1"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.99,
+          "type": "NONE",
+          "desc": "反响中规中矩，仅获基础文化展效"
+        }
+      ]
+    },
+    {
+      "id": "ACT_CIV_OPERA_TOUR",
+      "name": "百戏文化巡游",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "culture_palace"
+        ],
+        "policies": [
+          "IDE_MASS_CULTURE"
+        ]
+      },
+      "cost": {
+        "gold": 300,
+        "luxury": 10
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "本领地幸福度+0.5%、文化产出+10%（120日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_TALENT_FAIR",
+      "name": "万邦招贤大会",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "policies": [
+          "SOC_IMMIGRATION"
+        ],
+        "buildings": [
+          "talent_apartment"
+        ]
+      },
+      "cost": {
+        "gold": 350,
+        "culture": 150
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "EVENT_CATALYST",
+          "desc": "求贤若渴：立即触发一次免金归化名额并获科学+45"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "应征者资质平平，空手而归"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TIMED_BUFF",
+          "duration_days": 80,
+          "desc": "鱼龙混杂：本领地拥堵度+8%、幸福度-1%（80日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_CIV_HOT_SPRING_GALA",
+      "name": "温泉康养嘉年华",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "hot_spring"
+        ],
+        "techs": [
+          "TECH_CIVIC_LEISURE"
+        ]
+      },
+      "cost": {
+        "medicine": 30,
+        "spice": 20,
+        "gold": 150
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "本领地幸福度+2%、健康度基础修正+2%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_LUXURY_BANQUET",
+      "name": "豪门珍宝夜宴",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "ECO_HEDONISM"
+        ],
+        "buildings": [
+          "villa"
+        ]
+      },
+      "cost": {
+        "luxury": 35,
+        "jade": 25,
+        "gold": 500
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "必定获得文化+45"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "奢靡惹怨（并存代价）：本领地底层不幸福度惩罚+8%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_WORK_FEST",
+      "name": "劳动模范表彰",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "GOV_SOCIALISM"
+        ]
+      },
+      "cost": {
+        "food": 300,
+        "culture": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 150,
+          "desc": "本领地工作效率+4%（150日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_MARRIAGE_SUBSIDY",
+      "name": "婚育嘉奖令",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 240,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "SOC_WELFARE"
+        ]
+      },
+      "cost": {
+        "food": 400,
+        "hemp_cloth": 20,
+        "gold": 200
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "本领地人口建筑造价-10%（100日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "财政食耗压力（并存代价）：本领地居民食物消耗+6%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_CIV_GRAND_CENSUS",
+      "name": "建邦大典与户籍初定",
+      "category": "ACT_CIVIC",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_INFO_WRITING"
+        ],
+        "policies": [
+          "GOV_ELDER"
+        ]
+      },
+      "cost": {
+        "food": 250,
+        "wood": 150,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次早期纪念】整理乡里户籍仓廪：即时回收盘活木材+200、石头+150（不产出声望/科文等紧缺战略点）"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "邻里初安：本领地幸福度+3%（60日，单一温和民生调节，非全能强化）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXP_MARITIME",
+      "name": "海上探索",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.08,
+      "prereqs": {
+        "buildings": [
+          "merchant_ship"
+        ],
+        "professions": [
+          "水手"
+        ]
+      },
+      "cost": {
+        "food": 200,
+        "wood": 120,
+        "gold": 100
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "EXPLORATION_RELIC",
+          "desc": "扬帆满载：获黄金+220、文化+18（受【航海志】与【镇海古港章】额外放大）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "海雾迷航安全折返，无额外收获"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "遭遇暗礁风暴：额外损失木材80与黄金60维修船只"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_DEEP_SURVEY",
+      "name": "深层地质勘探",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.12,
+      "prereqs": {
+        "techs": [
+          "TECH_EARTH_GEOLOGY"
+        ],
+        "buildings": [
+          "shaft_mine"
+        ]
+      },
+      "cost": {
+        "gold": 250,
+        "iron": 60,
+        "food": 150
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "INSTANT_RESOURCE",
+          "desc": "发现富矿脉：按时代即时获大量矿物/煤/石油/钛或铀富矿库存"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "岩层贫瘠，未见开采价值"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "矿井渗水塌方：本领地污染存量微增且矿场效率-10%（30日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_COAST_FISH",
+      "name": "远礁试捕探渔",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 60,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "small_boat"
+        ]
+      },
+      "cost": {
+        "wood": 50,
+        "food": 40
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.65,
+          "type": "INSTANT_RESOURCE",
+          "desc": "遇洄游鱼群：获食物+260、食盐+15"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "风浪偏大空网而归"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_MOUNTAIN_HERB",
+      "name": "深山采药寻珍",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 70,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "herb_garden"
+        ]
+      },
+      "cost": {
+        "food": 80,
+        "gold": 30
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.6,
+          "type": "INSTANT_RESOURCE",
+          "desc": "寻获百年灵草：获草药+120、药材+35"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "山雾弥漫无功而返"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_ANCIENT_SCROLLS",
+      "name": "古籍碑刻考据",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 100,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.06,
+      "prereqs": {
+        "buildings": [
+          "library"
+        ],
+        "techs": [
+          "TECH_INFO_WRITING"
+        ]
+      },
+      "cost": {
+        "gold": 90,
+        "culture": 30
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.5,
+          "type": "INSTANT_RESOURCE",
+          "desc": "破译古卷残篇：获得本次文化消耗×1.1倍的文化收益（上限1,100；单次文化消耗上限1,000）及微量科学+15"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.5,
+          "type": "NONE",
+          "desc": "多为伪本残纸，无新发现"
+        }
+      ],
+      "cost_cap": {
+        "culture": 1000
+      }
+    },
+    {
+      "id": "ACT_EXP_WILD_SURVEY",
+      "name": "荒野地形测绘",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 110,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_MATH_GEOMETRY"
+        ]
+      },
+      "cost": {
+        "food": 100,
+        "wood": 60,
+        "gold": 60
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "摸清周边山林石脉：即时获石头+180、木材+180"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 45,
+          "desc": "本领地矿石产出+5%（45日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "TIMED_BUFF",
+          "duration_days": 45,
+          "desc": "探明优质林区（30%概率）：本领地伐木产出+5%（45日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.7,
+          "type": "NONE",
+          "desc": "林道崎岖，未获额外伐木增幅"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_RELIC_DIG",
+      "name": "前代遗迹发掘",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 220,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "techs": [
+          "TECH_EARTH_GEOLOGY"
+        ],
+        "buildings": [
+          "university"
+        ]
+      },
+      "cost": {
+        "gold": 600,
+        "steel": 120,
+        "canned_food": 30
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "EXPLORATION_RELIC",
+          "desc": "遗迹器物出土：获科学+320、精密仪器+20、文化+75"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "仅见崩塌断壁，未能挖出核心器物"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.3,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "遗迹瘴气泄露：本领地疾病负荷上升、健康度短期承压"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_OFFSHORE_OIL",
+      "name": "深海油气试钻",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 240,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "techs": [
+          "TECH_CHEM_ORGANIC"
+        ],
+        "buildings": [
+          "oil_well",
+          "modern_boat"
+        ]
+      },
+      "cost": {
+        "steel": 250,
+        "alloy": 40,
+        "gold": 800
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "深海高产喷井：即时获石油+1500、并令油井产出+20%（180日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.3,
+          "type": "NONE",
+          "desc": "枯井无油，仅损钻探投入"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "海面漏油事故：本领地污染存量大幅激增且渔船产出-25%（90日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_STORM_CHASE",
+      "name": "台风气象追测",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "weather_observatory"
+        ],
+        "techs": [
+          "TECH_EARTH_WEATHER"
+        ]
+      },
+      "cost": {
+        "gold": 300,
+        "glass": 30,
+        "precision_inst": 10
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "捕获绝佳气象数据：获科学+220、风电产能+18%（80日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "风暴改道，采集样本不足"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "观测队遇险设备损毁：额外损失黄金200与玻璃20"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_URANIUM_HUNT",
+      "name": "深岩铀脉探矿",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 280,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.18,
+      "prereqs": {
+        "techs": [
+          "TECH_PHY_NUCLEAR"
+        ],
+        "buildings": [
+          "uranium_enrichment"
+        ],
+        "professions": [
+          "工程师"
+        ]
+      },
+      "cost": {
+        "gold": 1200,
+        "precision_inst": 40,
+        "chemical": 80
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "INSTANT_RESOURCE",
+          "desc": "探获高品位富铀矿：即时获铀+60、钛+180"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "仅测得低品位伴生矿，无开采价值"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "微辐射泄露事故：本领地污染存量与疾病负荷双双上升"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_OCEAN_CARAVAN",
+      "name": "远洋寻奇商航",
+      "category": "ACT_EXPLORE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "techs": [
+          "TECH_CUL_MARITIME_EXPLORE"
+        ],
+        "buildings": [
+          "modern_boat"
+        ],
+        "professions": [
+          "渔民"
+        ]
+      },
+      "cost": {
+        "canned_food": 60,
+        "oil": 80,
+        "gold": 500
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "带回海外奇货：获奢侈品+45、黄金+1200、文化+60"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "沿途平淡交易，勉强保本归港"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "遭海盗劫掠：本领地商贸信心受挫，贸易效率-8%（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXP_CIRCUMNAV",
+      "name": "环球大航海首航",
+      "category": "ACT_EXPLORE",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_CUL_MARITIME_EXPLORE",
+          "TECH_EARTH_ASTRONOMY"
+        ],
+        "buildings": [
+          "merchant_ship"
+        ],
+        "professions": [
+          "水手"
+        ]
+      },
+      "cost": {
+        "gold": 25000,
+        "canned_food": 1500,
+        "wood": 10000,
+        "steel": 3000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次史诗首航】名垂青史：必定获声望+3、文化+180、科学+240"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.65,
+          "type": "TIMED_BUFF",
+          "duration_days": 240,
+          "desc": "凯旋归航：全势力贸易效率+8%、海上探索收益+20%（240日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "半途折船惨胜归来：仍完成环球壮举，但额外赔付抚恤黄金1200"
+        }
+      ]
+    },
+    {
+      "id": "ACT_ECO_TRADE_FAIR",
+      "name": "万商云集博览会",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "market"
+        ]
+      },
+      "cost": {
+        "gold": 200,
+        "ceramic": 25,
+        "spice": 15
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "本领地贸易效率+10%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_CARAVAN_ESCORT",
+      "name": "武装护航招徕商队",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "prereqs": {
+        "buildings": [
+          "bazaar",
+          "barracks"
+        ]
+      },
+      "cost": {
+        "gold": 120,
+        "food": 100
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.6,
+          "type": "EVENT_CATALYST",
+          "desc": "商路畅通：立即召唤一次【骆驼商队】抵城（低价扫货10日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "商队绕道他城，护航队平安返回"
+        }
+      ],
+      "growth_rate": 1.1
+    },
+    {
+      "id": "ACT_ECO_CRAFT_CONTEST",
+      "name": "百工巧匠技艺大比",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "workshop"
+        ]
+      },
+      "cost": {
+        "gold": 150,
+        "wood": 150,
+        "iron": 60
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "本领地全部二级加工建筑产出+5%（120日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_FUTURES_BET",
+      "name": "大宗物资期货豪赌",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "buildings": [
+          "trade_post"
+        ],
+        "policies": [
+          "ECO_LIBERAL"
+        ]
+      },
+      "cost": {
+        "gold": 800
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "INSTANT_RESOURCE",
+          "desc": "看准大牛市暴赚：获黄金+2800"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "横盘震荡平仓离场，仅损手续费与本金"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.3,
+          "type": "TIMED_BUFF",
+          "duration_days": 80,
+          "desc": "爆仓引发挤兑：本领地贸易买入价+10%、卖出价-10%（80日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_ECO_SMUGGLE_RUN",
+      "name": "黑市稀缺料走私豪赌",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.12,
+      "prereqs": {
+        "buildings": [
+          "market"
+        ]
+      },
+      "cost": {
+        "gold": 1200
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "黑市惊天好货：提前尝鲜随机3~4级稀缺物资（合金/电子元件/精密仪器/抗生素大包）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.3,
+          "type": "NONE",
+          "desc": "接头人放鸽子，交易取消损失打点金"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "遭遇黑吃黑与海关查扣：额外扣声望1且本领地幸福度-6%（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_ECO_DOUBLE_SHIFT",
+      "name": "工业突击双班赶工",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "steel_plant"
+        ],
+        "policies": [
+          "SOC_LABOR"
+        ]
+      },
+      "cost": {
+        "food": 400,
+        "gold": 200
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "产能冲刺：本领地冶炼系工厂产出+20%（90日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "过劳与排污（并存代价）：本领地幸福度-10%、污染排放+20%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_PRICE_STABILIZE",
+      "name": "官仓平粜稳市",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "ECO_FEUDAL"
+        ]
+      },
+      "cost": {
+        "food": 500,
+        "salt": 30
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "本领地居民食物维持-6%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_TAX_AMNESTY",
+      "name": "轻徭薄赋减税季",
+      "category": "ACT_ECON",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "bazaar"
+        ]
+      },
+      "cost": {
+        "gold": 400
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "藏富于民：本领地幸福度+4%（90日，单一维安抚）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "税收减少（并存代价）：本领地商业黄金产出-15%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_CAPITAL_BUBBLE",
+      "name": "资本狂潮杠杆融资",
+      "category": "ACT_ECON",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 260,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "policies": [
+          "GOV_DAS_KAPITAL"
+        ],
+        "buildings": [
+          "expo_center"
+        ]
+      },
+      "cost": {
+        "gold": 3000,
+        "culture": 500
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "INSTANT_RESOURCE",
+          "desc": "金融资本暴利：全势力立即套现黄金+12000，商业效率+5%（120日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.25,
+          "type": "NONE",
+          "desc": "市场冷静未起风口，融资撤回"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "泡沫破裂危机：全势力贸易效率-15%、不幸福度惩罚+12%（120日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_ECO_BOND_ISSUE",
+      "name": "发行建设国债",
+      "category": "ACT_ECON",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 240,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.12,
+      "prereqs": {
+        "techs": [
+          "TECH_GOV_FINANCE_SYS"
+        ],
+        "buildings": [
+          "finance_inst"
+        ]
+      },
+      "cost": {
+        "prestige": 2,
+        "culture": 250
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "发行成功筹资：获黄金+4000，并令全势力工业建造消耗-8%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_ECO_GLOBAL_EXPO",
+      "name": "万国工业世博会",
+      "category": "ACT_ECON",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 300,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "expo_center"
+        ],
+        "techs": [
+          "TECH_INFO_ECON"
+        ]
+      },
+      "cost": {
+        "gold": 2500,
+        "luxury": 60,
+        "steel": 500
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "必定获文化+80"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.55,
+          "type": "TIMED_BUFF",
+          "duration_days": 150,
+          "desc": "举世瞩目：全势力贸易效率+8%（150日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.45,
+          "type": "NONE",
+          "desc": "展馆平稳闭幕，无额外持续增幅"
+        }
+      ]
+    },
+    {
+      "id": "ACT_ECO_GOLD_STANDARD",
+      "name": "确立金本位商贸宪章",
+      "category": "ACT_ECON",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_GOV_FINANCE_SYS"
+        ],
+        "buildings": [
+          "expo_center",
+          "finance_inst"
+        ]
+      },
+      "cost": {
+        "gold": 15000,
+        "culture": 2000,
+        "prestige": 5
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次里程碑】全势力获声望+4、黄金储备红利+8000"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "商贸立宪：全势力贸易买入价-6%、卖出价+8%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_SCI_SALON",
+      "name": "校园学术沙龙",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 80,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "middle_school"
+        ]
+      },
+      "cost": {
+        "gold": 100,
+        "culture": 40
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "整理研讨笔记：获微量科学+15"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.05,
+          "type": "TIMED_BUFF",
+          "duration_days": 45,
+          "desc": "学术顿悟（5%概率）：本领地科学产出+5%（45日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.95,
+          "type": "NONE",
+          "desc": "常规沙龙交流，无额外产出加成"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_STARGAZE",
+      "name": "天文台观星集会",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "weather_observatory"
+        ],
+        "techs": [
+          "TECH_EARTH_ASTRONOMY"
+        ]
+      },
+      "cost": {
+        "gold": 180,
+        "glass": 20
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "TIMED_BUFF",
+          "duration_days": 5,
+          "desc": "观测到罕见流星群：获科学+40、文化+10，并令本领地科学产出+1%（5日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.6,
+          "type": "NONE",
+          "desc": "云层遮挡，无有效观星收获"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_GENIUS_SYMP",
+      "name": "百花学术辩论峰会",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "buildings": [
+          "university"
+        ],
+        "professions": [
+          "教师"
+        ]
+      },
+      "cost": {
+        "gold": 450,
+        "culture": 250
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "本领地科学产出+1%（100日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "EVENT_CATALYST",
+          "desc": "灵感火花：立即触发一次【天才诞生】事件检定"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.65,
+          "type": "NONE",
+          "desc": "学术交流融洽，未诞生划时代天才"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_PHARMA_TRIAL",
+      "name": "新药盲测临床试产",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "pharma_plant",
+          "hospital"
+        ],
+        "professions": [
+          "医疗专家"
+        ]
+      },
+      "cost": {
+        "medicine": 80,
+        "chemical": 30,
+        "gold": 400
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "INSTANT_RESOURCE",
+          "desc": "临床大捷：获抗生素+90、科学+260，医院治疗效率+12%（100日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "药效未达显著阈值，样本报废"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "临床副反应风波：本领地幸福度-8%（60日）且疾病负荷微增"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_ALLOY_TEST",
+      "name": "特种材料极限试炼",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "alloy_plant"
+        ],
+        "professions": [
+          "工程师"
+        ],
+        "techs": [
+          "TECH_IND_TITANIUM"
+        ]
+      },
+      "cost": {
+        "steel": 300,
+        "titanium": 60,
+        "gold": 500
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.35,
+          "type": "TIMED_BUFF",
+          "duration_days": 30,
+          "desc": "工艺突破：即时获合金+60、科学+350，且冶炼厂产出+5%（30日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.4,
+          "type": "NONE",
+          "desc": "样件未过疲劳测试，炉料作废"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "炉膛超压事故：本领地污染存量激增且合金厂维护停滞20日"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_SUPERCOMP_OC",
+      "name": "超算中心极限超频",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 220,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "buildings": [
+          "supercomputer_center"
+        ],
+        "professions": [
+          "科学家"
+        ],
+        "techs": [
+          "TECH_INFO_AI"
+        ]
+      },
+      "cost": {
+        "electronics": 120,
+        "gold": 3000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "算力冲刺：本领地科学产出+25%（60日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "散热稳住：额外顿悟获得科学+8000"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.2,
+          "type": "NONE",
+          "desc": "平安度过超频窗口"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "INSTANT_RESOURCE",
+          "desc": "芯片过热烧毁（高危反噬）：额外损电子元件80且超算维护费翻倍（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_COLLIDER_OVERLOAD",
+      "name": "对撞机高能过载实验",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 300,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "buildings": [
+          "particle_collider"
+        ],
+        "professions": [
+          "科学家"
+        ],
+        "techs": [
+          "TECH_PHY_HIGH_ENERGY"
+        ]
+      },
+      "cost": {
+        "uranium": 80,
+        "precision_inst": 200,
+        "electronics": 300,
+        "gold": 12000
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "EXPLORATION_RELIC",
+          "desc": "观测到新奇粒子：瞬间获得本次消耗黄金×1.15倍的科学点"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "束流偏靶无有效数据，消耗全部实验燃料"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.35,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "超导磁体失超事故：本领地暴增污染并令电网负荷激增、科学产出-15%（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_SCI_OPEN_LAB",
+      "name": "全民科普开放日",
+      "category": "ACT_SCIENCE",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "research_inst"
+        ],
+        "policies": [
+          "SOC_EDUCATION"
+        ]
+      },
+      "cost": {
+        "gold": 350,
+        "culture": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "本领地专业院校转化率+15%、科学产出+5%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_SCI_MANHATTAN",
+      "name": "第一反应堆临界点亮",
+      "category": "ACT_SCIENCE",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_IND_NUCLEAR_FISSION"
+        ],
+        "buildings": [
+          "nuclear_power"
+        ],
+        "professions": [
+          "科学家"
+        ]
+      },
+      "cost": {
+        "uranium": 1000,
+        "precision_inst": 800,
+        "gold": 50000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次里程碑】迈入核能纪元：全势力获科学+18,000、声望+4"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "核能红利：全势力核发电量+10%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_SCI_FIRST_COLLISION",
+      "name": "对撞机首次高能对撞仪式",
+      "category": "ACT_SCIENCE",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_PHY_HIGH_ENERGY"
+        ],
+        "buildings": [
+          "particle_collider"
+        ],
+        "professions": [
+          "科学家"
+        ]
+      },
+      "cost": {
+        "uranium": 2000,
+        "electronics": 10000,
+        "precision_inst": 8000,
+        "gold": 300000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次终局里程碑】叩开微观真理：全势力一次性获科学+12,000,000、声望+5"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "人类智识巅峰：全势力科研效率+8%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_TRAD_RITUAL",
+      "name": "传统祭祀",
+      "category": "ACT_FAITH",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 90,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "buildings": [
+          "temple"
+        ]
+      },
+      "cost": {
+        "gold": 200,
+        "culture": 150,
+        "spice": 15
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【政策v2.0通用低效信仰底座】低效获信仰+3（受【海丝文脉令】与【礼乐民俗】减耗、【宗教学】提效）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_BOXING_WAVE",
+      "name": "拳击思潮",
+      "category": "ACT_FAITH",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 220,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "techs": [
+          "TECH_FAITH_MASS_MEDIA"
+        ]
+      },
+      "cost": {
+        "gold": 2500,
+        "faith": 40
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "FACTION_DIPLOMACY_OP",
+          "desc": "【纯对敌思潮攻击·本势力0增益】对指定敌对势力制造舆论撕裂：目标全势力幸福度-6%、文化与科研产出-10%（120日，受【大众思潮与舆论学】强化）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "目标势力及时封控舆论，攻势无果而终"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "思潮倒灌反噬：未能重创对手且我方遭遇短期舆论杂音，幸福度-3%（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_REL_TEMPLE_SERMON",
+      "name": "神庙祈福大法会",
+      "category": "ACT_FAITH",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "GOV_THEOCRACY"
+        ],
+        "buildings": [
+          "shrine"
+        ],
+        "professions": [
+          "僧侣"
+        ]
+      },
+      "cost": {
+        "gold": 1500,
+        "spice": 125,
+        "culture": 750
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "获信仰+10"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "本领地僧侣信仰产出+10%、幸福度+2%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_IMPERIAL_PRAYER",
+      "name": "太庙告祭祈良政",
+      "category": "ACT_FAITH",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 300,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "policies": [
+          "GOV_DYNASTY"
+        ],
+        "buildings": [
+          "imperial_temple"
+        ]
+      },
+      "cost": {
+        "gold": 1000,
+        "culture": 800,
+        "ceramic": 80
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.55,
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "祖宗庇佑：下年度【良政】触发概率额外+12个百分点，全势力一级资源+5%（300日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.45,
+          "type": "NONE",
+          "desc": "礼成而退，天命如常"
+        }
+      ]
+    },
+    {
+      "id": "ACT_REL_DBC_BLITZ",
+      "name": "DBC全频舆论轰炸",
+      "category": "ACT_FAITH",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.12,
+      "prereqs": {
+        "buildings": [
+          "dbc_media"
+        ]
+      },
+      "cost": {
+        "gold": 2000,
+        "culture": 300
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "FACTION_DIPLOMACY_OP",
+          "desc": "【对敌舆论攻势】向指定敌对势力发动全频舆论打击：为目标叠加「舆论失序」Debuff（幸福度-4%、贸易效率-6%、示威风险+10%，80日；可与其他对敌思潮Debuff叠加）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "频段占载代价（并存代价）：本势力黄金运维压力上升且科学产出-4%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_MARX_SEMINAR",
+      "name": "工人夜校思想宣讲",
+      "category": "ACT_FAITH",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "GOV_COMMUNIST_MANIFESTO"
+        ],
+        "buildings": [
+          "marx_inst"
+        ],
+        "professions": [
+          "马克思学者"
+        ]
+      },
+      "cost": {
+        "food": 300,
+        "culture": 200
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "获信仰+9"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "本领地工作效率+3%、示威游行风险-12%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_SECULAR_DEBATE",
+      "name": "世俗启蒙公开演讲",
+      "category": "ACT_FAITH",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "policies": [
+          "IDE_SECULAR"
+        ],
+        "buildings": [
+          "university"
+        ]
+      },
+      "cost": {
+        "gold": 300,
+        "culture": 200
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 150,
+          "desc": "破除迷信：本领地科学产出+5%（150日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 150,
+          "desc": "冲击传统（并存代价）：本领地信仰产出-30%（150日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_ASCETIC_FAST",
+      "name": "苦行斋戒静修周",
+      "category": "ACT_FAITH",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "SOC_HARDSHIP"
+        ]
+      },
+      "cost": {
+        "culture": 10
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "节衣缩食：本领地居民食物消耗-15%、获信仰+6（60日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "清苦难耐（并存代价）：本领地幸福度-8%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_REL_RELIC_PILGRIM",
+      "name": "圣地巡礼筹善款",
+      "category": "ACT_FAITH",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "policies": [
+          "IDE_FAITH"
+        ],
+        "buildings": [
+          "temple"
+        ]
+      },
+      "cost": {
+        "food": 250,
+        "spice": 20
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "香火善款：必定获黄金+220"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.5,
+          "type": "INSTANT_RESOURCE",
+          "desc": "香客云集：额外获黄金+300、文化+25"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.5,
+          "type": "NONE",
+          "desc": "香火平淡，仅收常规善款"
+        }
+      ]
+    },
+    {
+      "id": "ACT_REL_GREAT_COUNCIL",
+      "name": "万流归宗大公会议",
+      "category": "ACT_FAITH",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_FAITH_THEOLOGY"
+        ],
+        "buildings": [
+          "culture_palace"
+        ]
+      },
+      "cost": {
+        "gold": 40000,
+        "culture": 20000,
+        "faith": 500
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次里程碑】思想凝聚：全势力获信仰+35、文化+350、声望+2"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "精神灯火：全势力抗颜色革命效率+15%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_MIL_LIVE_DRILL",
+      "name": "红蓝实弹对抗演习",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.08,
+      "prereqs": {
+        "buildings": [
+          "tactical_camp"
+        ]
+      },
+      "cost": {
+        "ammo": 80,
+        "food": 250,
+        "gold": 180
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "以演代战：即时获战斗知识+6"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 70,
+          "desc": "本领地驻军基础士气+3%（70日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_MIL_BANDIT_SWEEP",
+      "name": "主动清剿周边山匪",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "barracks"
+        ]
+      },
+      "cost": {
+        "food": 150,
+        "gold": 100
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.5,
+          "type": "INSTANT_RESOURCE",
+          "desc": "端掉匪巢：获黄金+220、食物+150，并令本领地山匪侵略率大幅下降（180日，不直接白送战斗知识）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.3,
+          "type": "NONE",
+          "desc": "山匪闻风遁入深林，无功而返"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "TIMED_BUFF",
+          "duration_days": 40,
+          "desc": "误中伏击：额外赔付药材25且驻军士气-6%（40日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_MIL_MILITIA_MUSTER",
+      "name": "紧急民兵乡勇动员",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "barracks"
+        ],
+        "policies": [
+          "MIL_MILITIA"
+        ]
+      },
+      "cost": {
+        "wood": 250,
+        "food": 300,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "EVENT_CATALYST",
+          "desc": "应急成军：立刻将一批闲置居民零耗时转化为民兵并使防建耐久+10%（60日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "扰民误农（并存代价）：本领地农田与商业产出-10%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_MIL_TRENCH_RUSH",
+      "name": "全城战壕抢修会战",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "policies": [
+          "MIL_ENGINEER"
+        ],
+        "buildings": [
+          "barracks"
+        ]
+      },
+      "cost": {
+        "wood": 200,
+        "stone": 200,
+        "iron": 80
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "全民筑垒抢修：持续时间内本领地修建【木栏】【土墙】建造成本半价（-50%，60日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "征夫劳民（并存代价）：本领地幸福度-5%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_MIL_ORDNANCE_RUSH",
+      "name": "军工厂战时急造令",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "BUILDING_COUNT",
+      "prereqs": {
+        "buildings": [
+          "ammo_factory"
+        ],
+        "policies": [
+          "GOV_MILITARY_RULE"
+        ]
+      },
+      "cost": {
+        "steel": 250,
+        "gunpowder": 200,
+        "gold": 400
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "火力全开：本领地弹药厂与重装军工效率+25%（90日）"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "污染激增（并存代价）：本领地污染排放+25%、幸福度-8%（90日）"
+        }
+      ],
+      "branches": [],
+      "scale_building_id": "ammo_factory"
+    },
+    {
+      "id": "ACT_MIL_PRISON_LABOR",
+      "name": "监狱战备劳役突击",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "policies": [
+          "GOV_MILITARY_RULE"
+        ],
+        "buildings": [
+          "prison"
+        ]
+      },
+      "cost": {
+        "food": 200,
+        "gold": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "强制劳役产出：即时获石头+500、水泥+150、钢+100"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "民怨暗涌（并存代价）：本领地幸福度-10%、文化产出-10%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_MIL_OFFICER_WARGAME",
+      "name": "战争学院沙盘兵棋推演",
+      "category": "ACT_MILITARY",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "buildings": [
+          "war_college"
+        ],
+        "techs": [
+          "TECH_MIL_DEPUTY_1"
+        ]
+      },
+      "cost": {
+        "gold": 800,
+        "science": 5000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "必定获战斗知识+15"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "奇谋顿悟：全势力军官主动技能冷却-6%、士兵晋升经验+10%（100日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.55,
+          "type": "NONE",
+          "desc": "常规推演结束，无额外突破"
+        }
+      ]
+    },
+    {
+      "id": "ACT_MIL_PRE_WAR_OATH",
+      "name": "出征誓师犒赏三军",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "BUILDING_COUNT",
+      "prereqs": {
+        "buildings": [
+          "barracks"
+        ]
+      },
+      "cost": {
+        "food": 400,
+        "canned_food": 40,
+        "gold": 300
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 70,
+          "desc": "士气提振：本领地守军与出征编队基础士气+5%（70日）"
+        }
+      ],
+      "branches": [],
+      "scale_building_id": "barracks"
+    },
+    {
+      "id": "ACT_MIL_DRONE_STRESS",
+      "name": "无人集群实战压测",
+      "category": "ACT_MILITARY",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "BUILDING_COUNT",
+      "prereqs": {
+        "buildings": [
+          "tech_arsenal"
+        ],
+        "techs": [
+          "TECH_HT_MECH_DOG"
+        ]
+      },
+      "cost": {
+        "electronics": 80,
+        "steel": 300,
+        "ammo": 200
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "INSTANT_RESOURCE",
+          "desc": "算法飞跃：获战斗知识+40，科技兵工厂训练提速+15%（100日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "常规测试达标，回收残骸"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "INSTANT_RESOURCE",
+          "desc": "集群失控自毁：额外损失电子元件50与钢200"
+        }
+      ],
+      "scale_building_id": "tech_arsenal"
+    },
+    {
+      "id": "ACT_MIL_IRON_PARADE",
+      "name": "建军百年铁血大阅兵",
+      "category": "ACT_MILITARY",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_WAR_MACHINE"
+        ],
+        "buildings": [
+          "war_college",
+          "ordnance_factory"
+        ]
+      },
+      "cost": {
+        "gold": 300000,
+        "ammo": 60000,
+        "canned_food": 9000,
+        "oil": 12000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次里程碑】扬威四海：全势力获声望+5、战斗知识+120"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "铁血荣光：全势力军队士气+5%、训练耗时-6%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_DIP_COLOR_REV",
+      "name": "颜色革命",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 300,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.2,
+      "prereqs": {
+        "policies": [
+          "GOV_CAPITAL_EMPIRE"
+        ],
+        "buildings": [
+          "dbc_media"
+        ]
+      },
+      "cost": {
+        "gold": 6000,
+        "faith": 1,
+        "prestige": 3
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.55,
+          "type": "FACTION_DIPLOMACY_OP",
+          "desc": "渗透成功：对指定敌对势力触发【暴动】（随机3种2级资源损25%，受【精神防线与反渗透】强化）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.25,
+          "type": "NONE",
+          "desc": "被目标政体信仰/文化/监狱成功化解，无果而终"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "谍网败露遭反噬：我方额外损声望3且本势力遭遇舆论震荡幸福度-6%（90日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_DIP_STATE_BANQUET",
+      "name": "睦邻国宴外交",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "techs": [
+          "TECH_INFO_ECON"
+        ]
+      },
+      "cost": {
+        "gold": 36000,
+        "luxury": 900,
+        "spice": 1200
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.3,
+          "type": "INSTANT_RESOURCE",
+          "desc": "敦睦邦交（30%概率）：全势力获声望+1、和平劝降成功率短期微增（100日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.7,
+          "type": "NONE",
+          "desc": "宾主尽欢但各怀心事，未获实质外交进展"
+        }
+      ]
+    },
+    {
+      "id": "ACT_DIP_GOLD_PACIFY",
+      "name": "金圆安抚平息令",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.15,
+      "prereqs": {
+        "policies": [
+          "GOV_FREE_LEAGUE"
+        ]
+      },
+      "cost": {
+        "gold": 7000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "【商业联邦专属危机对策】重金撒币稳盘：全势力幸福度+6%、示威与暴动损失明显削减（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_DIP_TRADE_DUMP",
+      "name": "跨国商贸倾销战",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 240,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "policies": [
+          "ECO_EXPORT"
+        ],
+        "buildings": [
+          "trade_post"
+        ]
+      },
+      "cost": {
+        "gold": 20000,
+        "ceramic": 1500,
+        "cotton_cloth": 800
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "TIMED_BUFF",
+          "duration_days": 150,
+          "desc": "挤垮竞争对手：全势力贸易卖出价+12%（150日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "对手关税壁垒抵挡，倾销持平收场"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.25,
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "引发贸易报复战：全势力贸易买入价+12%（100日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_DIP_BORDER_SHOW",
+      "name": "边境耀武威慑演习",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R2",
+      "cooldown_days": 220,
+      "max_uses": 0,
+      "cost_scaling": "SOLDIER_LINEAR",
+      "prereqs": {
+        "buildings": [
+          "military_point"
+        ]
+      },
+      "cost": {
+        "food": 20,
+        "ammo": 10,
+        "gold": 5
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "威震邻邦：外交劝降声望消耗临时-10%（100日）；若演习士兵人数>=2,000则额外获声望+2（不足2,000人无法直接获声望）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "周边势力按兵不动，平稳收队"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "擦枪走火引发警惕：额外损声望2且边境补给耗粮上升（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_DIP_WORLD_SUMMIT",
+      "name": "岭南诸侯万邦盟会",
+      "category": "ACT_DIPLO",
+      "scope": "FACTION",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 0,
+      "max_uses": 1,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_COUNTY_TRAIT_LINK"
+        ],
+        "buildings": [
+          "expo_center"
+        ]
+      },
+      "cost": {
+        "gold": 240000,
+        "luxury": 2400,
+        "culture": 80000
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【一生一次外交里程碑】执掌牛耳：全势力获声望+5、文化+300"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 300,
+          "desc": "霸主威仪：全势力外交劝降消耗-12%（300日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_CITY_CLEAN",
+      "name": "全城爱国卫生大扫除",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 100,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "clinic"
+        ]
+      },
+      "cost": {
+        "gold": 80,
+        "herb": 40,
+        "wood": 40
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "瞬间清除本领地当前疾病负荷12%与污染存量6%"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_CHEM_SCRUB",
+      "name": "紧急化学中和清污",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R3",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "eco_purifier"
+        ],
+        "techs": [
+          "TECH_EARTH_ECOLOGY"
+        ]
+      },
+      "cost": {
+        "chemical": 60,
+        "gold": 600
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "紧急中和：瞬间削减本领地当前污染存量22%"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "停产整顿（并存代价）：本领地工业产出-12%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_MASS_CLINIC",
+      "name": "全城义诊紧急扑疫",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "health_center"
+        ],
+        "professions": [
+          "全科医生"
+        ]
+      },
+      "cost": {
+        "medicine": 60,
+        "gold": 250
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "瞬间削减本领地当前疾病负荷25%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "本领地医疗治病效率+10%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_WINTER_AID",
+      "name": "极寒暖衣紧急统配",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 90,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "WINTER"
+        ],
+        "buildings": [
+          "weaving_mill"
+        ]
+      },
+      "cost": {
+        "hemp_cloth": 25,
+        "cotton_cloth": 15,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "瞬间削减本领地寒冷负荷28%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 50,
+          "desc": "本领地产寒速率-10%（50日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_QUAKE_REINFORCE",
+      "name": "建筑抗震突击加固",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R0",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "techs": [
+          "TECH_CIVIC_QUAKE_PROOF"
+        ],
+        "buildings": [
+          "cement_plant"
+        ]
+      },
+      "cost": {
+        "cement": 120,
+        "steel": 80,
+        "gold": 200
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 250,
+          "desc": "防患未然：本领地【地震】与【阴雨连绵】损毁免疫率大幅提升，坍塌宽限期额外+15日（250日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_RELIEF_REBUILD_DRIVE",
+      "name": "残城战后互助重建",
+      "category": "ACT_ECO_RELIEF",
+      "scope": "TERRITORY",
+      "territory_scope": "GLOBAL",
+      "territory_id": "",
+      "risk_tier": "R1",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "techs": [
+          "TECH_GOV_RECONSTRUCT"
+        ]
+      },
+      "cost": {
+        "wood": 300,
+        "stone": 300,
+        "cement": 100,
+        "food": 300
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "百废俱兴：本领地建筑造价-10%、工作效率+4%（100日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "士气振奋：额外清除本领地疾病负荷15%"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.55,
+          "type": "NONE",
+          "desc": "按部就班推进重建，无额外事件"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_CS_YINGLAOYE",
+      "name": "迎老爷",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_CS",
+      "risk_tier": "R0",
+      "cooldown_days": 120,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "ancestral_hall"
+        ]
+      },
+      "cost": {
+        "wood": 120,
+        "ceramic": 25,
+        "spice": 15,
+        "gunpowder": 15
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 80,
+          "desc": "【朝山府专属·既有传承】锣鼓喧天巡游：本领地幸福度+5%（受朝山【宗族营建】再放大15%）、文化产出+8%（80日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_CS_CLAN_REMIT",
+      "name": "侨批宗祠联谊汇",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_CS",
+      "risk_tier": "R1",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "merchant_ship"
+        ]
+      },
+      "cost": {
+        "gold": 150,
+        "culture": 80
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【朝山府专属】海外侨胞寄汇：必定获黄金+320"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.5,
+          "type": "INSTANT_RESOURCE",
+          "desc": "侨资反哺桑梓：额外获黄金+200"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.5,
+          "type": "NONE",
+          "desc": "仅收常规侨批，平稳落幕"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_GH_FLOWER_FAIR",
+      "name": "珠江迎春花市",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_GH",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "SPRING"
+        ],
+        "buildings": [
+          "market"
+        ]
+      },
+      "cost": {
+        "gold": 200,
+        "spice": 20,
+        "ceramic": 20
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "【广和府专属】行花街迎春：本领地幸福度+2%、贸易效率+10%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_GH_HONG_AUCTION",
+      "name": "十三行秋拍盛会",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_GH",
+      "risk_tier": "R2",
+      "cooldown_days": 180,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.1,
+      "prereqs": {
+        "buildings": [
+          "trade_post"
+        ]
+      },
+      "cost": {
+        "ceramic": 60,
+        "jade": 30,
+        "luxury": 15
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "【广和府专属】洋商竞价拍出天价：获黄金+2200"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "多数拍品流拍，仅按平价成交收回部分货款"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "赝品纠纷损商誉：本领地贸易卖出价-8%（60日）"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_PZ_XIAN_PARADE",
+      "name": "冼府校场大阅",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_PZ",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "barracks"
+        ]
+      },
+      "cost": {
+        "food": 300,
+        "gold": 180,
+        "gunpowder": 40
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【潘洲府专属】巾帼英雄尚武风：即时获得战斗知识+30"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "本领地战斗兵种攻击+4%、士气+4%（60日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_PZ_RELIC_TEST",
+      "name": "遗迹重炮实弹试射",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_PZ",
+      "risk_tier": "R2",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "techs": [
+          "TECH_RELIC_CHARIOT_CANNON"
+        ],
+        "buildings": [
+          "ordnance_factory"
+        ]
+      },
+      "cost": {
+        "ammo": 180,
+        "gunpowder": 100,
+        "steel": 120
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "【潘洲府专属】车大炮弹道校精：获战斗知识+25、科学+450，炮兵与车大炮命中+40%（120日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.35,
+          "type": "NONE",
+          "desc": "试射中规中矩，未测出新参数"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "药室炸膛事故：额外损失合金20与钢100检修火炮"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_JY_WINTER_BREW",
+      "name": "围龙客乡冬酿节",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_JY",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "season": [
+          "WINTER"
+        ]
+      },
+      "cost": {
+        "food": 200,
+        "wood": 60
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "【嘉应府专属】客家娘酒暖冬：削减本领地寒冷负荷16%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 80,
+          "desc": "本领地幸福度+5%、居民食物消耗-5%（80日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_JY_ACADEMY_LECT",
+      "name": "崇文书院名儒会讲",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_JY",
+      "risk_tier": "R1",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "middle_school"
+        ]
+      },
+      "cost": {
+        "gold": 150,
+        "culture": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 60,
+          "desc": "【嘉应府专属】崇文重教：本领地科学产出+8%（60日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.4,
+          "type": "EVENT_CATALYST",
+          "desc": "才子辈出：获科学+25并小幅提升【天才诞生】触发机会"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.6,
+          "type": "NONE",
+          "desc": "书声琅琅，平稳结讲"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_LY_HARBOR_VOYAGE",
+      "name": "海丝古港祈风远航",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "PREFECTURE",
+      "territory_id": "P_LY",
+      "risk_tier": "R2",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "COUNT_GROWTH",
+      "growth_rate": 1.08,
+      "prereqs": {
+        "buildings": [
+          "merchant_ship"
+        ],
+        "professions": [
+          "水手"
+        ]
+      },
+      "cost": {
+        "food": 180,
+        "salt": 30,
+        "gold": 160
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.5,
+          "type": "EXPLORATION_RELIC",
+          "desc": "【雷阳府专属】海丝顺风满舱：获黄金+400、文化+25，并令滨海盐场与渔船产出+12%（80日）"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.3,
+          "type": "NONE",
+          "desc": "季风迟来，按期平返"
+        },
+        {
+          "polarity": "NEGATIVE",
+          "prob": 0.2,
+          "type": "INSTANT_RESOURCE",
+          "desc": "南海暗流折损船具：额外扣木材100修船"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_LY_COAST_DRILL",
+      "name": "雷城铁壁海防演习",
+      "category": "ACT_EXCLUSIVE",
+      "territory_scope": "PREFECTURE",
+      "scope": "TERRITORY",
+      "territory_id": "P_LY",
+      "risk_tier": "R0",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "SOLDIER_LOG",
+      "prereqs": {
+        "buildings": [
+          "earth_wall"
+        ]
+      },
+      "cost": {
+        "stone": 180,
+        "gold": 150,
+        "gunpowder": 30
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "【雷阳府专属】铁壁海疆：本领地本土守军承受伤害-8%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_CHAO_KILN",
+      "name": "潮州名窑开窑祭火",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_CS_03",
+      "risk_tier": "R1",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "kiln"
+        ]
+      },
+      "cost": {
+        "stone": 120,
+        "wood": 100,
+        "gold": 80
+      },
+      "guaranteed": [],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "【朝县专属】窑变天青绝品：获陶瓷+50、黄金+180、文化+15"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.55,
+          "type": "NONE",
+          "desc": "成色规整，无稀世窑变"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_C_JINDING_CLINIC",
+      "name": "杏林百草康美义诊",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_CS_04",
+      "risk_tier": "R0",
+      "cooldown_days": 130,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "apothecary"
+        ]
+      },
+      "cost": {
+        "herb": 80,
+        "gold": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "【晋丁县专属】悬壶济世：瞬消本领地疾病负荷28%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 90,
+          "desc": "本领地医疗治病效率额外+12%（90日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_NANSHUN_FEAST",
+      "name": "桑基龙舟美食大宴",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_GH_02",
+      "risk_tier": "R0",
+      "cooldown_days": 140,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "pond"
+        ]
+      },
+      "cost": {
+        "food": 250,
+        "spice": 15,
+        "gold": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "【南顺县专属】美食之都盛誉：本领地鱼塘/渔场产出+20%、食物贸易卖出价再+15%（120日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_SIYI_DIAOLOU",
+      "name": "碉楼乡堡联防演习",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_GH_05",
+      "risk_tier": "R0",
+      "cooldown_days": 160,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "city_wall"
+        ]
+      },
+      "cost": {
+        "stone": 200,
+        "cement": 60,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "【四邑县专属】开平碉楼固守：本领地山匪侵略防御力+50%（120日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_GAOLIANG_MOB",
+      "name": "高凉军工总动员",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_PZ_02",
+      "risk_tier": "R0",
+      "cooldown_days": 200,
+      "max_uses": 0,
+      "cost_scaling": "FIXED",
+      "prereqs": {
+        "buildings": [
+          "large_steel_plant",
+          "ammo_factory"
+        ]
+      },
+      "cost": {
+        "iron": 400,
+        "coal": 400,
+        "gold": 800
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "【高凉县专属·后期最强县】郡治重工爆发：本领地钢/合金/弹药/导弹产线效率+18%、出征战斗知识+8%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_BI_JUHONG",
+      "name": "橘红糖水百草夜市",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_PZ_03",
+      "risk_tier": "R0",
+      "cooldown_days": 130,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "apothecary"
+        ]
+      },
+      "cost": {
+        "herb": 60,
+        "food": 160,
+        "gold": 80
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "【必县专属】化州橘红养生：本领地百剂堂/制药厂产出+15%、居民食物消耗-5%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_WUHUA_SMITH",
+      "name": "五华百炼铁匠大比",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_JY_03",
+      "risk_tier": "R1",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "basic_smelter"
+        ]
+      },
+      "cost": {
+        "ore": 300,
+        "coal": 150,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 120,
+          "desc": "【无花县专属】打铁佬绝技：本领地熔炉与冶炼厂铁/钢产出+22%（120日）"
+        }
+      ],
+      "branches": [
+        {
+          "polarity": "POSITIVE",
+          "prob": 0.45,
+          "type": "INSTANT_RESOURCE",
+          "desc": "锻出精钢良材：即时获铁+200、钢+80"
+        },
+        {
+          "polarity": "NEUTRAL",
+          "prob": 0.55,
+          "type": "NONE",
+          "desc": "比武圆满结束，无额外绝品产出"
+        }
+      ]
+    },
+    {
+      "id": "ACT_EXC_C_SHUN_SPA",
+      "name": "汤湖地脉药泉疗养季",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_JY_05",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "hot_spring",
+          "tea_garden"
+        ]
+      },
+      "cost": {
+        "medicine": 30,
+        "gold": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TERRITORY_LOAD_DELTA",
+          "desc": "【顺县专属】丰顺温泉地脉：瞬消疾病负荷15%与寒冷负荷20%"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "本领地幸福度+1%、茶园黄金产出+15%（100日）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_SUIXI_LION",
+      "name": "醒狮争霸民俗盛典",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_LY_02",
+      "risk_tier": "R0",
+      "cooldown_days": 130,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "ancestral_hall"
+        ]
+      },
+      "cost": {
+        "wood": 80,
+        "gunpowder": 20,
+        "gold": 100
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "INSTANT_RESOURCE",
+          "desc": "【绥西县专属·醒狮之乡】鼓乐震天：获微量文化+18"
+        },
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 70,
+          "desc": "本领地幸福度+2%、驻军士气+3%（70日，吃绥西节日耗减-20%）"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "ACT_EXC_C_TIANQIE_FLOAT",
+      "name": "吴川飘色非遗巡游",
+      "category": "ACT_EXCLUSIVE",
+      "scope": "TERRITORY",
+      "territory_scope": "COUNTY",
+      "territory_id": "C_LY_05",
+      "risk_tier": "R0",
+      "cooldown_days": 150,
+      "max_uses": 0,
+      "cost_scaling": "POP_LOG",
+      "prereqs": {
+        "buildings": [
+          "ancestral_hall",
+          "weaving_mill"
+        ]
+      },
+      "cost": {
+        "cotton_cloth": 15,
+        "spice": 20,
+        "gold": 120
+      },
+      "guaranteed": [
+        {
+          "polarity": "POSITIVE",
+          "type": "TIMED_BUFF",
+          "duration_days": 100,
+          "desc": "【天且县专属·飘色文风】凌空巧艺巡游：本领地文化产出+12%、幸福度+1%（100日，可叠加天且节日时长+20%）"
+        }
+      ],
+      "branches": []
+    }
+  ]
+}
