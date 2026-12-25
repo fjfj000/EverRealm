@@ -1,0 +1,1031 @@
+{
+  "seed": 20261225,
+  "battles_per_scenario": 1000,
+  "inventory": {
+    "resources": 44,
+    "buildings": 118,
+    "prefectures": 5,
+    "counties": 26,
+    "territories": 130,
+    "units": 14,
+    "combat_units": 9,
+    "aux_units": 5,
+    "techs": 121,
+    "actions": 100,
+    "policies_parsed": 109
+  },
+  "runtime_counts": {
+    "Resource": 44,
+    "Building": 118,
+    "Unit": 14,
+    "Territory": 130
+  },
+  "policy_by_level": {
+    "1": 10,
+    "2": 20,
+    "3": 35,
+    "4": 25,
+    "5": 14,
+    "6": 5
+  },
+  "stages": [
+    {
+      "name": "前期发展（约 50~100h · 单三级领地成型）",
+      "building_count": 752,
+      "pop_cap": 1095.0,
+      "pop_used": 1032.0,
+      "culture_per_sec": 0.12,
+      "science_per_sec": 0.275,
+      "faith_per_sec": 0.0,
+      "combat_knowledge_per_sec": 0.0005,
+      "food_per_sec": 551.25,
+      "temple_count": 0,
+      "barracks_count": 1,
+      "has_supercomputer": 0,
+      "has_collider": 0,
+      "has_tech_arsenal": 0,
+      "science_if_add_supercomputer": 8.275,
+      "science_if_add_supercomputer_and_collider": 33.275
+    },
+    {
+      "name": "中期运营（约 100~300h · 工业军工起步）",
+      "building_count": 556,
+      "pop_cap": 3630.0,
+      "pop_used": 3501.0,
+      "culture_per_sec": 0.5,
+      "science_per_sec": 1.5,
+      "faith_per_sec": 0.0,
+      "combat_knowledge_per_sec": 0.003,
+      "food_per_sec": 1845.0,
+      "temple_count": 0,
+      "barracks_count": 2,
+      "has_supercomputer": 0,
+      "has_collider": 0,
+      "has_tech_arsenal": 0,
+      "science_if_add_supercomputer": 9.5,
+      "science_if_add_supercomputer_and_collider": 34.5
+    },
+    {
+      "name": "后期争霸（300h+ · 高精核电与终局军工）",
+      "building_count": 1175,
+      "pop_cap": 11390.0,
+      "pop_used": 11281.0,
+      "culture_per_sec": 1.0,
+      "science_per_sec": 6.25,
+      "faith_per_sec": 0.0,
+      "combat_knowledge_per_sec": 0.0055,
+      "food_per_sec": 4390.0,
+      "temple_count": 0,
+      "barracks_count": 3,
+      "has_supercomputer": 0,
+      "has_collider": 0,
+      "has_tech_arsenal": 0,
+      "science_if_add_supercomputer": 14.25,
+      "science_if_add_supercomputer_and_collider": 39.25
+    }
+  ],
+  "tech_eras": [
+    {
+      "id": "T0",
+      "name": "蒙昧起步期",
+      "hours_anchor": "0~15h",
+      "typical_science_per_sec": 0.08,
+      "count": 6,
+      "science_sum": 295.0,
+      "hours_at_typical": 1.0243055555555556
+    },
+    {
+      "id": "T1",
+      "name": "传统工农期",
+      "hours_anchor": "15~60h",
+      "typical_science_per_sec": 0.35,
+      "count": 21,
+      "science_sum": 21050.0,
+      "hours_at_typical": 16.706349206349206
+    },
+    {
+      "id": "T2",
+      "name": "近代工业期",
+      "hours_anchor": "60~150h",
+      "typical_science_per_sec": 2.5,
+      "count": 26,
+      "science_sum": 241300.0,
+      "hours_at_typical": 26.81111111111111
+    },
+    {
+      "id": "T3",
+      "name": "现代体系期",
+      "hours_anchor": "150~300h",
+      "typical_science_per_sec": 30.0,
+      "count": 27,
+      "science_sum": 4180000.0,
+      "hours_at_typical": 38.70370370370371
+    },
+    {
+      "id": "T4",
+      "name": "前沿高科期",
+      "hours_anchor": "300~600h",
+      "typical_science_per_sec": 180.0,
+      "count": 18,
+      "science_sum": 32050000.0,
+      "hours_at_typical": 49.45987654320988
+    },
+    {
+      "id": "T5",
+      "name": "超限工程期",
+      "hours_anchor": "单项80~150h",
+      "typical_science_per_sec": 1000.0,
+      "count": 14,
+      "science_sum": 5450000000.0,
+      "hours_at_typical": 1513.888888888889
+    },
+    {
+      "id": "T6",
+      "name": "纪元升华期",
+      "hours_anchor": "单项150~300h+",
+      "typical_science_per_sec": 2200.0,
+      "count": 9,
+      "science_sum": 17150000000.0,
+      "hours_at_typical": 2165.4040404040406
+    }
+  ],
+  "progression": [
+    {
+      "stage": "前期发展（约 50~100h · 单三级领地成型）",
+      "culture_per_sec": 0.12,
+      "science_per_sec": 0.275,
+      "faith_per_sec": 0.0,
+      "ck_per_sec": 0.0005,
+      "policy_hours": {
+        "1": 0.23148148148148148,
+        "2": 2.314814814814815,
+        "3": 23.148148148148152,
+        "4": 231.4814814814815,
+        "5": 2314.814814814815,
+        "6": 23148.14814814815
+      },
+      "ck_hours": {
+        "ammo_shop": 33.333333333333336,
+        "tactical_camp": 83.33333333333333,
+        "war_college": 111.11111111111111,
+        "ordnance_factory": 277.77777777777777
+      },
+      "faith_hours_t2_30": null,
+      "science_vs_tech_typical": {
+        "T0": {
+          "stage_science": 0.275,
+          "typical": 0.08,
+          "ratio": 3.4375,
+          "territories_to_match_typical": 0.2909090909090909
+        },
+        "T1": {
+          "stage_science": 0.275,
+          "typical": 0.35,
+          "ratio": 0.7857142857142858,
+          "territories_to_match_typical": 1.2727272727272725
+        },
+        "T2": {
+          "stage_science": 0.275,
+          "typical": 2.5,
+          "ratio": 0.11000000000000001,
+          "territories_to_match_typical": 9.09090909090909
+        },
+        "T3": {
+          "stage_science": 0.275,
+          "typical": 30.0,
+          "ratio": 0.009166666666666667,
+          "territories_to_match_typical": 109.09090909090908
+        },
+        "T4": {
+          "stage_science": 0.275,
+          "typical": 180.0,
+          "ratio": 0.0015277777777777779,
+          "territories_to_match_typical": 654.5454545454545
+        },
+        "T5": {
+          "stage_science": 0.275,
+          "typical": 1000.0,
+          "ratio": 0.000275,
+          "territories_to_match_typical": 3636.363636363636
+        },
+        "T6": {
+          "stage_science": 0.275,
+          "typical": 2200.0,
+          "ratio": 0.000125,
+          "territories_to_match_typical": 7999.999999999999
+        }
+      }
+    },
+    {
+      "stage": "中期运营（约 100~300h · 工业军工起步）",
+      "culture_per_sec": 0.5,
+      "science_per_sec": 1.5,
+      "faith_per_sec": 0.0,
+      "ck_per_sec": 0.003,
+      "policy_hours": {
+        "1": 0.05555555555555555,
+        "2": 0.5555555555555556,
+        "3": 5.555555555555555,
+        "4": 55.55555555555556,
+        "5": 555.5555555555555,
+        "6": 5555.555555555556
+      },
+      "ck_hours": {
+        "ammo_shop": 5.555555555555555,
+        "tactical_camp": 13.88888888888889,
+        "war_college": 18.51851851851852,
+        "ordnance_factory": 46.29629629629629
+      },
+      "faith_hours_t2_30": null,
+      "science_vs_tech_typical": {
+        "T0": {
+          "stage_science": 1.5,
+          "typical": 0.08,
+          "ratio": 18.75,
+          "territories_to_match_typical": 0.05333333333333334
+        },
+        "T1": {
+          "stage_science": 1.5,
+          "typical": 0.35,
+          "ratio": 4.285714285714286,
+          "territories_to_match_typical": 0.2333333333333333
+        },
+        "T2": {
+          "stage_science": 1.5,
+          "typical": 2.5,
+          "ratio": 0.6,
+          "territories_to_match_typical": 1.6666666666666667
+        },
+        "T3": {
+          "stage_science": 1.5,
+          "typical": 30.0,
+          "ratio": 0.05,
+          "territories_to_match_typical": 20.0
+        },
+        "T4": {
+          "stage_science": 1.5,
+          "typical": 180.0,
+          "ratio": 0.008333333333333333,
+          "territories_to_match_typical": 120.0
+        },
+        "T5": {
+          "stage_science": 1.5,
+          "typical": 1000.0,
+          "ratio": 0.0015,
+          "territories_to_match_typical": 666.6666666666666
+        },
+        "T6": {
+          "stage_science": 1.5,
+          "typical": 2200.0,
+          "ratio": 0.0006818181818181819,
+          "territories_to_match_typical": 1466.6666666666667
+        }
+      }
+    },
+    {
+      "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+      "culture_per_sec": 1.0,
+      "science_per_sec": 6.25,
+      "faith_per_sec": 0.0,
+      "ck_per_sec": 0.0055,
+      "policy_hours": {
+        "1": 0.027777777777777776,
+        "2": 0.2777777777777778,
+        "3": 2.7777777777777777,
+        "4": 27.77777777777778,
+        "5": 277.77777777777777,
+        "6": 2777.777777777778
+      },
+      "ck_hours": {
+        "ammo_shop": 3.0303030303030307,
+        "tactical_camp": 7.575757575757577,
+        "war_college": 10.101010101010102,
+        "ordnance_factory": 25.252525252525253
+      },
+      "faith_hours_t2_30": null,
+      "science_vs_tech_typical": {
+        "T0": {
+          "stage_science": 6.25,
+          "typical": 0.08,
+          "ratio": 78.125,
+          "territories_to_match_typical": 0.0128
+        },
+        "T1": {
+          "stage_science": 6.25,
+          "typical": 0.35,
+          "ratio": 17.857142857142858,
+          "territories_to_match_typical": 0.055999999999999994
+        },
+        "T2": {
+          "stage_science": 6.25,
+          "typical": 2.5,
+          "ratio": 2.5,
+          "territories_to_match_typical": 0.4
+        },
+        "T3": {
+          "stage_science": 6.25,
+          "typical": 30.0,
+          "ratio": 0.20833333333333334,
+          "territories_to_match_typical": 4.8
+        },
+        "T4": {
+          "stage_science": 6.25,
+          "typical": 180.0,
+          "ratio": 0.034722222222222224,
+          "territories_to_match_typical": 28.8
+        },
+        "T5": {
+          "stage_science": 6.25,
+          "typical": 1000.0,
+          "ratio": 0.00625,
+          "territories_to_match_typical": 160.0
+        },
+        "T6": {
+          "stage_science": 6.25,
+          "typical": 2200.0,
+          "ratio": 0.002840909090909091,
+          "territories_to_match_typical": 352.0
+        }
+      }
+    }
+  ],
+  "multi_city_late": [
+    {
+      "label": "单城后期",
+      "cities": 1,
+      "science_per_sec": 6.25,
+      "culture_per_sec": 1.0,
+      "hours_policy_lv4": 27.77777777777778,
+      "hours_policy_lv5": 277.77777777777777,
+      "hours_policy_lv6": 2777.777777777778,
+      "t4_typical": 180.0,
+      "t5_typical": 1000.0,
+      "t6_typical": 2200.0,
+      "t4_ratio": 0.034722222222222224,
+      "t5_ratio": 0.00625,
+      "t6_ratio": 0.002840909090909091
+    },
+    {
+      "label": "5城中后期",
+      "cities": 5,
+      "science_per_sec": 31.25,
+      "culture_per_sec": 5.0,
+      "hours_policy_lv4": 5.555555555555555,
+      "hours_policy_lv5": 55.55555555555556,
+      "hours_policy_lv6": 555.5555555555555,
+      "t4_typical": 180.0,
+      "t5_typical": 1000.0,
+      "t6_typical": 2200.0,
+      "t4_ratio": 0.1736111111111111,
+      "t5_ratio": 0.03125,
+      "t6_ratio": 0.014204545454545454
+    },
+    {
+      "label": "15城后期",
+      "cities": 15,
+      "science_per_sec": 93.75,
+      "culture_per_sec": 15.0,
+      "hours_policy_lv4": 1.8518518518518519,
+      "hours_policy_lv5": 18.51851851851852,
+      "hours_policy_lv6": 185.18518518518516,
+      "t4_typical": 180.0,
+      "t5_typical": 1000.0,
+      "t6_typical": 2200.0,
+      "t4_ratio": 0.5208333333333334,
+      "t5_ratio": 0.09375,
+      "t6_ratio": 0.04261363636363636
+    },
+    {
+      "label": "25城终局",
+      "cities": 25,
+      "science_per_sec": 156.25,
+      "culture_per_sec": 25.0,
+      "hours_policy_lv4": 1.1111111111111112,
+      "hours_policy_lv5": 11.11111111111111,
+      "hours_policy_lv6": 111.11111111111111,
+      "t4_typical": 180.0,
+      "t5_typical": 1000.0,
+      "t6_typical": 2200.0,
+      "t4_ratio": 0.8680555555555556,
+      "t5_ratio": 0.15625,
+      "t6_ratio": 0.07102272727272728
+    }
+  ],
+  "prestige_actions": {
+    "PA_PROSPERITY_MILESTONE": 25.0,
+    "PA_PROMOTION_COUNTY": 100.0,
+    "PA_PROMOTION_PREFECTURE": 500.0,
+    "PA_BATTLE_VICTORY": 10.0,
+    "PA_EVENT_REWARD": 0.0,
+    "PA_PERSUASION": 150.0,
+    "PA_HEGEMONY": 300.0,
+    "PA_TRIBUTE": 80.0
+  },
+  "prestige_techs": [
+    {
+      "id": "TECH_GOV_HEGEMONY_DIP",
+      "era": "T5",
+      "prestige": 2000
+    },
+    {
+      "id": "TECH_GOV_ETERNAL_REALM",
+      "era": "T6",
+      "prestige": 5000
+    }
+  ],
+  "faith_techs": [
+    {
+      "id": "TECH_FAITH_THEOLOGY",
+      "era": "T2",
+      "faith": 30
+    },
+    {
+      "id": "TECH_FAITH_MASS_MEDIA",
+      "era": "T3",
+      "faith": 200
+    },
+    {
+      "id": "TECH_FAITH_IDEOLOGY_SHIELD",
+      "era": "T4",
+      "faith": 800
+    },
+    {
+      "id": "TECH_FAITH_TRANSCEND",
+      "era": "T5",
+      "faith": 8000
+    },
+    {
+      "id": "TECH_FAITH_ASCENSION",
+      "era": "T6",
+      "faith": 25000
+    }
+  ],
+  "faith_curve_temple": [
+    {
+      "temples": 1,
+      "faith_per_sec": 0.0002,
+      "hours_for_30": 41.666666666666664,
+      "hours_for_200": 277.77777777777777,
+      "hours_for_800": 1111.111111111111
+    },
+    {
+      "temples": 3,
+      "faith_per_sec": 0.0006000000000000001,
+      "hours_for_30": 13.888888888888888,
+      "hours_for_200": 92.59259259259258,
+      "hours_for_800": 370.3703703703703
+    },
+    {
+      "temples": 10,
+      "faith_per_sec": 0.002,
+      "hours_for_30": 4.166666666666667,
+      "hours_for_200": 27.77777777777778,
+      "hours_for_800": 111.11111111111111
+    }
+  ],
+  "missing_policy_buildings": [
+    "prison",
+    "dbc_media",
+    "shrine",
+    "tai_miao",
+    "marx_institute"
+  ],
+  "action_risk": {
+    "R0": 46,
+    "R1": 17,
+    "R2": 17,
+    "R3": 20
+  },
+  "battles": [
+    {
+      "n": 1000,
+      "win_rate_a": 0.524,
+      "win_rate_b": 0.474,
+      "draw_rate": 0.002,
+      "rounds_mean": 140.678,
+      "rounds_median": 135.0,
+      "rounds_p90": 169,
+      "hit_rate": 0.8999483035158028,
+      "remain_a_mean": {
+        "machine_gunner": 0.0,
+        "infantry": 4.665
+      },
+      "name": "hate_A",
+      "army_a": {
+        "machine_gunner": 10,
+        "infantry": 100
+      },
+      "army_b": {
+        "sniper": 10,
+        "infantry": 100
+      },
+      "seed_start": 20261225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "machine_gunner",
+          "alloc": {
+            "sniper": 2,
+            "infantry": 8
+          }
+        },
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "sniper": 15,
+            "infantry": 85
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "sniper",
+          "alloc": {
+            "machine_gunner": 8,
+            "infantry": 2
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "machine_gunner": 15,
+            "infantry": 85
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "sniper": 0.0,
+        "infantry": 4.045
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.36,
+      "win_rate_b": 0.624,
+      "draw_rate": 0.016,
+      "rounds_mean": 37.38,
+      "rounds_median": 36.0,
+      "rounds_p90": 46,
+      "hit_rate": 0.9000548110907407,
+      "remain_a_mean": {
+        "machine_gunner": 0.288,
+        "sniper": 0.888
+      },
+      "name": "hate_B",
+      "army_a": {
+        "machine_gunner": 10,
+        "sniper": 10
+      },
+      "army_b": {
+        "sniper": 20
+      },
+      "seed_start": 20271225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "machine_gunner",
+          "alloc": {
+            "sniper": 10
+          }
+        },
+        {
+          "side": "A",
+          "attacker": "sniper",
+          "alloc": {
+            "sniper": 10
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "sniper",
+          "alloc": {
+            "machine_gunner": 13,
+            "sniper": 7
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "sniper": 2.304
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.636,
+      "win_rate_b": 0.355,
+      "draw_rate": 0.009,
+      "rounds_mean": 32.359,
+      "rounds_median": 31.0,
+      "rounds_p90": 42,
+      "hit_rate": 0.900685919912556,
+      "remain_a_mean": {
+        "sniper": 1.762
+      },
+      "name": "counter_sniper_mg",
+      "army_a": {
+        "sniper": 10
+      },
+      "army_b": {
+        "machine_gunner": 10
+      },
+      "seed_start": 20281225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "sniper",
+          "alloc": {
+            "machine_gunner": 10
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "machine_gunner",
+          "alloc": {
+            "sniper": 10
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "machine_gunner": 0.708
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 1.0,
+      "win_rate_b": 0.0,
+      "draw_rate": 0.0,
+      "rounds_mean": 6.606,
+      "rounds_median": 7.0,
+      "rounds_p90": 7,
+      "hit_rate": 0.9004722688419656,
+      "remain_a_mean": {
+        "anti_armor": 5.0
+      },
+      "name": "counter_aa_wm_5v1",
+      "army_a": {
+        "anti_armor": 5
+      },
+      "army_b": {
+        "war_machine": 1
+      },
+      "seed_start": 20291225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "anti_armor",
+          "alloc": {
+            "war_machine": 5
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "war_machine",
+          "alloc": {
+            "anti_armor": 1
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "war_machine": 0.0
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 1.0,
+      "win_rate_b": 0.0,
+      "draw_rate": 0.0,
+      "rounds_mean": 6.92,
+      "rounds_median": 7.0,
+      "rounds_p90": 7,
+      "hit_rate": 0.8999394428744449,
+      "remain_a_mean": {
+        "anti_armor": 10.0
+      },
+      "name": "counter_aa_wm_10v2",
+      "army_a": {
+        "anti_armor": 10
+      },
+      "army_b": {
+        "war_machine": 2
+      },
+      "seed_start": 20301225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "anti_armor",
+          "alloc": {
+            "war_machine": 10
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "war_machine",
+          "alloc": {
+            "anti_armor": 2
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "war_machine": 0.0
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.508,
+      "win_rate_b": 0.49,
+      "draw_rate": 0.002,
+      "rounds_mean": 132.278,
+      "rounds_median": 129.0,
+      "rounds_p90": 163,
+      "hit_rate": 0.8999617611660683,
+      "remain_a_mean": {
+        "infantry": 2.43
+      },
+      "name": "scale_inf_50",
+      "army_a": {
+        "infantry": 50
+      },
+      "army_b": {
+        "infantry": 50
+      },
+      "seed_start": 20311225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 50
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 50
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "infantry": 2.36
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.502,
+      "win_rate_b": 0.498,
+      "draw_rate": 0.0,
+      "rounds_mean": 140.162,
+      "rounds_median": 137.0,
+      "rounds_p90": 169,
+      "hit_rate": 0.9002330900844724,
+      "remain_a_mean": {
+        "infantry": 4.191
+      },
+      "name": "scale_inf_100",
+      "army_a": {
+        "infantry": 100
+      },
+      "army_b": {
+        "infantry": 100
+      },
+      "seed_start": 20321225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 100
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 100
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "infantry": 4.157
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.505,
+      "win_rate_b": 0.493,
+      "draw_rate": 0.002,
+      "rounds_mean": 148.484,
+      "rounds_median": 143.0,
+      "rounds_p90": 179,
+      "hit_rate": 0.8999636897709895,
+      "remain_a_mean": {
+        "infantry": 7.111
+      },
+      "name": "scale_inf_200",
+      "army_a": {
+        "infantry": 200
+      },
+      "army_b": {
+        "infantry": 200
+      },
+      "seed_start": 20331225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 200
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "infantry": 200
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "infantry": 6.994
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.0,
+      "win_rate_b": 1.0,
+      "draw_rate": 0.0,
+      "rounds_mean": 31.554,
+      "rounds_median": 31.0,
+      "rounds_p90": 33,
+      "hit_rate": 0.9003273417307491,
+      "remain_a_mean": {
+        "militia": 0.0
+      },
+      "name": "militia_vs_inf_100",
+      "army_a": {
+        "militia": 100
+      },
+      "army_b": {
+        "infantry": 100
+      },
+      "seed_start": 20341225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "militia",
+          "alloc": {
+            "infantry": 100
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "militia": 100
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "infantry": 85.55
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 1.0,
+      "win_rate_b": 0.0,
+      "draw_rate": 0.0,
+      "rounds_mean": 57.132,
+      "rounds_median": 57.0,
+      "rounds_p90": 59,
+      "hit_rate": 0.900018741820825,
+      "remain_a_mean": {
+        "anti_armor": 3.007,
+        "infantry": 47.993
+      },
+      "name": "mixed_aa_vs_wm",
+      "army_a": {
+        "anti_armor": 10,
+        "infantry": 90
+      },
+      "army_b": {
+        "war_machine": 2,
+        "infantry": 80
+      },
+      "seed_start": 20351225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "anti_armor",
+          "alloc": {
+            "war_machine": 9,
+            "infantry": 1
+          }
+        },
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "war_machine": 13,
+            "infantry": 77
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "war_machine",
+          "alloc": {
+            "anti_armor": 0,
+            "infantry": 2
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "anti_armor": 12,
+            "infantry": 68
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "war_machine": 0.0,
+        "infantry": 0.0
+      }
+    },
+    {
+      "n": 1000,
+      "win_rate_a": 0.0,
+      "win_rate_b": 1.0,
+      "draw_rate": 0.0,
+      "rounds_mean": 97.062,
+      "rounds_median": 97.0,
+      "rounds_p90": 105,
+      "hit_rate": 0.899874990957029,
+      "remain_a_mean": {
+        "anti_armor": 0.0,
+        "infantry": 0.0
+      },
+      "name": "mixed_few_aa_vs_wm",
+      "army_a": {
+        "anti_armor": 5,
+        "infantry": 95
+      },
+      "army_b": {
+        "war_machine": 1,
+        "infantry": 99
+      },
+      "seed_start": 20361225,
+      "first_round_alloc_seed0": [
+        {
+          "side": "A",
+          "attacker": "anti_armor",
+          "alloc": {
+            "war_machine": 4,
+            "infantry": 1
+          }
+        },
+        {
+          "side": "A",
+          "attacker": "infantry",
+          "alloc": {
+            "war_machine": 14,
+            "infantry": 81
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "war_machine",
+          "alloc": {
+            "anti_armor": 0,
+            "infantry": 1
+          }
+        },
+        {
+          "side": "B",
+          "attacker": "infantry",
+          "alloc": {
+            "anti_armor": 15,
+            "infantry": 84
+          }
+        }
+      ],
+      "remain_b_mean": {
+        "war_machine": 0.0,
+        "infantry": 21.505
+      }
+    }
+  ],
+  "hate_A_defender_sniper_mg_share": {
+    "mean": 0.8,
+    "median": 0.8,
+    "p10": 0.8,
+    "p90": 0.8,
+    "cap": 0.85,
+    "float_share_after_cap": 0.85
+  },
+  "assumptions": [
+    "战斗模拟尚未接入 Battle Runtime，按技术文档公式做离散推演",
+    "弹药库存视为充足，不模拟战壕、军官技能、士气与伤员转化",
+    "多领地模型假设各城达到同一阶段预设且文化/科学线性加总",
+    "政策条目从策划文档表格摘录，尚无独立输入 JSON"
+  ]
+}
