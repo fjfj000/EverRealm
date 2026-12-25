@@ -98,6 +98,7 @@ npm run build:web                # 打包自包含单文件 dist/web/index.html
 | 领地层级与领地状态脚本 | `docs/设定/领地/工具/check_territory_hierarchy.py`、`check_territory_status_sim.py`、`generate_territory*.py` | 校验 5 府 / 26 县 / 130 领地外键预算及 9 项单领地状态模拟（防死锁医疗/冬衣/稳态污染/T02分段一致），生成 `Territory_规范.xlsx` 与 `Territory_Status_规范.xlsx` |
 | 势力模块校验与生成器 | `docs/设定/势力/工具/check_faction_module.py`、`generate_faction_xlsx.py` | 校验势力声望动作、吞并战损梯度、特色作用域及与领地状态双层零重叠，生成 `Faction_规范.xlsx`（3 张关系表） |
 | 兵种与军官校验与生成器 | `docs/设定/兵种/工具/check_unit_system.py`、`generate_unit_xlsx.py` | 校验 12 兵种、4 培养建筑（兵营1.8/h、重装厂无上限高递增、战争学院耗科学）、4 档军阶与 3 策略守恒、10 级军官领地 1/5 编制与 5 大流派 15 张技能卡，生成 `Unit_规范.xlsx`（7 张关系表） |
+| 全项目策划数据运作模拟脚本 | `docs/分析/工具/simulate_project_ops.py` | 跨模块核算阶段产速、政策/科技门槛、多城扩张与离散战斗 Monte Carlo，写出 `docs/分析/全项目策划数据_模拟结果_v1.0.json` |
 
 ---
 

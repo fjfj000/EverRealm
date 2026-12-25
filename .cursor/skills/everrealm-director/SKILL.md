@@ -31,14 +31,14 @@ description: >-
 收到与本项目相关的任务时，按以下顺序先定位再执行：
 
 1. **识别工作区**：对照下表确定主工作区及可能受影响的关联工作区。
-2. **检查项目级子 Skill**：扫描 `.cursor/skills/`。若对应工作区已有专属子 Skill，优先按其规范协同或指派执行；若尚未拆分，由本总控按对应参考手册执行。
+2. **检查项目级子 Skill**：扫描 `.cursor/skills/`。若对应工作区已有专属子 Skill，优先按其规范协同或指派执行；若尚未拆分，由本总控按对应参考手册执行。数据建模、数据模拟、数值校准与分析报告指派 `.cursor/skills/everrealm-data-analyst/`。
 3. **读取单一事实源**：先读 `docs/README.md` 与该工作区的基线文档，再动手修改。
 
 | 编号 | 工作区 | 覆盖路径 | 职责范围 | 参考手册 | 当前子 Skill |
 | --- | --- | --- | --- | --- | --- |
 | **W1** | 世界架构与核心引擎 | `docs/text_sandbox_war_game_technical_plan.md`、`docs/世界架构/`、`docs/评审文档/`、`assets/src/`、`scripts/check-task-engine.ts` | 时钟、任务管线、调度、状态枚举选型、存档 DTO 与引擎验收 | [workspace-map.md](workspace-map.md) | 总控直管 |
-| **W2** | 战斗与出征系统 | `docs/战斗/`（现行基线 v2.2）及后续战斗实现/模拟工具 | 出征、领地/军事点建造升级、12 兵种与 4 档军阶、军官技能卡与领地 1/5 编制、仇恨/命中/克制/伤亡与三段消耗 | [doc-coauthoring.md](doc-coauthoring.md) | 总控直管 |
-| **W3** | 世界设定与数值模块 | `docs/设定/`（按模块三段式 `输入/工具/产出`） | 新世界观、玩法模块策划、表结构拆解与数值生成器 | [doc-coauthoring.md](doc-coauthoring.md) | 总控直管 |
+| **W2** | 战斗与出征系统 | `docs/战斗/`（现行基线 v2.2）及后续战斗实现/模拟工具 | 出征、领地/军事点建造升级、12 兵种与 4 档军阶、军官技能卡与领地 1/5 编制、仇恨/命中/克制/伤亡与三段消耗 | [doc-coauthoring.md](doc-coauthoring.md) | 总控直管；分析校准协同 `everrealm-data-analyst` |
+| **W3** | 世界设定与数值模块 | `docs/设定/`（按模块三段式 `输入/工具/产出`）、`docs/分析/` | 新世界观、玩法模块策划、表结构拆解与数值生成器；数据建模、数据模拟与分析报告 | [doc-coauthoring.md](doc-coauthoring.md) | 总控直管；分析校准协同 `everrealm-data-analyst` |
 | **W4** | 配置表与辅助工具 | `docs/导表方案.md`、`tools/config/`、`config/`、`assets/resources/config/`、其他 `tools/*` | 导表流水线、采纳清单、映射表、网页工作台及新工具制作维护 | [tools-playbook.md](tools-playbook.md) | 总控直管 |
 | **W5** | 仓库治理与 GitHub 发布 | `docs/README.md`、`.cursor/`、`废弃/README.md`、Git/GitHub | 全景信息索引、关联文档同步审计、子 Skill 治理、合规提交与推送 | [github-workflow.md](github-workflow.md) | 总控直管 |
 

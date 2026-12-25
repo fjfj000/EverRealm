@@ -32,7 +32,7 @@
 
 ### W3 · 世界设定与数值模块
 
-- **入口与规范**：`docs/设定/README.md`
+- **入口与规范**：`docs/设定/README.md`；分析报告入口：`docs/分析/README.md`
 - **目录结构**：每模块独立子目录，强制三段式：
   ```text
   docs/设定/<模块>/
@@ -74,6 +74,7 @@
 | 修改导表规范或导表工具功能 | 1. `docs/导表方案.md`<br>2. `tools/config/README.md`<br>3. `docs/设定/README.md`（若改动摘要规范）<br>4. 本 Skill 的 `tools-playbook.md` | 命名/类型/校验器规则一致、CLI 参数与示例命令可运行 |
 | 新增或调整辅助工具 / 校验脚本 | 1. 工具自身 `README.md`<br>2. `docs/README.md`「辅助工具与校验入口」<br>3. 本 Skill 的 `tools-playbook.md` | 路径、依赖、运行命令、产物位置与是否入 git |
 | 封存旧内容或正式【解冻】迁出 | 1. `废弃/README.md`（更新 2.1 清单与文件计数）<br>2. `docs/README.md`<br>3. `tools/config/config/adopt.json`（确认不指向 `废弃/`） | 文件总数准确、无隐式相对链接指向 `废弃/` |
+| 新建 / 升版分析报告 | 1. `docs/分析/README.md`<br>2. `docs/README.md` | 报告路径、版本、对应模块基线、建议数值尚未写回设计/配置 |
 | 新建 / 更新 / 退役项目级子 Skill | 1. 本文件「项目级子 Skill 注册表」<br>2. `SKILL.md` 工作区速查表<br>3. `docs/README.md`「项目级 Skill 清单」 | 路径严格在 `.cursor/skills/`、职责无重叠、触发词清晰 |
 
 ### 同步收尾核对清单
@@ -103,7 +104,7 @@
 | 1 | `nQwvVd` | 资源 | W3（资源分级、获取方式与用途） |
 | 2 | `fsieDA` | 建筑 | W3（人口/食物/木材/矿物/基础/商业/军事/科学文化/工业/奇观，含「军事点」条目） |
 | 3 | `JgXv2R` | 状态 | W3 · 双层状态（领地状态 9 项本地指标 + 势力状态核心「声望」） |
-| 4 | `ypU9X6` | 一次性行动 | W3（节日、探索等） |
+| 4 | `ypU9X6` | 一次性行动 | W3 · 一次性行动模块（已同步回写 v1.0 全量 100 项 8:2 行动与防膨胀算法摘要，对应 `docs/一次性行动/一次性行动模块策划设计文档_v1.0.md`） |
 | 5 | `2rg43w` | 突发事件 | W3（天才诞生等） |
 | 6 | `OFJaGi` | 四季天气 | W3 · 领地状态（季节与天气倍率，含水稻/草药/渔船/水电/风电及本领地寒冷产速） |
 | 7 | `nDZTul` | 科技 | W3 · 科技模块（已同步回写 v1.0 全量 121 项 T0~T6 科技与跨模块摘要，对应 `docs/科技/科技模块策划设计文档_v1.0.md`） |
@@ -160,10 +161,11 @@ python3 "$CRUD" append "$LARK_URL" '[["...","..."]]'
 | Skill 名称 | 路径 | 所属工作区 | 职责说明 | 状态 |
 | --- | --- | --- | --- | --- |
 | `everrealm-director` | `.cursor/skills/everrealm-director/` | 全项目（W1–W5） | 项目统筹总控、信息索引与文档同步、文档共创、工具与 GitHub 管理、子 Skill 治理 | 运行中 |
+| `everrealm-data-analyst` | `.cursor/skills/everrealm-data-analyst/` | 跨 W2 / W3 / W4 | 数据建模、数据模拟、数值校准与分析报告 | 运行中 |
 
 ### 未来可按需派生的子 Skill 候选（按需创建，勿提前过度拆分）
 
-- `everrealm-combat`（W2）：当战斗系统进入代码实现与 Monte Carlo 模拟校准阶段时拆分，固化仇恨/命中/克制/伤亡不变量与校准脚本流程。
+- `everrealm-combat`（W2）：当战斗系统进入代码实现阶段时拆分，固化仇恨/命中/克制/伤亡不变量与 Battle Runtime 验收；数值建模、Monte Carlo 统计与分析报告仍由 `everrealm-data-analyst` 负责。
 - `everrealm-world-setting`（W3）：当 `docs/设定/` 落地具体世界观模块（国家、经济、角色等）且产生专属生成器与业务口径时，按模块拆分（参考历史归档样本结构，但须遵守【解冻】协议）。
 - `everrealm-config-pipeline`（W4）：当配置表数量大幅增长、需要频繁批量生成与交叉业务校验时拆分。
 
