@@ -251,8 +251,15 @@ def main() -> int:
     max_prestige_gain = 0
     for a in actions:
         aid = a["id"]
-        if a["cost"].get("prestige", 0) > 5:
-            errors.append(f"{aid}: 声望消耗={a['cost']['prestige']} > 5（需对齐全局珍稀声望量级）")
+        prestige_cost = a["cost"].get("prestige", 0)
+        if prestige_cost > 5:
+            errors.append(f"{aid}: 声望消耗={prestige_cost} > 5（需对齐全局珍稀声望量级）")
+        # 防收支倒挂：若行动必发包直接奖励声望，则发动成本不得同时扣除声望（避免“花5返4”逻辑冲突）
+        guaranteed_prestige_gain = any(
+            re.search(r"声望\+([\d,]+)", g["desc"]) for g in a["guaranteed"]
+        )
+        if prestige_cost > 0 and guaranteed_prestige_gain:
+            errors.append(f"{aid}: 声望收支倒挂！发动消耗声望({prestige_cost})且必发包又奖励声望")
         early = is_early_action(a)
         texts = [g["desc"] for g in a["guaranteed"]] + [b["desc"] for b in a["branches"]]
         for txt in texts:

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-28",
   "time_benchmark": {
     "real_seconds_per_game_day": 2.0,
     "season_game_days": 100,
@@ -72,7 +72,7 @@
     },
     "scarce_resource_rules": {
       "prestige_max_per_action": 5,
-      "prestige_note": "声望为全项目全局珍稀资源，单次一次性行动获得严格 <= 5 点（前期禁止获得）；全项目跨模块重标记入 TD-13",
+      "prestige_note": "声望为全项目全局最珍稀小整数资源，单次一次性行动获得严格 <= 5 点（前期禁止获得）；全项目跨模块重标(TD-13)已闭环对齐",
       "faith_note": "信仰为后期紧缺资源，前期禁止通过行动获得，中后期行动获取量极克制",
       "combat_knowledge_note": "战斗知识在正式开战前紧缺，前期保护期行动严禁直接大额赠送，绝不绕过兵营1.8/h冷启动阀门",
       "science_culture_note": "科学、文化为前期紧缺、后期消耗量大的核心成长资源，前期严禁轻易大额获取，后期按阶段克制发放",
@@ -1647,9 +1647,9 @@
         ]
       },
       "cost": {
-        "gold": 15000,
-        "culture": 2000,
-        "prestige": 5
+        "gold": 20000,
+        "culture": 4000,
+        "luxury": 150
       },
       "guaranteed": [
         {

@@ -98,6 +98,9 @@ def main() -> int:
                 errors.append(f"{tid}: 消耗未知资源 {r}")
             if v <= 0:
                 errors.append(f"{tid}: 资源 {r} 消耗必须 > 0")
+            # 声望（TD-13）统一为全局最珍稀小整数体系，终局科技单项消耗严格 <= 100
+            if r == "prestige" and (not float(v).is_integer() or v > 100):
+                errors.append(f"{tid}: 声望消耗 {v} 违反珍稀小整数红线（须为 <= 100 的正整数）")
         for ub in t.get("unlock_buildings", []):
             if ub in unlock_owner:
                 errors.append(f"建筑 {ub} 被多个科技重复解锁: {unlock_owner[ub]} 与 {tid}")
