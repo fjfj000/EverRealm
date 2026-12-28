@@ -42,7 +42,7 @@ def main() -> int:
             u["prerequisite_unit_id"] or None, u["unlock_tech_id"] or None, u["unlock_trait_id"] or None,
             bool(u["can_rank_up"]), int(u["max_rank_tier"]),
             float(u["attack"]), int(u["attack_interval_rounds"]), float(u["max_hp"]), float(u["ammo_per_round"]),
-            float(u["battlefield_capacity"]), float(u["damage_taken_mult"]), bool(u["morale_immune"]), float(u["survival_rate"]),
+            float(u["battlefield_capacity"]), float(u["damage_taken_mult"]), float(u["power_score"]), bool(u["morale_immune"]), float(u["survival_rate"]),
             int(u["train_pop"]), int(u["train_real_sec"]), u["desc"],
         ]
         for u in data["units"]
@@ -123,6 +123,7 @@ def main() -> int:
                 Column("ammo_per_round", "每轮弹药消耗", "float", "民兵与辅助为0", ["required"]),
                 Column("battlefield_capacity", "战场占用容量", "float", "容量点数", ["required"]),
                 Column("damage_taken_mult", "承伤倍率", "float", "必须>0", ["required"]),
+                Column("power_score", "基准战力分", "float", "出征评定用静态等效战力分（由sqrt(DPS*EHP)派生，特化/辅助按实战校准，防克制套利）", ["required"]),
                 Column("is_morale_immune", "是否免疫士气", "bool", "战争机器为true", ["required"]),
                 Column("survival_rate", "基础伤员生存率", "float", "阵亡候选转伤员概率[0,1]", ["required", "range=0-1"]),
                 Column("train_pop", "消耗人口/乘员", "int", "每单位占用人数（纯无人机械体如机械狗/侦察无人机为0）", ["required", "range=0-20"]),

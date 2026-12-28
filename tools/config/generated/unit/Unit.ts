@@ -35,6 +35,8 @@ export interface Unit {
   battlefield_capacity: number;
   /** 承伤倍率 */
   damage_taken_mult: number;
+  /** 基准战力分 */
+  power_score: number;
   /** 是否免疫士气 */
   is_morale_immune: boolean;
   /** 基础伤员生存率 */

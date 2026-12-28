@@ -111,6 +111,9 @@ def main() -> int:
             errors.append(f"兵种 {uid} 引用未知领地特色: {u['unlock_trait_id']}")
         if u["max_hp"] <= 0 or u["battlefield_capacity"] <= 0 or u["damage_taken_mult"] <= 0:
             errors.append(f"兵种 {uid} 的 HP/容量/承伤倍率必须 > 0")
+        # 校验出征评定静态基准战力分 power_score 必须为正数
+        if float(u.get("power_score", 0.0)) <= 0:
+            errors.append(f"兵种 {uid} 缺少合法的基准战力分 power_score (>0)")
         if not (0.0 <= u["survival_rate"] <= 1.0):
             errors.append(f"兵种 {uid} 生存率越界: {u['survival_rate']}")
         if u["category"] == "AUXILIARY" and u["attack"] != 0:
@@ -122,7 +125,9 @@ def main() -> int:
             if rk not in res_ids or v <= 0:
                 errors.append(f"兵种 {uid} daily_upkeep 资源非法: {rk}={v}")
 
-    # 民兵零弹药与战争机器锁定 0 阶校验
+    # 民兵零弹药与战争机器锁定 0 阶校验，并校验基准战力梯度 militia < infantry < war_machine
+    if not (unit_by_id["militia"]["power_score"] < unit_by_id["infantry"]["power_score"] < unit_by_id["war_machine"]["power_score"]):
+        errors.append("基准战力分梯度异常：应满足 militia < infantry < war_machine")
     if unit_by_id["militia"]["ammo_per_round"] != 0 or unit_by_id["militia"]["can_rank_up"]:
         errors.append("民兵必须为 0 弹药且不可升军阶")
     if unit_by_id["war_machine"]["can_rank_up"] or not unit_by_id["war_machine"]["morale_immune"]:
