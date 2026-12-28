@@ -412,25 +412,25 @@
     }
   ],
   "prestige_actions": {
-    "PA_PROSPERITY_MILESTONE": 25.0,
-    "PA_PROMOTION_COUNTY": 100.0,
-    "PA_PROMOTION_PREFECTURE": 500.0,
-    "PA_BATTLE_VICTORY": 10.0,
+    "PA_PROSPERITY_MILESTONE": 2.0,
+    "PA_PROMOTION_COUNTY": 10.0,
+    "PA_PROMOTION_PREFECTURE": 40.0,
+    "PA_BATTLE_VICTORY": 1.0,
     "PA_EVENT_REWARD": 0.0,
-    "PA_PERSUASION": 150.0,
-    "PA_HEGEMONY": 300.0,
-    "PA_TRIBUTE": 80.0
+    "PA_PERSUASION": 15.0,
+    "PA_HEGEMONY": 35.0,
+    "PA_TRIBUTE": 8.0
   },
   "prestige_techs": [
     {
       "id": "TECH_GOV_HEGEMONY_DIP",
       "era": "T5",
-      "prestige": 2000
+      "prestige": 25
     },
     {
       "id": "TECH_GOV_ETERNAL_REALM",
       "era": "T6",
-      "prestige": 5000
+      "prestige": 60
     }
   ],
   "faith_techs": [
@@ -491,8 +491,8 @@
     "marx_institute"
   ],
   "action_risk": {
-    "R0": 46,
-    "R1": 17,
+    "R0": 43,
+    "R1": 20,
     "R2": 17,
     "R3": 20
   },
