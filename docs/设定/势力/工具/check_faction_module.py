@@ -58,14 +58,83 @@ def main() -> int:
     if overlap:
         errors.append(f"势力参数与领地状态参数存在键名重叠: {sorted(overlap)}")
 
-    # 3. 必需声望动作枚举检查
-    codes = {a["code"] for a in f_spec["prestige_actions"]}
-    for required_code in ("PROSPERITY_MILESTONE", "PROMOTION_COUNTY", "PROMOTION_PREFECTURE", "PERSUASION", "HEGEMONY", "TRIBUTE"):
+    # 3. 必需声望动作枚举检查与「全局最珍稀小整数」量纲硬红线校验（TD-13）
+    action_by_code = {a["code"]: a for a in f_spec["prestige_actions"]}
+    codes = set(action_by_code.keys())
+    for required_code in (
+        "PROSPERITY_MILESTONE",
+        "PROMOTION_COUNTY",
+        "PROMOTION_PREFECTURE",
+        "BATTLE_VICTORY",
+        "EVENT_REWARD",
+        "PERSUASION",
+        "HEGEMONY",
+        "TRIBUTE",
+    ):
         if required_code not in codes:
             errors.append(f"缺少必需的声望动作枚举: {required_code}")
 
-    # 4. 吞并战损比例合理性校验
+    # 校验珍稀小整数上限，防止回退到百级/千级旧量纲
+    small_int_caps = {
+        "PROSPERITY_MILESTONE": 5.0,
+        "PROMOTION_COUNTY": 20.0,
+        "PROMOTION_PREFECTURE": 60.0,
+        "BATTLE_VICTORY": 5.0,
+        "PERSUASION": 30.0,
+        "HEGEMONY": 60.0,
+        "TRIBUTE": 20.0,
+    }
+    for code, cap in small_int_caps.items():
+        if code in action_by_code:
+            amt = float(action_by_code[code]["base_amount"])
+            if not amt.is_integer() or amt <= 0 or amt > cap:
+                errors.append(f"声望动作 {code} base_amount={amt} 违反珍稀小整数红线（须为 1~{int(cap)} 的正整数）")
+
+    # 4. 参数一致性、缺口规则梯度与吞并战损比例合理性校验
     pmap = {p["id"]: float(p["value"]) for p in f_spec["faction_params"]}
+
+    # 核对参数表与动作表中重复记录的声望基准值严格一致
+    param_action_sync = (
+        ("prestige_prosperity_milestone_reward", "PROSPERITY_MILESTONE"),
+        ("prestige_county_promotion_reward", "PROMOTION_COUNTY"),
+        ("prestige_prefecture_promotion_reward", "PROMOTION_PREFECTURE"),
+    )
+    for pid, acode in param_action_sync:
+        if pid not in pmap:
+            errors.append(f"缺少必需的声望参数: {pid}")
+        elif acode in action_by_code and pmap[pid] != float(action_by_code[acode]["base_amount"]):
+            errors.append(
+                f"参数 {pid}={pmap[pid]} 与动作 {acode}.base_amount={action_by_code[acode]['base_amount']} 不一致"
+            )
+
+    # 核对大战胜利歼灭分档门槛严格单调递增，且年度软上限与事件硬上限符合小整数约束
+    t1 = pmap.get("prestige_battle_tier1_deaths", 0.0)
+    t2 = pmap.get("prestige_battle_tier2_deaths", 0.0)
+    t3 = pmap.get("prestige_battle_tier3_deaths", 0.0)
+    if not (0 < t1 < t2 < t3):
+        errors.append(f"大战歼灭阵亡门槛须严格递增: tier1={t1}, tier2={t2}, tier3={t3}")
+    if not (1 <= pmap.get("prestige_battle_annual_soft_cap", 0.0) <= 5):
+        errors.append("歼灭战声望年度软上限须在 [1, 5] 内")
+    if pmap.get("prestige_event_single_max_abs", 0.0) > 5:
+        errors.append("单次世界事件/任务声望奖惩硬上限不得超过 5")
+
+    # 核对【宗法正统】良政声望与颜色革命暴动抵消参数在合理小整数边界内
+    if pmap.get("prestige_orthodoxy_good_gov_step", 0.0) < 5 or pmap.get("prestige_orthodoxy_good_gov_cap", 0.0) > 15:
+        errors.append("宗法正统良政声望步长或单局上限过松，存在挂机通胀风险")
+    riot_base = pmap.get("prestige_orthodoxy_riot_base_cost", 0.0)
+    riot_max = pmap.get("prestige_orthodoxy_riot_max_cost", 0.0)
+    if not (1 <= riot_base <= riot_max <= 5):
+        errors.append(f"宗法正统抵消暴动声望消耗区间非法: base={riot_base}, max={riot_max}")
+
+    # 核对霸权消耗高于劝降、劝降高于预留朝贡的战略梯度
+    if all(c in action_by_code for c in ("TRIBUTE", "PERSUASION", "HEGEMONY")):
+        if not (
+            float(action_by_code["TRIBUTE"]["base_amount"])
+            < float(action_by_code["PERSUASION"]["base_amount"])
+            < float(action_by_code["HEGEMONY"]["base_amount"])
+        ):
+            errors.append("外交声望消耗梯度应满足: TRIBUTE < PERSUASION < HEGEMONY")
+
     for k in (
         "conquest_resource_retain_ratio",
         "conquest_building_intact_ratio",

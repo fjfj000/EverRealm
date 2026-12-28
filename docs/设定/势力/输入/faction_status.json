@@ -1,14 +1,25 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-28",
   "scope": "FACTION",
-  "scope_note": "独立【势力】模块与【势力状态】单一事实源：承载全势力共用的声望、全局科技、文化、晋升、吞并战损与领地特色作用域规则；与单领地人口/建筑绑定的 9 项状态严禁上收到本模块，详见 docs/设定/领地/输入/territory_status.json",
+  "scope_note": "独立【势力】模块与【势力状态】单一事实源：承载全势力共用的声望（全局最珍稀小整数体系）、全局科技、文化、晋升、吞并战损与领地特色作用域规则；与单领地人口/建筑绑定的 9 项状态严禁上收到本模块，详见 docs/设定/领地/输入/territory_status.json",
   "faction_params": [
     { "id": "prestige_init_balance", "group": "PRESTIGE", "value": 0.0, "unit": "声望", "status": "FIXED_BASELINE", "desc": "新势力开局初始声望余额" },
-    { "id": "prestige_min_balance", "group": "PRESTIGE", "value": 0.0, "unit": "声望", "status": "FIXED_BASELINE", "desc": "势力声望余额下限（严禁透支为负）" },
-    { "id": "prestige_county_promotion_reward", "group": "PRESTIGE", "value": 100.0, "unit": "声望", "status": "CALIBRATE", "desc": "占领某二级县全部5个三级领地晋升县主的一次性声望奖励" },
-    { "id": "prestige_prefecture_promotion_reward", "group": "PRESTIGE", "value": 500.0, "unit": "声望", "status": "CALIBRATE", "desc": "统一某一级府全部二级县晋升府主的一次性声望奖励" },
-    { "id": "prestige_prosperity_milestone_step", "group": "PRESTIGE", "value": 10.0, "unit": "级", "status": "CALIBRATE", "desc": "势力下属领地繁荣度每跨过10级里程碑可触发一次声望奖励参考步长" },
+    { "id": "prestige_min_balance", "group": "PRESTIGE", "value": 0.0, "unit": "声望", "status": "FIXED_BASELINE", "desc": "势力声望余额下限（严禁透支为负；主动消费余额不足整笔拒绝，负面惩罚夹紧至0）" },
+    { "id": "prestige_prosperity_milestone_step", "group": "PRESTIGE", "value": 10.0, "unit": "级", "status": "CALIBRATE", "desc": "全势力单城繁荣峰值每跨过10级（Lv.10~100共10档）触发一次里程碑奖励步长（全势力幂等各领1次，防多城重复刷）" },
+    { "id": "prestige_prosperity_milestone_reward", "group": "PRESTIGE", "value": 2.0, "unit": "声望", "status": "CALIBRATE", "desc": "全势力首次达成单城繁荣峰值档位（10档）或全势力繁荣总指数档位（7档）时每次获得的声望奖励" },
+    { "id": "prestige_county_promotion_reward", "group": "PRESTIGE", "value": 10.0, "unit": "声望", "status": "CALIBRATE", "desc": "首次占领某二级县全部5个三级领地晋升县主的一次性声望奖励（按countyId幂等终生1次）" },
+    { "id": "prestige_prefecture_promotion_reward", "group": "PRESTIGE", "value": 40.0, "unit": "声望", "status": "CALIBRATE", "desc": "首次统一某一级府全部二级县晋升府主的一次性声望奖励（按prefectureId幂等终生1次）" },
+    { "id": "prestige_battle_annex_first_reward", "group": "PRESTIGE", "value": 1.0, "unit": "声望", "status": "CALIBRATE", "desc": "本势力首次武力攻克某敌方三级领地本体获得的声望奖励（按territoryId幂等终生1次，防拉锯丢城重刷）" },
+    { "id": "prestige_battle_tier1_deaths", "group": "PRESTIGE", "value": 500.0, "unit": "人", "status": "CALIBRATE", "desc": "单场正规战役大胜获+1歼灭声望的敌方有效永久阵亡门槛（正规军100%+民兵50%，山匪事件不计）" },
+    { "id": "prestige_battle_tier2_deaths", "group": "PRESTIGE", "value": 2000.0, "unit": "人", "status": "CALIBRATE", "desc": "单场大型战役大胜获+2歼灭声望的敌方有效永久阵亡门槛" },
+    { "id": "prestige_battle_tier3_deaths", "group": "PRESTIGE", "value": 5000.0, "unit": "人", "status": "CALIBRATE", "desc": "单场史诗会战大胜获+3歼灭声望的敌方有效永久阵亡门槛（单场歼灭封顶+3，叠首占封顶+4）" },
+    { "id": "prestige_battle_annual_soft_cap", "group": "PRESTIGE", "value": 3.0, "unit": "声望/年", "status": "CALIBRATE", "desc": "每游戏年(400日)全势力通过歼灭战大胜累计获取的声望软上限（独立于领地本体首占与一次性行动年度软池）" },
+    { "id": "prestige_event_single_max_abs", "group": "PRESTIGE", "value": 5.0, "unit": "声望", "status": "FIXED_BASELINE", "desc": "单次世界事件或势力任务声望奖惩绝对值硬上限（常规±1~±3，极端史诗事件封顶±5）" },
+    { "id": "prestige_orthodoxy_good_gov_step", "group": "PRESTIGE", "value": 10.0, "unit": "年", "status": "CALIBRATE", "desc": "政策【宗法正统】首次良政获+1声望后，此后每累计额外达成10个良政年份获+1声望" },
+    { "id": "prestige_orthodoxy_good_gov_cap", "group": "PRESTIGE", "value": 10.0, "unit": "声望", "status": "CALIBRATE", "desc": "政策【宗法正统】单局通过【良政】累计获取声望硬上限（防止1真实小时=4.5游戏年的快节奏挂机通胀）" },
+    { "id": "prestige_orthodoxy_riot_base_cost", "group": "PRESTIGE", "value": 1.0, "unit": "声望", "status": "CALIBRATE", "desc": "政策【宗法正统】联合抵消常规【暴动（颜色革命）】的基础声望消耗（配合1.5×基准文化）" },
+    { "id": "prestige_orthodoxy_riot_max_cost", "group": "PRESTIGE", "value": 3.0, "unit": "声望", "status": "CALIBRATE", "desc": "政策【宗法正统】联合抵消递增高阶颜色革命暴动的单次声望消耗上限（公式clamp(floor(敌方声望投入/3), 1, 3)）" },
     { "id": "conquest_resource_retain_ratio", "group": "CONQUEST", "value": 0.35, "unit": "比例", "status": "CALIBRATE", "desc": "武力吞并领地时原库存资源默认保留比例（体现较大战损，待战斗/征服校准）" },
     { "id": "conquest_building_intact_ratio", "group": "CONQUEST", "value": 0.60, "unit": "比例", "status": "CALIBRATE", "desc": "武力吞并领地时可运行建筑完好保留比例（其余损毁需战后重建，待校准）" },
     { "id": "conquest_persuasion_resource_retain_ratio", "group": "CONQUEST", "value": 0.85, "unit": "比例", "status": "CALIBRATE", "desc": "和平劝降吞并时资源保留比例（显著高于强攻战损，凸显声望外交价值）" },
@@ -21,9 +32,9 @@
       "name": "繁荣度里程碑",
       "direction": "GAIN",
       "resource_id": "prestige",
-      "base_amount": 25.0,
+      "base_amount": 2.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "旗下领地首次达到特定繁荣等级或全势力繁荣总指数突破档位时获得声望（同一里程碑幂等只发一次）"
+      "desc": "全势力任意领地首次跨过单城繁荣峰值档位（每10级：Lv.10~100共10档）或全势力繁荣总指数首次突破档位（100/300/600/1000/1500/2500/4000共7档）时各得+2声望（全势力幂等终生各领1次，防多城重复刷）"
     },
     {
       "id": "PA_PROMOTION_COUNTY",
@@ -31,9 +42,9 @@
       "name": "晋升二级县之主",
       "direction": "GAIN",
       "resource_id": "prestige",
-      "base_amount": 100.0,
+      "base_amount": 10.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "控制某二级县全部5个三级领地时获得县主称号与声望奖励"
+      "desc": "首次控制某二级县全部5个三级领地时获得县主称号与+10声望奖励（按countyId幂等终生仅发1次）"
     },
     {
       "id": "PA_PROMOTION_PREFECTURE",
@@ -41,9 +52,9 @@
       "name": "晋升一级府之主",
       "direction": "GAIN",
       "resource_id": "prestige",
-      "base_amount": 500.0,
+      "base_amount": 40.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "统一某一级府下属全部二级县时获得府主称号与高额声望奖励"
+      "desc": "首次统一某一级府下属全部二级县时获得府主称号与+40声望奖励（按prefectureId幂等终生仅发1次）"
     },
     {
       "id": "PA_BATTLE_VICTORY",
@@ -51,9 +62,9 @@
       "name": "大战胜利",
       "direction": "GAIN",
       "resource_id": "prestige",
-      "base_amount": 10.0,
+      "base_amount": 1.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "赢得重大战役或攻克敌方领地本体后按战役规模折算获得声望"
+      "desc": "仅按battleId胜利幂等结算（山匪与小冲突0声望）：①首次武力攻克敌方三级领地本体+1（按territoryId终生1次）；②敌方有效永久阵亡(正规军100%+民兵50%)达500/2000/5000人分别获+1/+2/+3（歼灭战每年软上限3点；同场叠加封顶+4）"
     },
     {
       "id": "PA_EVENT_REWARD",
@@ -63,7 +74,7 @@
       "resource_id": "prestige",
       "base_amount": 0.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "由世界事件、突发奇观或势力任务按事件配置动态增减声望"
+      "desc": "由世界事件、突发奇观或势力任务按事件配置动态增减声望（严守珍稀小整数红线：常规±1~±3，极端史诗封顶±5；负向惩罚夹紧至0不透支）"
     },
     {
       "id": "PA_PERSUASION",
@@ -71,9 +82,9 @@
       "name": "外交劝降",
       "direction": "SPEND",
       "resource_id": "prestige",
-      "base_amount": 150.0,
+      "base_amount": 15.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "消耗声望向弱势势力发起劝降，成功可低战损吞并领地（具体成功率由外交系统判定）"
+      "desc": "消耗基础15声望向弱势势力发起劝降（受科技/政策/行动乘区修正后按round取整且>=1），成功可以85%资源/95%建筑高保留率和平吞并1座领地"
     },
     {
       "id": "PA_HEGEMONY",
@@ -81,9 +92,9 @@
       "name": "霸权行动",
       "direction": "SPEND",
       "resource_id": "prestige",
-      "base_amount": 300.0,
+      "base_amount": 35.0,
       "status": "ACTIVE_PLANNED",
-      "desc": "消耗高额声望宣示区域霸权或强制合并从属势力（由外交与世界事件系统细化）"
+      "desc": "消耗基础35声望宣示区域霸权或强制合并从属势力（相当于3.5次县主奖励，由外交与世界事件系统细化）"
     },
     {
       "id": "PA_TRIBUTE",
@@ -91,9 +102,9 @@
       "name": "朝贡索取（后期预留）",
       "direction": "SPEND",
       "resource_id": "prestige",
-      "base_amount": 80.0,
+      "base_amount": 8.0,
       "status": "RESERVED_FUTURE",
-      "desc": "后期备选外交玩法：消耗声望要求目标势力定期或一次性进贡指定资源，当前仅预留枚举与账本接口"
+      "desc": "后期备选外交玩法：消耗基础8声望要求目标势力定期或一次性进贡指定资源，当前仅预留枚举与账本接口"
     }
   ],
   "trait_share_scopes": [

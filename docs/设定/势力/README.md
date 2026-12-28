@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | [势力模块与势力状态策划设计文档_v1.0.md](势力模块与势力状态策划设计文档_v1.0.md) | 势力生命周期、双层状态隔离红线、声望体系（含朝贡预留）、吞并战损与县域特色互通 | **现行基线** |
 | [势力模块与势力状态技术设计文档_v1.0.md](势力模块与势力状态技术设计文档_v1.0.md) | `assets/src/faction/` 分层设计、幂等声望账本、吞并战损编排、特色作用域解析与 `GameSaveV1` 适配 | **现行基线** |
-| `输入/faction_status.json` | 势力级参数（9 项）、声望动作（8 项，含 `TRIBUTE`）、特色作用域（2 项）单一事实源 | 现行 |
+| `输入/faction_status.json` | 势力级参数（20 项，含珍稀小整数声望与缺口规则参数）、声望动作（8 项，含 `TRIBUTE`）、特色作用域（2 项）单一事实源 | 现行 |
 | `工具/check_faction_module.py` | 跨表外键、双层参数零重叠、战损梯度与声望枚举完整性自检脚本 | 现行 |
 | `工具/generate_faction_xlsx.py` | 生成 3 张规范五行表头关系表 | 现行 |
 | `产出/Faction_规范.xlsx` | 导表工具采纳源表（登记于 `tools/config/config/adopt.json`） | 已接入导表 |
@@ -63,6 +63,6 @@ cd tools/config && node dist/src/cli.js export --all
 
 | 表名 | 运行时路径 | 说明 |
 | --- | --- | --- |
-| `Faction_StatusParam` | `config/faction/Faction_StatusParam` | 声望初值/下限、县主/府主声望奖励、强攻 vs 劝降战损保留率（9 项） |
+| `Faction_StatusParam` | `config/faction/Faction_StatusParam` | 声望初值/下限、繁荣/县主/府主奖励、大战分档与软池、事件红线、宗法正统联动、强攻 vs 劝降战损保留率（20 项） |
 | `Faction_PrestigeAction` | `config/faction/Faction_PrestigeAction` | 8 项声望收支动作枚举（含 `PERSUASION / HEGEMONY / TRIBUTE` 预留） |
 | `Faction_TraitShareScope` | `config/faction/Faction_TraitShareScope` | 领地特色作用域（`TERRITORY` 默认本地 / `COUNTY` 科技解锁同县互通） |

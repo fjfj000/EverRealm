@@ -3,8 +3,19 @@ conquest_building_intact_ratio,CONQUEST,0.6,比例,CALIBRATE,武力吞并领地�
 conquest_persuasion_building_intact_ratio,CONQUEST,0.95,比例,CALIBRATE,和平劝降吞并时建筑完好保留比例
 conquest_persuasion_resource_retain_ratio,CONQUEST,0.85,比例,CALIBRATE,和平劝降吞并时资源保留比例（显著高于强攻战损，凸显声望外交价值）
 conquest_resource_retain_ratio,CONQUEST,0.35,比例,CALIBRATE,武力吞并领地时原库存资源默认保留比例（体现较大战损，待战斗/征服校准）
-prestige_county_promotion_reward,PRESTIGE,100,声望,CALIBRATE,占领某二级县全部5个三级领地晋升县主的一次性声望奖励
+prestige_battle_annex_first_reward,PRESTIGE,1,声望,CALIBRATE,本势力首次武力攻克某敌方三级领地本体获得的声望奖励（按territoryId幂等终生1次，防拉锯丢城重刷）
+prestige_battle_annual_soft_cap,PRESTIGE,3,声望/年,CALIBRATE,每游戏年(400日)全势力通过歼灭战大胜累计获取的声望软上限（独立于领地本体首占与一次性行动年度软池）
+prestige_battle_tier1_deaths,PRESTIGE,500,人,CALIBRATE,单场正规战役大胜获+1歼灭声望的敌方有效永久阵亡门槛（正规军100%+民兵50%，山匪事件不计）
+prestige_battle_tier2_deaths,PRESTIGE,2000,人,CALIBRATE,单场大型战役大胜获+2歼灭声望的敌方有效永久阵亡门槛
+prestige_battle_tier3_deaths,PRESTIGE,5000,人,CALIBRATE,单场史诗会战大胜获+3歼灭声望的敌方有效永久阵亡门槛（单场歼灭封顶+3，叠首占封顶+4）
+prestige_county_promotion_reward,PRESTIGE,10,声望,CALIBRATE,首次占领某二级县全部5个三级领地晋升县主的一次性声望奖励（按countyId幂等终生1次）
+prestige_event_single_max_abs,PRESTIGE,5,声望,FIXED_BASELINE,单次世界事件或势力任务声望奖惩绝对值硬上限（常规±1~±3，极端史诗事件封顶±5）
 prestige_init_balance,PRESTIGE,0,声望,FIXED_BASELINE,新势力开局初始声望余额
-prestige_min_balance,PRESTIGE,0,声望,FIXED_BASELINE,势力声望余额下限（严禁透支为负）
-prestige_prefecture_promotion_reward,PRESTIGE,500,声望,CALIBRATE,统一某一级府全部二级县晋升府主的一次性声望奖励
-prestige_prosperity_milestone_step,PRESTIGE,10,级,CALIBRATE,势力下属领地繁荣度每跨过10级里程碑可触发一次声望奖励参考步长
+prestige_min_balance,PRESTIGE,0,声望,FIXED_BASELINE,势力声望余额下限（严禁透支为负；主动消费余额不足整笔拒绝，负面惩罚夹紧至0）
+prestige_orthodoxy_good_gov_cap,PRESTIGE,10,声望,CALIBRATE,政策【宗法正统】单局通过【良政】累计获取声望硬上限（防止1真实小时=4.5游戏年的快节奏挂机通胀）
+prestige_orthodoxy_good_gov_step,PRESTIGE,10,年,CALIBRATE,政策【宗法正统】首次良政获+1声望后，此后每累计额外达成10个良政年份获+1声望
+prestige_orthodoxy_riot_base_cost,PRESTIGE,1,声望,CALIBRATE,政策【宗法正统】联合抵消常规【暴动（颜色革命）】的基础声望消耗（配合1.5×基准文化）
+prestige_orthodoxy_riot_max_cost,PRESTIGE,3,声望,CALIBRATE,"政策【宗法正统】联合抵消递增高阶颜色革命暴动的单次声望消耗上限（公式clamp(floor(敌方声望投入/3), 1, 3)）"
+prestige_prefecture_promotion_reward,PRESTIGE,40,声望,CALIBRATE,首次统一某一级府全部二级县晋升府主的一次性声望奖励（按prefectureId幂等终生1次）
+prestige_prosperity_milestone_reward,PRESTIGE,2,声望,CALIBRATE,全势力首次达成单城繁荣峰值档位（10档）或全势力繁荣总指数档位（7档）时每次获得的声望奖励
+prestige_prosperity_milestone_step,PRESTIGE,10,级,CALIBRATE,全势力单城繁荣峰值每跨过10级（Lv.10~100共10档）触发一次里程碑奖励步长（全势力幂等各领1次，防多城重复刷）
