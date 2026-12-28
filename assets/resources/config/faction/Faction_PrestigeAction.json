@@ -34,12 +34,12 @@
     {
       "id": "PA_BATTLE_VICTORY",
       "code": "BATTLE_VICTORY",
-      "name": "大战胜利",
+      "name": "出征胜利评定",
       "direction": "GAIN",
       "resource_id": "prestige",
       "base_amount": 1,
       "status": "ACTIVE_PLANNED",
-      "description": "仅按battleId胜利幂等结算（山匪与小冲突0声望）：①首次武力攻克敌方三级领地本体+1（按territoryId终生1次）；②敌方有效永久阵亡(正规军100%+民兵50%)达500/2000/5000人分别获+1/+2/+3（歼灭战每年软上限3点；同场叠加封顶+4）"
+      "description": "按单次出征(expeditionId)幂等结算5档评定(C/B/A/S/SS->+1~+5声望，详见Faction_ExpeditionGrade)：以弱胜强(45%)+低战损(35%)+速胜(20%)+战略加分并乘以碾压/规模双门控；零驻军空城接管0声望，山匪不计；同据点400日冷却，年度软池8点/年(首占全新敌领地本体豁免，溢出转战斗知识与军官经验)"
     },
     {
       "id": "PA_EVENT_REWARD",

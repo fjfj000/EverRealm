@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/势力/产出/Faction_规范.xlsx / Faction_StatusParam
  */
 
-/** Faction_StatusParam（来自 sheet Faction_StatusParam，20 行） */
+/** Faction_StatusParam（来自 sheet Faction_StatusParam，29 行） */
 export interface Faction_StatusParam {
   /** 参数编号 */
   id: string;

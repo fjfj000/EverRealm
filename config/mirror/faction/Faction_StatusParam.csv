@@ -3,13 +3,22 @@ conquest_building_intact_ratio,CONQUEST,0.6,比例,CALIBRATE,武力吞并领地�
 conquest_persuasion_building_intact_ratio,CONQUEST,0.95,比例,CALIBRATE,和平劝降吞并时建筑完好保留比例
 conquest_persuasion_resource_retain_ratio,CONQUEST,0.85,比例,CALIBRATE,和平劝降吞并时资源保留比例（显著高于强攻战损，凸显声望外交价值）
 conquest_resource_retain_ratio,CONQUEST,0.35,比例,CALIBRATE,武力吞并领地时原库存资源默认保留比例（体现较大战损，待战斗/征服校准）
-prestige_battle_annex_first_reward,PRESTIGE,1,声望,CALIBRATE,本势力首次武力攻克某敌方三级领地本体获得的声望奖励（按territoryId幂等终生1次，防拉锯丢城重刷）
-prestige_battle_annual_soft_cap,PRESTIGE,3,声望/年,CALIBRATE,每游戏年(400日)全势力通过歼灭战大胜累计获取的声望软上限（独立于领地本体首占与一次性行动年度软池）
-prestige_battle_tier1_deaths,PRESTIGE,500,人,CALIBRATE,单场正规战役大胜获+1歼灭声望的敌方有效永久阵亡门槛（正规军100%+民兵50%，山匪事件不计）
-prestige_battle_tier2_deaths,PRESTIGE,2000,人,CALIBRATE,单场大型战役大胜获+2歼灭声望的敌方有效永久阵亡门槛
-prestige_battle_tier3_deaths,PRESTIGE,5000,人,CALIBRATE,单场史诗会战大胜获+3歼灭声望的敌方有效永久阵亡门槛（单场歼灭封顶+3，叠首占封顶+4）
 prestige_county_promotion_reward,PRESTIGE,10,声望,CALIBRATE,首次占领某二级县全部5个三级领地晋升县主的一次性声望奖励（按countyId幂等终生1次）
 prestige_event_single_max_abs,PRESTIGE,5,声望,FIXED_BASELINE,单次世界事件或势力任务声望奖惩绝对值硬上限（常规±1~±3，极端史诗事件封顶±5）
+prestige_expedition_annual_soft_cap,PRESTIGE,8,声望/年,CALIBRATE,每游戏年(400日)全势力通过出征胜利评定满额获取的声望软上限（溢出转战斗知识与军官经验；首次攻克全新敌方领地本体豁免本软池）
+prestige_expedition_bonus_cap,PRESTIGE,10,分,CALIBRATE,出征评定战略目标加分封顶上限
+prestige_expedition_core_bonus,PRESTIGE,8,分,CALIBRATE,本次出征成功攻占敌方三级领地本体的战略目标加分
+prestige_expedition_crush_ceil_ratio,PRESTIGE,0.9,比例,CALIBRATE,敌我战力比 R>=0.90（均势及以弱胜强）时碾压压制系数完全解封(=1.00)
+prestige_expedition_crush_floor_ratio,PRESTIGE,0.45,比例,CALIBRATE,敌我战力比 R<=0.45（>=2.2倍绝对碾压）时碾压压制系数锁定下限，防止大兵团刷弱小领地高评定
+prestige_expedition_crush_min_mult,PRESTIGE,0.4,倍率,CALIBRATE,绝对碾压局(R<=0.45)总分压制倍率下限，确保大军碾压封死在C级(+1声望)
+prestige_expedition_injured_loss_weight,PRESTIGE,0.25,比例,CALIBRATE,战后残留伤员折算为战力损耗率的权重（低于永久阵亡1.0，鼓励携带医疗兵与通讯兵）
+prestige_expedition_scale_min_mult,PRESTIGE,0.32,倍率,CALIBRATE,极微驻军规模压制下限（防止派极少兵力装弱刷高档评定）
+prestige_expedition_scale_ref_power,PRESTIGE,1500,战力分,CALIBRATE,出征规模压制完全解除的标准敌军等效战力锚点（约95名突击兵；零驻军空城P_enemy<=0直接0声望）
+prestige_expedition_streak_bonus,PRESTIGE,4,分,CALIBRATE,单次出征连克>=2座敌方据点且0撤退的一鼓作气加分
+prestige_expedition_target_cooldown_days,PRESTIGE,400,游戏日,CALIBRATE,同一敌方据点或领地在400游戏日(1游戏年)内被本势力重复攻克时不重复发放出征声望（防故意丢城互刷）
+prestige_expedition_weight_loss,PRESTIGE,0.35,权重,CALIBRATE,出征胜利评定「低战损」维度权重（三权重合计1.0）
+prestige_expedition_weight_speed,PRESTIGE,0.2,权重,CALIBRATE,出征胜利评定「短时间速胜」维度权重（三权重合计1.0）
+prestige_expedition_weight_underdog,PRESTIGE,0.45,权重,CALIBRATE,出征胜利评定「以弱胜强」维度权重（三权重合计1.0）
 prestige_init_balance,PRESTIGE,0,声望,FIXED_BASELINE,新势力开局初始声望余额
 prestige_min_balance,PRESTIGE,0,声望,FIXED_BASELINE,势力声望余额下限（严禁透支为负；主动消费余额不足整笔拒绝，负面惩罚夹紧至0）
 prestige_orthodoxy_good_gov_cap,PRESTIGE,10,声望,CALIBRATE,政策【宗法正统】单局通过【良政】累计获取声望硬上限（防止1真实小时=4.5游戏年的快节奏挂机通胀）

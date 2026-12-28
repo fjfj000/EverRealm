@@ -50,44 +50,116 @@
       "description": "首次统一某一级府全部二级县晋升府主的一次性声望奖励（按prefectureId幂等终生1次）"
     },
     {
-      "id": "prestige_battle_annex_first_reward",
+      "id": "prestige_expedition_annual_soft_cap",
       "group": "PRESTIGE",
-      "value": 1,
-      "unit": "声望",
-      "status": "CALIBRATE",
-      "description": "本势力首次武力攻克某敌方三级领地本体获得的声望奖励（按territoryId幂等终生1次，防拉锯丢城重刷）"
-    },
-    {
-      "id": "prestige_battle_tier1_deaths",
-      "group": "PRESTIGE",
-      "value": 500,
-      "unit": "人",
-      "status": "CALIBRATE",
-      "description": "单场正规战役大胜获+1歼灭声望的敌方有效永久阵亡门槛（正规军100%+民兵50%，山匪事件不计）"
-    },
-    {
-      "id": "prestige_battle_tier2_deaths",
-      "group": "PRESTIGE",
-      "value": 2000,
-      "unit": "人",
-      "status": "CALIBRATE",
-      "description": "单场大型战役大胜获+2歼灭声望的敌方有效永久阵亡门槛"
-    },
-    {
-      "id": "prestige_battle_tier3_deaths",
-      "group": "PRESTIGE",
-      "value": 5000,
-      "unit": "人",
-      "status": "CALIBRATE",
-      "description": "单场史诗会战大胜获+3歼灭声望的敌方有效永久阵亡门槛（单场歼灭封顶+3，叠首占封顶+4）"
-    },
-    {
-      "id": "prestige_battle_annual_soft_cap",
-      "group": "PRESTIGE",
-      "value": 3,
+      "value": 8,
       "unit": "声望/年",
       "status": "CALIBRATE",
-      "description": "每游戏年(400日)全势力通过歼灭战大胜累计获取的声望软上限（独立于领地本体首占与一次性行动年度软池）"
+      "description": "每游戏年(400日)全势力通过出征胜利评定满额获取的声望软上限（溢出转战斗知识与军官经验；首次攻克全新敌方领地本体豁免本软池）"
+    },
+    {
+      "id": "prestige_expedition_target_cooldown_days",
+      "group": "PRESTIGE",
+      "value": 400,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "description": "同一敌方据点或领地在400游戏日(1游戏年)内被本势力重复攻克时不重复发放出征声望（防故意丢城互刷）"
+    },
+    {
+      "id": "prestige_expedition_weight_underdog",
+      "group": "PRESTIGE",
+      "value": 0.45,
+      "unit": "权重",
+      "status": "CALIBRATE",
+      "description": "出征胜利评定「以弱胜强」维度权重（三权重合计1.0）"
+    },
+    {
+      "id": "prestige_expedition_weight_loss",
+      "group": "PRESTIGE",
+      "value": 0.35,
+      "unit": "权重",
+      "status": "CALIBRATE",
+      "description": "出征胜利评定「低战损」维度权重（三权重合计1.0）"
+    },
+    {
+      "id": "prestige_expedition_weight_speed",
+      "group": "PRESTIGE",
+      "value": 0.2,
+      "unit": "权重",
+      "status": "CALIBRATE",
+      "description": "出征胜利评定「短时间速胜」维度权重（三权重合计1.0）"
+    },
+    {
+      "id": "prestige_expedition_injured_loss_weight",
+      "group": "PRESTIGE",
+      "value": 0.25,
+      "unit": "比例",
+      "status": "CALIBRATE",
+      "description": "战后残留伤员折算为战力损耗率的权重（低于永久阵亡1.0，鼓励携带医疗兵与通讯兵）"
+    },
+    {
+      "id": "prestige_expedition_crush_floor_ratio",
+      "group": "PRESTIGE",
+      "value": 0.45,
+      "unit": "比例",
+      "status": "CALIBRATE",
+      "description": "敌我战力比 R<=0.45（>=2.2倍绝对碾压）时碾压压制系数锁定下限，防止大兵团刷弱小领地高评定"
+    },
+    {
+      "id": "prestige_expedition_crush_ceil_ratio",
+      "group": "PRESTIGE",
+      "value": 0.9,
+      "unit": "比例",
+      "status": "CALIBRATE",
+      "description": "敌我战力比 R>=0.90（均势及以弱胜强）时碾压压制系数完全解封(=1.00)"
+    },
+    {
+      "id": "prestige_expedition_crush_min_mult",
+      "group": "PRESTIGE",
+      "value": 0.4,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "绝对碾压局(R<=0.45)总分压制倍率下限，确保大军碾压封死在C级(+1声望)"
+    },
+    {
+      "id": "prestige_expedition_scale_ref_power",
+      "group": "PRESTIGE",
+      "value": 1500,
+      "unit": "战力分",
+      "status": "CALIBRATE",
+      "description": "出征规模压制完全解除的标准敌军等效战力锚点（约95名突击兵；零驻军空城P_enemy<=0直接0声望）"
+    },
+    {
+      "id": "prestige_expedition_scale_min_mult",
+      "group": "PRESTIGE",
+      "value": 0.32,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "极微驻军规模压制下限（防止派极少兵力装弱刷高档评定）"
+    },
+    {
+      "id": "prestige_expedition_core_bonus",
+      "group": "PRESTIGE",
+      "value": 8,
+      "unit": "分",
+      "status": "CALIBRATE",
+      "description": "本次出征成功攻占敌方三级领地本体的战略目标加分"
+    },
+    {
+      "id": "prestige_expedition_streak_bonus",
+      "group": "PRESTIGE",
+      "value": 4,
+      "unit": "分",
+      "status": "CALIBRATE",
+      "description": "单次出征连克>=2座敌方据点且0撤退的一鼓作气加分"
+    },
+    {
+      "id": "prestige_expedition_bonus_cap",
+      "group": "PRESTIGE",
+      "value": 10,
+      "unit": "分",
+      "status": "CALIBRATE",
+      "description": "出征评定战略目标加分封顶上限"
     },
     {
       "id": "prestige_event_single_max_abs",

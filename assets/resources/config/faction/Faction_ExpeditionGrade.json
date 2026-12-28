@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "Faction_ExpeditionGrade": [
+    {
+      "id": "EG_C",
+      "code": "C",
+      "name": "小胜",
+      "min_score": 0,
+      "min_power_ratio": 0,
+      "max_loss_ratio": 1,
+      "min_enemy_power": 0,
+      "prestige_reward": 1,
+      "description": "有敌军抵抗时的保底胜利评定（大兵团碾压、极微驻军或极惨烈拉锯苦胜）；零驻军空城接管(P_enemy<=0)不进入评定直接0声望"
+    },
+    {
+      "id": "EG_B",
+      "code": "B",
+      "name": "稳胜",
+      "min_score": 42,
+      "min_power_ratio": 0,
+      "max_loss_ratio": 1,
+      "min_enemy_power": 0,
+      "prestige_reward": 2,
+      "description": "常规小优势稳推或均势苦战险胜"
+    },
+    {
+      "id": "EG_A",
+      "code": "A",
+      "name": "佳战",
+      "min_score": 58,
+      "min_power_ratio": 0,
+      "max_loss_ratio": 1,
+      "min_enemy_power": 0,
+      "prestige_reward": 3,
+      "description": "均势优良发挥、小规模以弱胜强或史诗逆势但高战损之战"
+    },
+    {
+      "id": "EG_S",
+      "code": "S",
+      "name": "大捷",
+      "min_score": 74,
+      "min_power_ratio": 0.85,
+      "max_loss_ratio": 1,
+      "min_enemy_power": 0,
+      "prestige_reward": 4,
+      "description": "均势靠克制/侦查/技能低损速克，或以弱胜强稳健攻克（要求敌我战力比R>=0.85，杜绝纯碾压拿S）"
+    },
+    {
+      "id": "EG_SS",
+      "code": "SS",
+      "name": "史诗神战",
+      "min_score": 88,
+      "min_power_ratio": 1.25,
+      "max_loss_ratio": 0.25,
+      "min_enemy_power": 1000,
+      "prestige_reward": 5,
+      "description": "最高评定：须同时满足总分>=88、以弱胜强(R>=1.25)、加权战损<=25%且敌军为正规规模(P_enemy>=1000)；不满足硬门槛时顺降至S"
+    }
+  ]
+}

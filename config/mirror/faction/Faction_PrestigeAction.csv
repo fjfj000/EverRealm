@@ -1,5 +1,5 @@
 id,code,name,direction,resource_id,base_amount,status,description
-PA_BATTLE_VICTORY,BATTLE_VICTORY,大战胜利,GAIN,prestige,1,ACTIVE_PLANNED,仅按battleId胜利幂等结算（山匪与小冲突0声望）：①首次武力攻克敌方三级领地本体+1（按territoryId终生1次）；②敌方有效永久阵亡(正规军100%+民兵50%)达500/2000/5000人分别获+1/+2/+3（歼灭战每年软上限3点；同场叠加封顶+4）
+PA_BATTLE_VICTORY,BATTLE_VICTORY,出征胜利评定,GAIN,prestige,1,ACTIVE_PLANNED,按单次出征(expeditionId)幂等结算5档评定(C/B/A/S/SS->+1~+5声望，详见Faction_ExpeditionGrade)：以弱胜强(45%)+低战损(35%)+速胜(20%)+战略加分并乘以碾压/规模双门控；零驻军空城接管0声望，山匪不计；同据点400日冷却，年度软池8点/年(首占全新敌领地本体豁免，溢出转战斗知识与军官经验)
 PA_EVENT_REWARD,EVENT_REWARD,世界事件与任务奖惩,BOTH,prestige,0,ACTIVE_PLANNED,由世界事件、突发奇观或势力任务按事件配置动态增减声望（严守珍稀小整数红线：常规±1~±3，极端史诗封顶±5；负向惩罚夹紧至0不透支）
 PA_HEGEMONY,HEGEMONY,霸权行动,SPEND,prestige,35,ACTIVE_PLANNED,消耗基础35声望宣示区域霸权或强制合并从属势力（相当于3.5次县主奖励，由外交与世界事件系统细化）
 PA_PERSUASION,PERSUASION,外交劝降,SPEND,prestige,15,ACTIVE_PLANNED,消耗基础15声望向弱势势力发起劝降（受科技/政策/行动乘区修正后按round取整且>=1），成功可以85%资源/95%建筑高保留率和平吞并1座领地

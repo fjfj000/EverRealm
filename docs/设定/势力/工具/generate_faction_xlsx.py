@@ -4,11 +4,12 @@
 独立【势力】模块规范配置表生成器。
 
 读取 docs/设定/势力/输入/faction_status.json，调用 tools/config/lib/config_writer.py
-输出 3 张规范五行表头关系表：
+输出 4 张规范五行表头关系表：
   docs/设定/势力/产出/Faction_规范.xlsx
-    1. Faction_StatusParam      势力级核心状态与吞并战损参数（声望下限/晋升奖励/强攻与劝降保留率）
-    2. Faction_PrestigeAction   势力声望收支动作表（里程碑/晋升/战役/劝降/霸权/预留朝贡）
+    1. Faction_StatusParam      势力级核心状态、出征评定与吞并战损参数
+    2. Faction_PrestigeAction   势力声望收支动作表（里程碑/晋升/出征胜利评定/劝降/霸权/预留朝贡）
     3. Faction_TraitShareScope  领地特色生效作用域表（默认本领地 TERRITORY -> 科技后同县 COUNTY）
+    4. Faction_ExpeditionGrade  出征胜利 5 档评定表（C/B/A/S/SS -> 1~5 点声望及高档硬门槛）
 
 用法：
   python3 docs/设定/势力/工具/generate_faction_xlsx.py
@@ -55,6 +56,22 @@ def main() -> int:
         for s in data["trait_share_scopes"]
     ]
 
+    # 4. 出征胜利 5 档评定表（C/B/A/S/SS -> 1~5 点声望）
+    grade_rows = [
+        [
+            g["id"],
+            g["code"],
+            g["name"],
+            float(g["min_score"]),
+            float(g["min_power_ratio"]),
+            float(g["max_loss_ratio"]),
+            float(g["min_enemy_power"]),
+            int(g["prestige_reward"]),
+            g["desc"],
+        ]
+        for g in data["expedition_grades"]
+    ]
+
     sheets = [
         Sheet(
             name="Faction_StatusParam",
@@ -93,12 +110,28 @@ def main() -> int:
             ],
             rows=scope_rows,
         ),
+        Sheet(
+            name="Faction_ExpeditionGrade",
+            columns=[
+                Column("id", "评定编号", "string", "唯一标识", ["required", "unique"]),
+                Column("code", "评定等级", "string", "C/B/A/S/SS", ["required", "unique", "set=C,B,A,S,SS"]),
+                Column("name", "评定名称", "string", "中文战果评语", ["required"]),
+                Column("min_score", "最低总分线", "float", "触发该档评定的最低FinalScore[0,100]", ["required", "range=0-100"]),
+                Column("min_power_ratio", "最低敌我战力比", "float", "R=P_enemy/P_ally硬门槛（防碾压拿S/SS）", ["required", "range=0-10"]),
+                Column("max_loss_ratio", "最大加权战损率", "float", "L硬上限（如SS要求<=0.25）", ["required", "range=0-1"]),
+                Column("min_enemy_power", "最低敌军战力门槛", "float", "正规军规模门槛（如SS要求>=1000）", ["required", "range=0-1000000"]),
+                Column("prestige_reward", "基础声望点数", "int", "对应基础声望点数（1~5整数；零驻军空城不进表直接0点）", ["required", "range=1-5"]),
+                Column("description", "评定说明", "string", "达成条件与降档语义", ["required"]),
+            ],
+            rows=grade_rows,
+        ),
     ]
 
     write_workbook(str(OUTPUT_PATH), sheets)
     print(
         f"已生成规范势力表: {OUTPUT_PATH.relative_to(ROOT)}"
-        f"（FactionParam={len(param_rows)}, PrestigeAction={len(action_rows)}, TraitShareScope={len(scope_rows)}）"
+        f"（FactionParam={len(param_rows)}, PrestigeAction={len(action_rows)}, "
+        f"TraitShareScope={len(scope_rows)}, ExpeditionGrade={len(grade_rows)}）"
     )
     return 0
 

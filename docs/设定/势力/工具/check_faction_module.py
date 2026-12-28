@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -107,16 +108,92 @@ def main() -> int:
                 f"参数 {pid}={pmap[pid]} 与动作 {acode}.base_amount={action_by_code[acode]['base_amount']} 不一致"
             )
 
-    # 核对大战胜利歼灭分档门槛严格单调递增，且年度软上限与事件硬上限符合小整数约束
-    t1 = pmap.get("prestige_battle_tier1_deaths", 0.0)
-    t2 = pmap.get("prestige_battle_tier2_deaths", 0.0)
-    t3 = pmap.get("prestige_battle_tier3_deaths", 0.0)
-    if not (0 < t1 < t2 < t3):
-        errors.append(f"大战歼灭阵亡门槛须严格递增: tier1={t1}, tier2={t2}, tier3={t3}")
-    if not (1 <= pmap.get("prestige_battle_annual_soft_cap", 0.0) <= 5):
-        errors.append("歼灭战声望年度软上限须在 [1, 5] 内")
+    # 核对出征胜利 5 档评定参数、防刷边界与 Faction_ExpeditionGrade 表完整性
+    w_sum = (
+        pmap.get("prestige_expedition_weight_underdog", 0.0)
+        + pmap.get("prestige_expedition_weight_loss", 0.0)
+        + pmap.get("prestige_expedition_weight_speed", 0.0)
+    )
+    if abs(w_sum - 1.0) > 1e-6:
+        errors.append(f"出征评定三维度权重之和必须为 1.0，当前 {w_sum:.4f}")
+    if not (1 <= pmap.get("prestige_expedition_annual_soft_cap", 0.0) <= 12):
+        errors.append("出征声望年度软上限须在 [1, 12] 内")
+    if pmap.get("prestige_expedition_target_cooldown_days", 0.0) < 200:
+        errors.append("同据点重复征伐声望冷却不得低于 200 游戏日")
+    if not (0.0 < pmap.get("prestige_expedition_crush_floor_ratio", 0.0) < pmap.get("prestige_expedition_crush_ceil_ratio", 0.0) <= 1.0):
+        errors.append("出征碾压压制比区间 (floor, ceil) 非法")
+    if not (0.0 < pmap.get("prestige_expedition_crush_min_mult", 0.0) < 1.0):
+        errors.append("出征碾压压制最低倍率须在 (0, 1) 内")
+    if not (0.0 < pmap.get("prestige_expedition_scale_min_mult", 0.0) < 1.0):
+        errors.append("极微规模压制最低倍率须在 (0, 1) 内")
     if pmap.get("prestige_event_single_max_abs", 0.0) > 5:
         errors.append("单次世界事件/任务声望奖惩硬上限不得超过 5")
+
+    grades = f_spec.get("expedition_grades", [])
+    expected_grade_seq = [("C", 1), ("B", 2), ("A", 3), ("S", 4), ("SS", 5)]
+    if [(g["code"], int(g["prestige_reward"])) for g in grades] != expected_grade_seq:
+        errors.append(f"Faction_ExpeditionGrade 须严格为 C(1)~SS(5) 五档，当前: {[(g['code'], g['prestige_reward']) for g in grades]}")
+    for i in range(1, len(grades)):
+        if float(grades[i]["min_score"]) <= float(grades[i - 1]["min_score"]):
+            errors.append(f"出征评定分数线未严格递增: {grades[i - 1]['code']}({grades[i - 1]['min_score']}) -> {grades[i]['code']}({grades[i]['min_score']})")
+
+    # 评定算法核心防刷仿真断言：直接按配置参数验证空城0分、10倍大军碾压=C、5民兵强刷=C、1.35x低损速克=SS
+    def simulate_grade(p_ally: float, p_enemy: float, loss_ratio: float, t_actual: float, enemy_troops: int, n_points: int = 1, took_core: bool = False, retreats: int = 0) -> tuple[str, int, float]:
+        if p_enemy <= 0:
+            return ("NONE", 0, 0.0)
+        ratio = p_enemy / max(p_ally, 1.0)
+        s_underdog = max(0.0, min(100.0, 55.0 + 95.0 * math.log(max(ratio, 1e-6))))
+        s_loss = max(0.0, 100.0 * math.exp(-3.0 * loss_ratio))
+        t_exp = n_points * (40.0 + 25.0 * math.log(1.0 + (enemy_troops / max(n_points, 1)) / 50.0))
+        t_ratio = (t_actual + 20.0 * retreats) / max(t_exp, 1.0)
+        s_speed = max(0.0, min(100.0, 100.0 * math.exp(-0.85 * max(0.0, t_ratio - 0.55))))
+        bonus = min(
+            pmap["prestige_expedition_bonus_cap"],
+            (pmap["prestige_expedition_core_bonus"] if took_core else 0.0)
+            + (pmap["prestige_expedition_streak_bonus"] if (n_points >= 2 and retreats == 0) else 0.0),
+        )
+        raw = (
+            pmap["prestige_expedition_weight_underdog"] * s_underdog
+            + pmap["prestige_expedition_weight_loss"] * s_loss
+            + pmap["prestige_expedition_weight_speed"] * s_speed
+            + bonus
+        )
+        c_floor = pmap["prestige_expedition_crush_floor_ratio"]
+        c_ceil = pmap["prestige_expedition_crush_ceil_ratio"]
+        c_min = pmap["prestige_expedition_crush_min_mult"]
+        if ratio <= c_floor:
+            k_crush = c_min
+        elif ratio < c_ceil:
+            k_crush = c_min + (1.0 - c_min) * (ratio - c_floor) / (c_ceil - c_floor)
+        else:
+            k_crush = 1.0
+        s_min = pmap["prestige_expedition_scale_min_mult"]
+        s_ref = pmap["prestige_expedition_scale_ref_power"]
+        k_scale = max(s_min, min(1.0, s_min + (1.0 - s_min) * math.log(1.0 + p_enemy / 150.0) / math.log(1.0 + s_ref / 150.0)))
+        final_score = max(0.0, min(100.0, raw * k_crush * k_scale))
+        for g in reversed(grades):
+            if (
+                final_score >= float(g["min_score"])
+                and ratio >= float(g["min_power_ratio"])
+                and loss_ratio <= float(g["max_loss_ratio"])
+                and p_enemy >= float(g["min_enemy_power"])
+            ):
+                return (g["code"], int(g["prestige_reward"]), final_score)
+        return ("C", 1, final_score)
+
+    if len(grades) == 5 and not errors:
+        g_empty = simulate_grade(2000, 0, 0.0, 1, 0, 1, True)
+        g_crush = simulate_grade(20000, 2000, 0.0, 12, 120, 1, True)
+        g_micro = simulate_grade(40, 50, 0.0, 8, 6, 1, True)
+        g_underdog = simulate_grade(2000, 2700, 0.10, 48, 170, 1, True)
+        if g_empty[1] != 0:
+            errors.append(f"空城接管必须为 0 声望，当前: {g_empty}")
+        if g_crush[0] != "C" or g_crush[1] != 1:
+            errors.append(f"10倍大军碾压必须锁定 C 级(+1)，当前: {g_crush}")
+        if g_micro[0] != "C" or g_micro[1] != 1:
+            errors.append(f"5民兵极微驻军强刷必须锁定 C 级(+1)，当前: {g_micro}")
+        if g_underdog[0] != "SS" or g_underdog[1] != 5:
+            errors.append(f"1.35x正规以弱胜强低损速克应达 SS 级(+5)，当前: {g_underdog}")
 
     # 核对【宗法正统】良政声望与颜色革命暴动抵消参数在合理小整数边界内
     if pmap.get("prestige_orthodoxy_good_gov_step", 0.0) < 5 or pmap.get("prestige_orthodoxy_good_gov_cap", 0.0) > 15:
@@ -160,6 +237,7 @@ def main() -> int:
     print(f"  开局初始势力数: {len(th_spec['territories'])} 个独立 XX氏（对齐 5府/26县/130领地）")
     print(f"  势力级参数: {len(f_spec['faction_params'])} 项（与领地 9 项状态参数 0 重叠）")
     print(f"  声望动作枚举: {len(f_spec['prestige_actions'])} 项（含 PERSUASION / HEGEMONY / TRIBUTE 预留）")
+    print(f"  出征胜利评定: {len(grades)} 档（C/B/A/S/SS -> +1~+5；空城0声望；年软池 {pmap['prestige_expedition_annual_soft_cap']:.0f} 点，新本体首占豁免）")
     print(
         f"  吞并战损对比: 武力强攻(资源保留 {pmap['conquest_resource_retain_ratio']*100:.0f}%, 建筑完好 {pmap['conquest_building_intact_ratio']*100:.0f}%) "
         f"vs 声望劝降(资源保留 {pmap['conquest_persuasion_resource_retain_ratio']*100:.0f}%, 建筑完好 {pmap['conquest_persuasion_building_intact_ratio']*100:.0f}%)"
