@@ -7,7 +7,7 @@
     "output": "运行时产物子目录。留空表示放在 assets/resources/config/ 根下",
     "note": "备注，进报告"
   },
-  "_当前状态": "新世界设定已接入 6 个来源（5 大模块）：资源（Resource）、建筑（Building*5）、领地层级（Territory*4）、领地状态（Territory_Status*4）、势力（Faction*3）、兵种与军官（Unit*7）。",
+  "_当前状态": "新世界设定已接入 7 个来源（6 大模块）：资源（Resource）、建筑（Building*5）、领地层级（Territory*4）、领地状态（Territory_Status*4）、势力（Faction*4）、兵种与军官（Unit*7）、世界地图（WorldMap*3）。",
   "_旧设定": "上一版世界的完整采纳清单（13 个模块）已随设定归档到 废弃/tools/config/config/adopt.旧设定.json，仅在明确【解冻】时参考，不要直接拷贝回这里。",
   "adopted": [
     {
@@ -51,6 +51,13 @@
       "tables": [],
       "output": "unit",
       "note": "14兵种（9战斗+5辅助，含power_score基准战力分、民兵/潘洲车大炮及T5机械狗/侦察无人机；5培养建筑主干）、仇恨/克制、培养与三段消耗、4档士兵军阶、10级军官（领地1/5编制）与5大流派15张军官技能卡"
+    },
+    {
+      "module": "设定·世界地图",
+      "source": "docs/设定/世界/产出/WorldMap_规范.xlsx",
+      "tables": [],
+      "output": "world_map",
+      "note": "BL-02大圆五方130领地拓扑（广和居中/东朝山/西潘洲/北嘉应/南雷阳）：18项保护期/行军/拦截参数、130节点与15海港、269条通路(256陆路单连通+13环海航道)"
     }
   ],
   "pending": [],

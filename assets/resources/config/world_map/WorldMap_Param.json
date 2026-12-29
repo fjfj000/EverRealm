@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "WorldMap_Param": [
+    {
+      "id": "protection_default_real_hours",
+      "group": "PROTECTION",
+      "value": 100,
+      "unit": "真实小时",
+      "status": "CALIBRATE",
+      "description": "开局全图和平经济探索保护期默认时长（100真实小时=180,000游戏日=450游戏年；期间玩家与129个AI均禁领地吞并战争，仅防山匪）"
+    },
+    {
+      "id": "protection_default_game_days",
+      "group": "PROTECTION",
+      "value": 180000,
+      "unit": "游戏日",
+      "status": "FIXED_BASELINE",
+      "description": "对齐1游戏日=2真实秒换算的默认保护期世界日总数（=100*3600/2）"
+    },
+    {
+      "id": "protection_early_break_min_soldiers",
+      "group": "PROTECTION",
+      "value": 50,
+      "unit": "人",
+      "status": "CALIBRATE",
+      "description": "玩家在保护期内主动触发【提前破盾开战】所需最低现役战斗兵人数（且须拥有>=1座兵营；破盾后全图不可逆转入战国时代）"
+    },
+    {
+      "id": "march_base_speed_per_day",
+      "group": "MARCH",
+      "value": 20,
+      "unit": "距离/游戏日",
+      "status": "CALIBRATE",
+      "description": "标准步兵编队在平地官道上的基准行军速度（相邻领地距离20~70约需1~3.5游戏日=2~7真实秒）"
+    },
+    {
+      "id": "march_speed_mult_light",
+      "group": "MARCH",
+      "value": 1.15,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "轻装/无人高速编队速度倍率（民兵/机械狗/侦察无人机；全军取编队最慢兵种短板速度）"
+    },
+    {
+      "id": "march_speed_mult_standard",
+      "group": "MARCH",
+      "value": 1,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "常规步兵与战术编队速度倍率（突击/机枪/狙击/反装甲/辅助兵）"
+    },
+    {
+      "id": "march_speed_mult_heavy_artillery",
+      "group": "MARCH",
+      "value": 0.75,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "重型火炮编队速度倍率（炮兵/车大炮，含炮兵时拖慢全军行军速度形成配兵权衡）"
+    },
+    {
+      "id": "march_speed_mult_war_machine",
+      "group": "MARCH",
+      "value": 0.65,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "终局重甲机械编队速度倍率（战争机器，攻防极强但远征机动最慢）"
+    },
+    {
+      "id": "road_cost_mult_main_road",
+      "group": "ROAD",
+      "value": 1,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "官道/驿道行军耗时倍率（基准1.0×）"
+    },
+    {
+      "id": "road_cost_mult_river_ferry",
+      "group": "ROAD",
+      "value": 1.25,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "津渡/江河渡口行军耗时倍率（渡江耗散+25%）"
+    },
+    {
+      "id": "road_cost_mult_hill_pass",
+      "group": "ROAD",
+      "value": 1.45,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "山道/跨府隘口行军耗时倍率（山地翻越+45%，凸显隘口战略纵深）"
+    },
+    {
+      "id": "road_cost_mult_coastal_sea",
+      "group": "ROAD",
+      "value": 0.72,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "环海近海航道行军耗时倍率（解锁TECH_CUL_MARITIME_EXPLORE后海运提速，绕开中路与山隘奇袭外港）"
+    },
+    {
+      "id": "march_winter_cold_slow_mult",
+      "group": "MARCH",
+      "value": 1.15,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "寒冬/寒冷天气下陆路山道与海路额外行军耗时系数（+15%，与四季天气矩阵联动）"
+    },
+    {
+      "id": "march_upkeep_mult",
+      "group": "MARCH",
+      "value": 1.5,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "出征在途每日粮饷消耗倍率（严格对齐战斗v2.2三段消耗锚点口径）"
+    },
+    {
+      "id": "march_retreat_speed_bonus",
+      "group": "MARCH",
+      "value": 1.2,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "战败或断粮回撤归建时的行军速度倍率（+20%快速撤回最近己方安全据点）"
+    },
+    {
+      "id": "intercept_edge_enabled",
+      "group": "INTERCEPT",
+      "value": 1,
+      "unit": "开关",
+      "status": "FIXED_BASELINE",
+      "description": "启用同边相向行军精确相遇时刻野战拦截（1=开启；按解析解精确排入TaskPipeline，满足T02分段一致）"
+    },
+    {
+      "id": "intercept_zoc_blocks_bypass",
+      "group": "INTERCEPT",
+      "value": 1,
+      "unit": "开关",
+      "status": "FIXED_BASELINE",
+      "description": "敌方未拔除的据点/普通军事点产生区域控制ZoC（1=开启；禁止绕过守军直接深入敌后）"
+    },
+    {
+      "id": "sea_lane_min_ship_building",
+      "group": "SEA_LANE",
+      "value": 1,
+      "unit": "座",
+      "status": "CALIBRATE",
+      "description": "从己方/盟友海港发起海路出征所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）"
+    }
+  ]
+}
