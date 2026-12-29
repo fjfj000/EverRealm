@@ -1,35 +1,34 @@
 # 文字沙盒战争游戏：技术架构与实施规划
 
-> **文档版本：** v1.0\
+> **文档版本：** v1.1（2026-12-29 `BL-01` 产品定位收口）\
 > **技术方向：** TypeScript、模块化单体、事件驱动模拟、纯程序 AI\
 > **游戏定位：**
-> 以军队与战争为核心、个人冒险为入口、势力演化为长期驱动力的文字沙盒游戏
+> 以「长线工业挂机经营 × 宏观势力外交 × 深度战术兵种战争」为核心的文字策略沙盒游戏（已正式裁剪早期草案中的个人冒险 RPG 与自由文字命令行，全界面采用确定性纯菜单/按钮交互）
 
 ## 1. 项目目标
 
-设计一款参考《骑马与砍杀》沙盒体验的文字游戏。玩家通过菜单与自由文字混合操作，管理个人、军队和势力；世界中的
-NPC、战斗与经济系统完全由程序规则驱动，不依赖 LLM。
+设计一款融合《Kittens Game》式长线工业资源经营与宏观百城战争征服体验的文字策略沙盒游戏。玩家通过双层视角菜单（【领地】/【势力】/【世界】）管理旗下多座三级领地、制定政体政策与科技路线、开展外交博弈并指挥多兵种编组出征；世界中的 AI 势力、战斗与经济系统完全由程序规则驱动，不依赖 LLM。
 
 ### 1.1 核心玩法闭环
 
-探索世界 → 选择发展方向 → 积累资源并培养队伍 → 参与战斗或政治行动 →
-获得财富、声望、关系或领土 → 世界持续演化。
+单城工业起步（保护期）→ 资源/建筑/职业/科技/政策多维积累 → 组建多兵种军阶与军官编队 → 发动出征战争或声望外交劝降 → 吞并扩张多领地分工（县主/府主）→ 终局超限科技、成就与纪元重置。
 
-### 1.2 三个游戏尺度
+### 1.2 两大核心游戏尺度（已裁剪个人冒险 RPG）
 
-1.  **个人冒险：** 探索、任务、装备、人物互动。
-2.  **军队与战场：** 招募、训练、编队、行军、侦察、伏击、攻城。
-3.  **世界与势力：** 战争、城镇生产、商队贸易、领土变化。
+1.  **领地与战场（微观/战术层）：** 44 资源与 118 建筑生产链、9 项本地领地状态（防跨城套利）、贸易与本地一次性行动、14 兵种/4 军阶/10 级军官技能卡培养与自动/手动同源 Battle Runtime 战术指挥。
+2.  **势力与世界（宏观/战略层）：** 5 府 / 26 县 / 130 领地战略地图拓扑与行军、130 势力 AI 自主演化、四柱互斥政策与 T0~T6 全局科技、珍稀小整数声望外交（劝降/霸权/颜色革命）、突发事件与跨周目纪元重置。
+
+> **2026-12-29 `BL-01` 正式裁剪说明**：早期 v1.0 草案中的「个人冒险 RPG（装备/单人任务/人物关系）」与「自由文字指令解析器（自然语言命令输入）」已正式移除，不纳入立项范围。
 
 核心原则：**所有重要行为最终都作用于统一的世界状态。**
 
 ### 1.3 已确定的设计选择
 
--   玩家体验：综合型，兼顾个人成长、军队指挥与世界演化。
+-   玩家体验：硬核长线文字策略沙盒，兼顾单城深耕、战术编组指挥与 130 势力世界演化。
 -   世界运行：在线 Tick 与 `advance` 共用 WorldDriver 的绝对时间边界循环；`listen_*` 仅作派生通知。TaskSequenceType 不承担互斥，显式资源/依赖决定等待。细节以 `docs/世界架构/` 与任务系统最终方案为准。
--   战斗模拟：分阶段战斗。
--   战场单位：小队级，不逐个模拟所有士兵。
--   玩家输入：菜单 + 自由文字。
+-   战斗模拟：Battle Runtime 统一驱动（`1 真实秒 = 100 BattleTick`，自动与手动共用命令流，详以 `docs/战斗/*_v2.2.md` 为准）。
+-   战场单位：稀疏 Cohort 聚合与 `(unitTypeId, rankTier)` 整数桶，不逐个模拟所有士兵。
+-   玩家输入：**纯菜单/按钮交互**（直接生成结构化 `PlayerCommand`，无自由文字命令行）。
 -   敌方 AI：纯程序实现，不依赖 LLM。
 -   技术架构：优先采用 TypeScript 模块化单体，早期不拆微服务。
 
@@ -343,41 +342,34 @@ interface DecisionPolicy<TAction> {
 AI 产出的动作统一表示为
 `ActionProposal`。行动执行器负责检查前置条件、资源、路径、权限和当前状态，再执行动作并修改世界状态。被拒绝的动作要记录原因，便于调试。
 
-## 7. 玩家交互：菜单与自由文字
+## 7. 玩家交互：确定性菜单命令模型（已裁剪自由文字解析）
 
 ### 7.1 统一命令模型
 
-菜单和自然语言输入最终都转换成结构化的
-`PlayerCommand`，再复用相同的校验与执行流程。
+所有 UI 按钮与菜单操作（双层视角：【领地】/【势力】/【世界】）直接生成结构化的
+`PlayerCommand`，再统一进入校验与执行流程（不再引入自由文字指令解析器与歧义猜测链路）。
 
 ``` ts
 type PlayerCommand =
-  | { type: "move"; targetId: EntityId }
-  | { type: "recruit"; troopTypeId: string; count: number }
-  | { type: "attack"; targetPartyId: EntityId }
-  | { type: "inspect"; targetId: EntityId };
+  | { type: "build"; territoryId: EntityId; buildingId: string }
+  | { type: "demolish"; territoryId: EntityId; buildingId: string }
+  | { type: "toggle_building"; territoryId: EntityId; buildingId: string; enabled: boolean }
+  | { type: "train"; territoryId: EntityId; unitOrProfId: string; count: number }
+  | { type: "transfer_resource"; fromTerritoryId: EntityId; toTerritoryId: EntityId; resourceId: string; amount: number }
+  | { type: "research_tech"; factionId: EntityId; techId: string }
+  | { type: "enact_policy"; factionId: EntityId; policyId: string }
+  | { type: "run_action"; scopeId: EntityId; actionId: string }
+  | { type: "launch_expedition"; originPointId: EntityId; targetPointId: EntityId; troops: unknown; officerIds: string[] };
 ```
 
-### 7.2 指令解析器职责
+### 7.2 行动执行流程
 
-1.  关键词与别名识别。
-2.  实体名称识别。
-3.  意图分类。
-4.  参数提取与补全。
-5.  检查歧义并请求玩家确认。
-6.  输出结构化命令，不直接执行命令。
-
-例如，"攻打北面的城堡"如果对应两个可能目标，应询问玩家选择哪个，而不是自行猜测。
-
-### 7.3 行动执行流程
-
-`解析 → 等当前区间结算返回 → 校验前置条件 → 计算耗时与成本 → 必要时确认风险 → 修改活动并注册 Task 边界 → 播放器继续 Tick/advance → 输出结果`
+`UI 按钮提交 PlayerCommand → 等当前区间结算返回 → 校验前置条件与资源 → 原子扣费/改状态或注册 Task 边界 → 播放器继续 Tick/advance → 写入事件日志并刷新只读 ViewModel`
 
 要求：
 
 -   校验失败不能扣资源或推进时间。
--   执行中出现遭遇时，应暂停并保存原行动上下文。
--   战后检查原行动是否仍然合法，再决定是否继续。
+-   遇到 `PauseWorld` 阻塞决定时暂停世界时间并等待玩家通过菜单选项确认。
 -   重要行动记录结果、成本、时间和失败原因。
 
 ## 8. 经济、补给与世界模拟
