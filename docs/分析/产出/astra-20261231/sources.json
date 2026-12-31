@@ -1,0 +1,555 @@
+{
+  "evidence": "[实测脚本]",
+  "inputs": {
+    "docs/设定/资源/输入/resources.json": {
+      "sha256": "287dd32a1696b2239395e3652307b137998c1fe539be3296a63172f6ce4aaa3e",
+      "version": "1.0",
+      "counts": {
+        "resources": 44
+      }
+    },
+    "docs/设定/建筑/输入/buildings.json": {
+      "sha256": "bf6be31fc0ede3b1afad20f8e5ae6eb8da7eecca6697fea186a2853c19682cb6",
+      "version": "1.0",
+      "counts": {
+        "collapse_rules": 3,
+        "buildings": 125,
+        "stage_presets": 3,
+        "military_point_upgrades": 10
+      }
+    },
+    "docs/设定/职业/输入/professions.json": {
+      "sha256": "41b185b8600a35850b7cb54b9aa8b13126e4ac4caa84331388164e21298568b5",
+      "version": "1.0.0",
+      "counts": {
+        "params": 19,
+        "professions": 15,
+        "upkeeps": 39,
+        "training_costs": 31,
+        "slot_bindings": 27,
+        "unique_upkeep_resources": 12
+      }
+    },
+    "docs/设定/领地/输入/territory_hierarchy.json": {
+      "sha256": "42da82524364d9731ee6d60ccfdf26a5f3c7eb249c13ac12c0ab4611a9db55f2",
+      "version": "1.2",
+      "counts": {
+        "prefectures": 5,
+        "counties": 26,
+        "territories": 130,
+        "traits": 71
+      }
+    },
+    "docs/设定/领地/输入/territory_status.json": {
+      "sha256": "6569bfa2a0d17c6ed95875780ba4fadb96f2d95c06b85b48488c6c7746245e9b",
+      "version": "1.2",
+      "counts": {
+        "status_params": 40,
+        "season_weather_matrix": 12,
+        "medical_building_rates": 4,
+        "cold_clothing_offsets": 2
+      }
+    },
+    "docs/设定/势力/输入/faction_status.json": {
+      "sha256": "8e50487a750f91b94f1fcc9b755ea7733275a098ffca7a595eae82a1297c7276",
+      "version": "1.0",
+      "counts": {
+        "faction_params": 29,
+        "prestige_actions": 8,
+        "trait_share_scopes": 2,
+        "expedition_grades": 5
+      }
+    },
+    "docs/设定/兵种/输入/units.json": {
+      "sha256": "a3e16548f365cf0cbed2b28423a3e83c67264f962b3d681638b9aefcbf0f4ccd",
+      "version": "1.0",
+      "counts": {
+        "units": 14,
+        "hate_matrix": 9,
+        "counter_matrix": 6,
+        "soldier_ranks": 4,
+        "officer_ranks": 10,
+        "officer_skills": 15
+      }
+    },
+    "docs/设定/世界/输入/world_map.json": {
+      "sha256": "97aebc0e694d382284825a27aec22260708b210cc7689d94b83e70cb9e84fc50",
+      "version": "1.2",
+      "counts": {
+        "world_map_params": 37,
+        "nodes": 130,
+        "edges": 269,
+        "logistics_tiers": 5,
+        "intel_tiers": 4
+      }
+    },
+    "docs/设定/贸易/输入/trade_market.json": {
+      "sha256": "1b861663defb516e13866dc11702f54e6f430a46816a15580adede337ad92976",
+      "version": "1.1",
+      "counts": {
+        "trade_params": 22,
+        "trade_goods": 33,
+        "special_traders": 2
+      }
+    },
+    "docs/科技/输入/tech_tree.json": {
+      "sha256": "d10fa13ba873c5319a23c4122489e0f59d133c6f2816d74618618c1b152b1cdc",
+      "version": "1.0",
+      "counts": {
+        "eras": 7,
+        "categories": 14,
+        "new_buildings": 5,
+        "new_professions": 2,
+        "new_units": 2,
+        "techs": 121
+      }
+    },
+    "docs/一次性行动/输入/one_time_actions.json": {
+      "sha256": "744f3051e0a1d96a40990f535d8bff92684b750114dae79bf2d1796b2788d79c",
+      "version": "1.0",
+      "counts": {
+        "categories": 9,
+        "actions": 100
+      }
+    },
+    "docs/政策/政策模块策划设计文档_v2.0.md": {
+      "sha256": "2a717967cf98d58dc7a9e02c085613411a9b09c067641272adee4b0b958ff2ff",
+      "counts": {
+        "policies": 109
+      }
+    },
+    "docs/战斗/出征与战斗系统策划设计文档_v2.2.md": {
+      "sha256": "8c3579e955a24b9d7fa27a4164eb0c0f544d932685e29ca834790b85b138880d",
+      "version": "v2.2"
+    },
+    "docs/战斗/出征与战斗系统技术设计文档_v2.2.md": {
+      "sha256": "9dea2464932295c1f59fd18856097699139126d9e41a6bc99b596c314fa06ea0",
+      "version": "v2.2"
+    }
+  },
+  "adoption_sha256": "b29ed9ba2dce3d1d0bfa752a40c88b291add127cfc2648b9784db6d6761760e0",
+  "workbooks": {
+    "docs/设定/资源/产出/Resource_规范.xlsx": {
+      "tables": [
+        "Resource"
+      ],
+      "sha256": "fb6892d54630cec393273cd31b034c0d882c839d80f7c359ea9fa896ce7f95cf"
+    },
+    "docs/设定/建筑/产出/Building_规范.xlsx": {
+      "tables": [
+        "Building",
+        "Building_Cost",
+        "Building_Flow",
+        "Building_CollapseRule",
+        "Building_MilitaryPointUpgrade",
+        "Building_StaffSlot"
+      ],
+      "sha256": "fe580bc7d3ec05db68c63b81f86af80f875bdcdc5dd7861155cab1a42ac24e32"
+    },
+    "docs/设定/领地/产出/Territory_规范.xlsx": {
+      "tables": [
+        "Territory_Prefecture",
+        "Territory_County",
+        "Territory",
+        "Territory_Trait"
+      ],
+      "sha256": "ea67f8ac24e9bb624127599fd2d7440e224dbfe03f137d15af7ef9b1f086ec99"
+    },
+    "docs/设定/领地/产出/Territory_Status_规范.xlsx": {
+      "tables": [
+        "Territory_StatusParam",
+        "Season_Weather",
+        "Medical_BuildingRate",
+        "Cold_ClothingOffset"
+      ],
+      "sha256": "dbd270da24e63e49cea9ee72543fe3997c22f31ced24b693fbd5b964f89a3199"
+    },
+    "docs/设定/势力/产出/Faction_规范.xlsx": {
+      "tables": [
+        "Faction_StatusParam",
+        "Faction_PrestigeAction",
+        "Faction_TraitShareScope",
+        "Faction_ExpeditionGrade"
+      ],
+      "sha256": "ba683ecdeec6e89c57fbd6f48f869018acd02e754f8f93f2527eda29a19e7b20"
+    },
+    "docs/设定/兵种/产出/Unit_规范.xlsx": {
+      "tables": [
+        "Unit",
+        "Unit_Hate",
+        "Unit_Counter",
+        "Unit_Training",
+        "Unit_Rank",
+        "Officer_Rank",
+        "Officer_Skill"
+      ],
+      "sha256": "6cce51d41aa21367a9ac55dd6f3e65effe85ccb5d620765f1fdf0bdf0a2e80ee"
+    },
+    "docs/设定/世界/产出/WorldMap_规范.xlsx": {
+      "tables": [
+        "WorldMap_Param",
+        "WorldMap_Node",
+        "WorldMap_Edge",
+        "WorldMap_LogisticsTier",
+        "WorldMap_IntelTier"
+      ],
+      "sha256": "2ae911151754c1008f9a1af48cf97f76986f043358f8ef558d308d7259580476"
+    },
+    "docs/设定/贸易/产出/Trade_规范.xlsx": {
+      "tables": [
+        "Trade_Param",
+        "Trade_Goods",
+        "Trade_SpecialTrader"
+      ],
+      "sha256": "99590f0c53550cac9455dd723b12c8fee6e0432722bed38d270d87211c736c56"
+    },
+    "docs/设定/职业/产出/Profession_规范.xlsx": {
+      "tables": [
+        "Profession_Param",
+        "Profession",
+        "Profession_Upkeep",
+        "Profession_TrainingCost",
+        "Profession_SlotBinding"
+      ],
+      "sha256": "8164e3f0678004828f320455b38cbf76dd6b51f44bdc4973e640ae1992b13fd0"
+    }
+  },
+  "adopted_table_count": 39,
+  "pollution_t02": [
+    {
+      "emission_per_s": 70,
+      "float64_abs_error": 1.4551915228366852e-11,
+      "float64_pass": true,
+      "decimal48_abs_error": "1E-42",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "emission_per_s": 952,
+      "float64_abs_error": 1.3969838619232178e-09,
+      "float64_pass": false,
+      "decimal48_abs_error": "1E-41",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "emission_per_s": 4758,
+      "float64_abs_error": 3.725290298461914e-09,
+      "float64_pass": false,
+      "decimal48_abs_error": "1.4E-40",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "emission_per_s": 20000,
+      "float64_abs_error": 1.862645149230957e-08,
+      "float64_pass": false,
+      "decimal48_abs_error": "6E-40",
+      "evidence": "[实测脚本]"
+    }
+  ],
+  "prestige_only_dependency_check": {
+    "evidence": "[模型推演]",
+    "condition": "零声望；所有非声望资源、建筑、地域与其他条件可满足，不限时代全清",
+    "reachable": 119,
+    "blocked": [
+      "TECH_GOV_ETERNAL_REALM",
+      "TECH_GOV_HEGEMONY_DIP"
+    ],
+    "direct_fees": {
+      "TECH_GOV_HEGEMONY_DIP": 25,
+      "TECH_GOV_ETERNAL_REALM": 60
+    },
+    "total_prestige": 85
+  },
+  "compatible_wind_stack": {
+    "evidence": "[模型推演]",
+    "condition": "雷阳府出生、公民→社会主义、环保清洁→能源自主；前置/成本均就绪，其他特色、工作效率与临时修正固定为1；仅测1座在运风电站",
+    "direct_additive": {
+      "GOV_STATE_SOCIALISM": 0.1,
+      "ENV_CLEAN": 0.08,
+      "ENV_INDEPENDENCE": 0.15,
+      "PREF_LY_2": 0.08,
+      "TECH_PHY_UNIFIED_FIELD": 0.05,
+      "TECH_IND_CLEAN_GRID": 0.1
+    },
+    "base_W": 4,
+    "cases": [
+      {
+        "engineers": 0,
+        "weather_id": "SW_SPRING_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_SPRING_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_SPRING_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_SUMMER_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_SUMMER_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_SUMMER_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.12
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_AUTUMN_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_AUTUMN_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_AUTUMN_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_WINTER_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_WINTER_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 0,
+        "weather_id": "SW_WINTER_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 6.24
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SPRING_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SPRING_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SPRING_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SUMMER_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SUMMER_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_SUMMER_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_AUTUMN_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_AUTUMN_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_AUTUMN_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_WINTER_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_WINTER_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 100,
+        "weather_id": "SW_WINTER_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SPRING_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SPRING_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SPRING_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SUMMER_COLD",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SUMMER_NORMAL",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_SUMMER_WARM",
+        "weather_mult": 0.5,
+        "gross_W": 3.52
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_AUTUMN_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_AUTUMN_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_AUTUMN_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_WINTER_COLD",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_WINTER_NORMAL",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      },
+      {
+        "engineers": 101,
+        "weather_id": "SW_WINTER_WARM",
+        "weather_mult": 1.0,
+        "gross_W": 7.04
+      }
+    ]
+  },
+  "validators": {
+    "docs/设定/建筑/工具/check_economy_balance.py": {
+      "exit_code": 0,
+      "sha256": "716ab02c203413641388cb4ae0ece08eb2a121ba47cb6f79cfe61320a99eccb5",
+      "last_line": "全部通过！共校验资源 44 项、建筑 125 座、三阶段模拟均 100% 闭环自洽。",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/职业/工具/check_profession_system.py": {
+      "exit_code": 0,
+      "sha256": "3662068a9231653b42c915bbcf667f3acbeac177a6f194f32ffcb7ac66354add",
+      "last_line": "ALL 13 HARD INVARIANTS PASSED! (互斥居民、高→低直死、天灾抖动守恒、1人1岗、50%拆除、双轨维护与声明式重算全过)",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/领地/工具/check_territory_hierarchy.py": {
+      "exit_code": 0,
+      "sha256": "12ce7c5ae1dc2428309291d5793d6d7bf61ac0b5dfc1f506c1d44a92ee500284",
+      "last_line": "全部通过！5 一级府 / 26 二级县（0 重叠，高凉县最高预算）/ 130 三级领地与独立势力 100% 闭环自洽。",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/领地/工具/check_territory_status_sim.py": {
+      "exit_code": 0,
+      "sha256": "a3f30319e71647f16f41a37863cce76c92c9a99dbfeb8d6c51cdb88ce55b2fbc",
+      "last_line": "全部通过！领地状态 9 项指标（外键、防死锁医疗、成批冬衣、污染稳态与T02分段一致、单领地拥堵）100% 闭环自洽。",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/势力/工具/check_faction_module.py": {
+      "exit_code": 0,
+      "sha256": "2e1dac2ce29e14d442b27adf32d8ff45705b0e4ea6c7cb217e6486d959a1caf8",
+      "last_line": "全部通过！势力模块（声望/吞并战损/特色作用域）与领地 9 项状态双层边界 100% 自洽。",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/兵种/工具/check_unit_system.py": {
+      "exit_code": 0,
+      "sha256": "05e4bea84e4d59b1d412e8ed6535804e2a4f51b493e76af768a6ae84e8c0b653",
+      "last_line": "全部通过！14兵种(含机械狗/侦察无人机) / 5培养建筑 / 4档军阶 / 10级军官编制与技能卡 100% 跨表闭环自洽。",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/世界/工具/check_world_map.py": {
+      "exit_code": 0,
+      "sha256": "a02ed818ebb0c0f5946c5613e1e24037e8bc5b380fb24a8ade638c05384c1d63",
+      "last_line": "ALL 14 HARD INVARIANTS PASSED! (大圆拓扑、纯陆路单连通、物流T02与2×战时途耗、援军防秒援与4档侦查全过)",
+      "evidence": "[实测脚本]"
+    },
+    "docs/设定/贸易/工具/check_trade_system.py": {
+      "exit_code": 0,
+      "sha256": "b251a4eea63bb64b0babeb3f4ffacc42e3d24e98dddd92848f4f783cd06c3355",
+      "last_line": "ALL 10 HARD INVARIANTS PASSED! (×E/÷E零倒挂、150%指数曲线、石油T3定价、32厂0套利、防拆单与T02全过)",
+      "evidence": "[实测脚本]"
+    },
+    "docs/科技/工具/check_tech_tree.py": {
+      "exit_code": 0,
+      "sha256": "4e098b415f6231ecfa9e0a5d1b0250ac8f4e384e028e25745d956b1e14c1d150",
+      "last_line": "ALL 8 HARD INVARIANTS PASSED! (联合DAG 0循环、既有20+钩子100%承接、信仰4.13%<=15%、T5/T6百小时级曲线精准命中)",
+      "evidence": "[实测脚本]"
+    },
+    "docs/一次性行动/工具/check_actions.py": {
+      "exit_code": 0,
+      "sha256": "47331e3669b8d175214fa6a158e6e8919d05afcd2b2c41e397ba53981d10e8af",
+      "last_line": "ALL 13 HARD INVARIANTS PASSED! (100项 8:2配比、0断链、概率=100%、0纯负、声望<=5、状态防膨胀算法与T02仿真全过)",
+      "evidence": "[实测脚本]"
+    }
+  }
+}

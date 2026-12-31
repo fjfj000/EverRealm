@@ -1,0 +1,6 @@
+﻿profession,profession_id,effect_mode,output_resource,output_per_sec,cap,train_game_days,training_cost,daily_upkeep
+教师,teacher,DIRECT_OUTPUT,science,0.005,0.0,200,"{'food': 150.0, 'science': 40.0, 'gold': 15.0}","{'food': 5.0, 'gold': 0.35, 'culture': 0.04}"
+科学家,scientist,DIRECT_OUTPUT,science,0.05,0.0,200,"{'science': 500.0, 'precision_inst': 5.0}","{'food': 6.0, 'gold': 1.5, 'precision_inst': 0.004}"
+僧侣,monk,DIRECT_OUTPUT,faith,0.000625,0.0,160,"{'food': 160.0, 'culture': 80.0, 'gold': 40.0}","{'food': 2.0, 'gold': 0.2, 'culture': 0.03}"
+马克思学者,marx_scholar,DIRECT_OUTPUT,faith,0.001,0.0,599,"{'food': 600.0, 'culture': 200.0, 'gold': 80.0}","{'food': 4.0, 'gold': 0.8, 'culture': 0.08}"
+工程师,civ_engineer,TERRITORY_AURA,（光环）,0.002,0.2,250,"{'steel': 150.0, 'science': 300.0, 'gold': 80.0}","{'food': 3.0, 'gold': 0.6, 'steel': 0.015}"

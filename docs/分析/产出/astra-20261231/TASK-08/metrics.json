@@ -1,0 +1,1513 @@
+{
+  "task_id": "TASK-08",
+  "generated_at": "2026-12-31T09:16:06.159Z",
+  "seed": 20261231,
+  "sample_size": 800,
+  "sample_units": {
+    "one_day_observations": 800,
+    "paired_modes": 4,
+    "full_24h_trajectories": 4,
+    "windows_per_mode": 144,
+    "window_days": 300,
+    "monte_carlo": false
+  },
+  "source_snapshots": {
+    "resources_count": 44,
+    "buildings_count": 125,
+    "professions_count": 15,
+    "territories_count": 130,
+    "edges_count": 269,
+    "goods_count": 33,
+    "upkeep_rows": 39,
+    "binding_rows": 27,
+    "status_count": 9,
+    "files": {
+      "resources": {
+        "path": "docs/设定/资源/输入/resources.json",
+        "sha256": "287dd32a1696b2239395e3652307b137998c1fe539be3296a63172f6ce4aaa3e",
+        "version": "1.0",
+        "evidence": "[文档记载]"
+      },
+      "buildings": {
+        "path": "docs/设定/建筑/输入/buildings.json",
+        "sha256": "bf6be31fc0ede3b1afad20f8e5ae6eb8da7eecca6697fea186a2853c19682cb6",
+        "version": "1.0",
+        "evidence": "[文档记载]"
+      },
+      "professions": {
+        "path": "docs/设定/职业/输入/professions.json",
+        "sha256": "41b185b8600a35850b7cb54b9aa8b13126e4ac4caa84331388164e21298568b5",
+        "version": "1.0.0",
+        "evidence": "[文档记载]"
+      },
+      "hierarchy": {
+        "path": "docs/设定/领地/输入/territory_hierarchy.json",
+        "sha256": "42da82524364d9731ee6d60ccfdf26a5f3c7eb249c13ac12c0ab4611a9db55f2",
+        "version": "1.2",
+        "evidence": "[文档记载]"
+      },
+      "status": {
+        "path": "docs/设定/领地/输入/territory_status.json",
+        "sha256": "6569bfa2a0d17c6ed95875780ba4fadb96f2d95c06b85b48488c6c7746245e9b",
+        "version": "1.2",
+        "evidence": "[文档记载]"
+      },
+      "trade": {
+        "path": "docs/设定/贸易/输入/trade_market.json",
+        "sha256": "1b861663defb516e13866dc11702f54e6f430a46816a15580adede337ad92976",
+        "version": "1.1",
+        "evidence": "[文档记载]"
+      },
+      "world": {
+        "path": "docs/设定/世界/输入/world_map.json",
+        "sha256": "97aebc0e694d382284825a27aec22260708b210cc7689d94b83e70cb9e84fc50",
+        "version": "1.2",
+        "evidence": "[文档记载]"
+      },
+      "statusDesign": {
+        "path": "docs/设定/领地/领地状态模块策划设计文档_v1.2.md",
+        "sha256": "0f12ca3a2213d547ca28df4ff121dcdb99e53ca79968e99c38b4f11a36f7d29b",
+        "version": "1.2",
+        "evidence": "[文档记载]"
+      },
+      "statusTech": {
+        "path": "docs/设定/领地/领地状态模块技术设计文档_v1.2.md",
+        "sha256": "a2997a786a894046e41a99e51902ffcbe0954dc0370c49d39dceb3ea4336b86e",
+        "version": "1.2",
+        "evidence": "[文档记载]"
+      },
+      "professionTech": {
+        "path": "docs/设定/职业/人口与职业体系技术设计文档_v1.0.md",
+        "sha256": "291100bbe22d5eb6f06dcd9bc71028393c52d76e82a0b235441d7c265a0d25bc",
+        "version": "1.0",
+        "evidence": "[文档记载]"
+      },
+      "worldTech": {
+        "path": "docs/设定/世界/世界地图与行军规则技术设计文档_v1.0.md",
+        "sha256": "9878c409b6926766dedb08949191f01255c0335f8afcea9dddd0c63f74c7238c",
+        "version": "1.0",
+        "evidence": "[文档记载]"
+      },
+      "tradeTech": {
+        "path": "docs/设定/贸易/贸易与市场定价技术设计文档_v1.0.md",
+        "sha256": "c0c420e3f95d5cf8611524b924b8e0da67f6c50ecba9ebcd7f7669ad47d35192",
+        "version": "1.0",
+        "evidence": "[文档记载]"
+      }
+    }
+  },
+  "benchmark_sha256": {
+    "benchmark.mjs": "ab61377e8a108518fee6a1c370312c1107620c8069fe5e1eefc8140c5736ba75",
+    "config.mjs": "3d997bf99afaaa694f127016933002f6c6d868cbbfae2ba7ae6aad00d3d83625",
+    "routes.mjs": "4277256da4b0e471f93b678b89c92dbc3d1a9d1aeb1864c7273b62a3d9ec6256",
+    "economy.mjs": "852ad94bd2fd16e9135df8df1a5f928396c4c6e74656541b35fcb2323b041a42",
+    "world.mjs": "539473b71ff6c22c389761a7ce661e1a6eeb62923db74eb5283207299e39d334",
+    "checks.mjs": "ea5dabc67cb9a4f34a99e7e37fb6949fdcaa9107e4212f08cfee0c856dd56543",
+    "worker.mjs": "dce34a9db11c2a1f53a0f841dd9dad16f1feada102e120e67daef788c305eaa4",
+    "report.mjs": "b1a40a096d5aa88440377fcc59b1d51ecc17b4e8a8fbd1279da0e731a1359791",
+    "verify.mjs": "1215d1687be5e4ce8a6dd8d7edf8520edc65eef531b6063e73066d34e047b30e",
+    "reproduce.sh": "a4c3e1c293118b585dd16b28cdd0d0d10e838c6c23c7f64e736c91abd59ee2c6"
+  },
+  "host": {
+    "cpu": "基准进程未获CPU型号",
+    "arch": "arm64",
+    "os": "darwin",
+    "kernel": "25.6.0",
+    "node": "v24.19.0",
+    "v8": "13.6.233.17-node.51",
+    "worker_flags": [
+      "--single-threaded",
+      "--expose-gc"
+    ],
+    "clock": "performance.now()",
+    "parallel_workers": 0
+  },
+  "assumptions": [
+    "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。130个节点及每个ID来自地图/层级；按ID排序后每10城并为1个假设势力，首10城近景。初始史实数据是130城130势力，13×10是合并后压测情景。",
+    "3个官方预设取各自数量/开关、每城每种补至至少1座，受单城数量上限约束；按全负载补核电、按居民/专岗位需求补足人口。密度负载不是可建存档，不验证互斥政策、培训进度、住房演化或真实建设路径。",
+    "期初食物10亿、其余INVENTORY每种1000万，其他域初始0；目的为持续测满负载，非资源平衡建议。库存逐城隔离，科学/文化计作生产地流量，不推进势力政策或研究；信仰只记本地产出贡献。",
+    "基准结算：民用15群按rank降序、多料取整扣款，剩余不足死亡；按当前建筑含开关重算居民/专岗/闲置/日耗。专岗先分、普通可替换岗位按优先级，水手先占专岗、短缺借渔民；不模拟军官、驻军、训练队列和所有向下兼容组合。",
+    "发电机先跑，有电逐类型供负载；建筑类型不足整份原料时该类停机。建筑投入取段初，产出用段初效率，段末统一环境更新。缺编/欠电/欠运作按宽限，冲突取最长欠供、同长按目录；不是游戏低阶随机坍塌全文实现。",
+    "真实12格季天矩阵确定性交替，衣物可按经济库存小数消耗；治疗、污染净化、季节、电力、工程师、职业直接产出及替岗参与。幸福度额外短缺/节庆/奢侈/政策/特色项置0，温泉用配置增量并受幸福总上限；未模拟事件死亡或特殊建筑全部文本钩子。",
+    "市场每势力各存33项有符号压力，衰减按各品半衰期；区间每50日每势力1次A*（含0），每100日的第37日每势力1笔到货+配方切换及1项压力脉冲，季界100日。脉冲/250木材是已排入队列的外源测试输入，非完整市场交易/在途模拟。行军采用标准速度、静态道路倍率、陆路或全海开放，所有通行权假定允许，不模拟侦查、ZoC与动态战争。",
+    "恒速连续量保留变率锚点和整数日，解析至观察日；污染、回暖、429项市场压力及恒供人口断言严格绝对差<1e-9。不能将算子一致性外推到冻结效率、离散死亡/扣款或整套经济。",
+    "仅有把握整个窗口足额支付、无缺编/欠电/宽限且不跨外部硬事件时才合并远景；无法证明则每日重算。新战争/任务/易主、训练完成、阈值触发命令若接入，必须进边界队列或退回逐日；本基准不实现这些系统。",
+    "固定seed产生确定性场景，无Monte Carlo；6个离线经济核对点为7/30/100/1800/14400/43200日。单机Node单线程实测，800个单日样本和每模式144段300日观测，非独立同分布实验；不用虚构置信区间或跨机器毫秒保证。",
+    "进程RSS峰值取OS累计maxRSS（KiB），含Node/V8、先期预热、静态图和先前检查点输出；JS heap仅窗口采样最大值，非堆高水位。各方案独立进程，父进程整理表、初始化、UI渲染、持久化、GC启动与存档IO不计入推进耗时，正常GC停顿计入。"
+  ],
+  "red_flags": [
+    {
+      "severity": "P1",
+      "metric": "short_window_economic_error",
+      "observed": 12.76154819111461,
+      "target_range": [
+        0,
+        1
+      ],
+      "note": "取样中最大单城单资源累计产出偏差。1%是示例误差预算，不是项目SLA；短期冷启动不应只看24h摊薄值。",
+      "evidence": "[实测脚本]",
+      "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+    },
+    {
+      "severity": "P1",
+      "metric": "daily_catchup_24h_seconds",
+      "observed": 104.23295575099999,
+      "target_range": null,
+      "note": "这段耗时若直接阻塞主线程会影响交互；需分帧调度/另测目标设备。未设跨设备毫秒承诺。",
+      "evidence": "[实测脚本]",
+      "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。"
+    },
+    {
+      "severity": "P1",
+      "metric": "collapse_on_operation_shortage_day",
+      "observed": 60,
+      "target_range": [
+        60,
+        60
+      ],
+      "note": "禁止把职业减员、生产停机、运作宽限和到货统一为段末净额。",
+      "evidence": "[实测脚本]",
+      "assumption": "无燃料核电站：59日仍在，第60日末移除。"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "far_lod_days",
+      "values": [
+        1,
+        7,
+        14,
+        30
+      ],
+      "results": [
+        {
+          "hours": 1,
+          "days": 1800,
+          "far_step": 1,
+          "elapsed_s": 4.158863083999998,
+          "speedup": 1,
+          "world_ms_per_day": 2.3104794911111104,
+          "window_p10_ms_per_day": 2.2854933333333323,
+          "window_p90_ms_per_day": 2.3392572933333335,
+          "rss_peak_mib": 73.84375,
+          "heap_sample_max_mib": 10.409561157226562,
+          "near_daily_calls": 18000,
+          "far_calls": 216000,
+          "guard_daily": 0,
+          "market_entries_updated": 772200,
+          "route_queries": 468,
+          "arrivals": 234,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 8,
+          "days": 14400,
+          "far_step": 1,
+          "elapsed_s": 34.363924959,
+          "speedup": 1,
+          "world_ms_per_day": 2.3863836777083334,
+          "window_p10_ms_per_day": 2.2828481666666667,
+          "window_p90_ms_per_day": 2.6124284706666705,
+          "rss_peak_mib": 74.5625,
+          "heap_sample_max_mib": 11.727806091308594,
+          "near_daily_calls": 144000,
+          "far_calls": 1728000,
+          "guard_daily": 0,
+          "market_entries_updated": 6177600,
+          "route_queries": 3744,
+          "arrivals": 1872,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 24,
+          "days": 43200,
+          "far_step": 1,
+          "elapsed_s": 104.23295575099999,
+          "speedup": 1,
+          "world_ms_per_day": 2.412799901643518,
+          "window_p10_ms_per_day": 2.2842514040000035,
+          "window_p90_ms_per_day": 2.6170045826666706,
+          "rss_peak_mib": 76.546875,
+          "heap_sample_max_mib": 16.83539581298828,
+          "near_daily_calls": 432000,
+          "far_calls": 5184000,
+          "guard_daily": 0,
+          "market_entries_updated": 18532800,
+          "route_queries": 11232,
+          "arrivals": 5616,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 1,
+          "days": 1800,
+          "far_step": 7,
+          "elapsed_s": 1.1716925009999999,
+          "speedup": 3.5494492628830083,
+          "world_ms_per_day": 0.6509402783333333,
+          "window_p10_ms_per_day": 0.548740278333333,
+          "window_p90_ms_per_day": 0.8158572233333334,
+          "rss_peak_mib": 73.625,
+          "heap_sample_max_mib": 8.02874755859375,
+          "near_daily_calls": 18000,
+          "far_calls": 34560,
+          "guard_daily": 0,
+          "market_entries_updated": 123552,
+          "route_queries": 468,
+          "arrivals": 234,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 8,
+          "days": 14400,
+          "far_step": 7,
+          "elapsed_s": 9.981893668000001,
+          "speedup": 3.4426258285202964,
+          "world_ms_per_day": 0.6931870602777778,
+          "window_p10_ms_per_day": 0.5405201103333338,
+          "window_p90_ms_per_day": 0.9482633043333338,
+          "rss_peak_mib": 74.40625,
+          "heap_sample_max_mib": 11.698112487792969,
+          "near_daily_calls": 144000,
+          "far_calls": 276480,
+          "guard_daily": 0,
+          "market_entries_updated": 988416,
+          "route_queries": 3744,
+          "arrivals": 1872,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 24,
+          "days": 43200,
+          "far_step": 7,
+          "elapsed_s": 25.90774645700001,
+          "speedup": 4.023235132549991,
+          "world_ms_per_day": 0.5997163531712965,
+          "window_p10_ms_per_day": 0.5409365689999917,
+          "window_p90_ms_per_day": 0.6141193890000014,
+          "rss_peak_mib": 74.40625,
+          "heap_sample_max_mib": 16.88048553466797,
+          "near_daily_calls": 432000,
+          "far_calls": 829440,
+          "guard_daily": 0,
+          "market_entries_updated": 2965248,
+          "route_queries": 11232,
+          "arrivals": 5616,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 1,
+          "days": 1800,
+          "far_step": 14,
+          "elapsed_s": 0.6751092930000002,
+          "speedup": 6.16028119761047,
+          "world_ms_per_day": 0.37506071833333343,
+          "window_p10_ms_per_day": 0.34869243166666686,
+          "window_p90_ms_per_day": 0.4053396533333333,
+          "rss_peak_mib": 73.90625,
+          "heap_sample_max_mib": 10.6015625,
+          "near_daily_calls": 18000,
+          "far_calls": 17280,
+          "guard_daily": 0,
+          "market_entries_updated": 61776,
+          "route_queries": 468,
+          "arrivals": 234,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 8,
+          "days": 14400,
+          "far_step": 14,
+          "elapsed_s": 5.099242795000002,
+          "speedup": 6.739025055385697,
+          "world_ms_per_day": 0.35411408298611124,
+          "window_p10_ms_per_day": 0.3476111810000004,
+          "window_p90_ms_per_day": 0.36292601500000027,
+          "rss_peak_mib": 74.90625,
+          "heap_sample_max_mib": 11.754013061523438,
+          "near_daily_calls": 144000,
+          "far_calls": 138240,
+          "guard_daily": 0,
+          "market_entries_updated": 494208,
+          "route_queries": 3744,
+          "arrivals": 1872,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 24,
+          "days": 43200,
+          "far_step": 14,
+          "elapsed_s": 15.49723200300001,
+          "speedup": 6.725907938322289,
+          "world_ms_per_day": 0.3587322222916669,
+          "window_p10_ms_per_day": 0.34734002700000016,
+          "window_p90_ms_per_day": 0.36644166699999997,
+          "rss_peak_mib": 84.28125,
+          "heap_sample_max_mib": 16.851394653320312,
+          "near_daily_calls": 432000,
+          "far_calls": 414720,
+          "guard_daily": 0,
+          "market_entries_updated": 1482624,
+          "route_queries": 11232,
+          "arrivals": 5616,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 1,
+          "days": 1800,
+          "far_step": 30,
+          "elapsed_s": 0.5672454169999999,
+          "speedup": 7.331682124458662,
+          "world_ms_per_day": 0.3151363427777777,
+          "window_p10_ms_per_day": 0.28675014,
+          "window_p90_ms_per_day": 0.3457170133333334,
+          "rss_peak_mib": 73.8125,
+          "heap_sample_max_mib": 10.67999267578125,
+          "near_daily_calls": 18000,
+          "far_calls": 10800,
+          "guard_daily": 0,
+          "market_entries_updated": 38610,
+          "route_queries": 468,
+          "arrivals": 234,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 8,
+          "days": 14400,
+          "far_step": 30,
+          "elapsed_s": 4.298977458000002,
+          "speedup": 7.993511316290318,
+          "world_ms_per_day": 0.29854010125000013,
+          "window_p10_ms_per_day": 0.28708383333333354,
+          "window_p90_ms_per_day": 0.3144819163333337,
+          "rss_peak_mib": 74.59375,
+          "heap_sample_max_mib": 11.553016662597656,
+          "near_daily_calls": 144000,
+          "far_calls": 86400,
+          "guard_daily": 0,
+          "market_entries_updated": 308880,
+          "route_queries": 3744,
+          "arrivals": 1872,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        },
+        {
+          "hours": 24,
+          "days": 43200,
+          "far_step": 30,
+          "elapsed_s": 15.025472617000004,
+          "speedup": 6.9370833389340145,
+          "world_ms_per_day": 0.34781186613425935,
+          "window_p10_ms_per_day": 0.28691319400000004,
+          "window_p90_ms_per_day": 0.33526905400000157,
+          "rss_peak_mib": 83.890625,
+          "heap_sample_max_mib": 16.8450927734375,
+          "near_daily_calls": 432000,
+          "far_calls": 259200,
+          "guard_daily": 0,
+          "market_entries_updated": 926640,
+          "route_queries": 11232,
+          "arrivals": 5616,
+          "live_building_kinds_at_end": 16250,
+          "city_count": 130,
+          "evidence": "[实测脚本]",
+          "assumption": "同一固定种子；13×10城，10近景/120远景，按事件切段的稠密供给负载。单线程端到端，计时不含初始化/IO；1/8/24h为同一进程前缀，不是独立重复。"
+        }
+      ]
+    },
+    {
+      "param_name": "economic_error_at_day",
+      "values": [
+        7,
+        30,
+        100,
+        1800,
+        14400,
+        43200
+      ],
+      "results": [
+        {
+          "step_days": 1,
+          "day": 1800,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 1,
+          "day": 14400,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 1,
+          "day": 43200,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 1800,
+          "worst_city_resource_gross_pct": 0.10828989665497223,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.08573884962031746,
+          "max_resource_stock_pct_of_turnover": 0.06393006838170165,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 6.8833827526759706e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 14400,
+          "worst_city_resource_gross_pct": 0.01614484492301916,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.012662220440795314,
+          "max_resource_stock_pct_of_turnover": 0.008986275764719266,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 9.992007221626409e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 43200,
+          "worst_city_resource_gross_pct": 0.005531534621046384,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.004334493245727748,
+          "max_resource_stock_pct_of_turnover": 0.0030470297044318632,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.0103029524088925e-14,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 1800,
+          "worst_city_resource_gross_pct": 0.231101209241071,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.18258542231048594,
+          "max_resource_stock_pct_of_turnover": 0.13651513146037947,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 7.105427357601002e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 14400,
+          "worst_city_resource_gross_pct": 0.03438355844463573,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.02690425732330574,
+          "max_resource_stock_pct_of_turnover": 0.0191509074625113,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 9.2148511043888e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 43200,
+          "worst_city_resource_gross_pct": 0.011777866533073203,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.009207609599025572,
+          "max_resource_stock_pct_of_turnover": 0.00649229717765859,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.0103029524088925e-14,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 1800,
+          "worst_city_resource_gross_pct": 0.49193262419297995,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.38607926355984645,
+          "max_resource_stock_pct_of_turnover": 0.29061416482415375,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 7.105427357601002e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 14400,
+          "worst_city_resource_gross_pct": 0.07278103958130669,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.05654347105488657,
+          "max_resource_stock_pct_of_turnover": 0.040552350795118514,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 9.547918011776346e-15,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 43200,
+          "worst_city_resource_gross_pct": 0.024915889827359733,
+          "worst_gross_resource": "herb",
+          "max_resource_aggregate_gross_pct": 0.019338980189190065,
+          "max_resource_stock_pct_of_turnover": 0.013740142807926743,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.0547118733938987e-14,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 1,
+          "day": 7,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 7,
+          "worst_city_resource_gross_pct": 10.00899708678915,
+          "worst_gross_resource": "copper",
+          "max_resource_aggregate_gross_pct": 9.762943147166451,
+          "max_resource_stock_pct_of_turnover": 8.881645222673066,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 2.220446049250313e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 7,
+          "worst_city_resource_gross_pct": 10.00899708678915,
+          "worst_gross_resource": "copper",
+          "max_resource_aggregate_gross_pct": 9.762943147166451,
+          "max_resource_stock_pct_of_turnover": 8.881645222673066,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 2.220446049250313e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 7,
+          "worst_city_resource_gross_pct": 10.00899708678915,
+          "worst_gross_resource": "copper",
+          "max_resource_aggregate_gross_pct": 9.762943147166451,
+          "max_resource_stock_pct_of_turnover": 8.881645222673066,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 2.220446049250313e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 1,
+          "day": 30,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 30,
+          "worst_city_resource_gross_pct": 2.59885441402819,
+          "worst_gross_resource": "cotton_cloth",
+          "max_resource_aggregate_gross_pct": 2.5217318703111102,
+          "max_resource_stock_pct_of_turnover": 2.227152865895991,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.249000902703301e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 30,
+          "worst_city_resource_gross_pct": 5.648377778312685,
+          "worst_gross_resource": "ammo",
+          "max_resource_aggregate_gross_pct": 5.4806896901399895,
+          "max_resource_stock_pct_of_turnover": 4.8360441781993,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.1102230246251565e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 30,
+          "worst_city_resource_gross_pct": 12.76154819111461,
+          "worst_gross_resource": "ammo",
+          "max_resource_aggregate_gross_pct": 12.36849596658739,
+          "max_resource_stock_pct_of_turnover": 10.847768514701128,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 1.1102230246251565e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 1,
+          "day": 100,
+          "worst_city_resource_gross_pct": 0,
+          "worst_gross_resource": "food",
+          "max_resource_aggregate_gross_pct": 0,
+          "max_resource_stock_pct_of_turnover": 0,
+          "worst_stock_resource": "food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 0,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 7,
+          "day": 100,
+          "worst_city_resource_gross_pct": 0.9184467639966434,
+          "worst_gross_resource": "wood",
+          "max_resource_aggregate_gross_pct": 0.8846188914118099,
+          "max_resource_stock_pct_of_turnover": 0.7483321814183308,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 3.885780586188048e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 14,
+          "day": 100,
+          "worst_city_resource_gross_pct": 1.980741653549982,
+          "worst_gross_resource": "steel",
+          "max_resource_aggregate_gross_pct": 1.9083377568422328,
+          "max_resource_stock_pct_of_turnover": 1.6160783483629224,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 4.163336342344337e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        },
+        {
+          "step_days": 30,
+          "day": 100,
+          "worst_city_resource_gross_pct": 4.342457763375918,
+          "worst_gross_resource": "wood",
+          "max_resource_aggregate_gross_pct": 4.184078759388574,
+          "max_resource_stock_pct_of_turnover": 3.5485511330521455,
+          "worst_stock_resource": "canned_food",
+          "max_population_difference": 0,
+          "max_abs_status_difference": 4.163336342344337e-16,
+          "near_snapshot_exact": true,
+          "market_all_exact": true,
+          "hard_event_trace_matches": true,
+          "evidence": "[实测脚本]",
+          "assumption": "同城同资源对逐日参照；逐城绝对差后汇总。百分比相对产出或双向吞吐，不除以开局储备。"
+        }
+      ]
+    },
+    {
+      "param_name": "warmed_30day_increment_at_start_day",
+      "values": [
+        30,
+        100,
+        300,
+        399,
+        800
+      ],
+      "results": [
+        {
+          "step_days": 7,
+          "from_day": 30,
+          "to_day": 60,
+          "worst_local_output_pct": 0.18133088299043265,
+          "city": "T_GH_01_3",
+          "resource": "iron",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 14,
+          "from_day": 30,
+          "to_day": 60,
+          "worst_local_output_pct": 0.3186450463941311,
+          "city": "T_GH_01_3",
+          "resource": "gunpowder",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 30,
+          "from_day": 30,
+          "to_day": 60,
+          "worst_local_output_pct": 0.3186450463941311,
+          "city": "T_GH_01_3",
+          "resource": "gunpowder",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 7,
+          "from_day": 100,
+          "to_day": 130,
+          "worst_local_output_pct": 0.12283665373998544,
+          "city": "T_GH_01_3",
+          "resource": "gold",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 14,
+          "from_day": 100,
+          "to_day": 130,
+          "worst_local_output_pct": 0.2660472488995826,
+          "city": "T_GH_01_3",
+          "resource": "canned_food",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 30,
+          "from_day": 100,
+          "to_day": 130,
+          "worst_local_output_pct": 0.6376656570023265,
+          "city": "T_GH_01_3",
+          "resource": "gold",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 7,
+          "from_day": 300,
+          "to_day": 330,
+          "worst_local_output_pct": 0.06516692851306194,
+          "city": "T_GH_01_3",
+          "resource": "coal",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 14,
+          "from_day": 300,
+          "to_day": 330,
+          "worst_local_output_pct": 0.14078129679580068,
+          "city": "T_GH_01_3",
+          "resource": "coal",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 30,
+          "from_day": 300,
+          "to_day": 330,
+          "worst_local_output_pct": 0.3362404645881023,
+          "city": "T_GH_01_3",
+          "resource": "coal",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 7,
+          "from_day": 399,
+          "to_day": 429,
+          "worst_local_output_pct": 0.05158113331831566,
+          "city": "T_GH_01_3",
+          "resource": "herb",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 14,
+          "from_day": 399,
+          "to_day": 429,
+          "worst_local_output_pct": 0.11206562570682492,
+          "city": "T_GH_01_3",
+          "resource": "herb",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 30,
+          "from_day": 399,
+          "to_day": 429,
+          "worst_local_output_pct": 0.2511642410823557,
+          "city": "T_GH_01_3",
+          "resource": "herb",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 7,
+          "from_day": 800,
+          "to_day": 830,
+          "worst_local_output_pct": 0.025274634221352857,
+          "city": "T_CS_04_3",
+          "resource": "wood",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 14,
+          "from_day": 800,
+          "to_day": 830,
+          "worst_local_output_pct": 0.054522778914757326,
+          "city": "T_CS_04_3",
+          "resource": "wood",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        },
+        {
+          "step_days": 30,
+          "from_day": 800,
+          "to_day": 830,
+          "worst_local_output_pct": 0.12996188674373857,
+          "city": "T_CS_04_3",
+          "resource": "wood",
+          "evidence": "[实测脚本]",
+          "assumption": "相同已逐日预热的全图存档分叉，只看随后30日新增产出；含换季、冬季与37日硬事件附近窗口。"
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "保守",
+      "params": {
+        "near_days": 1,
+        "far_max_days": 7
+      },
+      "key_outcomes": {
+        "elapsed_24h_s": 25.90774645700001,
+        "speedup_24h": 4.023235132549991,
+        "peak_rss_mib": 74.40625,
+        "worst_local_output_pct_all_checkpoints": 10.00899708678915,
+        "worst_warmed_30day_increment_pct": 0.18133088299043265,
+        "worst_local_output_pct_24h": 0.005531534621046384,
+        "horizons": [
+          {
+            "hours": 1,
+            "elapsed_s": 1.1716925009999999,
+            "speedup": 3.5494492628830083
+          },
+          {
+            "hours": 8,
+            "elapsed_s": 9.981893668000001,
+            "speedup": 3.4426258285202964
+          },
+          {
+            "hours": 24,
+            "elapsed_s": 25.90774645700001,
+            "speedup": 4.023235132549991
+          }
+        ]
+      },
+      "evidence": "[实测脚本]",
+      "assumption": "远景最大7日而非硬凑；实际遇库存/季节/外部事件先截断。"
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "均衡",
+      "params": {
+        "near_days": 1,
+        "far_max_days": 14
+      },
+      "key_outcomes": {
+        "elapsed_24h_s": 15.49723200300001,
+        "speedup_24h": 6.725907938322289,
+        "peak_rss_mib": 84.28125,
+        "worst_local_output_pct_all_checkpoints": 10.00899708678915,
+        "worst_warmed_30day_increment_pct": 0.3186450463941311,
+        "worst_local_output_pct_24h": 0.011777866533073203,
+        "horizons": [
+          {
+            "hours": 1,
+            "elapsed_s": 0.6751092930000002,
+            "speedup": 6.16028119761047
+          },
+          {
+            "hours": 8,
+            "elapsed_s": 5.099242795000002,
+            "speedup": 6.739025055385697
+          },
+          {
+            "hours": 24,
+            "elapsed_s": 15.49723200300001,
+            "speedup": 6.725907938322289
+          }
+        ]
+      },
+      "evidence": "[实测脚本]",
+      "assumption": "远景最大14日而非硬凑；实际遇库存/季节/外部事件先截断。"
+    },
+    {
+      "option_id": "OPT_AGGRESSIVE",
+      "label": "吞吐优先",
+      "params": {
+        "near_days": 1,
+        "far_max_days": 30
+      },
+      "key_outcomes": {
+        "elapsed_24h_s": 15.025472617000004,
+        "speedup_24h": 6.9370833389340145,
+        "peak_rss_mib": 83.890625,
+        "worst_local_output_pct_all_checkpoints": 12.76154819111461,
+        "worst_warmed_30day_increment_pct": 0.6376656570023265,
+        "worst_local_output_pct_24h": 0.024915889827359733,
+        "horizons": [
+          {
+            "hours": 1,
+            "elapsed_s": 0.5672454169999999,
+            "speedup": 7.331682124458662
+          },
+          {
+            "hours": 8,
+            "elapsed_s": 4.298977458000002,
+            "speedup": 7.993511316290318
+          },
+          {
+            "hours": 24,
+            "elapsed_s": 15.025472617000004,
+            "speedup": 6.9370833389340145
+          }
+        ]
+      },
+      "evidence": "[实测脚本]",
+      "assumption": "远景最大30日而非硬凑；实际遇库存/季节/外部事件先截断。"
+    }
+  ],
+  "microbenchmark": [
+    {
+      "kind": "ordinary_day",
+      "n": 776,
+      "p10_ms": 2.298000000000002,
+      "p50_ms": 2.315728999999976,
+      "p90_ms": 2.4419159999999636,
+      "p99_ms": 3.5000624999999985,
+      "p50_ms_amortized_per_city": 0.017813299999999817,
+      "evidence": "[实测脚本]",
+      "assumption": "800连续日中按事件互斥分组；包含13×33压力。每城为世界耗时÷130，不是独立单城延迟。"
+    },
+    {
+      "kind": "day_13_routes",
+      "n": 16,
+      "p10_ms": 2.3976880000000165,
+      "p50_ms": 2.4748960000001716,
+      "p90_ms": 3.2342079999999953,
+      "p99_ms": 8.14440615000004,
+      "p50_ms_amortized_per_city": 0.01903766153846286,
+      "evidence": "[实测脚本]",
+      "assumption": "800连续日中按事件互斥分组；包含13×33压力。每城为世界耗时÷130，不是独立单城延迟。"
+    },
+    {
+      "kind": "day_13_arrivals",
+      "n": 8,
+      "p10_ms": 2.388746300000048,
+      "p50_ms": 2.4503330000000005,
+      "p90_ms": 5.300158100000043,
+      "p99_ms": 10.290965810000118,
+      "p50_ms_amortized_per_city": 0.01884871538461539,
+      "evidence": "[实测脚本]",
+      "assumption": "800连续日中按事件互斥分组；包含13×33压力。每城为世界耗时÷130，不是独立单城延迟。"
+    }
+  ],
+  "boundary_tests": [
+    {
+      "test": "T02_pollution_industrial",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值123456，源952，500日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_pollution_near_cap",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值9999999000，源4758，500日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_pollution_saturate_cap",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值9999999999，源100000000，500日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_pollution_zero_floor",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值30，源-80，500日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_pollution_linear_k0",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值100，源70，500日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_cold_thaw",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "原单位；初值55000，源0，100日；100段共用最后一次变率锚点"
+    },
+    {
+      "test": "T02_faction_1_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_2_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_3_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_4_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_5_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_6_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_7_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_8_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_9_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_10_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_11_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_12_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_faction_13_33_goods",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "正负压力；完整100游戏日，无成交混入；同时核对独立半衰期公式"
+    },
+    {
+      "test": "T02_funded_population",
+      "observed": 0,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "恒人数同价、足额食物，逐日/整段；不外推断供"
+    },
+    {
+      "test": "zero_gold_no_fallback",
+      "observed": "0/1/99",
+      "target": "科学家/居民/食物=0/1/99",
+      "evidence": "[实测脚本]",
+      "assumption": "无黄金但其余供料充足"
+    },
+    {
+      "test": "higher_rank_eats_first",
+      "observed": "1/0",
+      "target": "1/0",
+      "evidence": "[实测脚本]",
+      "assumption": "6食物，仅够高阶科学家"
+    },
+    {
+      "test": "one_worker_one_slot",
+      "observed": 140,
+      "target": 140,
+      "evidence": "[实测脚本]",
+      "assumption": "20名农学家+10名农民+70居民；100田基产等效，不重复占用"
+    },
+    {
+      "test": "declarative_replacement",
+      "observed": "30/20/10",
+      "target": "居民/专科/专家=30/20/10",
+      "evidence": "[实测脚本]",
+      "assumption": "移除原100田；变更后重算专岗、闲置与真实日消耗"
+    },
+    {
+      "test": "stockout_day3",
+      "observed": 5,
+      "target": 5,
+      "evidence": "[实测脚本]",
+      "assumption": "5居民12粮，第2日末5人、第3日末2人、第4日末全亡；强制逐日与LOD一致"
+    },
+    {
+      "test": "grace_steel_plant",
+      "observed": 1,
+      "target": 1,
+      "evidence": "[实测脚本]",
+      "assumption": "初始1座，缺原料/燃料至30日；第29日仍在"
+    },
+    {
+      "test": "grace_nuclear_power",
+      "observed": 0,
+      "target": 0,
+      "evidence": "[实测脚本]",
+      "assumption": "初始1座，缺原料/燃料至60日；第59日仍在"
+    },
+    {
+      "test": "city_0_population",
+      "observed": 0.6496531780974804,
+      "target": "9状态有限且健康有界",
+      "evidence": "[实测脚本]",
+      "assumption": "单城人口0，实测字段为工作效率；不逐人建对象"
+    },
+    {
+      "test": "city_500_population",
+      "observed": 0.8957552171642462,
+      "target": "9状态有限且健康有界",
+      "evidence": "[实测脚本]",
+      "assumption": "单城人口500，实测字段为工作效率；不逐人建对象"
+    },
+    {
+      "test": "city_2000_population",
+      "observed": 0.9072638039149121,
+      "target": "9状态有限且健康有界",
+      "evidence": "[实测脚本]",
+      "assumption": "单城人口2000，实测字段为工作效率；不逐人建对象"
+    },
+    {
+      "test": "city_100000_population",
+      "observed": 0.8447757131734795,
+      "target": "9状态有限且健康有界",
+      "evidence": "[实测脚本]",
+      "assumption": "单城人口100000，实测字段为工作效率；不逐人建对象"
+    },
+    {
+      "test": "city_1000000_population",
+      "observed": 0.7985420596095771,
+      "target": "9状态有限且健康有界",
+      "evidence": "[实测脚本]",
+      "assumption": "单城人口1000000，实测字段为工作效率；不逐人建对象"
+    },
+    {
+      "test": "non_aligned_arrival",
+      "observed": 13,
+      "target": 13,
+      "evidence": "[实测脚本]",
+      "assumption": "请求步长30；第37日边界前0笔、后13笔；相同终点不重入"
+    },
+    {
+      "test": "astar_vs_floyd_all_pairs",
+      "observed": 1.4210854715202004e-14,
+      "target": "绝对差 < 1e-9",
+      "evidence": "[实测脚本]",
+      "assumption": "16770组：每图8385无序非自对，纯陆/全海路开放；单位游戏日"
+    }
+  ],
+  "replay": {
+    "seed": 20261231,
+    "step": 14,
+    "days": 101,
+    "sha256": "3eff0afc3afe174caaa0e8a0db21409b5bb2b3fa7e12dad04030674d1aa9c472",
+    "evidence": "[实测脚本]",
+    "assumption": "独立创建两个世界同种子同输入重放比对。"
+  },
+  "numeric_fingerprints": [
+    {
+      "hours": 1,
+      "step": 1,
+      "sha256": "a8b33f35dd2eca199cf3b48fb6e5d9a42e2774270dd567a0e3e08b7bd29b4755",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 8,
+      "step": 1,
+      "sha256": "5ba8562e86c93d5f4208592fd608e45ffd6968fa0e31129d7f1e739e5184d13e",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 24,
+      "step": 1,
+      "sha256": "f3589814690d90285864c243f0fd32826dd1414e4e58e9f3454d658ded8a31ef",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 1,
+      "step": 7,
+      "sha256": "b1ec168f582cba32f56b88c2689efedd0024238f623f5d312609b5c5548ad081",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 8,
+      "step": 7,
+      "sha256": "f04d32cf43deba54e08a9898f3b526ea0c10fa85a355d13b6eb3e041dc6e5a90",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 24,
+      "step": 7,
+      "sha256": "87ed4bc1d2d066c1b9e3f3828dab98966e03140af680155a4b8ce873f04da564",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 1,
+      "step": 14,
+      "sha256": "0b0449cc35f0c7067f6b88bc077fef1266f540d3798ecaedb4425fefd1a7482b",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 8,
+      "step": 14,
+      "sha256": "ff4d53f84e821190fffff3a776668d9cdc4c920fac3d3527c0c13c49d36ccd71",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 24,
+      "step": 14,
+      "sha256": "25ce7b892f6da188848c309926ff9a5159cd4badfe94b6da37196b75978d0fd3",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 1,
+      "step": 30,
+      "sha256": "010346394dadbccb439dec75ab4ccf85c3da6a9bde30aab258fd6633e824cc31",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 8,
+      "step": 30,
+      "sha256": "fd87ad9fd1d4b1ab389c101c1a04c9c9c86a26ad4054dfc65df6aea1a74d6566",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    },
+    {
+      "hours": 24,
+      "step": 30,
+      "sha256": "c50afb62fbf4f758988eb67b29ca200a25a404bdfedffd4234d9ee908a0d29da",
+      "evidence": "[实测脚本]",
+      "assumption": "全城库存/累计产出/人数/状态/建筑和全势力压力/事件终态；哈希不含计时、日期和主机。"
+    }
+  ],
+  "tables": {
+    "offline": "offline.csv",
+    "raw_windows": "windows.csv",
+    "raw_one_day": "single_day.csv",
+    "single_day_percentiles": "single_day_stats.csv",
+    "economy_by_resource": "resources.csv",
+    "city_outcomes": "cities.csv",
+    "status_error": "status.csv",
+    "economic_error_scan": "accuracy.csv",
+    "warmed_windows": "warmed_windows.csv",
+    "tests": "boundaries.csv",
+    "fingerprints": "fingerprints.csv"
+  },
+  "scope_note": {
+    "evidence": "[文档记载]",
+    "assumption": "配置与几何真实、AI行为/负载构造；原型不调用Cocos引擎。",
+    "counts": {
+      "resources_count": 44,
+      "buildings_count": 125,
+      "professions_count": 15,
+      "territories_count": 130,
+      "edges_count": 269,
+      "goods_count": 33,
+      "upkeep_rows": 39,
+      "binding_rows": 27,
+      "status_count": 9
+    }
+  }
+}

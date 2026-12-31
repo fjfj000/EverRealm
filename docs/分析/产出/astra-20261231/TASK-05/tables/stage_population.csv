@@ -1,0 +1,406 @@
+evidence,stage,density,upkeep,profession,total,hard_required,compatible_fishermen,facility_in_preset,covered_slots
+[模型推演],1,lean,low,scientist,0,0,0,False,[]
+[模型推演],1,lean,low,medical_expert,0,0,0,False,[]
+[模型推演],1,lean,low,marx_scholar,0,0,0,False,[]
+[模型推演],1,lean,low,civ_engineer,0,0,0,False,[]
+[模型推演],1,lean,low,specialist_doctor,0,0,0,False,[]
+[模型推演],1,lean,low,teacher,0,0,0,False,[]
+[模型推演],1,lean,low,agronomist,0,0,0,False,[]
+[模型推演],1,lean,low,monk,0,0,0,False,[]
+[模型推演],1,lean,low,general_doctor,0,0,0,False,[]
+[模型推演],1,lean,low,master_lumberjack,0,0,0,True,[]
+[模型推演],1,lean,low,fisherman,3,0,0,True,"[{""building"": ""small_boat"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],1,lean,low,farmer,10,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 4, ""profession"": ""farmer""}]"
+[模型推演],1,lean,low,lumberjack,1,0,0,True,"[{""building"": ""sawmill"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,lean,low,sailor,245,248,3,True,[]
+[模型推演],1,lean,low,resident,836,784,0,,[]
+[模型推演],1,lean,current,scientist,0,0,0,False,[]
+[模型推演],1,lean,current,medical_expert,0,0,0,False,[]
+[模型推演],1,lean,current,marx_scholar,0,0,0,False,[]
+[模型推演],1,lean,current,civ_engineer,0,0,0,False,[]
+[模型推演],1,lean,current,specialist_doctor,0,0,0,False,[]
+[模型推演],1,lean,current,teacher,0,0,0,False,[]
+[模型推演],1,lean,current,agronomist,0,0,0,False,[]
+[模型推演],1,lean,current,monk,0,0,0,False,[]
+[模型推演],1,lean,current,general_doctor,0,0,0,False,[]
+[模型推演],1,lean,current,master_lumberjack,0,0,0,True,[]
+[模型推演],1,lean,current,fisherman,3,0,0,True,"[{""building"": ""small_boat"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],1,lean,current,farmer,10,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 4, ""profession"": ""farmer""}]"
+[模型推演],1,lean,current,lumberjack,1,0,0,True,"[{""building"": ""sawmill"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,lean,current,sailor,245,248,3,True,[]
+[模型推演],1,lean,current,resident,836,784,0,,[]
+[模型推演],1,lean,high,scientist,0,0,0,False,[]
+[模型推演],1,lean,high,medical_expert,0,0,0,False,[]
+[模型推演],1,lean,high,marx_scholar,0,0,0,False,[]
+[模型推演],1,lean,high,civ_engineer,0,0,0,False,[]
+[模型推演],1,lean,high,specialist_doctor,0,0,0,False,[]
+[模型推演],1,lean,high,teacher,0,0,0,False,[]
+[模型推演],1,lean,high,agronomist,0,0,0,False,[]
+[模型推演],1,lean,high,monk,0,0,0,False,[]
+[模型推演],1,lean,high,general_doctor,0,0,0,False,[]
+[模型推演],1,lean,high,master_lumberjack,0,0,0,True,[]
+[模型推演],1,lean,high,fisherman,3,0,0,True,"[{""building"": ""small_boat"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],1,lean,high,farmer,10,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 4, ""profession"": ""farmer""}]"
+[模型推演],1,lean,high,lumberjack,1,0,0,True,"[{""building"": ""sawmill"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,lean,high,sailor,245,248,3,True,[]
+[模型推演],1,lean,high,resident,836,784,0,,[]
+[模型推演],1,normal,low,scientist,0,0,0,False,[]
+[模型推演],1,normal,low,medical_expert,0,0,0,False,[]
+[模型推演],1,normal,low,marx_scholar,0,0,0,False,[]
+[模型推演],1,normal,low,civ_engineer,0,0,0,False,[]
+[模型推演],1,normal,low,specialist_doctor,0,0,0,False,[]
+[模型推演],1,normal,low,teacher,0,0,0,False,[]
+[模型推演],1,normal,low,agronomist,0,0,0,False,[]
+[模型推演],1,normal,low,monk,0,0,0,False,[]
+[模型推演],1,normal,low,general_doctor,0,0,0,False,[]
+[模型推演],1,normal,low,master_lumberjack,0,0,0,True,[]
+[模型推演],1,normal,low,fisherman,5,0,0,True,"[{""building"": ""small_boat"", ""count"": 5, ""profession"": ""fisherman""}]"
+[模型推演],1,normal,low,farmer,20,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 14, ""profession"": ""farmer""}]"
+[模型推演],1,normal,low,lumberjack,2,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],1,normal,low,sailor,243,248,5,True,[]
+[模型推演],1,normal,low,resident,825,784,0,,[]
+[模型推演],1,normal,current,scientist,0,0,0,False,[]
+[模型推演],1,normal,current,medical_expert,0,0,0,False,[]
+[模型推演],1,normal,current,marx_scholar,0,0,0,False,[]
+[模型推演],1,normal,current,civ_engineer,0,0,0,False,[]
+[模型推演],1,normal,current,specialist_doctor,0,0,0,False,[]
+[模型推演],1,normal,current,teacher,0,0,0,False,[]
+[模型推演],1,normal,current,agronomist,0,0,0,False,[]
+[模型推演],1,normal,current,monk,0,0,0,False,[]
+[模型推演],1,normal,current,general_doctor,0,0,0,False,[]
+[模型推演],1,normal,current,master_lumberjack,0,0,0,True,[]
+[模型推演],1,normal,current,fisherman,5,0,0,True,"[{""building"": ""small_boat"", ""count"": 5, ""profession"": ""fisherman""}]"
+[模型推演],1,normal,current,farmer,20,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 14, ""profession"": ""farmer""}]"
+[模型推演],1,normal,current,lumberjack,2,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],1,normal,current,sailor,243,248,5,True,[]
+[模型推演],1,normal,current,resident,825,784,0,,[]
+[模型推演],1,normal,high,scientist,0,0,0,False,[]
+[模型推演],1,normal,high,medical_expert,0,0,0,False,[]
+[模型推演],1,normal,high,marx_scholar,0,0,0,False,[]
+[模型推演],1,normal,high,civ_engineer,0,0,0,False,[]
+[模型推演],1,normal,high,specialist_doctor,0,0,0,False,[]
+[模型推演],1,normal,high,teacher,0,0,0,False,[]
+[模型推演],1,normal,high,agronomist,0,0,0,False,[]
+[模型推演],1,normal,high,monk,0,0,0,False,[]
+[模型推演],1,normal,high,general_doctor,0,0,0,False,[]
+[模型推演],1,normal,high,master_lumberjack,0,0,0,True,[]
+[模型推演],1,normal,high,fisherman,5,0,0,True,"[{""building"": ""small_boat"", ""count"": 5, ""profession"": ""fisherman""}]"
+[模型推演],1,normal,high,farmer,20,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 14, ""profession"": ""farmer""}]"
+[模型推演],1,normal,high,lumberjack,2,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],1,normal,high,sailor,243,248,5,True,[]
+[模型推演],1,normal,high,resident,825,784,0,,[]
+[模型推演],1,dense,low,scientist,0,0,0,False,[]
+[模型推演],1,dense,low,medical_expert,0,0,0,False,[]
+[模型推演],1,dense,low,marx_scholar,0,0,0,False,[]
+[模型推演],1,dense,low,civ_engineer,0,0,0,False,[]
+[模型推演],1,dense,low,specialist_doctor,0,0,0,False,[]
+[模型推演],1,dense,low,teacher,0,0,0,False,[]
+[模型推演],1,dense,low,agronomist,0,0,0,False,[]
+[模型推演],1,dense,low,monk,0,0,0,False,[]
+[模型推演],1,dense,low,general_doctor,0,0,0,False,[]
+[模型推演],1,dense,low,master_lumberjack,0,0,0,True,[]
+[模型推演],1,dense,low,fisherman,8,0,0,True,"[{""building"": ""small_boat"", ""count"": 8, ""profession"": ""fisherman""}]"
+[模型推演],1,dense,low,farmer,30,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],1,dense,low,lumberjack,3,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}, {""building"": ""lumber_camp"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,dense,low,sailor,240,248,8,True,[]
+[模型推演],1,dense,low,resident,814,784,0,,[]
+[模型推演],1,dense,current,scientist,0,0,0,False,[]
+[模型推演],1,dense,current,medical_expert,0,0,0,False,[]
+[模型推演],1,dense,current,marx_scholar,0,0,0,False,[]
+[模型推演],1,dense,current,civ_engineer,0,0,0,False,[]
+[模型推演],1,dense,current,specialist_doctor,0,0,0,False,[]
+[模型推演],1,dense,current,teacher,0,0,0,False,[]
+[模型推演],1,dense,current,agronomist,0,0,0,False,[]
+[模型推演],1,dense,current,monk,0,0,0,False,[]
+[模型推演],1,dense,current,general_doctor,0,0,0,False,[]
+[模型推演],1,dense,current,master_lumberjack,0,0,0,True,[]
+[模型推演],1,dense,current,fisherman,8,0,0,True,"[{""building"": ""small_boat"", ""count"": 8, ""profession"": ""fisherman""}]"
+[模型推演],1,dense,current,farmer,30,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],1,dense,current,lumberjack,3,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}, {""building"": ""lumber_camp"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,dense,current,sailor,240,248,8,True,[]
+[模型推演],1,dense,current,resident,814,784,0,,[]
+[模型推演],1,dense,high,scientist,0,0,0,False,[]
+[模型推演],1,dense,high,medical_expert,0,0,0,False,[]
+[模型推演],1,dense,high,marx_scholar,0,0,0,False,[]
+[模型推演],1,dense,high,civ_engineer,0,0,0,False,[]
+[模型推演],1,dense,high,specialist_doctor,0,0,0,False,[]
+[模型推演],1,dense,high,teacher,0,0,0,False,[]
+[模型推演],1,dense,high,agronomist,0,0,0,False,[]
+[模型推演],1,dense,high,monk,0,0,0,False,[]
+[模型推演],1,dense,high,general_doctor,0,0,0,False,[]
+[模型推演],1,dense,high,master_lumberjack,0,0,0,True,[]
+[模型推演],1,dense,high,fisherman,8,0,0,True,"[{""building"": ""small_boat"", ""count"": 8, ""profession"": ""fisherman""}]"
+[模型推演],1,dense,high,farmer,30,0,0,True,"[{""building"": ""hemp_field"", ""count"": 2, ""profession"": ""farmer""}, {""building"": ""cotton_field"", ""count"": 1, ""profession"": ""farmer""}, {""building"": ""herb_garden"", ""count"": 3, ""profession"": ""farmer""}, {""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],1,dense,high,lumberjack,3,0,0,True,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}, {""building"": ""lumber_camp"", ""count"": 1, ""profession"": ""lumberjack""}]"
+[模型推演],1,dense,high,sailor,240,248,8,True,[]
+[模型推演],1,dense,high,resident,814,784,0,,[]
+[模型推演],2,lean,low,scientist,0,0,0,False,[]
+[模型推演],2,lean,low,medical_expert,0,0,0,False,[]
+[模型推演],2,lean,low,marx_scholar,0,0,0,False,[]
+[模型推演],2,lean,low,civ_engineer,0,0,0,False,[]
+[模型推演],2,lean,low,specialist_doctor,0,0,0,False,[]
+[模型推演],2,lean,low,teacher,1,0,0,False,[]
+[模型推演],2,lean,low,agronomist,0,0,0,False,[]
+[模型推演],2,lean,low,monk,1,0,0,False,[]
+[模型推演],2,lean,low,general_doctor,10,10,0,True,[]
+[模型推演],2,lean,low,master_lumberjack,0,0,0,False,[]
+[模型推演],2,lean,low,fisherman,3,0,0,False,"[{""building"": ""fishery"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],2,lean,low,farmer,12,0,0,False,"[{""building"": ""paddy"", ""count"": 12, ""profession"": ""farmer""}]"
+[模型推演],2,lean,low,lumberjack,2,0,0,False,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],2,lean,low,sailor,6,6,0,False,[]
+[模型推演],2,lean,low,resident,3595,3485,0,,[]
+[模型推演],2,lean,current,scientist,0,0,0,False,[]
+[模型推演],2,lean,current,medical_expert,0,0,0,False,[]
+[模型推演],2,lean,current,marx_scholar,0,0,0,False,[]
+[模型推演],2,lean,current,civ_engineer,0,0,0,False,[]
+[模型推演],2,lean,current,specialist_doctor,0,0,0,False,[]
+[模型推演],2,lean,current,teacher,1,0,0,False,[]
+[模型推演],2,lean,current,agronomist,0,0,0,False,[]
+[模型推演],2,lean,current,monk,1,0,0,False,[]
+[模型推演],2,lean,current,general_doctor,10,10,0,True,[]
+[模型推演],2,lean,current,master_lumberjack,0,0,0,False,[]
+[模型推演],2,lean,current,fisherman,3,0,0,False,"[{""building"": ""fishery"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],2,lean,current,farmer,12,0,0,False,"[{""building"": ""paddy"", ""count"": 12, ""profession"": ""farmer""}]"
+[模型推演],2,lean,current,lumberjack,2,0,0,False,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],2,lean,current,sailor,6,6,0,False,[]
+[模型推演],2,lean,current,resident,3595,3485,0,,[]
+[模型推演],2,lean,high,scientist,0,0,0,False,[]
+[模型推演],2,lean,high,medical_expert,0,0,0,False,[]
+[模型推演],2,lean,high,marx_scholar,0,0,0,False,[]
+[模型推演],2,lean,high,civ_engineer,0,0,0,False,[]
+[模型推演],2,lean,high,specialist_doctor,0,0,0,False,[]
+[模型推演],2,lean,high,teacher,1,0,0,False,[]
+[模型推演],2,lean,high,agronomist,0,0,0,False,[]
+[模型推演],2,lean,high,monk,1,0,0,False,[]
+[模型推演],2,lean,high,general_doctor,10,10,0,True,[]
+[模型推演],2,lean,high,master_lumberjack,0,0,0,False,[]
+[模型推演],2,lean,high,fisherman,3,0,0,False,"[{""building"": ""fishery"", ""count"": 3, ""profession"": ""fisherman""}]"
+[模型推演],2,lean,high,farmer,12,0,0,False,"[{""building"": ""paddy"", ""count"": 12, ""profession"": ""farmer""}]"
+[模型推演],2,lean,high,lumberjack,2,0,0,False,"[{""building"": ""sawmill"", ""count"": 2, ""profession"": ""lumberjack""}]"
+[模型推演],2,lean,high,sailor,6,6,0,False,[]
+[模型推演],2,lean,high,resident,3595,3485,0,,[]
+[模型推演],2,normal,low,scientist,0,0,0,False,[]
+[模型推演],2,normal,low,medical_expert,0,0,0,False,[]
+[模型推演],2,normal,low,marx_scholar,0,0,0,False,[]
+[模型推演],2,normal,low,civ_engineer,0,0,0,False,[]
+[模型推演],2,normal,low,specialist_doctor,0,0,0,False,[]
+[模型推演],2,normal,low,teacher,2,0,0,False,[]
+[模型推演],2,normal,low,agronomist,0,0,0,False,[]
+[模型推演],2,normal,low,monk,2,0,0,False,[]
+[模型推演],2,normal,low,general_doctor,10,10,0,True,[]
+[模型推演],2,normal,low,master_lumberjack,0,0,0,False,[]
+[模型推演],2,normal,low,fisherman,6,0,0,False,"[{""building"": ""fishery"", ""count"": 6, ""profession"": ""fisherman""}]"
+[模型推演],2,normal,low,farmer,24,0,0,False,"[{""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],2,normal,low,lumberjack,3,0,0,False,"[{""building"": ""sawmill"", ""count"": 3, ""profession"": ""lumberjack""}]"
+[模型推演],2,normal,low,sailor,6,6,0,False,[]
+[模型推演],2,normal,low,resident,3577,3485,0,,[]
+[模型推演],2,normal,current,scientist,0,0,0,False,[]
+[模型推演],2,normal,current,medical_expert,0,0,0,False,[]
+[模型推演],2,normal,current,marx_scholar,0,0,0,False,[]
+[模型推演],2,normal,current,civ_engineer,0,0,0,False,[]
+[模型推演],2,normal,current,specialist_doctor,0,0,0,False,[]
+[模型推演],2,normal,current,teacher,2,0,0,False,[]
+[模型推演],2,normal,current,agronomist,0,0,0,False,[]
+[模型推演],2,normal,current,monk,2,0,0,False,[]
+[模型推演],2,normal,current,general_doctor,10,10,0,True,[]
+[模型推演],2,normal,current,master_lumberjack,0,0,0,False,[]
+[模型推演],2,normal,current,fisherman,6,0,0,False,"[{""building"": ""fishery"", ""count"": 6, ""profession"": ""fisherman""}]"
+[模型推演],2,normal,current,farmer,24,0,0,False,"[{""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],2,normal,current,lumberjack,3,0,0,False,"[{""building"": ""sawmill"", ""count"": 3, ""profession"": ""lumberjack""}]"
+[模型推演],2,normal,current,sailor,6,6,0,False,[]
+[模型推演],2,normal,current,resident,3577,3485,0,,[]
+[模型推演],2,normal,high,scientist,0,0,0,False,[]
+[模型推演],2,normal,high,medical_expert,0,0,0,False,[]
+[模型推演],2,normal,high,marx_scholar,0,0,0,False,[]
+[模型推演],2,normal,high,civ_engineer,0,0,0,False,[]
+[模型推演],2,normal,high,specialist_doctor,0,0,0,False,[]
+[模型推演],2,normal,high,teacher,2,0,0,False,[]
+[模型推演],2,normal,high,agronomist,0,0,0,False,[]
+[模型推演],2,normal,high,monk,2,0,0,False,[]
+[模型推演],2,normal,high,general_doctor,10,10,0,True,[]
+[模型推演],2,normal,high,master_lumberjack,0,0,0,False,[]
+[模型推演],2,normal,high,fisherman,6,0,0,False,"[{""building"": ""fishery"", ""count"": 6, ""profession"": ""fisherman""}]"
+[模型推演],2,normal,high,farmer,24,0,0,False,"[{""building"": ""paddy"", ""count"": 24, ""profession"": ""farmer""}]"
+[模型推演],2,normal,high,lumberjack,3,0,0,False,"[{""building"": ""sawmill"", ""count"": 3, ""profession"": ""lumberjack""}]"
+[模型推演],2,normal,high,sailor,6,6,0,False,[]
+[模型推演],2,normal,high,resident,3577,3485,0,,[]
+[模型推演],2,dense,low,scientist,0,0,0,False,[]
+[模型推演],2,dense,low,medical_expert,0,0,0,False,[]
+[模型推演],2,dense,low,marx_scholar,0,0,0,False,[]
+[模型推演],2,dense,low,civ_engineer,0,0,0,False,[]
+[模型推演],2,dense,low,specialist_doctor,0,0,0,False,[]
+[模型推演],2,dense,low,teacher,3,0,0,False,[]
+[模型推演],2,dense,low,agronomist,0,0,0,False,[]
+[模型推演],2,dense,low,monk,3,0,0,False,[]
+[模型推演],2,dense,low,general_doctor,10,10,0,True,[]
+[模型推演],2,dense,low,master_lumberjack,0,0,0,False,[]
+[模型推演],2,dense,low,fisherman,9,0,0,False,"[{""building"": ""fishery"", ""count"": 9, ""profession"": ""fisherman""}]"
+[模型推演],2,dense,low,farmer,36,0,0,False,"[{""building"": ""paddy"", ""count"": 36, ""profession"": ""farmer""}]"
+[模型推演],2,dense,low,lumberjack,5,0,0,False,"[{""building"": ""sawmill"", ""count"": 5, ""profession"": ""lumberjack""}]"
+[模型推演],2,dense,low,sailor,6,6,0,False,[]
+[模型推演],2,dense,low,resident,3558,3485,0,,[]
+[模型推演],2,dense,current,scientist,0,0,0,False,[]
+[模型推演],2,dense,current,medical_expert,0,0,0,False,[]
+[模型推演],2,dense,current,marx_scholar,0,0,0,False,[]
+[模型推演],2,dense,current,civ_engineer,0,0,0,False,[]
+[模型推演],2,dense,current,specialist_doctor,0,0,0,False,[]
+[模型推演],2,dense,current,teacher,3,0,0,False,[]
+[模型推演],2,dense,current,agronomist,0,0,0,False,[]
+[模型推演],2,dense,current,monk,3,0,0,False,[]
+[模型推演],2,dense,current,general_doctor,10,10,0,True,[]
+[模型推演],2,dense,current,master_lumberjack,0,0,0,False,[]
+[模型推演],2,dense,current,fisherman,9,0,0,False,"[{""building"": ""fishery"", ""count"": 9, ""profession"": ""fisherman""}]"
+[模型推演],2,dense,current,farmer,36,0,0,False,"[{""building"": ""paddy"", ""count"": 36, ""profession"": ""farmer""}]"
+[模型推演],2,dense,current,lumberjack,5,0,0,False,"[{""building"": ""sawmill"", ""count"": 5, ""profession"": ""lumberjack""}]"
+[模型推演],2,dense,current,sailor,6,6,0,False,[]
+[模型推演],2,dense,current,resident,3558,3485,0,,[]
+[模型推演],2,dense,high,scientist,0,0,0,False,[]
+[模型推演],2,dense,high,medical_expert,0,0,0,False,[]
+[模型推演],2,dense,high,marx_scholar,0,0,0,False,[]
+[模型推演],2,dense,high,civ_engineer,0,0,0,False,[]
+[模型推演],2,dense,high,specialist_doctor,0,0,0,False,[]
+[模型推演],2,dense,high,teacher,3,0,0,False,[]
+[模型推演],2,dense,high,agronomist,0,0,0,False,[]
+[模型推演],2,dense,high,monk,3,0,0,False,[]
+[模型推演],2,dense,high,general_doctor,10,10,0,True,[]
+[模型推演],2,dense,high,master_lumberjack,0,0,0,False,[]
+[模型推演],2,dense,high,fisherman,9,0,0,False,"[{""building"": ""fishery"", ""count"": 9, ""profession"": ""fisherman""}]"
+[模型推演],2,dense,high,farmer,36,0,0,False,"[{""building"": ""paddy"", ""count"": 36, ""profession"": ""farmer""}]"
+[模型推演],2,dense,high,lumberjack,5,0,0,False,"[{""building"": ""sawmill"", ""count"": 5, ""profession"": ""lumberjack""}]"
+[模型推演],2,dense,high,sailor,6,6,0,False,[]
+[模型推演],2,dense,high,resident,3558,3485,0,,[]
+[模型推演],3,lean,low,scientist,2,0,0,True,[]
+[模型推演],3,lean,low,medical_expert,10,10,0,True,[]
+[模型推演],3,lean,low,marx_scholar,2,0,0,False,[]
+[模型推演],3,lean,low,civ_engineer,6,0,0,True,[]
+[模型推演],3,lean,low,specialist_doctor,30,30,0,True,[]
+[模型推演],3,lean,low,teacher,3,0,0,False,[]
+[模型推演],3,lean,low,agronomist,3,0,0,True,"[{""building"": ""hemp_field"", ""count"": 3, ""profession"": ""agronomist""}]"
+[模型推演],3,lean,low,monk,0,0,0,False,[]
+[模型推演],3,lean,low,general_doctor,20,20,0,True,[]
+[模型推演],3,lean,low,master_lumberjack,2,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 2, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,lean,low,fisherman,7,0,0,False,"[{""building"": ""modern_boat"", ""count"": 7, ""profession"": ""fisherman""}]"
+[模型推演],3,lean,low,farmer,0,0,0,False,[]
+[模型推演],3,lean,low,lumberjack,0,0,0,False,[]
+[模型推演],3,lean,low,sailor,707,714,7,False,[]
+[模型推演],3,lean,low,resident,10598,10507,0,,[]
+[模型推演],3,lean,current,scientist,2,0,0,True,[]
+[模型推演],3,lean,current,medical_expert,10,10,0,True,[]
+[模型推演],3,lean,current,marx_scholar,2,0,0,False,[]
+[模型推演],3,lean,current,civ_engineer,6,0,0,True,[]
+[模型推演],3,lean,current,specialist_doctor,30,30,0,True,[]
+[模型推演],3,lean,current,teacher,3,0,0,False,[]
+[模型推演],3,lean,current,agronomist,3,0,0,True,"[{""building"": ""hemp_field"", ""count"": 3, ""profession"": ""agronomist""}]"
+[模型推演],3,lean,current,monk,0,0,0,False,[]
+[模型推演],3,lean,current,general_doctor,20,20,0,True,[]
+[模型推演],3,lean,current,master_lumberjack,2,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 2, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,lean,current,fisherman,7,0,0,False,"[{""building"": ""modern_boat"", ""count"": 7, ""profession"": ""fisherman""}]"
+[模型推演],3,lean,current,farmer,0,0,0,False,[]
+[模型推演],3,lean,current,lumberjack,0,0,0,False,[]
+[模型推演],3,lean,current,sailor,707,714,7,False,[]
+[模型推演],3,lean,current,resident,10598,10507,0,,[]
+[模型推演],3,lean,high,scientist,2,0,0,True,[]
+[模型推演],3,lean,high,medical_expert,10,10,0,True,[]
+[模型推演],3,lean,high,marx_scholar,2,0,0,False,[]
+[模型推演],3,lean,high,civ_engineer,6,0,0,True,[]
+[模型推演],3,lean,high,specialist_doctor,30,30,0,True,[]
+[模型推演],3,lean,high,teacher,3,0,0,False,[]
+[模型推演],3,lean,high,agronomist,3,0,0,True,"[{""building"": ""hemp_field"", ""count"": 3, ""profession"": ""agronomist""}]"
+[模型推演],3,lean,high,monk,0,0,0,False,[]
+[模型推演],3,lean,high,general_doctor,20,20,0,True,[]
+[模型推演],3,lean,high,master_lumberjack,2,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 2, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,lean,high,fisherman,7,0,0,False,"[{""building"": ""modern_boat"", ""count"": 7, ""profession"": ""fisherman""}]"
+[模型推演],3,lean,high,farmer,0,0,0,False,[]
+[模型推演],3,lean,high,lumberjack,0,0,0,False,[]
+[模型推演],3,lean,high,sailor,707,714,7,False,[]
+[模型推演],3,lean,high,resident,10598,10507,0,,[]
+[模型推演],3,normal,low,scientist,4,0,0,True,[]
+[模型推演],3,normal,low,medical_expert,10,10,0,True,[]
+[模型推演],3,normal,low,marx_scholar,3,0,0,False,[]
+[模型推演],3,normal,low,civ_engineer,12,0,0,True,[]
+[模型推演],3,normal,low,specialist_doctor,30,30,0,True,[]
+[模型推演],3,normal,low,teacher,6,0,0,False,[]
+[模型推演],3,normal,low,agronomist,6,0,0,True,"[{""building"": ""hemp_field"", ""count"": 6, ""profession"": ""agronomist""}]"
+[模型推演],3,normal,low,monk,0,0,0,False,[]
+[模型推演],3,normal,low,general_doctor,20,20,0,True,[]
+[模型推演],3,normal,low,master_lumberjack,3,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 3, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,normal,low,fisherman,14,0,0,False,"[{""building"": ""modern_boat"", ""count"": 14, ""profession"": ""fisherman""}]"
+[模型推演],3,normal,low,farmer,0,0,0,False,[]
+[模型推演],3,normal,low,lumberjack,0,0,0,False,[]
+[模型推演],3,normal,low,sailor,700,714,14,False,[]
+[模型推演],3,normal,low,resident,10582,10507,0,,[]
+[模型推演],3,normal,current,scientist,4,0,0,True,[]
+[模型推演],3,normal,current,medical_expert,10,10,0,True,[]
+[模型推演],3,normal,current,marx_scholar,3,0,0,False,[]
+[模型推演],3,normal,current,civ_engineer,12,0,0,True,[]
+[模型推演],3,normal,current,specialist_doctor,30,30,0,True,[]
+[模型推演],3,normal,current,teacher,6,0,0,False,[]
+[模型推演],3,normal,current,agronomist,6,0,0,True,"[{""building"": ""hemp_field"", ""count"": 6, ""profession"": ""agronomist""}]"
+[模型推演],3,normal,current,monk,0,0,0,False,[]
+[模型推演],3,normal,current,general_doctor,20,20,0,True,[]
+[模型推演],3,normal,current,master_lumberjack,3,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 3, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,normal,current,fisherman,14,0,0,False,"[{""building"": ""modern_boat"", ""count"": 14, ""profession"": ""fisherman""}]"
+[模型推演],3,normal,current,farmer,0,0,0,False,[]
+[模型推演],3,normal,current,lumberjack,0,0,0,False,[]
+[模型推演],3,normal,current,sailor,700,714,14,False,[]
+[模型推演],3,normal,current,resident,10582,10507,0,,[]
+[模型推演],3,normal,high,scientist,4,0,0,True,[]
+[模型推演],3,normal,high,medical_expert,10,10,0,True,[]
+[模型推演],3,normal,high,marx_scholar,3,0,0,False,[]
+[模型推演],3,normal,high,civ_engineer,12,0,0,True,[]
+[模型推演],3,normal,high,specialist_doctor,30,30,0,True,[]
+[模型推演],3,normal,high,teacher,6,0,0,False,[]
+[模型推演],3,normal,high,agronomist,6,0,0,True,"[{""building"": ""hemp_field"", ""count"": 6, ""profession"": ""agronomist""}]"
+[模型推演],3,normal,high,monk,0,0,0,False,[]
+[模型推演],3,normal,high,general_doctor,20,20,0,True,[]
+[模型推演],3,normal,high,master_lumberjack,3,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 3, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,normal,high,fisherman,14,0,0,False,"[{""building"": ""modern_boat"", ""count"": 14, ""profession"": ""fisherman""}]"
+[模型推演],3,normal,high,farmer,0,0,0,False,[]
+[模型推演],3,normal,high,lumberjack,0,0,0,False,[]
+[模型推演],3,normal,high,sailor,700,714,14,False,[]
+[模型推演],3,normal,high,resident,10582,10507,0,,[]
+[模型推演],3,dense,low,scientist,6,0,0,True,[]
+[模型推演],3,dense,low,medical_expert,10,10,0,True,[]
+[模型推演],3,dense,low,marx_scholar,5,0,0,False,[]
+[模型推演],3,dense,low,civ_engineer,18,0,0,True,[]
+[模型推演],3,dense,low,specialist_doctor,30,30,0,True,[]
+[模型推演],3,dense,low,teacher,9,0,0,False,[]
+[模型推演],3,dense,low,agronomist,9,0,0,True,"[{""building"": ""hemp_field"", ""count"": 9, ""profession"": ""agronomist""}]"
+[模型推演],3,dense,low,monk,0,0,0,False,[]
+[模型推演],3,dense,low,general_doctor,20,20,0,True,[]
+[模型推演],3,dense,low,master_lumberjack,5,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 4, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,dense,low,fisherman,21,0,0,False,"[{""building"": ""modern_boat"", ""count"": 21, ""profession"": ""fisherman""}]"
+[模型推演],3,dense,low,farmer,0,0,0,False,[]
+[模型推演],3,dense,low,lumberjack,0,0,0,False,[]
+[模型推演],3,dense,low,sailor,693,714,21,False,[]
+[模型推演],3,dense,low,resident,10564,10507,0,,[]
+[模型推演],3,dense,current,scientist,6,0,0,True,[]
+[模型推演],3,dense,current,medical_expert,10,10,0,True,[]
+[模型推演],3,dense,current,marx_scholar,5,0,0,False,[]
+[模型推演],3,dense,current,civ_engineer,18,0,0,True,[]
+[模型推演],3,dense,current,specialist_doctor,30,30,0,True,[]
+[模型推演],3,dense,current,teacher,9,0,0,False,[]
+[模型推演],3,dense,current,agronomist,9,0,0,True,"[{""building"": ""hemp_field"", ""count"": 9, ""profession"": ""agronomist""}]"
+[模型推演],3,dense,current,monk,0,0,0,False,[]
+[模型推演],3,dense,current,general_doctor,20,20,0,True,[]
+[模型推演],3,dense,current,master_lumberjack,5,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 4, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,dense,current,fisherman,21,0,0,False,"[{""building"": ""modern_boat"", ""count"": 21, ""profession"": ""fisherman""}]"
+[模型推演],3,dense,current,farmer,0,0,0,False,[]
+[模型推演],3,dense,current,lumberjack,0,0,0,False,[]
+[模型推演],3,dense,current,sailor,693,714,21,False,[]
+[模型推演],3,dense,current,resident,10564,10507,0,,[]
+[模型推演],3,dense,high,scientist,6,0,0,True,[]
+[模型推演],3,dense,high,medical_expert,10,10,0,True,[]
+[模型推演],3,dense,high,marx_scholar,5,0,0,False,[]
+[模型推演],3,dense,high,civ_engineer,18,0,0,True,[]
+[模型推演],3,dense,high,specialist_doctor,30,30,0,True,[]
+[模型推演],3,dense,high,teacher,9,0,0,False,[]
+[模型推演],3,dense,high,agronomist,9,0,0,True,"[{""building"": ""hemp_field"", ""count"": 9, ""profession"": ""agronomist""}]"
+[模型推演],3,dense,high,monk,0,0,0,False,[]
+[模型推演],3,dense,high,general_doctor,20,20,0,True,[]
+[模型推演],3,dense,high,master_lumberjack,5,0,0,False,"[{""building"": ""auto_sawmill"", ""count"": 4, ""profession"": ""master_lumberjack""}]"
+[模型推演],3,dense,high,fisherman,21,0,0,False,"[{""building"": ""modern_boat"", ""count"": 21, ""profession"": ""fisherman""}]"
+[模型推演],3,dense,high,farmer,0,0,0,False,[]
+[模型推演],3,dense,high,lumberjack,0,0,0,False,[]
+[模型推演],3,dense,high,sailor,693,714,21,False,[]
+[模型推演],3,dense,high,resident,10564,10507,0,,[]

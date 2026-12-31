@@ -1,0 +1,16 @@
+profession_id,name,job_building,train_gold_eq,delta_gold_per_day,extra_upkeep_gold_per_day,net_gold_per_day,payback_game_days,payback_real_minutes,science_payback_game_days
+farmer,农民,paddy,21.0,0.3,0.1,0.2,105.0,3.5,
+agronomist,农学家,paddy,80.0,0.15,0.49,-0.34,,,
+lumberjack,伐木工,lumber_camp,35.0,0.07,0.047,0.023,1521.739,50.725,
+master_lumberjack,熟练伐木工,lumber_camp,90.0,0.14,0.203,-0.063,,,
+fisherman,渔民,small_boat,60.0,0.5,0.41,0.09,666.667,22.222,
+teacher,教师,n=10,458.0,0.002,13.52,-13.518,4000.0,133.333,4000.0
+teacher,教师,n=40,1832.0,0.008,54.08,-54.072,4000.0,133.333,4000.0
+teacher,教师,n=80,3664.0,0.016,108.16,-108.144,4000.0,133.333,4000.0
+scientist,科学家,n=5,4800.0,0.01,17.3,-17.29,5000.0,166.667,5000.0
+scientist,科学家,n=20,19200.0,0.04,69.2,-69.16,5000.0,166.667,5000.0
+scientist,科学家,n=40,38400.0,0.08,138.4,-138.32,5000.0,166.667,5000.0
+civ_engineer,工程师,n=10,30860.0,0.0548,15.0,-14.9452,,,
+civ_engineer,工程师,n=50,154300.0,0.274,75.0,-74.726,,,
+civ_engineer,工程师,n=100,308600.0,0.548,150.0,-149.452,,,
+civ_engineer,工程师,n=150,462900.0,0.548,225.0,-224.452,,,

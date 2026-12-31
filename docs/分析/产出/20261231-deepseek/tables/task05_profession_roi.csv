@@ -1,0 +1,7 @@
+﻿profession,profession_id,slot_building,efficiency_mult,delta_gold_per_day,upkeep_gold_per_day,net_gold_per_day,training_cost_gold,payback_hours
+农民,farmer,水稻田,2.0,0.3,0.1,0.2,21.0,0.06
+农学家,agronomist,水稻田,2.5,0.45,0.59,-0.14,80.0,
+伐木工,lumberjack,伐木场,1.5,0.07,0.047,0.023,35.0,0.85
+熟练伐木工,master_lumberjack,伐木厂,2.5,0.2625,0.25,0.0125,90.0,4.0
+渔民,fisherman,渔场,2.0,0.54,0.41,0.13,60.0,0.26
+农学家（化肥按 3.5× 买价）,agronomist,水稻田,2.5,0.45,1.015,-0.565,80.0,

@@ -1,0 +1,5 @@
+evidence,route,facility,infrastructure_first_cost,converted_buildings,foregone_output_per_s,building_residents,power_W,training_days,training_cost
+[模型推演],temple,temple,"{""culture"": 60, ""stone"": 80}","{""ancestral_hall"": 1}","{""culture"": 0.02}",5,0,0,{}
+[模型推演],monk,shrine,"{""gold"": 300, ""wood"": 200}","{""ancestral_hall"": 1}","{""culture"": 0.02}",20,0,160,"{""culture"": 80.0, ""food"": 160.0, ""gold"": 40.0}"
+[模型推演],marx_scholar,marx_inst,"{""science"": 3000}","{""research_inst"": 1}","{""science"": 2.0}",50,2,599,"{""culture"": 200.0, ""food"": 600.0, ""gold"": 80.0}"
+[模型推演],dbc_media,dbc_media,"{""culture"": 1000, ""gold"": 2000}","{""research_inst"": 1}","{""science"": 2.0}",50,2,0,{}

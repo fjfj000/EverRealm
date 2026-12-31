@@ -1,0 +1,4 @@
+option_id,label,scale,temple_faith_per_sec,monk_faith_per_day,marx_faith_per_day,dbc_faith_per_sec,monk_soldier_upkeep_keep_playable,faith_tech_total,note
+SCALE_1,现行量纲,1,0.0002,0.00125,0.002,0.01,0.01,34030.0,产耗同比缩放，相对稀缺关系不变，只改善可读性
+SCALE_10,×10 易读量纲,10,0.002,0.0125,0.02,0.1,0.1,340300.0,产耗同比缩放，相对稀缺关系不变，只改善可读性
+SCALE_100,×100 易读量纲,100,0.02,0.125,0.2,1.0,1.0,3403000.0,产耗同比缩放，相对稀缺关系不变，只改善可读性

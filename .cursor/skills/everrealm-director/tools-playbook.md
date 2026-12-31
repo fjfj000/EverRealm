@@ -102,6 +102,8 @@ npm run build:web                # 打包自包含单文件 dist/web/index.html
 | 世界地图、物流与侦查构造/校验/生成器 | `docs/设定/世界/工具/build_world_map_json.py`、`check_world_map.py`、`generate_world_map_xlsx.py` | 构造大圆五方 130 节点 / 269 通路与 `BL-02B` 物流/侦查源数据，校验 14 项图论/外键/A\*/T02途耗/防秒援/4档侦查硬不变量，生成 `WorldMap_规范.xlsx`（5 张关系表） |
 | 贸易定价校验与生成器 | `docs/设定/贸易/工具/check_trade_system.py`、`generate_trade_xlsx.py` | 校验 33 项可贸易资源外键、跨城/单城/32 加工厂反套利、防拆单闭式积分与 T02 压力衰减，生成 `Trade_规范.xlsx`（3 张关系表） |
 | 全项目策划数据运作模拟脚本 | `docs/分析/工具/simulate_project_ops.py` | 跨模块核算阶段产速、政策/科技门槛、多城扩张与离散战斗 Monte Carlo，写出 `docs/分析/全项目策划数据_模拟结果_v1.0.json` |
+| Astra 交接批次复现 | `docs/分析/产出/astra-20261231/reproduce.sh` | 依次运行八包基准和数值模拟；`audit.py verify` 只读核对已发布清单。依赖与边界见同目录 `README.md` |
+| 交接任务包统计与模拟脚本 | `docs/分析/产出/20261231-grok47/scripts/run_all.py` | 交接书 TASK-01~08 统计、拟合、扫描与固定种子 Monte Carlo，产物写入同批次目录 |
 
 ---
 

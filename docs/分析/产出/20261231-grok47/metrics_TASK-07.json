@@ -1,0 +1,545 @@
+{
+  "task_id": "TASK-07",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "离散事件流为流派画像，不是 130 AI 实机外交日志",
+    "保护期 100h 内不计出征/县主/府主",
+    "一次性行动按每年打满软池 5 点折算，可能高估行动声望",
+    "出征评定主模型未按年打满 8 点，而按 6h 一仗、每次 +2 并受年软池切片限制",
+    "另给出若打满年软池的压力测试，因为 1 真实小时=4.5 游戏年",
+    "科技 T5/T6 在 220h/280h 尝试支付 25/60，余额不足则跳过"
+  ],
+  "red_flags": [
+    {
+      "severity": "P1",
+      "metric": "conquer_300h_balance",
+      "observed": 6140.0,
+      "target_range": [
+        40,
+        120
+      ],
+      "note": "征服流后期声望可能溢出珍稀小整数手感"
+    },
+    {
+      "severity": "P1",
+      "metric": "expedition_soft_cap_if_maxed_200h",
+      "observed": 7200.0,
+      "target_range": [
+        16,
+        80
+      ],
+      "note": "1 真实小时=4.5 游戏年，若每年打满出征软池 8 点，200h 可达数千点；实际受开战频率约束，需决策方确认软池按游戏年还是真实节奏理解"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "player_path",
+      "values": [
+        "farm",
+        "conquer",
+        "persuasion",
+        "orthodoxy"
+      ],
+      "results": [
+        {
+          "path": "farm",
+          "hour": 50,
+          "gained": 454.0,
+          "spent": 0.0,
+          "balance": 454.0
+        },
+        {
+          "path": "farm",
+          "hour": 100,
+          "gained": 1585.0,
+          "spent": 0.0,
+          "balance": 1585.0
+        },
+        {
+          "path": "farm",
+          "hour": 150,
+          "gained": 2712.0,
+          "spent": 0.0,
+          "balance": 2712.0
+        },
+        {
+          "path": "farm",
+          "hour": 200,
+          "gained": 3839.0,
+          "spent": 0.0,
+          "balance": 3839.0
+        },
+        {
+          "path": "farm",
+          "hour": 300,
+          "gained": 6095.0,
+          "spent": 85.0,
+          "balance": 6010.0
+        },
+        {
+          "path": "conquer",
+          "hour": 50,
+          "gained": 452.0,
+          "spent": 0.0,
+          "balance": 452.0
+        },
+        {
+          "path": "conquer",
+          "hour": 100,
+          "gained": 1579.0,
+          "spent": 0.0,
+          "balance": 1579.0
+        },
+        {
+          "path": "conquer",
+          "hour": 150,
+          "gained": 2734.0,
+          "spent": 0.0,
+          "balance": 2734.0
+        },
+        {
+          "path": "conquer",
+          "hour": 200,
+          "gained": 3887.0,
+          "spent": 0.0,
+          "balance": 3887.0
+        },
+        {
+          "path": "conquer",
+          "hour": 300,
+          "gained": 6225.0,
+          "spent": 85.0,
+          "balance": 6140.0
+        },
+        {
+          "path": "persuasion",
+          "hour": 50,
+          "gained": 452.0,
+          "spent": 0.0,
+          "balance": 452.0
+        },
+        {
+          "path": "persuasion",
+          "hour": 100,
+          "gained": 1579.0,
+          "spent": 0.0,
+          "balance": 1579.0
+        },
+        {
+          "path": "persuasion",
+          "hour": 150,
+          "gained": 2718.0,
+          "spent": 75.0,
+          "balance": 2643.0
+        },
+        {
+          "path": "persuasion",
+          "hour": 200,
+          "gained": 3869.0,
+          "spent": 150.0,
+          "balance": 3719.0
+        },
+        {
+          "path": "persuasion",
+          "hour": 300,
+          "gained": 6157.0,
+          "spent": 385.0,
+          "balance": 5772.0
+        },
+        {
+          "path": "orthodoxy",
+          "hour": 50,
+          "gained": 452.0,
+          "spent": 0.0,
+          "balance": 452.0
+        },
+        {
+          "path": "orthodoxy",
+          "hour": 100,
+          "gained": 1579.0,
+          "spent": 0.0,
+          "balance": 1579.0
+        },
+        {
+          "path": "orthodoxy",
+          "hour": 150,
+          "gained": 2716.0,
+          "spent": 4.0,
+          "balance": 2712.0
+        },
+        {
+          "path": "orthodoxy",
+          "hour": 200,
+          "gained": 3853.0,
+          "spent": 8.0,
+          "balance": 3845.0
+        },
+        {
+          "path": "orthodoxy",
+          "hour": 300,
+          "gained": 6157.0,
+          "spent": 102.0,
+          "balance": 6055.0
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "维持珍稀小整数，劝降保持 -15，T5/T6 保持 25/60",
+      "params": {
+        "persuasion": 15,
+        "t5": 25,
+        "t6": 60
+      },
+      "key_outcomes": {
+        "farm_300": 6010.0,
+        "conquer_300": 6140.0
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "若征服流溢出，将出征软池改为按真实小时窗口而非游戏年",
+      "params": {
+        "soft_cap_window": "real_time_review"
+      },
+      "key_outcomes": {
+        "maxed_soft_cap_200h": 7200.0
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "提高 T5/T6 声望门槛并限制行动年软池提前打满",
+      "params": {
+        "t5": 40,
+        "t6": 90,
+        "action_soft_cap": 5
+      },
+      "key_outcomes": {
+        "persuasion_300": 5772.0
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-07",
+    "checkpoints": [
+      {
+        "path": "farm",
+        "hour": 50,
+        "gained": 454.0,
+        "spent": 0.0,
+        "balance": 454.0
+      },
+      {
+        "path": "farm",
+        "hour": 100,
+        "gained": 1585.0,
+        "spent": 0.0,
+        "balance": 1585.0
+      },
+      {
+        "path": "farm",
+        "hour": 150,
+        "gained": 2712.0,
+        "spent": 0.0,
+        "balance": 2712.0
+      },
+      {
+        "path": "farm",
+        "hour": 200,
+        "gained": 3839.0,
+        "spent": 0.0,
+        "balance": 3839.0
+      },
+      {
+        "path": "farm",
+        "hour": 300,
+        "gained": 6095.0,
+        "spent": 85.0,
+        "balance": 6010.0
+      },
+      {
+        "path": "conquer",
+        "hour": 50,
+        "gained": 452.0,
+        "spent": 0.0,
+        "balance": 452.0
+      },
+      {
+        "path": "conquer",
+        "hour": 100,
+        "gained": 1579.0,
+        "spent": 0.0,
+        "balance": 1579.0
+      },
+      {
+        "path": "conquer",
+        "hour": 150,
+        "gained": 2734.0,
+        "spent": 0.0,
+        "balance": 2734.0
+      },
+      {
+        "path": "conquer",
+        "hour": 200,
+        "gained": 3887.0,
+        "spent": 0.0,
+        "balance": 3887.0
+      },
+      {
+        "path": "conquer",
+        "hour": 300,
+        "gained": 6225.0,
+        "spent": 85.0,
+        "balance": 6140.0
+      },
+      {
+        "path": "persuasion",
+        "hour": 50,
+        "gained": 452.0,
+        "spent": 0.0,
+        "balance": 452.0
+      },
+      {
+        "path": "persuasion",
+        "hour": 100,
+        "gained": 1579.0,
+        "spent": 0.0,
+        "balance": 1579.0
+      },
+      {
+        "path": "persuasion",
+        "hour": 150,
+        "gained": 2718.0,
+        "spent": 75.0,
+        "balance": 2643.0
+      },
+      {
+        "path": "persuasion",
+        "hour": 200,
+        "gained": 3869.0,
+        "spent": 150.0,
+        "balance": 3719.0
+      },
+      {
+        "path": "persuasion",
+        "hour": 300,
+        "gained": 6157.0,
+        "spent": 385.0,
+        "balance": 5772.0
+      },
+      {
+        "path": "orthodoxy",
+        "hour": 50,
+        "gained": 452.0,
+        "spent": 0.0,
+        "balance": 452.0
+      },
+      {
+        "path": "orthodoxy",
+        "hour": 100,
+        "gained": 1579.0,
+        "spent": 0.0,
+        "balance": 1579.0
+      },
+      {
+        "path": "orthodoxy",
+        "hour": 150,
+        "gained": 2716.0,
+        "spent": 4.0,
+        "balance": 2712.0
+      },
+      {
+        "path": "orthodoxy",
+        "hour": 200,
+        "gained": 3853.0,
+        "spent": 8.0,
+        "balance": 3845.0
+      },
+      {
+        "path": "orthodoxy",
+        "hour": 300,
+        "gained": 6157.0,
+        "spent": 102.0,
+        "balance": 6055.0
+      }
+    ],
+    "realtime_cap_checkpoints": [
+      {
+        "path": "farm",
+        "cap_mode": "real_hour_window",
+        "hour": 50,
+        "gained": 9.0,
+        "spent": 0.0,
+        "balance": 9.0
+      },
+      {
+        "path": "farm",
+        "cap_mode": "real_hour_window",
+        "hour": 100,
+        "gained": 30.0,
+        "spent": 0.0,
+        "balance": 30.0
+      },
+      {
+        "path": "farm",
+        "cap_mode": "real_hour_window",
+        "hour": 150,
+        "gained": 42.0,
+        "spent": 0.0,
+        "balance": 42.0
+      },
+      {
+        "path": "farm",
+        "cap_mode": "real_hour_window",
+        "hour": 200,
+        "gained": 59.0,
+        "spent": 0.0,
+        "balance": 59.0
+      },
+      {
+        "path": "farm",
+        "cap_mode": "real_hour_window",
+        "hour": 300,
+        "gained": 90.0,
+        "spent": 25.0,
+        "balance": 65.0
+      },
+      {
+        "path": "conquer",
+        "cap_mode": "real_hour_window",
+        "hour": 50,
+        "gained": 7.0,
+        "spent": 0.0,
+        "balance": 7.0
+      },
+      {
+        "path": "conquer",
+        "cap_mode": "real_hour_window",
+        "hour": 100,
+        "gained": 24.0,
+        "spent": 0.0,
+        "balance": 24.0
+      },
+      {
+        "path": "conquer",
+        "cap_mode": "real_hour_window",
+        "hour": 150,
+        "gained": 54.0,
+        "spent": 0.0,
+        "balance": 54.0
+      },
+      {
+        "path": "conquer",
+        "cap_mode": "real_hour_window",
+        "hour": 200,
+        "gained": 87.0,
+        "spent": 0.0,
+        "balance": 87.0
+      },
+      {
+        "path": "conquer",
+        "cap_mode": "real_hour_window",
+        "hour": 300,
+        "gained": 150.0,
+        "spent": 85.0,
+        "balance": 65.0
+      },
+      {
+        "path": "persuasion",
+        "cap_mode": "real_hour_window",
+        "hour": 50,
+        "gained": 7.0,
+        "spent": 0.0,
+        "balance": 7.0
+      },
+      {
+        "path": "persuasion",
+        "cap_mode": "real_hour_window",
+        "hour": 100,
+        "gained": 24.0,
+        "spent": 0.0,
+        "balance": 24.0
+      },
+      {
+        "path": "persuasion",
+        "cap_mode": "real_hour_window",
+        "hour": 150,
+        "gained": 36.0,
+        "spent": 30.0,
+        "balance": 6.0
+      },
+      {
+        "path": "persuasion",
+        "cap_mode": "real_hour_window",
+        "hour": 200,
+        "gained": 53.0,
+        "spent": 45.0,
+        "balance": 8.0
+      },
+      {
+        "path": "persuasion",
+        "cap_mode": "real_hour_window",
+        "hour": 300,
+        "gained": 82.0,
+        "spent": 75.0,
+        "balance": 7.0
+      },
+      {
+        "path": "orthodoxy",
+        "cap_mode": "real_hour_window",
+        "hour": 50,
+        "gained": 7.0,
+        "spent": 0.0,
+        "balance": 7.0
+      },
+      {
+        "path": "orthodoxy",
+        "cap_mode": "real_hour_window",
+        "hour": 100,
+        "gained": 24.0,
+        "spent": 0.0,
+        "balance": 24.0
+      },
+      {
+        "path": "orthodoxy",
+        "cap_mode": "real_hour_window",
+        "hour": 150,
+        "gained": 36.0,
+        "spent": 0.0,
+        "balance": 36.0
+      },
+      {
+        "path": "orthodoxy",
+        "cap_mode": "real_hour_window",
+        "hour": 200,
+        "gained": 53.0,
+        "spent": 0.0,
+        "balance": 53.0
+      },
+      {
+        "path": "orthodoxy",
+        "cap_mode": "real_hour_window",
+        "hour": 300,
+        "gained": 82.0,
+        "spent": 25.0,
+        "balance": 57.0
+      }
+    ],
+    "tables": [
+      "task07_prestige_series.csv",
+      "task07_prestige_checkpoints.csv",
+      "task07_prestige_realtime_cap.csv"
+    ],
+    "years_per_real_hour": 4.5
+  }
+}

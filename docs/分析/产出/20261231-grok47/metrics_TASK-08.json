@@ -1,0 +1,141 @@
+{
+  "task_id": "TASK-08",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "压测为 Python 最小内核，不是 Cocos/浏览器实机；用于数量级摸底",
+    "130 城均使用后期预设建筑存量，属于偏重负载",
+    "A* 每游戏日只抽样 4~8 对，不是全图全需求寻路",
+    "24h 离线全量耗时由单日实测线性外推，另实测 200 日与 1h=1800 日",
+    "LOD 合并用线性外推库存，未验证与逐日结算的数值误差"
+  ],
+  "red_flags": [
+    {
+      "severity": "P1",
+      "metric": "offline_24h_full_sec",
+      "observed": 317.896,
+      "target_range": [
+        0,
+        8
+      ],
+      "note": "不降频补算 24h 离线可能超过浏览器主线程可接受时长，需要 LOD"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "lod_days",
+      "values": [
+        1,
+        10,
+        30
+      ],
+      "results": [
+        {
+          "window": "offline_1h",
+          "game_days": 1800,
+          "projected_full_sec": 13.246,
+          "projected_lod10_sec": 1.325,
+          "projected_lod30_sec": 0.442,
+          "measured_note": "full 由单日实测线性外推；1h 另有实测"
+        },
+        {
+          "window": "offline_8h",
+          "game_days": 14400,
+          "projected_full_sec": 105.965,
+          "projected_lod10_sec": 10.597,
+          "projected_lod30_sec": 3.532,
+          "measured_note": "full 由单日实测线性外推；1h 另有实测"
+        },
+        {
+          "window": "offline_24h",
+          "game_days": 43200,
+          "projected_full_sec": 317.896,
+          "projected_lod10_sec": 31.79,
+          "projected_lod30_sec": 10.597,
+          "measured_note": "full 由单日实测线性外推；1h 另有实测"
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "远方 AI 每 30 游戏日宏观合并",
+      "params": {
+        "lod_days": 30
+      },
+      "key_outcomes": {
+        "offline_24h_proj_sec": 10.597
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "推荐 LOD 步长 30 游戏日，玩家当前城保持逐日",
+      "params": {
+        "lod_days": 30,
+        "player_city_lod": 1
+      },
+      "key_outcomes": {
+        "one_day_ms_130": 7.3587,
+        "offline_24h_full_sec": 317.896
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "全图逐日结算，仅用于后台 Worker",
+      "params": {
+        "lod_days": 1
+      },
+      "key_outcomes": {
+        "offline_8h_proj_sec": 105.965
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-08",
+    "one_day_sec": 0.007358709000982344,
+    "ms_per_130_day": 7.358709000982344,
+    "ms_per_territory_day": 0.05660545385371034,
+    "measured": {
+      "sample_200_days": 2.5130171249620616,
+      "offline_1h": 12.621044375002384
+    },
+    "projections": [
+      {
+        "window": "offline_1h",
+        "game_days": 1800,
+        "projected_full_sec": 13.246,
+        "projected_lod10_sec": 1.325,
+        "projected_lod30_sec": 0.442,
+        "measured_note": "full 由单日实测线性外推；1h 另有实测"
+      },
+      {
+        "window": "offline_8h",
+        "game_days": 14400,
+        "projected_full_sec": 105.965,
+        "projected_lod10_sec": 10.597,
+        "projected_lod30_sec": 3.532,
+        "measured_note": "full 由单日实测线性外推；1h 另有实测"
+      },
+      {
+        "window": "offline_24h",
+        "game_days": 43200,
+        "projected_full_sec": 317.896,
+        "projected_lod10_sec": 31.79,
+        "projected_lod30_sec": 10.597,
+        "measured_note": "full 由单日实测线性外推；1h 另有实测"
+      }
+    ],
+    "tables": [
+      "task08_perf_bench.csv",
+      "task08_offline_projection.csv"
+    ]
+  }
+}

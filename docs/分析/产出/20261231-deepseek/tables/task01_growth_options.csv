@@ -1,0 +1,37 @@
+﻿option,building,tier,g_current,cap,g_effective,seats_under_20h,seat_label,bottleneck_hours,bottleneck_hours_core,bottleneck_hours_all,bottleneck_detail
+OPT_CONSERVATIVE_LOOSE,水稻田,STACKABLE,1.12,1.22,1.12,76,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,渔场,STACKABLE,1.18,1.22,1.18,45,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,伐木场,STACKABLE,1.12,1.22,1.12,70,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,大型钢厂,MID_INDUSTRIAL,1.22,1.38,1.22,25,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,油井,STACKABLE,1.18,1.22,1.18,18,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,塑料厂,MID_INDUSTRIAL,1.25,1.38,1.25,2,第 n 座,,,,
+OPT_CONSERVATIVE_LOOSE,军事点,STRATEGIC,1.7,1.75,1.7,,第 8 座,,19.97,227.97,"{""stone"": 227.97, ""cement"": 19.76, ""steel"": 18.77, ""gold"": 19.97}"
+OPT_CONSERVATIVE_LOOSE,国家超算中心,WONDER_SOFT_CAP,2.8,4.2,2.8,,第 2 座,,2.84,9.96,"{""science"": 9.96, ""precision_inst"": 1.75, ""electronics"": 1.43, ""alloy"": 0.58, ""gold"": 2.84}"
+OPT_CONSERVATIVE_LOOSE,强子对撞机,WONDER_SOFT_CAP,4.0,4.2,4.0,,第 2 座,,,3555.56,"{""science"": 3555.56, ""titanium"": 6.84, ""alloy"": 17.36, ""precision_inst"": 16.67, ""electronics"": 13.89, ""uranium"": 47.62}"
+OPT_BASELINE,水稻田,STACKABLE,1.12,1.22,1.12,76,第 n 座,,,,
+OPT_BASELINE,渔场,STACKABLE,1.18,1.22,1.18,45,第 n 座,,,,
+OPT_BASELINE,伐木场,STACKABLE,1.12,1.22,1.12,70,第 n 座,,,,
+OPT_BASELINE,大型钢厂,MID_INDUSTRIAL,1.22,1.35,1.22,25,第 n 座,,,,
+OPT_BASELINE,油井,STACKABLE,1.18,1.22,1.18,18,第 n 座,,,,
+OPT_BASELINE,塑料厂,MID_INDUSTRIAL,1.25,1.35,1.25,2,第 n 座,,,,
+OPT_BASELINE,军事点,STRATEGIC,1.7,1.7,1.7,,第 8 座,,19.97,227.97,"{""stone"": 227.97, ""cement"": 19.76, ""steel"": 18.77, ""gold"": 19.97}"
+OPT_BASELINE,国家超算中心,WONDER_SOFT_CAP,2.8,4.0,2.8,,第 2 座,,2.84,9.96,"{""science"": 9.96, ""precision_inst"": 1.75, ""electronics"": 1.43, ""alloy"": 0.58, ""gold"": 2.84}"
+OPT_BASELINE,强子对撞机,WONDER_SOFT_CAP,4.0,4.0,4.0,,第 2 座,,,3555.56,"{""science"": 3555.56, ""titanium"": 6.84, ""alloy"": 17.36, ""precision_inst"": 16.67, ""electronics"": 13.89, ""uranium"": 47.62}"
+OPT_BALANCED,水稻田,STACKABLE,1.12,1.18,1.12,76,第 n 座,,,,
+OPT_BALANCED,渔场,STACKABLE,1.18,1.18,1.18,45,第 n 座,,,,
+OPT_BALANCED,伐木场,STACKABLE,1.12,1.18,1.12,70,第 n 座,,,,
+OPT_BALANCED,大型钢厂,MID_INDUSTRIAL,1.22,1.3,1.22,25,第 n 座,,,,
+OPT_BALANCED,油井,STACKABLE,1.18,1.18,1.18,18,第 n 座,,,,
+OPT_BALANCED,塑料厂,MID_INDUSTRIAL,1.25,1.3,1.25,2,第 n 座,,,,
+OPT_BALANCED,军事点,STRATEGIC,1.7,1.62,1.62,,第 8 座,,14.25,162.68,"{""stone"": 162.68, ""cement"": 14.1, ""steel"": 13.4, ""gold"": 14.25}"
+OPT_BALANCED,国家超算中心,WONDER_SOFT_CAP,2.8,3.4,2.8,,第 2 座,,2.84,9.96,"{""science"": 9.96, ""precision_inst"": 1.75, ""electronics"": 1.43, ""alloy"": 0.58, ""gold"": 2.84}"
+OPT_BALANCED,强子对撞机,WONDER_SOFT_CAP,4.0,3.4,3.4,,第 2 座,,,3022.22,"{""science"": 3022.22, ""titanium"": 5.81, ""alloy"": 14.76, ""precision_inst"": 14.17, ""electronics"": 11.81, ""uranium"": 40.48}"
+OPT_HARDCORE,水稻田,STACKABLE,1.12,1.14,1.12,76,第 n 座,,,,
+OPT_HARDCORE,渔场,STACKABLE,1.18,1.14,1.14,57,第 n 座,,,,
+OPT_HARDCORE,伐木场,STACKABLE,1.12,1.14,1.12,70,第 n 座,,,,
+OPT_HARDCORE,大型钢厂,MID_INDUSTRIAL,1.22,1.26,1.22,25,第 n 座,,,,
+OPT_HARDCORE,油井,STACKABLE,1.18,1.14,1.14,23,第 n 座,,,,
+OPT_HARDCORE,塑料厂,MID_INDUSTRIAL,1.25,1.26,1.25,2,第 n 座,,,,
+OPT_HARDCORE,军事点,STRATEGIC,1.7,1.55,1.55,,第 8 座,,10.46,119.41,"{""stone"": 119.41, ""cement"": 10.35, ""steel"": 9.83, ""gold"": 10.46}"
+OPT_HARDCORE,国家超算中心,WONDER_SOFT_CAP,2.8,3.0,2.8,,第 2 座,,2.84,9.96,"{""science"": 9.96, ""precision_inst"": 1.75, ""electronics"": 1.43, ""alloy"": 0.58, ""gold"": 2.84}"
+OPT_HARDCORE,强子对撞机,WONDER_SOFT_CAP,4.0,3.0,3.0,,第 2 座,,,2666.67,"{""science"": 2666.67, ""titanium"": 5.13, ""alloy"": 13.02, ""precision_inst"": 12.5, ""electronics"": 10.42, ""uranium"": 35.71}"

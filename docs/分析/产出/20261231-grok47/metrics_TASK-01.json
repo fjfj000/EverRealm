@@ -1,0 +1,280 @@
+{
+  "task_id": "TASK-01",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "回本金当量：可贸易资源用 trade_market.base_price，科学/文化/信仰使用影子价假设",
+    "政策+科技+职业合计加成按 1.0/1.6/2.4 三档乘在净产速上，未逐条展开 109 政策",
+    "5 档领地模板为分析构造，不是 buildings.json 原三阶段预设的简单复制",
+    "产业链单厂配套比不受递增倍率影响；递增只改变堆座成本",
+    "科技时长按时代科学总成本 / 当时科学产速，未模拟逐项解锁顺序与建筑前置等待"
+  ],
+  "red_flags": [
+    {
+      "severity": "P0",
+      "metric": "mp8_hours_bonus_1_6",
+      "observed": 12.4799,
+      "target_range": [
+        18,
+        22
+      ],
+      "note": "叠加 1.6× 政策/科技/职业加成后第8座军事点过快，印证 TD-12 递增偏松"
+    },
+    {
+      "severity": "P0",
+      "metric": "t6_single_city_science",
+      "observed": 76.45,
+      "target_range": [
+        180,
+        2200
+      ],
+      "note": "即便补入超算/对撞机/科学家，单城科学仍可能低于 T4 典型产速，需多城叠加"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "growth_scheme",
+      "values": [
+        "CURRENT",
+        "OPT_CONSERVATIVE",
+        "OPT_BALANCED",
+        "OPT_HARDCORE"
+      ],
+      "results": [
+        {
+          "option_id": "CURRENT",
+          "label": "现行档位",
+          "params": {
+            "growth_scale": 1.0,
+            "military_point_growth": 1.7
+          },
+          "key_outcomes": {
+            "mp8_hours_bonus_1_0": 19.9678,
+            "mp8_hours_bonus_1_6": 12.4799,
+            "mp8_hours_bonus_2_4": 8.3199,
+            "late_25city_science_bonus_1_6": 3058.0,
+            "t5_single_hours_max_25city_1_6": 45.4182,
+            "t6_single_hours_max_25city_1_6": 208.9238
+          }
+        },
+        {
+          "option_id": "OPT_CONSERVATIVE",
+          "label": "保守上调",
+          "params": {
+            "growth_scale": 1.2,
+            "military_point_growth": 1.82
+          },
+          "key_outcomes": {
+            "mp8_hours_bonus_1_0": 32.1875,
+            "mp8_hours_bonus_1_6": 20.1172,
+            "mp8_hours_bonus_2_4": 13.4115,
+            "late_25city_science_bonus_1_6": 3058.0,
+            "t5_single_hours_max_25city_1_6": 45.4182,
+            "t6_single_hours_max_25city_1_6": 208.9238
+          }
+        },
+        {
+          "option_id": "OPT_BALANCED",
+          "label": "均衡上调",
+          "params": {
+            "growth_scale": 1.4,
+            "military_point_growth": 1.9
+          },
+          "key_outcomes": {
+            "mp8_hours_bonus_1_0": 43.4974,
+            "mp8_hours_bonus_1_6": 27.1859,
+            "mp8_hours_bonus_2_4": 18.1239,
+            "late_25city_science_bonus_1_6": 3058.0,
+            "t5_single_hours_max_25city_1_6": 45.4182,
+            "t6_single_hours_max_25city_1_6": 208.9238
+          }
+        },
+        {
+          "option_id": "OPT_HARDCORE",
+          "label": "偏硬核上调",
+          "params": {
+            "growth_scale": 1.7,
+            "military_point_growth": 2.05
+          },
+          "key_outcomes": {
+            "mp8_hours_bonus_1_0": 74.0398,
+            "mp8_hours_bonus_1_6": 46.2749,
+            "mp8_hours_bonus_2_4": 30.8499,
+            "late_25city_science_bonus_1_6": 3058.0,
+            "t5_single_hours_max_25city_1_6": 45.4182,
+            "t6_single_hours_max_25city_1_6": 208.9238
+          }
+        }
+      ]
+    },
+    {
+      "param_name": "bonus_mult",
+      "values": [
+        1.0,
+        1.6,
+        2.4
+      ],
+      "results": {
+        "1.0": 19.9678,
+        "1.6": 12.4799,
+        "2.4": 8.3199
+      }
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "CURRENT",
+      "label": "现行档位",
+      "params": {
+        "growth_scale": 1.0,
+        "military_point_growth": 1.7
+      },
+      "key_outcomes": {
+        "mp8_hours_bonus_1_0": 19.9678,
+        "mp8_hours_bonus_1_6": 12.4799,
+        "mp8_hours_bonus_2_4": 8.3199,
+        "late_25city_science_bonus_1_6": 3058.0,
+        "t5_single_hours_max_25city_1_6": 45.4182,
+        "t6_single_hours_max_25city_1_6": 208.9238
+      }
+    },
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "保守上调",
+      "params": {
+        "growth_scale": 1.2,
+        "military_point_growth": 1.82
+      },
+      "key_outcomes": {
+        "mp8_hours_bonus_1_0": 32.1875,
+        "mp8_hours_bonus_1_6": 20.1172,
+        "mp8_hours_bonus_2_4": 13.4115,
+        "late_25city_science_bonus_1_6": 3058.0,
+        "t5_single_hours_max_25city_1_6": 45.4182,
+        "t6_single_hours_max_25city_1_6": 208.9238
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "均衡上调",
+      "params": {
+        "growth_scale": 1.4,
+        "military_point_growth": 1.9
+      },
+      "key_outcomes": {
+        "mp8_hours_bonus_1_0": 43.4974,
+        "mp8_hours_bonus_1_6": 27.1859,
+        "mp8_hours_bonus_2_4": 18.1239,
+        "late_25city_science_bonus_1_6": 3058.0,
+        "t5_single_hours_max_25city_1_6": 45.4182,
+        "t6_single_hours_max_25city_1_6": 208.9238
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "偏硬核上调",
+      "params": {
+        "growth_scale": 1.7,
+        "military_point_growth": 2.05
+      },
+      "key_outcomes": {
+        "mp8_hours_bonus_1_0": 74.0398,
+        "mp8_hours_bonus_1_6": 46.2749,
+        "mp8_hours_bonus_2_4": 30.8499,
+        "late_25city_science_bonus_1_6": 3058.0,
+        "t5_single_hours_max_25city_1_6": 45.4182,
+        "t6_single_hours_max_25city_1_6": 208.9238
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-01",
+    "templates": [
+      {
+        "template_id": "T0_pioneer",
+        "label": "T0 开荒",
+        "science_per_sec": 0.045,
+        "culture_per_sec": 0.06,
+        "faith_per_sec": 0.0,
+        "scientists": 0,
+        "teachers": 0,
+        "supercomputer": 0,
+        "collider": 0,
+        "temple": 0
+      },
+      {
+        "template_id": "T1T2_protect_end",
+        "label": "T1~T2 单城保护期末",
+        "science_per_sec": 0.375,
+        "culture_per_sec": 0.44,
+        "faith_per_sec": 0.0008,
+        "scientists": 0,
+        "teachers": 20,
+        "supercomputer": 0,
+        "collider": 0,
+        "temple": 4
+      },
+      {
+        "template_id": "T3_industry",
+        "label": "T3 工业城",
+        "science_per_sec": 4.2,
+        "culture_per_sec": 0.98,
+        "faith_per_sec": 0.0012,
+        "scientists": 10,
+        "teachers": 40,
+        "supercomputer": 0,
+        "collider": 0,
+        "temple": 6
+      },
+      {
+        "template_id": "T4T5_research",
+        "label": "T4~T5 高精科研城",
+        "science_per_sec": 16.45,
+        "culture_per_sec": 1.64,
+        "faith_per_sec": 0.0016,
+        "scientists": 40,
+        "teachers": 40,
+        "supercomputer": 1,
+        "collider": 0,
+        "temple": 8
+      },
+      {
+        "template_id": "T6_wonder",
+        "label": "T6 奇观城",
+        "science_per_sec": 76.45,
+        "culture_per_sec": 1.8,
+        "faith_per_sec": 0.012,
+        "scientists": 80,
+        "teachers": 40,
+        "supercomputer": 2,
+        "collider": 2,
+        "temple": 10
+      }
+    ],
+    "military_point_current_hours": {
+      "1.0": 19.9678,
+      "1.6": 12.4799,
+      "2.4": 8.3199
+    },
+    "late_net_gold_steel_cement": {
+      "gold": 1.3699999999999999,
+      "steel": 1.7,
+      "cement": 0.30000000000000004
+    },
+    "tables": [
+      "task01_payback_samples.csv",
+      "task01_payback_inflection.csv",
+      "task01_military_point_hours.csv",
+      "task01_templates.csv",
+      "task01_tech_hours.csv",
+      "task01_chain_ratios.csv"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+evidence,tier,criterion,max_buildings_in_target,best_tier_cap_intervals,total_buildings,horizon_h
+[模型推演],STACKABLE,参考回本,24,"[[1.19,1.19]]",52,100
+[模型推演],STACKABLE,单城筹资,44,"[[1.32,1.32]]",52,100
+[模型推演],MID_INDUSTRIAL,参考回本,16,"[[1.41,1.48]]",45,100
+[模型推演],MID_INDUSTRIAL,单城筹资,43,"[[1.83,2.0]]",45,100
+[模型推演],STRATEGIC,参考回本,2,"[[1.07,1.37]]",20,100
+[模型推演],STRATEGIC,单城筹资,16,"[[2.98,3.27]]",20,100
+[模型推演],SOFT_CAP_STRATEGIC,参考回本,0,[],6,100
+[模型推演],SOFT_CAP_STRATEGIC,单城筹资,5,"[[4.26,6.0]]",6,100
+[模型推演],WONDER_SOFT_CAP,参考回本,0,[],2,100
+[模型推演],WONDER_SOFT_CAP,单城筹资,2,"[[2.25,6.0]]",2,100

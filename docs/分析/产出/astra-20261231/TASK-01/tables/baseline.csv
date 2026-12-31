@@ -1,0 +1,4 @@
+evidence,preset,population,original_science_s,original_military8_four_h,original_military8_four_binding,legacy_three_h,full_jobs_military8_h,full_jobs_binding,full_jobs_local_deficits
+[模型推演],前期发展（约 50~100h · 单三级领地成型）,1095,0.275,3191.52301222,steel,3191.52301222,3191.52301222,steel,"[""food""]"
+[模型推演],中期运营（约 100~300h · 工业军工起步）,3630,1.5,55.9916317934,steel,55.9916317934,,gold,"[""gold"",""herb""]"
+[模型推演],后期争霸（300h+ · 高精核电与终局军工）,11390,6.25,227.965929444,stone,19.9678186375,,gold,"[""antibiotic"",""food"",""gold"",""herb"",""medicine"",""wood""]"

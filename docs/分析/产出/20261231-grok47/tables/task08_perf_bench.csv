@@ -1,0 +1,4 @@
+case,game_days,lod,elapsed_sec,ms_per_territory_day,ms_per_130_day
+sample_200_days,200,1,2.513,0.096655,12.565086
+offline_1h,1800,1,12.621,0.053936,7.011691
+lod10_180_days,180,10,0.1738,0.007425,0.96528

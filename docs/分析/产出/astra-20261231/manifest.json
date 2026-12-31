@@ -1,0 +1,454 @@
+{
+  "TASK-01": {
+    "summary": "TASK-01/summary.md",
+    "summary_sha256": "45423b0320ecc7d0c71a434c0d4879302147ae89c8636756988dd12f7003caf3",
+    "metrics": "TASK-01/metrics.json",
+    "metrics_sha256": "7f6d325d0587f7eea72516e5f7adf7365c3eda30aa02288dec482e2d0e0e8b56",
+    "options": 3,
+    "sample_size": 729,
+    "tables": {
+      "baseline.csv": {
+        "rows": 3,
+        "sha256": "007e54a8521c9cf9eb9f81283cddd7f651ce263a7481df1974ebdd24cf32a7b7"
+      },
+      "build_pressure.csv": {
+        "rows": 63,
+        "sha256": "09f2990d131d6bdc082db7a5bb8d1c6cf2581622c03d5109cecda5bcb502bc89"
+      },
+      "chains.csv": {
+        "rows": 1197,
+        "sha256": "6760a1dd4e5798930d8154ed5f64d04a4e335d8ae7f35a5a369a19e242388a56"
+      },
+      "compact_chain_test.csv": {
+        "rows": 171,
+        "sha256": "87aeb78d792de40435901fa96955e0af752b09984ceca05389296e4e148669eb"
+      },
+      "compact_layout_test.csv": {
+        "rows": 9,
+        "sha256": "a3f2870bcb1650535f26b3d7ced88a76fc01c29c84638d397f97ecf54daffa09"
+      },
+      "fit_grid.csv": {
+        "rows": 729,
+        "sha256": "6cfd6933bc334cc8ea7b21456f5760274776dbdc988001d5b27677deabd07d63"
+      },
+      "funding_caps.csv": {
+        "rows": 3375,
+        "sha256": "edc61e3f4cdd319b1f907451b2c6f1758b705cff183723b5267d073f65f21375"
+      },
+      "growth_response.csv": {
+        "rows": 15,
+        "sha256": "19e2f96f2bc29f5c7900b556b0b1454db30a1d941bcb6188261ec208a5833e91"
+      },
+      "inverse_by_building.csv": {
+        "rows": 250,
+        "sha256": "4c79c160975c0ddcdf548b50eec6271df7d655ef85c29ee1cd7c85d1fbbd26b5"
+      },
+      "inverse_tier_ranges.csv": {
+        "rows": 10,
+        "sha256": "3f32645cb84d89b0bfb02a2f3fd2f1432faae02ba4e9461d4068708618ac64f0"
+      },
+      "layout.csv": {
+        "rows": 1000,
+        "sha256": "c1a49fae6404d3bb39b2097b28338768af9e729888fcb412d755161da214f2b5"
+      },
+      "layout_grid_inputs.csv": {
+        "rows": 21,
+        "sha256": "b87c066ef303c330acd5a6b713008409a459f4df2b4b0826d98b22622abbfded"
+      },
+      "military_curve.csv": {
+        "rows": 90,
+        "sha256": "e4be3cb58061c07f68c2fb4be149befd1323481f3b830813dfdb99c29685ca91"
+      },
+      "operating_constraints.csv": {
+        "rows": 63,
+        "sha256": "d90165d6870a65fa2eee77764b96852b6904b174c2d6d7def4d159dd775261b1"
+      },
+      "payback_bends.csv": {
+        "rows": 1170,
+        "sha256": "fc206559a22092091e05f4491b307e3ef231dbcc8cc4790b1421c6f93b9c956d"
+      },
+      "payback_curve.csv": {
+        "rows": 14494,
+        "sha256": "28c450d8ba3d17e4eadeff16544cbafe4c76bc07a25beb6c64ea7e9de3450810"
+      },
+      "research_eras.csv": {
+        "rows": 315,
+        "sha256": "86b94aeafacf62dd0445caa01421b1dda15dc4019a814dfd5acd79be3322f1c5"
+      },
+      "research_items.csv": {
+        "rows": 5445,
+        "sha256": "4a1f1eefe6f35913fac367f88ace73da7d76d6f5da20f42f0269e97cb41d2f7c"
+      },
+      "research_ledger.csv": {
+        "rows": 1719,
+        "sha256": "7c81ef55f7558a0b673bfde5ca01164d2828b78268a0cfc7f9b000d07e88ab14"
+      },
+      "research_path.csv": {
+        "rows": 63,
+        "sha256": "06373da0ebd16911bd241e0fbea58efbb78f852d84497ee7a31133cc5c6f177b"
+      },
+      "research_ready_layout.csv": {
+        "rows": 21,
+        "sha256": "f4e9200f6ca4210a1e10a741cc3063379ba0b0e1f12721902980ee7cd5ee5332"
+      },
+      "research_route_totals.csv": {
+        "rows": 18,
+        "sha256": "dc9aadbad885c866e09e653f26b95aa502b3a7054a3bec3e2f9e8f916ba31924"
+      },
+      "resource_rates.csv": {
+        "rows": 13860,
+        "sha256": "6c5a3abb04b58efe83422434e80376040cf1624cbbefeea7ad9389958f4c896e"
+      },
+      "stress.csv": {
+        "rows": 7,
+        "sha256": "164f2b8ceece1b2416d67910990ada030c515081e2fb14a88828bee7b472a87c"
+      },
+      "valuation_units.csv": {
+        "rows": 44,
+        "sha256": "e803500b9aab877b81d6dfe0aaa198c654b8f2d5f81ae912f9c4b984ff15cdd0"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-02": {
+    "summary": "TASK-02/summary.md",
+    "summary_sha256": "10b4c2436a8e22010c01895cdb4f21f6c7a2fe71d87cc905484b633f078c0f25",
+    "metrics": "TASK-02/metrics.json",
+    "metrics_sha256": "cea31685d4ccf5846bdf92556a0f814f28f242895b68e3bcfcde82153aedf80e",
+    "options": 3,
+    "sample_size": 0,
+    "tables": {
+      "defense_sweep.csv": {
+        "rows": 9,
+        "sha256": "c7c9dc9e8a59820d4219439acdf2f8f2574bed3cde5bd1ebcf39024b9a10550b"
+      },
+      "route_curves.csv": {
+        "rows": 120,
+        "sha256": "d6f4435fff8e4c804b9f1662b6069c5fa3f0123d158cc334d67c75a6e1def992"
+      },
+      "route_policy_budget.csv": {
+        "rows": 120,
+        "sha256": "93065de61af246a28a91b0e205806eacb595c3e8c250ed95fa021d6a353e6357"
+      },
+      "scale_ledger.csv": {
+        "rows": 93,
+        "sha256": "ba61bac51c232aa6325119363367209a34864b48b9c0ab0e0020c612292785a8"
+      },
+      "setup_cost.csv": {
+        "rows": 4,
+        "sha256": "e7dcbd5c4f25c0551324632ebc96329b5c04ef7b4afd55a0a42bd1e1028c1e87"
+      },
+      "sink_catalog.csv": {
+        "rows": 22,
+        "sha256": "953b3fda2ceb417bc79aa7ad055dfbfb01566437102c5c176619428cc15a5d59"
+      },
+      "sink_hours.csv": {
+        "rows": 88,
+        "sha256": "f0b88e8661b80f8eff208cc3a8802a8c33d7d55ed32f13576fb06c16c57ba995"
+      },
+      "soldier_grid.csv": {
+        "rows": 144,
+        "sha256": "289061ae3cd78e8f5c588021ce93ced544b77289d9cc02f8653ebe4b18d53abd"
+      },
+      "stress.csv": {
+        "rows": 4,
+        "sha256": "9d8d0743b2eab6e75f8f341f9b8eb0c86eba9e976751dfe8de0059abec55fb3e"
+      },
+      "tech_reserve_net.csv": {
+        "rows": 120,
+        "sha256": "fde17b636df7b0e853cfab2f84c4ad5980b53c42e4c60f6bbb76560e78465639"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-03": {
+    "summary": "TASK-03/summary.md",
+    "summary_sha256": "22ace0e8f6e2f814f91257fc5d4e4e76501c8cc63e295c6ad5b6b5e90a449587",
+    "metrics": "TASK-03/metrics.json",
+    "metrics_sha256": "7d7fff972455f3ab51d1279a3774523412266db7198922bba7f1e6e8e42cda8f",
+    "options": 3,
+    "sample_size": 4,
+    "tables": {
+      "annexations.csv": {
+        "rows": 56,
+        "sha256": "98c1f371d83eb10265853eac9099dd86715dc9d4447a719dd60ff22015515d4f"
+      },
+      "checks.csv": {
+        "rows": 7,
+        "sha256": "3f357feda1875a64beea17be098dec8d04e1b47882294ba1c3c5a7236a50a23a"
+      },
+      "hourly.csv": {
+        "rows": 1204,
+        "sha256": "cdf9718e95c20ba14220fd5ec341ed8c4d30efbdf4fc2bcf51aff7b292411500"
+      },
+      "matched_annexation.csv": {
+        "rows": 8,
+        "sha256": "effe13fca41ed4cac8fe3f3320ae1c468b5ad0e1d1caf3487cb660dc041d5967"
+      },
+      "track_spread.csv": {
+        "rows": 24,
+        "sha256": "dfd09a32f0358ddc25b5d086717c398f2da2e4af3ff8e4380149a5ef6bb8f44e"
+      },
+      "transactions.csv": {
+        "rows": 26,
+        "sha256": "29626556bbcbdc43cd1c18ecd087838012ba25861ad1fdb20830312693756d9f"
+      },
+      "visibility.csv": {
+        "rows": 96,
+        "sha256": "2fdff03b9320ece5230380ed5a0fe6fc63ba691ec5e4fe374ac95271519c50c5"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-04": {
+    "summary": "TASK-04/summary.md",
+    "summary_sha256": "2311f3eab89af116dd234ed6d75efd31816c474557867ae8ba525a8b9ea908cc",
+    "metrics": "TASK-04/metrics.json",
+    "metrics_sha256": "9c4f02dd2444fe0ab9f24fdb73ddb38ffdb23a41969c1621ba0416648898d455",
+    "options": 3,
+    "sample_size": 2000,
+    "tables": {
+      "calibration.csv": {
+        "rows": 50,
+        "sha256": "c55c6309cc8209615fd7640242fbbfa012bfff7ac5bea4287258ea25428906bb"
+      },
+      "dog_cost.csv": {
+        "rows": 20,
+        "sha256": "d7a758f1ac47598d18c104ecb4c13dd22ccf762b8aacf0a9d155edf2d54f0b8a"
+      },
+      "fairness.csv": {
+        "rows": 100,
+        "sha256": "a9556848f7cac61ff7179e9d4681c7055296994df8ecd22d6ddd19996426e7d0"
+      },
+      "fairness_matrix.csv": {
+        "rows": 10,
+        "sha256": "c744e1cc3eed37d2ef44fd0deba39e7bd2984c52c57934ca66f70d90db33af22"
+      },
+      "fatigue.csv": {
+        "rows": 12,
+        "sha256": "fed158d4c33b9e36c198c75995b8fd5bd003500b0d453a9b6af6160a4b4455d4"
+      },
+      "grid.csv": {
+        "rows": 577,
+        "sha256": "5a46e90042eed030bdeb95d02e6ef0c807e6eb8920db4cef6344e868560d4ee1"
+      },
+      "targets.csv": {
+        "rows": 7052,
+        "sha256": "bf6ff28db77cc6d18380388250a2e7d6e5e376fda1aa3b34d745450c056852eb"
+      },
+      "units.csv": {
+        "rows": 2561,
+        "sha256": "1bf75fe6a8d13619820f1f45ee388ead204abc880f659a4c086e7703165e0135"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-05": {
+    "summary": "TASK-05/summary.md",
+    "summary_sha256": "c67aa415f224a78e9697a14ab69dbacb47b0ff8d1a9308e1bf9b369160ccda2d",
+    "metrics": "TASK-05/metrics.json",
+    "metrics_sha256": "67cb57b750ce8e9ccd8da173eb199132ad8c91c5529fb99516dd8c04ad0a5f6d",
+    "options": 3,
+    "sample_size": 0,
+    "tables": {
+      "engineer_cap_grid.csv": {
+        "rows": 27,
+        "sha256": "76b2f964d74428fc6a4aa323d2df8eb236e3fb403fc7f1a0ce3a437983fd425f"
+      },
+      "red_lights.csv": {
+        "rows": 120,
+        "sha256": "221b4cc269e118f6ba281314c665f3ba27dd19b96f40b8cc4f47077be0e1a90d"
+      },
+      "roi_15.csv": {
+        "rows": 15,
+        "sha256": "c8cf443e44092ff3933fba725c2d35d9f6341d9d91d7e38cf4165cc31f588bf7"
+      },
+      "roi_by_slot.csv": {
+        "rows": 88,
+        "sha256": "d91d8338bc31baccebed936cddc1aaba1e3637e31717e4218144e0a7dda83f41"
+      },
+      "shortage_edges.csv": {
+        "rows": 112,
+        "sha256": "07769fb78ab13c9c2bfac2a100617d2f5781e050ce5c03d1ab3089a2833a2699"
+      },
+      "staffing_knees.csv": {
+        "rows": 9,
+        "sha256": "1d7a7de1af5316113c484309f258d5ab4d810805b85feecde91fe35bfc9dad46"
+      },
+      "stage_baseline.csv": {
+        "rows": 3,
+        "sha256": "9e82c3bfbdd98eff9d86652fae5b2a4c4605e86666751e74f4e7352422d46e3d"
+      },
+      "stage_population.csv": {
+        "rows": 405,
+        "sha256": "500f7c4fb337329bfd1470fc4fe8897408316a2578b2b4481cd152e7fbfa5a2b"
+      },
+      "stage_resource_net.csv": {
+        "rows": 1188,
+        "sha256": "30e1ac87c6c04c34764197f1305f6855790ae13c445f86249ef2ac71a0d5dad8"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-06": {
+    "summary": "TASK-06/summary.md",
+    "summary_sha256": "8467d2a63994b3bb25cc20f4c970a8197a0c38f77e0a35add514f7a873ffea7b",
+    "metrics": "TASK-06/metrics.json",
+    "metrics_sha256": "930af59c4633dae3246cce9d86ee08ffaa1baf0b5790b0feef8419e898e543e1",
+    "options": 3,
+    "sample_size": 8385,
+    "tables": {
+      "baseline_checks.csv": {
+        "rows": 4,
+        "sha256": "1dd171036fbfe9b02e3c75eebd453e878e2c44f7f686d0dcf966c445b744506c"
+      },
+      "building_audit_125.csv": {
+        "rows": 125,
+        "sha256": "e313a2e4a12550af3cbf0b6b195c5dfa6f1c332c1d4d7902a3a92fb6306aa0b8"
+      },
+      "controlled_market_sensitivity.csv": {
+        "rows": 1107,
+        "sha256": "6c93be33fdfb22dc38dda12d309b962cc710cce2ba2e63b21852ac92657dca2e"
+      },
+      "deadline_three_way.csv": {
+        "rows": 123,
+        "sha256": "67c0e6b6aed283671337c53a09180196f58c64b424616f8411552646fa1bad5d"
+      },
+      "edge_cases.csv": {
+        "rows": 64,
+        "sha256": "4734a44e67739a251039c68f2ca3506c73667b4534ff0611e538727da9318ac0"
+      },
+      "fully_costed_batches.csv": {
+        "rows": 468,
+        "sha256": "ee4476e5255f97a6ebb5cc9a44a27af020cd524d0639d7a2be3bfe0a0f27e170"
+      },
+      "guard_candidates.csv": {
+        "rows": 234,
+        "sha256": "06e81370a6124ff6ae2106bb44906edd899819fce8263c58651a5519a149a14e"
+      },
+      "market_access.csv": {
+        "rows": 1320,
+        "sha256": "3f55f9b635776fbef4ab5c2dfa090345b7e8838e34465c33344e7cb19c81504c"
+      },
+      "paths.csv": {
+        "rows": 16770,
+        "sha256": "1167456ea5ba9b92a75d2678f709a6eb7db8f16630b74cfc10b44f568449dd85"
+      },
+      "production_unit_cost.csv": {
+        "rows": 65,
+        "sha256": "43da1b29af28b496fea7afa72462d019c0d105806c3e0a72a0aa4586fe27338d"
+      },
+      "professions_15.csv": {
+        "rows": 15,
+        "sha256": "cf7efd33e64de67c4c55013af86e350079c50fe6296133889fb8e5e0b619679f"
+      },
+      "recipe_stress.csv": {
+        "rows": 160,
+        "sha256": "0bb1309cb16d083231a2a02abeba8161394a4e46239e2f9f0ed7d5af4aa398c2"
+      },
+      "retention_heatmap.csv": {
+        "rows": 5230,
+        "sha256": "66e2ad68079a33e042426e61434caf8c9552a3e5c65191f7f3c1fe63dcd4c007"
+      },
+      "slippage_sweep.csv": {
+        "rows": 2970,
+        "sha256": "87109a65a8ede94ebc336b4fff1e50acb817001f76f5bb197469ce4be2af0289"
+      },
+      "t02_checks.csv": {
+        "rows": 1462,
+        "sha256": "2279a5a6a9946ce6b0dd921a34ea7d98a7cd990d6f0405f581fa12deec699fc5"
+      },
+      "three_way_by_hop.csv": {
+        "rows": 46440,
+        "sha256": "1f1f9e51c062d5fa699a7e9639e7846105e970415122c7b304a04b901c75a8ed"
+      },
+      "war_break_even.csv": {
+        "rows": 2064,
+        "sha256": "c6ba3306d25222af4b04e31fa6d4ffc47ecc5791af0b5809d41202fa4ce456d7"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-07": {
+    "summary": "TASK-07/summary.md",
+    "summary_sha256": "ec0e87bf70925f5785905b454f2d5c45e53fa0c8cd7782cccf8172e4c3f6fa9d",
+    "metrics": "TASK-07/metrics.json",
+    "metrics_sha256": "eef304f71b996b2556f75adad062f9528624f4ad94d8661681303a6037963d16",
+    "options": 3,
+    "sample_size": 1000,
+    "tables": {
+      "checkpoints_sample0.csv": {
+        "rows": 80,
+        "sha256": "bb37f4168cd5f25e6ddf526f776b3e013e387027a2f2110261f98cbcede39bbc"
+      },
+      "distributions.csv": {
+        "rows": 880,
+        "sha256": "1b79ef9f4fa986015edaad9b15a7a47a214c6d277d0ba8d67b118203c31dec06"
+      },
+      "edge_cases.csv": {
+        "rows": 18,
+        "sha256": "93404f397b6cc402f7485c4ef895bdef9da749839e9ff983b0a63e01b4bd083f"
+      },
+      "ledger_sample0.csv": {
+        "rows": 1451,
+        "sha256": "d04cacc1546a6e04cf6cc9c9e35f96484275ffe69c389611c099e65b2b258f37"
+      }
+    },
+    "evidence": "[实测脚本]"
+  },
+  "TASK-08": {
+    "summary": "TASK-08/summary.md",
+    "summary_sha256": "a211cc340355f7a4068ef75a64dabe4fa87b37ec794a0b6d007f3c7bf4fe9877",
+    "metrics": "TASK-08/metrics.json",
+    "metrics_sha256": "3344aaed94a1cd781b974bebe5d49a0963a4f28152fe38b3b225a2f9ec78e757",
+    "options": 3,
+    "sample_size": 800,
+    "tables": {
+      "accuracy.csv": {
+        "rows": 24,
+        "sha256": "0c5e319eac9ecd2d5e18aed91bdca41baf01a519cb62a07145574d7b3eeeeaa8"
+      },
+      "boundaries.csv": {
+        "rows": 34,
+        "sha256": "6700e3826e4a2a0d50d6ac330ab2c6cafc197fd75bbd621b69c92b194197f2f2"
+      },
+      "cities.csv": {
+        "rows": 1560,
+        "sha256": "0e0c25bce2c6ac5fb70eef4ba9cea74cf158e6f3181209a5ad325b05ef37db96"
+      },
+      "fingerprints.csv": {
+        "rows": 12,
+        "sha256": "176c0b492861cf166bc07d5bfa131afd42f2f178d486e3acd767351f74a4ed25"
+      },
+      "offline.csv": {
+        "rows": 12,
+        "sha256": "a71530368664c556bb074117f0e6a67c3bfa8b0823050dcb423ba9ae97da40be"
+      },
+      "resources.csv": {
+        "rows": 528,
+        "sha256": "24488398c2dc5dc751b11113e8fbac96b62fe3e5092551597cca084ab2c48e92"
+      },
+      "single_day.csv": {
+        "rows": 800,
+        "sha256": "ae9d0ed670fba15221d0043ab64f30909f068129d5e37ec1aca2d0efdcec03ed"
+      },
+      "single_day_stats.csv": {
+        "rows": 3,
+        "sha256": "7d2535d5e8f363e4bf260a31aa17718c8699146cf40dc0c45b694b441c2d0bf5"
+      },
+      "status.csv": {
+        "rows": 108,
+        "sha256": "4d6e82d5c44a7d9068f5df1b2fd6d5bcc74d75ed9ade3f823823c1372c250c64"
+      },
+      "warmed_windows.csv": {
+        "rows": 15,
+        "sha256": "73a8ed20274666070d93fac2945dc1ee4a8cfdcf2229fdfe1848e8b5f7fd6dd0"
+      },
+      "windows.csv": {
+        "rows": 576,
+        "sha256": "eb3d8c1377f1d75f66e62c59cd083e17f701707af9c1693f58ec007553a600fb"
+      }
+    },
+    "evidence": "[实测脚本]"
+  }
+}

@@ -1,0 +1,6 @@
+template_id,label,science_per_sec,culture_per_sec,faith_per_sec,scientists,teachers,supercomputer,collider,temple
+T0_pioneer,T0 开荒,0.045,0.06,0.0,0,0,0,0,0
+T1T2_protect_end,T1~T2 单城保护期末,0.375,0.44,0.0008,0,20,0,0,4
+T3_industry,T3 工业城,4.2,0.98,0.0012,10,40,0,0,6
+T4T5_research,T4~T5 高精科研城,16.45,1.64,0.0016,40,40,1,0,8
+T6_wonder,T6 奇观城,76.45,1.8,0.012,80,40,2,2,10

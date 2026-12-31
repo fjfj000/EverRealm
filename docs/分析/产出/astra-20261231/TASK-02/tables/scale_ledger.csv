@@ -1,0 +1,94 @@
+evidence,scale,side,item,quantity,unit,formula,nonfaith_unchanged
+[模型推演],1,sink,GOV_THEOCRACY,15,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],10,sink,GOV_THEOCRACY,150,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],100,sink,GOV_THEOCRACY,1500,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],1,sink,GOV_ZEALOT,80,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],10,sink,GOV_ZEALOT,800,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],100,sink,GOV_ZEALOT,8000,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],1,sink,GOV_DYNASTY,10,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],10,sink,GOV_DYNASTY,100,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],100,sink,GOV_DYNASTY,1000,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],1,sink,GOV_DIVINE_EMPEROR,120,点/项,,"{""combat_knowledge"": 0, ""culture"": 10000}"
+[模型推演],10,sink,GOV_DIVINE_EMPEROR,1200,点/项,,"{""combat_knowledge"": 0, ""culture"": 10000}"
+[模型推演],100,sink,GOV_DIVINE_EMPEROR,12000,点/项,,"{""combat_knowledge"": 0, ""culture"": 10000}"
+[模型推演],1,sink,GOV_CAPITAL_EMPIRE,40,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],10,sink,GOV_CAPITAL_EMPIRE,400,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],100,sink,GOV_CAPITAL_EMPIRE,4000,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],1,sink,GOV_BELIEVER,120,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],10,sink,GOV_BELIEVER,1200,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],100,sink,GOV_BELIEVER,12000,点/项,,"{""combat_knowledge"": 0, ""culture"": 8000}"
+[模型推演],1,sink,SOC_MEDICAL,60,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],10,sink,SOC_MEDICAL,600,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],100,sink,SOC_MEDICAL,6000,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],1,sink,SOC_CONTRACT,80,点/项,,"{""combat_knowledge"": 0, ""culture"": 100000}"
+[模型推演],10,sink,SOC_CONTRACT,800,点/项,,"{""combat_knowledge"": 0, ""culture"": 100000}"
+[模型推演],100,sink,SOC_CONTRACT,8000,点/项,,"{""combat_knowledge"": 0, ""culture"": 100000}"
+[模型推演],1,sink,IDE_FAITH,40,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],10,sink,IDE_FAITH,400,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],100,sink,IDE_FAITH,4000,点/项,,"{""combat_knowledge"": 0, ""culture"": 2000}"
+[模型推演],1,sink,IDE_FAITH_RESIST,300,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],10,sink,IDE_FAITH_RESIST,3000,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],100,sink,IDE_FAITH_RESIST,30000,点/项,,"{""combat_knowledge"": 0, ""culture"": 30000}"
+[模型推演],1,sink,IDE_SYNTHESIS,80,点/项,,"{""combat_knowledge"": 20, ""culture"": 100000}"
+[模型推演],10,sink,IDE_SYNTHESIS,800,点/项,,"{""combat_knowledge"": 20, ""culture"": 100000}"
+[模型推演],100,sink,IDE_SYNTHESIS,8000,点/项,,"{""combat_knowledge"": 20, ""culture"": 100000}"
+[模型推演],1,sink,TECH_FAITH_THEOLOGY,30,点/项,,"{""science"": 7000}"
+[模型推演],10,sink,TECH_FAITH_THEOLOGY,300,点/项,,"{""science"": 7000}"
+[模型推演],100,sink,TECH_FAITH_THEOLOGY,3000,点/项,,"{""science"": 7000}"
+[模型推演],1,sink,TECH_FAITH_MASS_MEDIA,200,点/项,,"{""science"": 140000}"
+[模型推演],10,sink,TECH_FAITH_MASS_MEDIA,2000,点/项,,"{""science"": 140000}"
+[模型推演],100,sink,TECH_FAITH_MASS_MEDIA,20000,点/项,,"{""science"": 140000}"
+[模型推演],1,sink,TECH_FAITH_IDEOLOGY_SHIELD,800,点/项,,"{""science"": 1500000}"
+[模型推演],10,sink,TECH_FAITH_IDEOLOGY_SHIELD,8000,点/项,,"{""science"": 1500000}"
+[模型推演],100,sink,TECH_FAITH_IDEOLOGY_SHIELD,80000,点/项,,"{""science"": 1500000}"
+[模型推演],1,sink,TECH_FAITH_TRANSCEND,8000,点/项,,"{""culture"": 300000, ""science"": 380000000}"
+[模型推演],10,sink,TECH_FAITH_TRANSCEND,80000,点/项,,"{""culture"": 300000, ""science"": 380000000}"
+[模型推演],100,sink,TECH_FAITH_TRANSCEND,800000,点/项,,"{""culture"": 300000, ""science"": 380000000}"
+[模型推演],1,sink,TECH_FAITH_ASCENSION,25000,点/项,,"{""culture"": 1000000, ""science"": 1750000000}"
+[模型推演],10,sink,TECH_FAITH_ASCENSION,250000,点/项,,"{""culture"": 1000000, ""science"": 1750000000}"
+[模型推演],100,sink,TECH_FAITH_ASCENSION,2500000,点/项,,"{""culture"": 1000000, ""science"": 1750000000}"
+[模型推演],1,sink,ACT_REL_BOXING_WAVE,40,点/项,,"{""gold"": 2500}"
+[模型推演],10,sink,ACT_REL_BOXING_WAVE,400,点/项,,"{""gold"": 2500}"
+[模型推演],100,sink,ACT_REL_BOXING_WAVE,4000,点/项,,"{""gold"": 2500}"
+[模型推演],1,sink,ACT_REL_GREAT_COUNCIL,500,点/项,,"{""culture"": 20000, ""gold"": 40000}"
+[模型推演],10,sink,ACT_REL_GREAT_COUNCIL,5000,点/项,,"{""culture"": 20000, ""gold"": 40000}"
+[模型推演],100,sink,ACT_REL_GREAT_COUNCIL,50000,点/项,,"{""culture"": 20000, ""gold"": 40000}"
+[模型推演],1,sink,ACT_DIP_COLOR_REV,1,点/项,,"{""gold"": 6000, ""prestige"": 3}"
+[模型推演],10,sink,ACT_DIP_COLOR_REV,10,点/项,,"{""gold"": 6000, ""prestige"": 3}"
+[模型推演],100,sink,ACT_DIP_COLOR_REV,100,点/项,,"{""gold"": 6000, ""prestige"": 3}"
+[模型推演],1,sink,DEF_COLOR_REV,,点/项,s·D,{}
+[模型推演],10,sink,DEF_COLOR_REV,,点/项,s·D,{}
+[模型推演],100,sink,DEF_COLOR_REV,,点/项,s·D,{}
+[模型推演],1,sink,SOC_HARDSHIP_EVENT,1,点/项,,{}
+[模型推演],10,sink,SOC_HARDSHIP_EVENT,10,点/项,,{}
+[模型推演],100,sink,SOC_HARDSHIP_EVENT,100,点/项,,{}
+[模型推演],1,sink,MONK_SOLDIER,1.0,点/人/日,,"{""food"": 2.0, ""gold"": 0.2}"
+[模型推演],10,sink,MONK_SOLDIER,10.0,点/人/日,,"{""food"": 2.0, ""gold"": 0.2}"
+[模型推演],100,sink,MONK_SOLDIER,100.0,点/人/日,,"{""food"": 2.0, ""gold"": 0.2}"
+[模型推演],1,source,temple,0.7200000000000001,点/单位/真实小时,,{}
+[模型推演],1,source,monk,2.25,点/单位/真实小时,,{}
+[模型推演],1,source,marx_scholar,3.6,点/单位/真实小时,,{}
+[模型推演],1,source,dbc_media,36.0,点/单位/真实小时,,{}
+[模型推演],1,action_reward,ACT_REL_TRAD_RITUAL,3,点/次,,"{""culture"": 150, ""gold"": 200, ""spice"": 15}"
+[模型推演],1,action_reward,ACT_REL_TEMPLE_SERMON,10,点/次,,"{""culture"": 750, ""gold"": 1500, ""spice"": 125}"
+[模型推演],1,action_reward,ACT_REL_MARX_SEMINAR,9,点/次,,"{""culture"": 200, ""food"": 300}"
+[模型推演],1,action_reward,ACT_REL_ASCETIC_FAST,6,点/次,,"{""culture"": 10}"
+[模型推演],1,action_reward,ACT_REL_GREAT_COUNCIL,35,点/次,,"{""culture"": 20000, ""gold"": 40000}"
+[模型推演],10,source,temple,7.2,点/单位/真实小时,,{}
+[模型推演],10,source,monk,22.5,点/单位/真实小时,,{}
+[模型推演],10,source,marx_scholar,36.0,点/单位/真实小时,,{}
+[模型推演],10,source,dbc_media,360.0,点/单位/真实小时,,{}
+[模型推演],10,action_reward,ACT_REL_TRAD_RITUAL,30,点/次,,"{""culture"": 150, ""gold"": 200, ""spice"": 15}"
+[模型推演],10,action_reward,ACT_REL_TEMPLE_SERMON,100,点/次,,"{""culture"": 750, ""gold"": 1500, ""spice"": 125}"
+[模型推演],10,action_reward,ACT_REL_MARX_SEMINAR,90,点/次,,"{""culture"": 200, ""food"": 300}"
+[模型推演],10,action_reward,ACT_REL_ASCETIC_FAST,60,点/次,,"{""culture"": 10}"
+[模型推演],10,action_reward,ACT_REL_GREAT_COUNCIL,350,点/次,,"{""culture"": 20000, ""gold"": 40000}"
+[模型推演],100,source,temple,72.0,点/单位/真实小时,,{}
+[模型推演],100,source,monk,225.0,点/单位/真实小时,,{}
+[模型推演],100,source,marx_scholar,360.0,点/单位/真实小时,,{}
+[模型推演],100,source,dbc_media,3600.0,点/单位/真实小时,,{}
+[模型推演],100,action_reward,ACT_REL_TRAD_RITUAL,300,点/次,,"{""culture"": 150, ""gold"": 200, ""spice"": 15}"
+[模型推演],100,action_reward,ACT_REL_TEMPLE_SERMON,1000,点/次,,"{""culture"": 750, ""gold"": 1500, ""spice"": 125}"
+[模型推演],100,action_reward,ACT_REL_MARX_SEMINAR,900,点/次,,"{""culture"": 200, ""food"": 300}"
+[模型推演],100,action_reward,ACT_REL_ASCETIC_FAST,600,点/次,,"{""culture"": 10}"
+[模型推演],100,action_reward,ACT_REL_GREAT_COUNCIL,3500,点/次,,"{""culture"": 20000, ""gold"": 40000}"

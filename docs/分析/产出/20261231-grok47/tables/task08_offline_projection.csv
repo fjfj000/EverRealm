@@ -1,0 +1,4 @@
+window,game_days,projected_full_sec,projected_lod10_sec,projected_lod30_sec,measured_note
+offline_1h,1800,13.246,1.325,0.442,full 由单日实测线性外推；1h 另有实测
+offline_8h,14400,105.965,10.597,3.532,full 由单日实测线性外推；1h 另有实测
+offline_24h,43200,317.896,31.79,10.597,full 由单日实测线性外推；1h 另有实测

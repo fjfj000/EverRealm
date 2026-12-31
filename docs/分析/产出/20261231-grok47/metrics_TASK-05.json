@@ -1,0 +1,874 @@
+{
+  "task_id": "TASK-05",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "ROI 金当量使用贸易基准卖价；教师/科学家回本按科学培训成本与科学日产核算",
+    "1 人 1 岗按建筑 resident_cost 均摊单岗产出",
+    "三阶段职业配比为分析假设，不是存档实测编制",
+    "食物职业消耗只计相对居民口粮的增量，避免与阶段人口口粮双计",
+    "预警红线：职业日耗 / 单城建筑常规产速 > 35%"
+  ],
+  "red_flags": [
+    {
+      "severity": "P1",
+      "metric": "前期发展（约 50~100h · 单三级领地成型）:culture",
+      "observed": 1.6667,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:前期发展（约 50~100h · 单三级领地成型）:culture",
+      "observed": -0.08,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:前期发展（约 50~100h · 单三级领地成型）:food",
+      "observed": -84.05,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "前期发展（约 50~100h · 单三级领地成型）:gold",
+      "observed": 7.8125,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:前期发展（约 50~100h · 单三级领地成型）:gold",
+      "observed": -3.27,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "前期发展（约 50~100h · 单三级领地成型）:salt",
+      "observed": 10.0,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:前期发展（约 50~100h · 单三级领地成型）:salt",
+      "observed": -0.45,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "中期运营（约 100~300h · 工业军工起步）:culture",
+      "observed": 1.5,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:culture",
+      "observed": -0.25,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "中期运营（约 100~300h · 工业军工起步）:fertilizer",
+      "observed": 1.25,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:fertilizer",
+      "observed": -0.01,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:food",
+      "observed": -107.7,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "中期运营（约 100~300h · 工业军工起步）:gold",
+      "observed": 39.0152,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:gold",
+      "observed": -25.09,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:herb",
+      "observed": -0.1,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:precision_inst",
+      "observed": -0.016,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "中期运营（约 100~300h · 工业军工起步）:salt",
+      "observed": 11.4286,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:中期运营（约 100~300h · 工业军工起步）:salt",
+      "observed": -0.73,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:antibiotic",
+      "observed": 1.5,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:antibiotic",
+      "observed": -0.01,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:culture",
+      "observed": 1.5,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:culture",
+      "observed": -0.5,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:fertilizer",
+      "observed": 1.0,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:food",
+      "observed": -348.0,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:gold",
+      "observed": 68.5401,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:gold",
+      "observed": -92.53,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:herb",
+      "observed": -0.2,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:medicine",
+      "observed": 1.4062,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:medicine",
+      "observed": -0.065,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:precision_inst",
+      "observed": 1.0,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:salt",
+      "observed": 13.3333,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    },
+    {
+      "severity": "P0",
+      "metric": "deficit:后期争霸（300h+ · 高精核电与终局军工）:salt",
+      "observed": -1.11,
+      "target_range": [
+        0.0,
+        999
+      ],
+      "note": "扣除职业日耗后净速率为负"
+    },
+    {
+      "severity": "P1",
+      "metric": "后期争霸（300h+ · 高精核电与终局军工）:steel",
+      "observed": 0.3529,
+      "target_range": [
+        0.0,
+        0.35
+      ],
+      "note": "职业日耗超过单城常规产速 35%"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "stage_staffing",
+      "values": [
+        "early",
+        "mid",
+        "late"
+      ],
+      "results": [
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "antibiotic",
+          "profession_upkeep_per_sec": 0.0,
+          "stage_net_per_sec": 0.0,
+          "share": null,
+          "remain_per_sec": 0.0,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "culture",
+          "profession_upkeep_per_sec": 0.2,
+          "stage_net_per_sec": 0.12,
+          "share": 1.6667,
+          "remain_per_sec": -0.08,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "food",
+          "profession_upkeep_per_sec": 87.8,
+          "stage_net_per_sec": 551.25,
+          "share": 0.1593,
+          "remain_per_sec": -84.05,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "gold",
+          "profession_upkeep_per_sec": 3.75,
+          "stage_net_per_sec": 0.48,
+          "share": 7.8125,
+          "remain_per_sec": -3.27,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "herb",
+          "profession_upkeep_per_sec": 0.0,
+          "stage_net_per_sec": 0.075,
+          "share": 0.0,
+          "remain_per_sec": 0.075,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "medicine",
+          "profession_upkeep_per_sec": 0.0,
+          "stage_net_per_sec": 0.08,
+          "share": 0.0,
+          "remain_per_sec": 0.08,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "salt",
+          "profession_upkeep_per_sec": 0.5,
+          "stage_net_per_sec": 0.05,
+          "share": 10.0,
+          "remain_per_sec": -0.45,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "前期发展（约 50~100h · 单三级领地成型）",
+          "resource_id": "wood",
+          "profession_upkeep_per_sec": 0.58,
+          "stage_net_per_sec": 8.8,
+          "share": 0.0659,
+          "remain_per_sec": 8.22,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "antibiotic",
+          "profession_upkeep_per_sec": 0.0,
+          "stage_net_per_sec": 0.0,
+          "share": null,
+          "remain_per_sec": 0.0,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "culture",
+          "profession_upkeep_per_sec": 0.75,
+          "stage_net_per_sec": 0.5,
+          "share": 1.5,
+          "remain_per_sec": -0.25,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "fertilizer",
+          "profession_upkeep_per_sec": 0.05,
+          "stage_net_per_sec": 0.04,
+          "share": 1.25,
+          "remain_per_sec": -0.01,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "food",
+          "profession_upkeep_per_sec": 196.7,
+          "stage_net_per_sec": 1904.0,
+          "share": 0.1033,
+          "remain_per_sec": -107.7,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "gold",
+          "profession_upkeep_per_sec": 25.75,
+          "stage_net_per_sec": 0.66,
+          "share": 39.0152,
+          "remain_per_sec": -25.09,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "herb",
+          "profession_upkeep_per_sec": 0.1,
+          "stage_net_per_sec": 0.0,
+          "share": null,
+          "remain_per_sec": -0.1,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "iron",
+          "profession_upkeep_per_sec": 0.03,
+          "stage_net_per_sec": 0.58,
+          "share": 0.0517,
+          "remain_per_sec": 0.55,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "medicine",
+          "profession_upkeep_per_sec": 0.0,
+          "stage_net_per_sec": 0.08,
+          "share": 0.0,
+          "remain_per_sec": 0.08,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "precision_inst",
+          "profession_upkeep_per_sec": 0.016,
+          "stage_net_per_sec": 0.0,
+          "share": null,
+          "remain_per_sec": -0.016,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "salt",
+          "profession_upkeep_per_sec": 0.8,
+          "stage_net_per_sec": 0.07,
+          "share": 11.4286,
+          "remain_per_sec": -0.73,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "steel",
+          "profession_upkeep_per_sec": 0.15,
+          "stage_net_per_sec": 0.57,
+          "share": 0.2632,
+          "remain_per_sec": 0.42,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "中期运营（约 100~300h · 工业军工起步）",
+          "resource_id": "wood",
+          "profession_upkeep_per_sec": 1.12,
+          "stage_net_per_sec": 8.6,
+          "share": 0.1302,
+          "remain_per_sec": 7.48,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "antibiotic",
+          "profession_upkeep_per_sec": 0.03,
+          "stage_net_per_sec": 0.02,
+          "share": 1.5,
+          "remain_per_sec": -0.01,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "culture",
+          "profession_upkeep_per_sec": 1.5,
+          "stage_net_per_sec": 1.0,
+          "share": 1.5,
+          "remain_per_sec": -0.5,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "fertilizer",
+          "profession_upkeep_per_sec": 0.1,
+          "stage_net_per_sec": 0.1,
+          "share": 1.0,
+          "remain_per_sec": 0.0,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "food",
+          "profession_upkeep_per_sec": 441.0,
+          "stage_net_per_sec": 5788.0,
+          "share": 0.0762,
+          "remain_per_sec": -348.0,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "gold",
+          "profession_upkeep_per_sec": 93.9,
+          "stage_net_per_sec": 1.37,
+          "share": 68.5401,
+          "remain_per_sec": -92.53,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "herb",
+          "profession_upkeep_per_sec": 0.2,
+          "stage_net_per_sec": 0.0,
+          "share": null,
+          "remain_per_sec": -0.2,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "iron",
+          "profession_upkeep_per_sec": 0.06,
+          "stage_net_per_sec": 0.57,
+          "share": 0.1053,
+          "remain_per_sec": 0.51,
+          "red_flag_gt_35pct": false
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "medicine",
+          "profession_upkeep_per_sec": 0.225,
+          "stage_net_per_sec": 0.16,
+          "share": 1.4062,
+          "remain_per_sec": -0.065,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "precision_inst",
+          "profession_upkeep_per_sec": 0.08,
+          "stage_net_per_sec": 0.08,
+          "share": 1.0,
+          "remain_per_sec": 0.0,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "salt",
+          "profession_upkeep_per_sec": 1.2,
+          "stage_net_per_sec": 0.09,
+          "share": 13.3333,
+          "remain_per_sec": -1.11,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "steel",
+          "profession_upkeep_per_sec": 0.6,
+          "stage_net_per_sec": 1.7,
+          "share": 0.3529,
+          "remain_per_sec": 1.1,
+          "red_flag_gt_35pct": true
+        },
+        {
+          "stage": "后期争霸（300h+ · 高精核电与终局军工）",
+          "resource_id": "wood",
+          "profession_upkeep_per_sec": 2.0,
+          "stage_net_per_sec": 16.0,
+          "share": 0.125,
+          "remain_per_sec": 14.0,
+          "red_flag_gt_35pct": false
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "前期只上农民/伐木/渔民，高阶职业延后",
+      "params": {
+        "early_teachers": 10,
+        "mid_scientists": 4
+      },
+      "key_outcomes": {
+        "farmer_payback_days": 105.0
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "按本轮三阶段配比维持，红灯资源改日耗或补产线",
+      "params": {
+        "share_cap": 0.35
+      },
+      "key_outcomes": {
+        "red_flag_count": 33
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "后期满编科学家/工程师，接受更高精密仪器与钢占用",
+      "params": {
+        "late_scientists": 40,
+        "late_engineers": 80
+      },
+      "key_outcomes": {
+        "engineer_cap_n": 100
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-05",
+    "roi": [
+      {
+        "profession_id": "farmer",
+        "name": "农民",
+        "job_building": "paddy",
+        "train_gold_eq": 21.0,
+        "delta_gold_per_day": 0.3,
+        "extra_upkeep_gold_per_day": 0.1,
+        "net_gold_per_day": 0.2,
+        "payback_game_days": 105.0,
+        "payback_real_minutes": 3.5,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "agronomist",
+        "name": "农学家",
+        "job_building": "paddy",
+        "train_gold_eq": 80.0,
+        "delta_gold_per_day": 0.15,
+        "extra_upkeep_gold_per_day": 0.49,
+        "net_gold_per_day": -0.34,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "lumberjack",
+        "name": "伐木工",
+        "job_building": "lumber_camp",
+        "train_gold_eq": 35.0,
+        "delta_gold_per_day": 0.07,
+        "extra_upkeep_gold_per_day": 0.047,
+        "net_gold_per_day": 0.023,
+        "payback_game_days": 1521.739,
+        "payback_real_minutes": 50.725,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "master_lumberjack",
+        "name": "熟练伐木工",
+        "job_building": "lumber_camp",
+        "train_gold_eq": 90.0,
+        "delta_gold_per_day": 0.14,
+        "extra_upkeep_gold_per_day": 0.203,
+        "net_gold_per_day": -0.063,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "fisherman",
+        "name": "渔民",
+        "job_building": "small_boat",
+        "train_gold_eq": 60.0,
+        "delta_gold_per_day": 0.5,
+        "extra_upkeep_gold_per_day": 0.41,
+        "net_gold_per_day": 0.09,
+        "payback_game_days": 666.667,
+        "payback_real_minutes": 22.222,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "teacher",
+        "name": "教师",
+        "job_building": "n=10",
+        "train_gold_eq": 458.0,
+        "delta_gold_per_day": 0.002,
+        "extra_upkeep_gold_per_day": 13.52,
+        "net_gold_per_day": -13.518,
+        "payback_game_days": 4000.0,
+        "payback_real_minutes": 133.333,
+        "science_payback_game_days": 4000.0
+      },
+      {
+        "profession_id": "teacher",
+        "name": "教师",
+        "job_building": "n=40",
+        "train_gold_eq": 1832.0,
+        "delta_gold_per_day": 0.008,
+        "extra_upkeep_gold_per_day": 54.08,
+        "net_gold_per_day": -54.072,
+        "payback_game_days": 4000.0,
+        "payback_real_minutes": 133.333,
+        "science_payback_game_days": 4000.0
+      },
+      {
+        "profession_id": "teacher",
+        "name": "教师",
+        "job_building": "n=80",
+        "train_gold_eq": 3664.0,
+        "delta_gold_per_day": 0.016,
+        "extra_upkeep_gold_per_day": 108.16,
+        "net_gold_per_day": -108.144,
+        "payback_game_days": 4000.0,
+        "payback_real_minutes": 133.333,
+        "science_payback_game_days": 4000.0
+      },
+      {
+        "profession_id": "scientist",
+        "name": "科学家",
+        "job_building": "n=5",
+        "train_gold_eq": 4800.0,
+        "delta_gold_per_day": 0.01,
+        "extra_upkeep_gold_per_day": 17.3,
+        "net_gold_per_day": -17.29,
+        "payback_game_days": 5000.0,
+        "payback_real_minutes": 166.667,
+        "science_payback_game_days": 5000.0
+      },
+      {
+        "profession_id": "scientist",
+        "name": "科学家",
+        "job_building": "n=20",
+        "train_gold_eq": 19200.0,
+        "delta_gold_per_day": 0.04,
+        "extra_upkeep_gold_per_day": 69.2,
+        "net_gold_per_day": -69.16,
+        "payback_game_days": 5000.0,
+        "payback_real_minutes": 166.667,
+        "science_payback_game_days": 5000.0
+      },
+      {
+        "profession_id": "scientist",
+        "name": "科学家",
+        "job_building": "n=40",
+        "train_gold_eq": 38400.0,
+        "delta_gold_per_day": 0.08,
+        "extra_upkeep_gold_per_day": 138.4,
+        "net_gold_per_day": -138.32,
+        "payback_game_days": 5000.0,
+        "payback_real_minutes": 166.667,
+        "science_payback_game_days": 5000.0
+      },
+      {
+        "profession_id": "civ_engineer",
+        "name": "工程师",
+        "job_building": "n=10",
+        "train_gold_eq": 30860.0,
+        "delta_gold_per_day": 0.0548,
+        "extra_upkeep_gold_per_day": 15.0,
+        "net_gold_per_day": -14.9452,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "civ_engineer",
+        "name": "工程师",
+        "job_building": "n=50",
+        "train_gold_eq": 154300.0,
+        "delta_gold_per_day": 0.274,
+        "extra_upkeep_gold_per_day": 75.0,
+        "net_gold_per_day": -74.726,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "civ_engineer",
+        "name": "工程师",
+        "job_building": "n=100",
+        "train_gold_eq": 308600.0,
+        "delta_gold_per_day": 0.548,
+        "extra_upkeep_gold_per_day": 150.0,
+        "net_gold_per_day": -149.452,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      },
+      {
+        "profession_id": "civ_engineer",
+        "name": "工程师",
+        "job_building": "n=150",
+        "train_gold_eq": 462900.0,
+        "delta_gold_per_day": 0.548,
+        "extra_upkeep_gold_per_day": 225.0,
+        "net_gold_per_day": -224.452,
+        "payback_game_days": null,
+        "payback_real_minutes": null,
+        "science_payback_game_days": null
+      }
+    ],
+    "tables": [
+      "task05_roi.csv",
+      "task05_stage_pressure.csv"
+    ]
+  }
+}

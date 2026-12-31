@@ -1,0 +1,4 @@
+evidence,stage,population,required_residents,actual_residents,compat_fishermen,doctors,food_net,gold_net,red_nonfood
+[模型推演],1,1095,784,825,5,"{""general_doctor"": 0, ""medical_expert"": 0, ""specialist_doctor"": 0}",-11.5,0.28,"[""wood"", ""gold"", ""salt""]"
+[模型推演],2,3630,3485,3577,0,"{""general_doctor"": 10, ""medical_expert"": 0, ""specialist_doctor"": 0}",180.1,-1.13,"[""gold"", ""salt""]"
+[模型推演],3,11390,10507,10582,14,"{""general_doctor"": 20, ""medical_expert"": 10, ""specialist_doctor"": 30}",338.75,-24.572,"[""wood"", ""gold"", ""medicine"", ""salt""]"

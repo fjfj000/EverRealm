@@ -1,0 +1,1911 @@
+{
+  "task_id": "TASK-03",
+  "generated_at": "2026-12-31T16:51:00+08:00",
+  "timestamp_basis": "批次逻辑时间",
+  "seed": 20261231,
+  "sample_size": 4,
+  "method": "确定性四轨迹，无随机抽样",
+  "source_snapshots": {
+    "sha256": {
+      "docs/设定/建筑/输入/buildings.json": "bf6be31fc0ede3b1afad20f8e5ae6eb8da7eecca6697fea186a2853c19682cb6",
+      "docs/设定/职业/输入/professions.json": "41b185b8600a35850b7cb54b9aa8b13126e4ac4caa84331388164e21298568b5",
+      "docs/设定/势力/输入/faction_status.json": "8e50487a750f91b94f1fcc9b755ea7733275a098ffca7a595eae82a1297c7276",
+      "docs/一次性行动/输入/one_time_actions.json": "744f3051e0a1d96a40990f535d8bff92684b750114dae79bf2d1796b2788d79c",
+      "docs/设定/领地/输入/territory_hierarchy.json": "42da82524364d9731ee6d60ccfdf26a5f3c7eb249c13ac12c0ab4611a9db55f2",
+      "docs/政策/政策模块策划设计文档_v2.0.md": "2a717967cf98d58dc7a9e02c085613411a9b09c067641272adee4b0b958ff2ff",
+      "docs/分析/数据统计与数值模拟任务交接文档_v1.0.md": "f234736d0a0edcc5064a16943c79e507caf393c25f4fd69e440221ec70971258"
+    },
+    "buildings_count": 125,
+    "professions_count": 15,
+    "actions_count": 100,
+    "policy_count": 109,
+    "territories_count": 130,
+    "stage_culture_per_real_second": [
+      0.12,
+      0.5,
+      1.0
+    ],
+    "job_culture_per_day": {
+      "monk": 0.03,
+      "teacher": 0.04,
+      "marx_scholar": 0.08
+    },
+    "evidence": "[文档记载]"
+  },
+  "assumptions": [
+    "确定性情景；建筑/sec按3600秒每小时、职业/day按1800游戏日每小时；全势力汇总文化，不移植前主的历史文化或钱包。",
+    "开局只具前期文化产能的20%，50h线性满产；100h切换中期预设，300h起切换后期。占领当日新增现阶段预设的60%/95%有效产能，24h/6h线性重建；是产能期望而非小城单栋可分割。资源保留35%/85%不乘在文化产出上。",
+    "分城开工/扩张时间见annexations；提前破盾在40h，条件1兵营及>=50战斗兵假定满足。统一一府使用真实25城府ID：P_GH。劝降成本能否凑齐不由本任务证明。",
+    "100h起每座完成重建的城2教师+神权3僧侣或社会主义1马克思学者；不并用互斥路线。对应训练建筑已配齐，居民与非文化资源充足。职业日耗作等额连续积分，未逐日模拟高阶断供死亡。",
+    "5/15/80h购买长老制/柱政策/子政策；社会主义90h补共产宣言。计入长老制未来文化+5%；假设所需信仰与其他前置可用。门槛候选仅变Lv4~6，不影响模拟购买的Lv1~3。",
+    "每轨120/170/220h满足首航/金本位/宗教会议条件，执行一次，计文化扣费与必发包；不合并全部100项行动，不预测玩家实际触发率。无其它事件、科技/特色加成、城际输血、供电/粮食崩溃；300h后可见时间仅作末态恒速外推。"
+  ],
+  "red_flags": [
+    {
+      "severity": "P1",
+      "metric": "single_lv4_hour",
+      "observed": 133.62853,
+      "target_range": [
+        100,
+        100
+      ],
+      "note": "100h为策划约数参考，而非精确验收线。",
+      "evidence": "[模型推演]"
+    },
+    {
+      "severity": "P1",
+      "metric": "early_conquest_vs_single_lv6_hours",
+      "observed": [
+        307.32784,
+        2835.76929
+      ],
+      "target_range": null,
+      "note": "同一后期门槛对不同城数的到达时长悬殊；无统一Lv6目标。",
+      "evidence": "[模型推演]"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "Lv4~6可见门槛",
+      "values": {
+        "现行": [
+          100,
+          1000,
+          10000,
+          100000,
+          1000000,
+          10000000
+        ],
+        "保守调幅": [
+          100,
+          1000,
+          10000,
+          90000,
+          1100000,
+          12000000
+        ],
+        "均衡": [
+          100,
+          1000,
+          10000,
+          36000,
+          1350000,
+          15000000
+        ],
+        "偏硬核": [
+          100,
+          1000,
+          10000,
+          100000,
+          1700000,
+          20000000
+        ]
+      },
+      "results": [
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 4,
+          "gate": 100000,
+          "hour": 133.62853,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 5,
+          "gate": 1000000,
+          "hour": 454.81691,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "现行",
+          "level": 6,
+          "gate": 10000000,
+          "hour": 2835.76929,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 4,
+          "gate": 90000,
+          "hour": 128.33752,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 5,
+          "gate": 1100000,
+          "hour": 481.27194,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "保守调幅",
+          "level": 6,
+          "gate": 12000000,
+          "hour": 3364.86982,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 4,
+          "gate": 36000,
+          "hour": 99.42222,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 5,
+          "gate": 1350000,
+          "hour": 547.4095,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "均衡",
+          "level": 6,
+          "gate": 15000000,
+          "hour": 4158.52061,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 4,
+          "gate": 100000,
+          "hour": 133.62853,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 5,
+          "gate": 1700000,
+          "hour": 640.0021,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "单城",
+          "option": "偏硬核",
+          "level": 6,
+          "gate": 20000000,
+          "hour": 5481.27194,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 4,
+          "gate": 100000,
+          "hour": 119.43688,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 5,
+          "gate": 1000000,
+          "hour": 239.97676,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "现行",
+          "level": 6,
+          "gate": 10000000,
+          "hour": 746.17886,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 4,
+          "gate": 90000,
+          "hour": 116.79138,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 5,
+          "gate": 1100000,
+          "hour": 250.55877,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "保守调幅",
+          "level": 6,
+          "gate": 12000000,
+          "hour": 851.99896,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 4,
+          "gate": 36000,
+          "hour": 99.42222,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 5,
+          "gate": 1350000,
+          "hour": 277.0138,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "均衡",
+          "level": 6,
+          "gate": 15000000,
+          "hour": 1010.72912,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 4,
+          "gate": 100000,
+          "hour": 119.43688,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 5,
+          "gate": 1700000,
+          "hour": 307.02542,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "稳健五城",
+          "option": "偏硬核",
+          "level": 6,
+          "gate": 20000000,
+          "hour": 1275.27939,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 4,
+          "gate": 100000,
+          "hour": 119.20035,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 5,
+          "gate": 1000000,
+          "hour": 168.99312,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "现行",
+          "level": 6,
+          "gate": 10000000,
+          "hour": 333.28277,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 4,
+          "gate": 90000,
+          "hour": 117.5032,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 5,
+          "gate": 1100000,
+          "hour": 172.25946,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "保守调幅",
+          "level": 6,
+          "gate": 12000000,
+          "hour": 354.44679,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 4,
+          "gate": 36000,
+          "hour": 99.42222,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 5,
+          "gate": 1350000,
+          "hour": 179.81541,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "均衡",
+          "level": 6,
+          "gate": 15000000,
+          "hour": 386.19282,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 3,
+          "gate": 10000,
+          "hour": 41.52893,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 4,
+          "gate": 100000,
+          "hour": 119.20035,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 5,
+          "gate": 1700000,
+          "hour": 189.21934,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "统一一府",
+          "option": "偏硬核",
+          "level": 6,
+          "gate": 20000000,
+          "hour": 439.10288,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 3,
+          "gate": 10000,
+          "hour": 40.89576,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 4,
+          "gate": 100000,
+          "hour": 78.10019,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 5,
+          "gate": 1000000,
+          "hour": 122.61155,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "现行",
+          "level": 6,
+          "gate": 10000000,
+          "hour": 307.32784,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 3,
+          "gate": 10000,
+          "hour": 40.89576,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 4,
+          "gate": 90000,
+          "hour": 75.81498,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 5,
+          "gate": 1100000,
+          "hour": 125.10132,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "保守调幅",
+          "level": 6,
+          "gate": 12000000,
+          "hour": 328.49186,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 3,
+          "gate": 10000,
+          "hour": 40.89576,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 4,
+          "gate": 36000,
+          "hour": 59.21261,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 5,
+          "gate": 1350000,
+          "hour": 131.02944,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "均衡",
+          "level": 6,
+          "gate": 15000000,
+          "hour": 360.23789,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 1,
+          "gate": 100,
+          "hour": 1.10828,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 2,
+          "gate": 1000,
+          "hour": 8.45152,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 3,
+          "gate": 10000,
+          "hour": 40.89576,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 4,
+          "gate": 100000,
+          "hour": 78.10019,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 5,
+          "gate": 1700000,
+          "hour": 138.80754,
+          "within_300h": true,
+          "basis": "窗内积分",
+          "evidence": "[模型推演]"
+        },
+        {
+          "scene": "提前破盾",
+          "option": "偏硬核",
+          "level": 6,
+          "gate": 20000000,
+          "hour": 413.14794,
+          "within_300h": false,
+          "basis": "末态外推",
+          "evidence": "[模型推演]"
+        }
+      ]
+    },
+    {
+      "param_name": "同轨吞并方式",
+      "values": [
+        "全武力",
+        "全劝降"
+      ],
+      "results": [
+        {
+          "mode": "全武力",
+          "scene": "统一一府",
+          "hour": 125,
+          "cities": 6,
+          "building_earned": 143440.83,
+          "event_earned": 180.0,
+          "total_earned": 143620.83,
+          "wallet": 133370.83,
+          "monk_spent": 4050.0,
+          "teacher_spent": 3600.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 0.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全武力",
+          "scene": "统一一府",
+          "hour": 150,
+          "cities": 12,
+          "building_earned": 506368.08,
+          "event_earned": 180.0,
+          "total_earned": 506548.08,
+          "wallet": 473348.08,
+          "monk_spent": 16200.0,
+          "teacher_spent": 14400.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 0.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全武力",
+          "scene": "统一一府",
+          "hour": 200,
+          "cities": 25,
+          "building_earned": 2117026.08,
+          "event_earned": 180.0,
+          "total_earned": 2117206.08,
+          "wallet": 1892734.08,
+          "monk_spent": 115344.0,
+          "teacher_spent": 102528.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 4000.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全武力",
+          "scene": "统一一府",
+          "hour": 300,
+          "cities": 25,
+          "building_earned": 6819094.08,
+          "event_earned": 530.0,
+          "total_earned": 6819624.08,
+          "wallet": 5835856.08,
+          "monk_spent": 506736.0,
+          "teacher_spent": 450432.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 24000.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全劝降",
+          "scene": "统一一府",
+          "hour": 125,
+          "cities": 6,
+          "building_earned": 167349.33,
+          "event_earned": 180.0,
+          "total_earned": 167529.33,
+          "wallet": 150853.33,
+          "monk_spent": 7452.0,
+          "teacher_spent": 6624.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 0.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全劝降",
+          "scene": "统一一府",
+          "hour": 150,
+          "cities": 12,
+          "building_earned": 585149.58,
+          "event_earned": 180.0,
+          "total_earned": 585329.58,
+          "wallet": 512349.58,
+          "monk_spent": 37260.0,
+          "teacher_spent": 33120.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 0.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全劝降",
+          "scene": "统一一府",
+          "hour": 200,
+          "cities": 25,
+          "building_earned": 2305333.08,
+          "event_earned": 180.0,
+          "total_earned": 2305513.08,
+          "wallet": 1972105.08,
+          "monk_spent": 173016.0,
+          "teacher_spent": 153792.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 4000.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        },
+        {
+          "mode": "全劝降",
+          "scene": "统一一府",
+          "hour": 300,
+          "cities": 25,
+          "building_earned": 7030018.08,
+          "event_earned": 530.0,
+          "total_earned": 7030548.08,
+          "wallet": 5914588.08,
+          "monk_spent": 576720.0,
+          "teacher_spent": 512640.0,
+          "marx_scholar_spent": 0.0,
+          "action_spent": 24000.0,
+          "policy_spent": 2600.0,
+          "evidence": "[模型推演]"
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_1",
+      "label": "保守调幅",
+      "params": {
+        "gates": [
+          100,
+          1000,
+          10000,
+          90000,
+          1100000,
+          12000000
+        ]
+      },
+      "key_outcomes": {
+        "单城": {
+          "Lv4_h": 128.33752,
+          "Lv5_h": 481.27194,
+          "Lv6_h": 3364.86982
+        },
+        "稳健五城": {
+          "Lv4_h": 116.79138,
+          "Lv5_h": 250.55877,
+          "Lv6_h": 851.99896
+        },
+        "统一一府": {
+          "Lv4_h": 117.5032,
+          "Lv5_h": 172.25946,
+          "Lv6_h": 354.44679
+        },
+        "提前破盾": {
+          "Lv4_h": 75.81498,
+          "Lv5_h": 125.10132,
+          "Lv6_h": 328.49186
+        }
+      },
+      "evidence": "[模型推演]"
+    },
+    {
+      "option_id": "OPT_2",
+      "label": "均衡",
+      "params": {
+        "gates": [
+          100,
+          1000,
+          10000,
+          36000,
+          1350000,
+          15000000
+        ]
+      },
+      "key_outcomes": {
+        "单城": {
+          "Lv4_h": 99.42222,
+          "Lv5_h": 547.4095,
+          "Lv6_h": 4158.52061
+        },
+        "稳健五城": {
+          "Lv4_h": 99.42222,
+          "Lv5_h": 277.0138,
+          "Lv6_h": 1010.72912
+        },
+        "统一一府": {
+          "Lv4_h": 99.42222,
+          "Lv5_h": 179.81541,
+          "Lv6_h": 386.19282
+        },
+        "提前破盾": {
+          "Lv4_h": 59.21261,
+          "Lv5_h": 131.02944,
+          "Lv6_h": 360.23789
+        }
+      },
+      "evidence": "[模型推演]"
+    },
+    {
+      "option_id": "OPT_3",
+      "label": "偏硬核",
+      "params": {
+        "gates": [
+          100,
+          1000,
+          10000,
+          100000,
+          1700000,
+          20000000
+        ]
+      },
+      "key_outcomes": {
+        "单城": {
+          "Lv4_h": 133.62853,
+          "Lv5_h": 640.0021,
+          "Lv6_h": 5481.27194
+        },
+        "稳健五城": {
+          "Lv4_h": 119.43688,
+          "Lv5_h": 307.02542,
+          "Lv6_h": 1275.27939
+        },
+        "统一一府": {
+          "Lv4_h": 119.20035,
+          "Lv5_h": 189.21934,
+          "Lv6_h": 439.10288
+        },
+        "提前破盾": {
+          "Lv4_h": 78.10019,
+          "Lv5_h": 138.80754,
+          "Lv6_h": 413.14794
+        }
+      },
+      "evidence": "[模型推演]"
+    }
+  ],
+  "checkpoints": [
+    {
+      "scene": "单城",
+      "hour": 50,
+      "cities": 1,
+      "building_earned": 13582.08,
+      "event_earned": 0.0,
+      "total_earned": 13582.08,
+      "wallet": 12982.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "单城",
+      "hour": 100,
+      "cities": 1,
+      "building_earned": 36262.08,
+      "event_earned": 0.0,
+      "total_earned": 36262.08,
+      "wallet": 33662.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "单城",
+      "hour": 150,
+      "cities": 1,
+      "building_earned": 130762.08,
+      "event_earned": 180.0,
+      "total_earned": 130942.08,
+      "wallet": 113042.08,
+      "monk_spent": 8100.0,
+      "teacher_spent": 7200.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "单城",
+      "hour": 200,
+      "cities": 1,
+      "building_earned": 225262.08,
+      "event_earned": 180.0,
+      "total_earned": 225442.08,
+      "wallet": 188242.08,
+      "monk_spent": 16200.0,
+      "teacher_spent": 14400.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 4000.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "单城",
+      "hour": 300,
+      "cities": 1,
+      "building_earned": 414262.08,
+      "event_earned": 530.0,
+      "total_earned": 414792.08,
+      "wallet": 326992.08,
+      "monk_spent": 32400.0,
+      "teacher_spent": 28800.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 24000.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "稳健五城",
+      "hour": 50,
+      "cities": 1,
+      "building_earned": 13582.08,
+      "event_earned": 0.0,
+      "total_earned": 13582.08,
+      "wallet": 12982.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "稳健五城",
+      "hour": 100,
+      "cities": 1,
+      "building_earned": 36262.08,
+      "event_earned": 0.0,
+      "total_earned": 36262.08,
+      "wallet": 31662.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "稳健五城",
+      "hour": 150,
+      "cities": 3,
+      "building_earned": 244508.58,
+      "event_earned": 180.0,
+      "total_earned": 244688.58,
+      "wallet": 214456.58,
+      "monk_spent": 0.0,
+      "teacher_spent": 12816.0,
+      "marx_scholar_spent": 12816.0,
+      "action_spent": 0.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "稳健五城",
+      "hour": 200,
+      "cities": 5,
+      "building_earned": 621689.58,
+      "event_earned": 180.0,
+      "total_earned": 621869.58,
+      "wallet": 534645.58,
+      "monk_spent": 0.0,
+      "teacher_spent": 39312.0,
+      "marx_scholar_spent": 39312.0,
+      "action_spent": 4000.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "稳健五城",
+      "hour": 300,
+      "cities": 5,
+      "building_earned": 1566689.58,
+      "event_earned": 530.0,
+      "total_earned": 1567219.58,
+      "wallet": 1315995.58,
+      "monk_spent": 0.0,
+      "teacher_spent": 111312.0,
+      "marx_scholar_spent": 111312.0,
+      "action_spent": 24000.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "统一一府",
+      "hour": 50,
+      "cities": 1,
+      "building_earned": 13582.08,
+      "event_earned": 0.0,
+      "total_earned": 13582.08,
+      "wallet": 12982.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "统一一府",
+      "hour": 100,
+      "cities": 1,
+      "building_earned": 36262.08,
+      "event_earned": 0.0,
+      "total_earned": 36262.08,
+      "wallet": 33662.08,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "统一一府",
+      "hour": 150,
+      "cities": 12,
+      "building_earned": 518842.08,
+      "event_earned": 180.0,
+      "total_earned": 519022.08,
+      "wallet": 480314.08,
+      "monk_spent": 19116.0,
+      "teacher_spent": 16992.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "统一一府",
+      "hour": 200,
+      "cities": 25,
+      "building_earned": 2151172.08,
+      "event_earned": 180.0,
+      "total_earned": 2151352.08,
+      "wallet": 1907296.08,
+      "monk_spent": 125712.0,
+      "teacher_spent": 111744.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 4000.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "统一一府",
+      "hour": 300,
+      "cities": 25,
+      "building_earned": 6854248.08,
+      "event_earned": 530.0,
+      "total_earned": 6854778.08,
+      "wallet": 5848978.08,
+      "monk_spent": 518400.0,
+      "teacher_spent": 460800.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 24000.0,
+      "policy_spent": 2600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "提前破盾",
+      "hour": 50,
+      "cities": 4,
+      "building_earned": 19010.16,
+      "event_earned": 0.0,
+      "total_earned": 19010.16,
+      "wallet": 18410.16,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "提前破盾",
+      "hour": 100,
+      "cities": 17,
+      "building_earned": 224657.28,
+      "event_earned": 0.0,
+      "total_earned": 224657.28,
+      "wallet": 220057.28,
+      "monk_spent": 0.0,
+      "teacher_spent": 0.0,
+      "marx_scholar_spent": 0.0,
+      "action_spent": 0.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "提前破盾",
+      "hour": 150,
+      "cities": 25,
+      "building_earned": 2220119.28,
+      "event_earned": 180.0,
+      "total_earned": 2220299.28,
+      "wallet": 1974355.28,
+      "monk_spent": 0.0,
+      "teacher_spent": 120672.0,
+      "marx_scholar_spent": 120672.0,
+      "action_spent": 0.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "提前破盾",
+      "hour": 200,
+      "cities": 25,
+      "building_earned": 4581989.28,
+      "event_earned": 180.0,
+      "total_earned": 4582169.28,
+      "wallet": 3974529.28,
+      "monk_spent": 0.0,
+      "teacher_spent": 299520.0,
+      "marx_scholar_spent": 299520.0,
+      "action_spent": 4000.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    },
+    {
+      "scene": "提前破盾",
+      "hour": 300,
+      "cities": 25,
+      "building_earned": 9306989.28,
+      "event_earned": 530.0,
+      "total_earned": 9307519.28,
+      "wallet": 7959879.28,
+      "monk_spent": 0.0,
+      "teacher_spent": 659520.0,
+      "marx_scholar_spent": 659520.0,
+      "action_spent": 24000.0,
+      "policy_spent": 4600.0,
+      "evidence": "[模型推演]"
+    }
+  ],
+  "checks": [
+    {
+      "check": "T02_retain_0",
+      "value": 0.0,
+      "unit": "满产城时误差",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "check": "T02_retain_0.6",
+      "value": 0.0,
+      "unit": "满产城时误差",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "check": "T02_retain_0.95",
+      "value": 0.0,
+      "unit": "满产城时误差",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "check": "T02_retain_1",
+      "value": 0.0,
+      "unit": "满产城时误差",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "check": "130城末期无加成满产",
+      "value": 468000.0,
+      "unit": "文化/h",
+      "evidence": "[模型推演]"
+    },
+    {
+      "check": "零城零产出",
+      "value": 0.0,
+      "unit": "文化/h",
+      "evidence": "[实测脚本]"
+    },
+    {
+      "check": "零库存且零产出时一名教师每日缺口",
+      "value": 0.04,
+      "unit": "文化/日，无法维持",
+      "evidence": "[模型推演]"
+    }
+  ],
+  "visibility_distribution": [
+    {
+      "option": "现行",
+      "level": 1,
+      "minimum": 1.10828,
+      "median": 1.10828,
+      "maximum": 1.10828,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "现行",
+      "level": 2,
+      "minimum": 8.45152,
+      "median": 8.45152,
+      "maximum": 8.45152,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "现行",
+      "level": 3,
+      "minimum": 40.89576,
+      "median": 41.52893,
+      "maximum": 41.52893,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "现行",
+      "level": 4,
+      "minimum": 78.10019,
+      "median": 119.318615,
+      "maximum": 133.62853,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "现行",
+      "level": 5,
+      "minimum": 122.61155,
+      "median": 204.48494,
+      "maximum": 454.81691,
+      "within_300h": 3,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "现行",
+      "level": 6,
+      "minimum": 307.32784,
+      "median": 539.730815,
+      "maximum": 2835.76929,
+      "within_300h": 0,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 1,
+      "minimum": 1.10828,
+      "median": 1.10828,
+      "maximum": 1.10828,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 2,
+      "minimum": 8.45152,
+      "median": 8.45152,
+      "maximum": 8.45152,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 3,
+      "minimum": 40.89576,
+      "median": 41.52893,
+      "maximum": 41.52893,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 4,
+      "minimum": 75.81498,
+      "median": 117.14729,
+      "maximum": 128.33752,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 5,
+      "minimum": 125.10132,
+      "median": 211.40911499999999,
+      "maximum": 481.27194,
+      "within_300h": 3,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "保守调幅",
+      "level": 6,
+      "minimum": 328.49186,
+      "median": 603.222875,
+      "maximum": 3364.86982,
+      "within_300h": 0,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 1,
+      "minimum": 1.10828,
+      "median": 1.10828,
+      "maximum": 1.10828,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 2,
+      "minimum": 8.45152,
+      "median": 8.45152,
+      "maximum": 8.45152,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 3,
+      "minimum": 40.89576,
+      "median": 41.52893,
+      "maximum": 41.52893,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 4,
+      "minimum": 59.21261,
+      "median": 99.42222,
+      "maximum": 99.42222,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 5,
+      "minimum": 131.02944,
+      "median": 228.414605,
+      "maximum": 547.4095,
+      "within_300h": 3,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "均衡",
+      "level": 6,
+      "minimum": 360.23789,
+      "median": 698.46097,
+      "maximum": 4158.52061,
+      "within_300h": 0,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 1,
+      "minimum": 1.10828,
+      "median": 1.10828,
+      "maximum": 1.10828,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 2,
+      "minimum": 8.45152,
+      "median": 8.45152,
+      "maximum": 8.45152,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 3,
+      "minimum": 40.89576,
+      "median": 41.52893,
+      "maximum": 41.52893,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 4,
+      "minimum": 78.10019,
+      "median": 119.318615,
+      "maximum": 133.62853,
+      "within_300h": 4,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 5,
+      "minimum": 138.80754,
+      "median": 248.12238,
+      "maximum": 640.0021,
+      "within_300h": 2,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    },
+    {
+      "option": "偏硬核",
+      "level": 6,
+      "minimum": 413.14794,
+      "median": 857.191135,
+      "maximum": 5481.27194,
+      "within_300h": 0,
+      "tracks": 4,
+      "evidence": "[模型推演]"
+    }
+  ],
+  "detail_files": [
+    "tables/hourly.csv",
+    "tables/annexations.csv",
+    "tables/transactions.csv"
+  ]
+}

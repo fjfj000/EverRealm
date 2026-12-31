@@ -1,0 +1,23 @@
+evidence,sink,kind,name,faith,other,detail
+[文档记载],GOV_THEOCRACY,policy,神权,15,"{""combat_knowledge"": 0, ""culture"": 2000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],GOV_ZEALOT,policy,狂教徒,80,"{""combat_knowledge"": 0, ""culture"": 2000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],GOV_DYNASTY,policy,王朝,10,"{""combat_knowledge"": 0, ""culture"": 2000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],GOV_DIVINE_EMPEROR,policy,天赋皇权,120,"{""combat_knowledge"": 0, ""culture"": 10000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],GOV_CAPITAL_EMPIRE,policy,资本帝国,40,"{""combat_knowledge"": 0, ""culture"": 8000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],GOV_BELIEVER,policy,信仰者,120,"{""combat_knowledge"": 0, ""culture"": 8000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],SOC_MEDICAL,policy,医疗体系,60,"{""combat_knowledge"": 0, ""culture"": 30000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],SOC_CONTRACT,policy,社会契约,80,"{""combat_knowledge"": 0, ""culture"": 100000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],IDE_FAITH,policy,信仰共同体,40,"{""combat_knowledge"": 0, ""culture"": 2000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],IDE_FAITH_RESIST,policy,信仰韧性,300,"{""combat_knowledge"": 0, ""culture"": 30000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],IDE_SYNTHESIS,policy,文明融合,80,"{""combat_knowledge"": 20, ""culture"": 100000}",单项一次，含互斥分支，禁止累加成单局必需
+[文档记载],TECH_FAITH_THEOLOGY,tech,宗教学与经典诠释,30,"{""science"": 7000}",逐项科技门槛，其他前置另验
+[文档记载],TECH_FAITH_MASS_MEDIA,tech,大众思潮与舆论学,200,"{""science"": 140000}",逐项科技门槛，其他前置另验
+[文档记载],TECH_FAITH_IDEOLOGY_SHIELD,tech,精神防线与反渗透,800,"{""science"": 1500000}",逐项科技门槛，其他前置另验
+[文档记载],TECH_FAITH_TRANSCEND,tech,文明精神共同体,8000,"{""culture"": 300000, ""science"": 380000000}",逐项科技门槛，其他前置另验
+[文档记载],TECH_FAITH_ASCENSION,tech,终极理念升华,25000,"{""culture"": 1000000, ""science"": 1750000000}",逐项科技门槛，其他前置另验
+[文档记载],ACT_REL_BOXING_WAVE,action,拳击思潮,40,"{""gold"": 2500}",COUNT_GROWTH 初次毛支出，CD=220日，增长率=1.15; 0次上限(0=不限)
+[文档记载],ACT_REL_GREAT_COUNCIL,action,万流归宗大公会议,500,"{""culture"": 20000, ""gold"": 40000}",FIXED 初次毛支出，CD=0日，增长率=None; 1次上限(0=不限)
+[文档记载],ACT_DIP_COLOR_REV,action,颜色革命,1,"{""gold"": 6000, ""prestige"": 3}",COUNT_GROWTH 初次毛支出，CD=300日，增长率=1.2; 0次上限(0=不限)
+[文档记载],DEF_COLOR_REV,event,颜色革命信仰抵消,,{},狂教徒/信仰者等量 D；TD-09 未定，不等于攻击方固定1点。其他政体可改耗文化/声望/黄金或减灾。
+[文档记载],SOC_HARDSHIP_EVENT,event,苦难训练示威抵消,1,{},每1点抵消1%触发概率；是否实际扣库未定，按消费解释列上界，不设固定频次
+[文档记载],MONK_SOLDIER,upkeep,僧侣兵/人/游戏日,1.0,"{""food"": 2.0, ""gold"": 0.2}",云端原值；兵种 JSON 尚无实装行

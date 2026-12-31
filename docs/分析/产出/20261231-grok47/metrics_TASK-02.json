@@ -1,0 +1,512 @@
+{
+  "task_id": "TASK-02",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "僧侣/马克思学者 effect_value 按真实秒读取，与职业文档日产值一致",
+    "DBC 传媒 0.01 信仰/s、耗 1 金/s，来自 buildings.json",
+    "僧侣兵尚未写入 units.json，面板与 1.0 信仰/日耗取自云端联调台账 TD-01",
+    "累计曲线为恒定产速积分，未计入培训爬坡、政策解锁消耗与颜色革命脉冲",
+    "传统祭祀等一次性行动信仰为脉冲补给，未并入主曲线"
+  ],
+  "red_flags": [
+    {
+      "severity": "P0",
+      "metric": "monk_soldier_upkeep_vs_monk_output",
+      "observed": 800.0,
+      "target_range": [
+        4,
+        20
+      ],
+      "note": "云端僧侣兵日耗 1.0 信仰，1 名僧侣日产 0.00125，相差 800 倍；1 座 DBC 日产 0.02 也养不起 1 名"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "monk_soldier_faith_per_day",
+      "values": [
+        0.002,
+        0.005,
+        0.01,
+        0.02,
+        0.05
+      ],
+      "results": [
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 10,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0125,
+          "supportable_monk_soldiers": 6
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 50,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0625,
+          "supportable_monk_soldiers": 31
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 200,
+          "dbc": 0,
+          "faith_prod_per_day": 0.25,
+          "supportable_monk_soldiers": 125
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 0,
+          "dbc": 1,
+          "faith_prod_per_day": 0.02,
+          "supportable_monk_soldiers": 10
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 0,
+          "dbc": 3,
+          "faith_prod_per_day": 0.06,
+          "supportable_monk_soldiers": 30
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 50,
+          "dbc": 1,
+          "faith_prod_per_day": 0.0825,
+          "supportable_monk_soldiers": 41
+        },
+        {
+          "monk_soldier_faith_per_day": 0.002,
+          "monks": 200,
+          "dbc": 3,
+          "faith_prod_per_day": 0.31,
+          "supportable_monk_soldiers": 155
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 10,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0125,
+          "supportable_monk_soldiers": 2
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 50,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0625,
+          "supportable_monk_soldiers": 12
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 200,
+          "dbc": 0,
+          "faith_prod_per_day": 0.25,
+          "supportable_monk_soldiers": 50
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 0,
+          "dbc": 1,
+          "faith_prod_per_day": 0.02,
+          "supportable_monk_soldiers": 4
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 0,
+          "dbc": 3,
+          "faith_prod_per_day": 0.06,
+          "supportable_monk_soldiers": 12
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 50,
+          "dbc": 1,
+          "faith_prod_per_day": 0.0825,
+          "supportable_monk_soldiers": 16
+        },
+        {
+          "monk_soldier_faith_per_day": 0.005,
+          "monks": 200,
+          "dbc": 3,
+          "faith_prod_per_day": 0.31,
+          "supportable_monk_soldiers": 62
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 10,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0125,
+          "supportable_monk_soldiers": 1
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 50,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0625,
+          "supportable_monk_soldiers": 6
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 200,
+          "dbc": 0,
+          "faith_prod_per_day": 0.25,
+          "supportable_monk_soldiers": 25
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 0,
+          "dbc": 1,
+          "faith_prod_per_day": 0.02,
+          "supportable_monk_soldiers": 2
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 0,
+          "dbc": 3,
+          "faith_prod_per_day": 0.06,
+          "supportable_monk_soldiers": 6
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 50,
+          "dbc": 1,
+          "faith_prod_per_day": 0.0825,
+          "supportable_monk_soldiers": 8
+        },
+        {
+          "monk_soldier_faith_per_day": 0.01,
+          "monks": 200,
+          "dbc": 3,
+          "faith_prod_per_day": 0.31,
+          "supportable_monk_soldiers": 31
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 10,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0125,
+          "supportable_monk_soldiers": 0
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 50,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0625,
+          "supportable_monk_soldiers": 3
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 200,
+          "dbc": 0,
+          "faith_prod_per_day": 0.25,
+          "supportable_monk_soldiers": 12
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 0,
+          "dbc": 1,
+          "faith_prod_per_day": 0.02,
+          "supportable_monk_soldiers": 1
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 0,
+          "dbc": 3,
+          "faith_prod_per_day": 0.06,
+          "supportable_monk_soldiers": 3
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 50,
+          "dbc": 1,
+          "faith_prod_per_day": 0.0825,
+          "supportable_monk_soldiers": 4
+        },
+        {
+          "monk_soldier_faith_per_day": 0.02,
+          "monks": 200,
+          "dbc": 3,
+          "faith_prod_per_day": 0.31,
+          "supportable_monk_soldiers": 15
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 10,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0125,
+          "supportable_monk_soldiers": 0
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 50,
+          "dbc": 0,
+          "faith_prod_per_day": 0.0625,
+          "supportable_monk_soldiers": 1
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 200,
+          "dbc": 0,
+          "faith_prod_per_day": 0.25,
+          "supportable_monk_soldiers": 5
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 0,
+          "dbc": 1,
+          "faith_prod_per_day": 0.02,
+          "supportable_monk_soldiers": 0
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 0,
+          "dbc": 3,
+          "faith_prod_per_day": 0.06,
+          "supportable_monk_soldiers": 1
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 50,
+          "dbc": 1,
+          "faith_prod_per_day": 0.0825,
+          "supportable_monk_soldiers": 1
+        },
+        {
+          "monk_soldier_faith_per_day": 0.05,
+          "monks": 200,
+          "dbc": 3,
+          "faith_prod_per_day": 0.31,
+          "supportable_monk_soldiers": 6
+        }
+      ]
+    },
+    {
+      "param_name": "faith_scale",
+      "values": [
+        1,
+        10,
+        100
+      ],
+      "results": [
+        {
+          "option_id": "SCALE_1",
+          "label": "现行量纲",
+          "scale": 1,
+          "temple_faith_per_sec": 0.0002,
+          "monk_faith_per_day": 0.00125,
+          "marx_faith_per_day": 0.002,
+          "dbc_faith_per_sec": 0.01,
+          "monk_soldier_upkeep_keep_playable": 0.01,
+          "faith_tech_total": 34030.0,
+          "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+        },
+        {
+          "option_id": "SCALE_10",
+          "label": "×10 易读量纲",
+          "scale": 10,
+          "temple_faith_per_sec": 0.002,
+          "monk_faith_per_day": 0.0125,
+          "marx_faith_per_day": 0.02,
+          "dbc_faith_per_sec": 0.1,
+          "monk_soldier_upkeep_keep_playable": 0.1,
+          "faith_tech_total": 340300.0,
+          "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+        },
+        {
+          "option_id": "SCALE_100",
+          "label": "×100 易读量纲",
+          "scale": 100,
+          "temple_faith_per_sec": 0.02,
+          "monk_faith_per_day": 0.125,
+          "marx_faith_per_day": 0.2,
+          "dbc_faith_per_sec": 1.0,
+          "monk_soldier_upkeep_keep_playable": 1.0,
+          "faith_tech_total": 3403000.0,
+          "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "不动产线，僧侣兵日耗 0.005",
+      "params": {
+        "monk_soldier_faith_per_day": 0.005,
+        "scale": 1
+      },
+      "key_outcomes": {
+        "soldiers_per_50_monks": 12,
+        "soldiers_per_1_dbc": 4,
+        "hours_temple8_for_t2_30": 5.208333333333333
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "不动产线，僧侣兵日耗 0.01",
+      "params": {
+        "monk_soldier_faith_per_day": 0.01,
+        "scale": 1
+      },
+      "key_outcomes": {
+        "soldiers_per_50_monks": 6,
+        "soldiers_per_1_dbc": 2,
+        "soldiers_per_200_monks": 25
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "量纲 ×10，僧侣兵日耗 0.10（等价现行 0.01）",
+      "params": {
+        "monk_soldier_faith_per_day": 0.1,
+        "scale": 10
+      },
+      "key_outcomes": {
+        "soldiers_per_50_monks": 6,
+        "faith_tech_t6_scaled": 250000,
+        "note": "相对供需不变，仅改善小数可读性"
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-02",
+    "faith_tech": [
+      {
+        "id": "TECH_FAITH_THEOLOGY",
+        "era": "T2",
+        "faith": 30.0,
+        "science": 7000.0
+      },
+      {
+        "id": "TECH_FAITH_MASS_MEDIA",
+        "era": "T3",
+        "faith": 200.0,
+        "science": 140000.0
+      },
+      {
+        "id": "TECH_FAITH_IDEOLOGY_SHIELD",
+        "era": "T4",
+        "faith": 800.0,
+        "science": 1500000.0
+      },
+      {
+        "id": "TECH_FAITH_TRANSCEND",
+        "era": "T5",
+        "faith": 8000.0,
+        "science": 380000000.0
+      },
+      {
+        "id": "TECH_FAITH_ASCENSION",
+        "era": "T6",
+        "faith": 25000.0,
+        "science": 1750000000.0
+      }
+    ],
+    "faith_tech_total": 34030.0,
+    "route_100h_1city": {
+      "temple_base": 576.0,
+      "monk_theocracy": 11250.0,
+      "marx_socialist": 14400.0,
+      "dbc_plutocrat": 3600.0
+    },
+    "route_300h_1city": {
+      "temple_base": 1728.0,
+      "monk_theocracy": 33750.0,
+      "marx_socialist": 43200.0,
+      "dbc_plutocrat": 10800.0
+    },
+    "current_support": [
+      {
+        "monks": 10,
+        "dbc": 0,
+        "prod": 0.0125,
+        "support_at_1_0": 0,
+        "support_at_0_01": 1
+      },
+      {
+        "monks": 50,
+        "dbc": 0,
+        "prod": 0.0625,
+        "support_at_1_0": 0,
+        "support_at_0_01": 6
+      },
+      {
+        "monks": 200,
+        "dbc": 0,
+        "prod": 0.25,
+        "support_at_1_0": 0,
+        "support_at_0_01": 25
+      },
+      {
+        "monks": 0,
+        "dbc": 1,
+        "prod": 0.02,
+        "support_at_1_0": 0,
+        "support_at_0_01": 2
+      },
+      {
+        "monks": 0,
+        "dbc": 3,
+        "prod": 0.06,
+        "support_at_1_0": 0,
+        "support_at_0_01": 6
+      },
+      {
+        "monks": 800,
+        "dbc": 0,
+        "prod": 1.0,
+        "support_at_1_0": 1,
+        "support_at_0_01": 100
+      }
+    ],
+    "scale_rows": [
+      {
+        "option_id": "SCALE_1",
+        "label": "现行量纲",
+        "scale": 1,
+        "temple_faith_per_sec": 0.0002,
+        "monk_faith_per_day": 0.00125,
+        "marx_faith_per_day": 0.002,
+        "dbc_faith_per_sec": 0.01,
+        "monk_soldier_upkeep_keep_playable": 0.01,
+        "faith_tech_total": 34030.0,
+        "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+      },
+      {
+        "option_id": "SCALE_10",
+        "label": "×10 易读量纲",
+        "scale": 10,
+        "temple_faith_per_sec": 0.002,
+        "monk_faith_per_day": 0.0125,
+        "marx_faith_per_day": 0.02,
+        "dbc_faith_per_sec": 0.1,
+        "monk_soldier_upkeep_keep_playable": 0.1,
+        "faith_tech_total": 340300.0,
+        "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+      },
+      {
+        "option_id": "SCALE_100",
+        "label": "×100 易读量纲",
+        "scale": 100,
+        "temple_faith_per_sec": 0.02,
+        "monk_faith_per_day": 0.125,
+        "marx_faith_per_day": 0.2,
+        "dbc_faith_per_sec": 1.0,
+        "monk_soldier_upkeep_keep_playable": 1.0,
+        "faith_tech_total": 3403000.0,
+        "note": "产耗同比缩放，相对稀缺关系不变，只改善可读性"
+      }
+    ],
+    "tables": [
+      "task02_faith_routes.csv",
+      "task02_monk_soldier_support.csv",
+      "task02_scale_options.csv"
+    ]
+  }
+}

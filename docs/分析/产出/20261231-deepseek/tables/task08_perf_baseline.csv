@@ -1,0 +1,4 @@
+﻿offline_real_hours,game_days,full_tick_seconds,lod_30d_seconds,lod_60d_seconds,lod_200d_seconds
+1,1800,5.27,0.176,0.088,0.026
+8,14400,42.14,1.405,0.702,0.211
+24,43200,126.42,4.214,2.107,0.632

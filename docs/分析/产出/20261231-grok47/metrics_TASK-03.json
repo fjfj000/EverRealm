@@ -1,0 +1,1707 @@
+{
+  "task_id": "TASK-03",
+  "generated_at": "2026-12-31T16:58:22+08:00",
+  "seed": 20261231,
+  "sample_size": null,
+  "source_snapshots": {
+    "buildings_count": 125,
+    "professions_count": 15,
+    "units_count": 14,
+    "techs_count": 121
+  },
+  "assumptions": [
+    "文化全势力共享、按城线性加总；未建模拥堵/污染对文化建筑的间接影响",
+    "武力吞并建筑保留 60%，劝降 95% 未作为主轨迹；扩张轨迹用 60% 起步并在 20~30h 爬坡回满",
+    "职业文化日耗：保护期每城 8 教师；扩张后每城 12 教师，扩张流另加每城 6 僧侣，统一/征服流再加每城 2 马克思学者",
+    "一次性行动文化消耗未逐条排程，只在假设中声明会进一步推迟门槛",
+    "龟缩单城使用保护期末/工业/科研模板切换，不是单一恒定 0.12/s"
+  ],
+  "red_flags": [
+    {
+      "severity": "P0",
+      "metric": "unify25_lv5_hours",
+      "observed": 159.5,
+      "target_range": [
+        220,
+        320
+      ],
+      "note": "200h 统一一府后全势力文化可能提前击穿 Lv5"
+    },
+    {
+      "severity": "P1",
+      "metric": "unify25_lv6_hours",
+      "observed": 266.0,
+      "target_range": [
+        300,
+        450
+      ],
+      "note": "多城线性加总下 Lv6 可能早于后期争霸段结束"
+    }
+  ],
+  "sweeps": [
+    {
+      "param_name": "culture_gates",
+      "values": [
+        "CURRENT",
+        "OPT_CONSERVATIVE",
+        "OPT_BALANCED",
+        "OPT_HARDCORE"
+      ],
+      "results": [
+        {
+          "path": "turtle_1city",
+          "gate_set": "CURRENT",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": 372.75,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 367200.0,
+          "cum_300h": 633600.0
+        },
+        {
+          "path": "turtle_1city",
+          "gate_set": "OPT_CONSERVATIVE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": null,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 367200.0,
+          "cum_300h": 633600.0
+        },
+        {
+          "path": "turtle_1city",
+          "gate_set": "OPT_BALANCED",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 107.25,
+          "lv5": null,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 367200.0,
+          "cum_300h": 633600.0
+        },
+        {
+          "path": "turtle_1city",
+          "gate_set": "OPT_HARDCORE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 12.0,
+          "lv4": 118.5,
+          "lv5": null,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 367200.0,
+          "cum_300h": 633600.0
+        },
+        {
+          "path": "steady_5city",
+          "gate_set": "CURRENT",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": 224.25,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 671511.6,
+          "cum_300h": 2791911.6
+        },
+        {
+          "path": "steady_5city",
+          "gate_set": "OPT_CONSERVATIVE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": 266.5,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 671511.6,
+          "cum_300h": 2791911.6
+        },
+        {
+          "path": "steady_5city",
+          "gate_set": "OPT_BALANCED",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 113.75,
+          "lv5": 287.75,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 671511.6,
+          "cum_300h": 2791911.6
+        },
+        {
+          "path": "steady_5city",
+          "gate_set": "OPT_HARDCORE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 12.0,
+          "lv4": 126.25,
+          "lv5": 351.25,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 671511.6,
+          "cum_300h": 2791911.6
+        },
+        {
+          "path": "unify_25city",
+          "gate_set": "CURRENT",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": 159.5,
+          "lv6": 266.0,
+          "cum_100h": 100800.0,
+          "cum_200h": 2703672.96,
+          "cum_300h": 13773672.96
+        },
+        {
+          "path": "unify_25city",
+          "gate_set": "OPT_CONSERVATIVE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 99.25,
+          "lv5": 185.75,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 2703672.96,
+          "cum_300h": 13773672.96
+        },
+        {
+          "path": "unify_25city",
+          "gate_set": "OPT_BALANCED",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 10.0,
+          "lv4": 111.0,
+          "lv5": 196.25,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 2703672.96,
+          "cum_300h": 13773672.96
+        },
+        {
+          "path": "unify_25city",
+          "gate_set": "OPT_HARDCORE",
+          "lv1": 0.25,
+          "lv2": 1.0,
+          "lv3": 12.0,
+          "lv4": 116.75,
+          "lv5": 211.75,
+          "lv6": null,
+          "cum_100h": 100800.0,
+          "cum_200h": 2703672.96,
+          "cum_300h": 13773672.96
+        },
+        {
+          "path": "rush_conquer",
+          "gate_set": "CURRENT",
+          "lv1": 40.25,
+          "lv2": 40.75,
+          "lv3": 46.0,
+          "lv4": 59.25,
+          "lv5": 97.5,
+          "lv6": 235.25,
+          "cum_100h": 1095211.44,
+          "cum_200h": 6110947.44,
+          "cum_300h": 17180947.44
+        },
+        {
+          "path": "rush_conquer",
+          "gate_set": "OPT_CONSERVATIVE",
+          "lv1": 40.25,
+          "lv2": 40.75,
+          "lv3": 46.0,
+          "lv4": 59.25,
+          "lv5": 133.25,
+          "lv6": 370.75,
+          "cum_100h": 1095211.44,
+          "cum_200h": 6110947.44,
+          "cum_300h": 17180947.44
+        },
+        {
+          "path": "rush_conquer",
+          "gate_set": "OPT_BALANCED",
+          "lv1": 40.25,
+          "lv2": 40.75,
+          "lv3": 46.0,
+          "lv4": 60.75,
+          "lv5": 147.5,
+          "lv6": null,
+          "cum_100h": 1095211.44,
+          "cum_200h": 6110947.44,
+          "cum_300h": 17180947.44
+        },
+        {
+          "path": "rush_conquer",
+          "gate_set": "OPT_HARDCORE",
+          "lv1": 40.25,
+          "lv2": 40.75,
+          "lv3": 46.5,
+          "lv4": 63.0,
+          "lv5": 181.0,
+          "lv6": null,
+          "cum_100h": 1095211.44,
+          "cum_200h": 6110947.44,
+          "cum_300h": 17180947.44
+        }
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "option_id": "CURRENT",
+      "label": "现行门槛",
+      "params": {
+        "1": 100,
+        "2": 1000,
+        "3": 10000,
+        "4": 100000,
+        "5": 1000000,
+        "6": 10000000
+      },
+      "key_outcomes": {
+        "turtle_lv4": 99.25,
+        "unify25_lv5": 159.5,
+        "unify25_lv6": 266.0
+      }
+    },
+    {
+      "option_id": "OPT_CONSERVATIVE",
+      "label": "OPT_CONSERVATIVE",
+      "params": {
+        "1": 100,
+        "2": 1000,
+        "3": 10000,
+        "4": 100000,
+        "5": 2000000,
+        "6": 25000000
+      },
+      "key_outcomes": {
+        "turtle_lv4": 99.25,
+        "unify25_lv5": 185.75,
+        "unify25_lv6": null
+      }
+    },
+    {
+      "option_id": "OPT_BALANCED",
+      "label": "OPT_BALANCED",
+      "params": {
+        "1": 100,
+        "2": 1000,
+        "3": 10000,
+        "4": 120000,
+        "5": 2500000,
+        "6": 40000000
+      },
+      "key_outcomes": {
+        "turtle_lv4": 107.25,
+        "unify25_lv5": 196.25,
+        "unify25_lv6": null
+      }
+    },
+    {
+      "option_id": "OPT_HARDCORE",
+      "label": "OPT_HARDCORE",
+      "params": {
+        "1": 100,
+        "2": 1000,
+        "3": 12000,
+        "4": 150000,
+        "5": 4000000,
+        "6": 80000000
+      },
+      "key_outcomes": {
+        "turtle_lv4": 118.5,
+        "unify25_lv5": 211.75,
+        "unify25_lv6": null
+      }
+    }
+  ],
+  "detail": {
+    "task_id": "TASK-03",
+    "unlock_rows": [
+      {
+        "path": "turtle_1city",
+        "gate_set": "CURRENT",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": 372.75,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 367200.0,
+        "cum_300h": 633600.0
+      },
+      {
+        "path": "turtle_1city",
+        "gate_set": "OPT_CONSERVATIVE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": null,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 367200.0,
+        "cum_300h": 633600.0
+      },
+      {
+        "path": "turtle_1city",
+        "gate_set": "OPT_BALANCED",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 107.25,
+        "lv5": null,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 367200.0,
+        "cum_300h": 633600.0
+      },
+      {
+        "path": "turtle_1city",
+        "gate_set": "OPT_HARDCORE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 12.0,
+        "lv4": 118.5,
+        "lv5": null,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 367200.0,
+        "cum_300h": 633600.0
+      },
+      {
+        "path": "steady_5city",
+        "gate_set": "CURRENT",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": 224.25,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 671511.6,
+        "cum_300h": 2791911.6
+      },
+      {
+        "path": "steady_5city",
+        "gate_set": "OPT_CONSERVATIVE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": 266.5,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 671511.6,
+        "cum_300h": 2791911.6
+      },
+      {
+        "path": "steady_5city",
+        "gate_set": "OPT_BALANCED",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 113.75,
+        "lv5": 287.75,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 671511.6,
+        "cum_300h": 2791911.6
+      },
+      {
+        "path": "steady_5city",
+        "gate_set": "OPT_HARDCORE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 12.0,
+        "lv4": 126.25,
+        "lv5": 351.25,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 671511.6,
+        "cum_300h": 2791911.6
+      },
+      {
+        "path": "unify_25city",
+        "gate_set": "CURRENT",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": 159.5,
+        "lv6": 266.0,
+        "cum_100h": 100800.0,
+        "cum_200h": 2703672.96,
+        "cum_300h": 13773672.96
+      },
+      {
+        "path": "unify_25city",
+        "gate_set": "OPT_CONSERVATIVE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 99.25,
+        "lv5": 185.75,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 2703672.96,
+        "cum_300h": 13773672.96
+      },
+      {
+        "path": "unify_25city",
+        "gate_set": "OPT_BALANCED",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 10.0,
+        "lv4": 111.0,
+        "lv5": 196.25,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 2703672.96,
+        "cum_300h": 13773672.96
+      },
+      {
+        "path": "unify_25city",
+        "gate_set": "OPT_HARDCORE",
+        "lv1": 0.25,
+        "lv2": 1.0,
+        "lv3": 12.0,
+        "lv4": 116.75,
+        "lv5": 211.75,
+        "lv6": null,
+        "cum_100h": 100800.0,
+        "cum_200h": 2703672.96,
+        "cum_300h": 13773672.96
+      },
+      {
+        "path": "rush_conquer",
+        "gate_set": "CURRENT",
+        "lv1": 40.25,
+        "lv2": 40.75,
+        "lv3": 46.0,
+        "lv4": 59.25,
+        "lv5": 97.5,
+        "lv6": 235.25,
+        "cum_100h": 1095211.44,
+        "cum_200h": 6110947.44,
+        "cum_300h": 17180947.44
+      },
+      {
+        "path": "rush_conquer",
+        "gate_set": "OPT_CONSERVATIVE",
+        "lv1": 40.25,
+        "lv2": 40.75,
+        "lv3": 46.0,
+        "lv4": 59.25,
+        "lv5": 133.25,
+        "lv6": 370.75,
+        "cum_100h": 1095211.44,
+        "cum_200h": 6110947.44,
+        "cum_300h": 17180947.44
+      },
+      {
+        "path": "rush_conquer",
+        "gate_set": "OPT_BALANCED",
+        "lv1": 40.25,
+        "lv2": 40.75,
+        "lv3": 46.0,
+        "lv4": 60.75,
+        "lv5": 147.5,
+        "lv6": null,
+        "cum_100h": 1095211.44,
+        "cum_200h": 6110947.44,
+        "cum_300h": 17180947.44
+      },
+      {
+        "path": "rush_conquer",
+        "gate_set": "OPT_HARDCORE",
+        "lv1": 40.25,
+        "lv2": 40.75,
+        "lv3": 46.5,
+        "lv4": 63.0,
+        "lv5": 181.0,
+        "lv6": null,
+        "cum_100h": 1095211.44,
+        "cum_200h": 6110947.44,
+        "cum_300h": 17180947.44
+      }
+    ],
+    "tables": [
+      "task03_culture_series.csv",
+      "task03_unlock_hours.csv"
+    ],
+    "series_preview": {
+      "turtle_1city": [
+        {
+          "path": "turtle_1city",
+          "hour": 0.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 10.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 10080.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 20.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 20160.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 30.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 30240.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 40.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 40320.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 50.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 50400.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 60.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 60480.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 70.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 70560.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 80.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 80640.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 90.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 90720.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 100.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 100800.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 110.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 127440.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 120.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 154080.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 130.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 180720.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 140.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 207360.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 150.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 234000.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 160.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 260640.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 170.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 287280.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 180.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 313920.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 190.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 340560.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 200.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 367200.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 210.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 393840.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 220.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 420480.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 230.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 447120.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 240.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 473760.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 250.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 500400.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 260.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 527040.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 270.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 553680.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 280.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 580320.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 290.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.74,
+          "culture_cum": 606960.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 300.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 633600.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 310.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 684000.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 320.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 734400.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 330.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 784800.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 340.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 835200.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 350.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 885600.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 360.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 936000.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 370.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 986400.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 380.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 1036800.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 390.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 1087200.0
+        },
+        {
+          "path": "turtle_1city",
+          "hour": 400.0,
+          "cities": 1,
+          "culture_per_sec_net": 1.4,
+          "culture_cum": 1137600.0
+        }
+      ],
+      "steady_5city": [
+        {
+          "path": "steady_5city",
+          "hour": 0.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 10.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 10080.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 20.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 20160.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 30.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 30240.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 40.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 40320.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 50.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 50400.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 60.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 60480.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 70.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 70560.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 80.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 80640.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 90.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 90720.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 100.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.258,
+          "culture_cum": 100800.0
+        },
+        {
+          "path": "steady_5city",
+          "hour": 110.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.454,
+          "culture_cum": 113527.8
+        },
+        {
+          "path": "steady_5city",
+          "hour": 120.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.65,
+          "culture_cum": 133311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 130.0,
+          "cities": 2,
+          "culture_per_sec_net": 1.3,
+          "culture_cum": 168411.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 140.0,
+          "cities": 2,
+          "culture_per_sec_net": 1.3,
+          "culture_cum": 215211.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 150.0,
+          "cities": 3,
+          "culture_per_sec_net": 1.95,
+          "culture_cum": 262011.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 160.0,
+          "cities": 3,
+          "culture_per_sec_net": 1.95,
+          "culture_cum": 332211.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 170.0,
+          "cities": 3,
+          "culture_per_sec_net": 1.95,
+          "culture_cum": 402411.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 180.0,
+          "cities": 4,
+          "culture_per_sec_net": 2.6,
+          "culture_cum": 484311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 190.0,
+          "cities": 4,
+          "culture_per_sec_net": 2.6,
+          "culture_cum": 577911.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 200.0,
+          "cities": 5,
+          "culture_per_sec_net": 3.25,
+          "culture_cum": 671511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 210.0,
+          "cities": 5,
+          "culture_per_sec_net": 3.25,
+          "culture_cum": 788511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 220.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 905511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 230.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 1141311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 240.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 1377111.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 250.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 1612911.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 260.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 1848711.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 270.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 2084511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 280.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 2320311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 290.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 2556111.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 300.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 2791911.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 310.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 3027711.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 320.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 3263511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 330.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 3499311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 340.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 3735111.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 350.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 3970911.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 360.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 4206711.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 370.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 4442511.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 380.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 4678311.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 390.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 4914111.6
+        },
+        {
+          "path": "steady_5city",
+          "hour": 400.0,
+          "cities": 5,
+          "culture_per_sec_net": 6.55,
+          "culture_cum": 5149911.6
+        }
+      ],
+      "unify_25city": [
+        {
+          "path": "unify_25city",
+          "hour": 0.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 10.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 10080.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 20.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 20160.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 30.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 30240.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 40.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 40320.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 50.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 50400.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 60.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 60480.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 70.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 70560.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 80.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 80640.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 90.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.28,
+          "culture_cum": 90720.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 100.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.178,
+          "culture_cum": 100800.0
+        },
+        {
+          "path": "unify_25city",
+          "hour": 110.0,
+          "cities": 3,
+          "culture_per_sec_net": 0.926,
+          "culture_cum": 117402.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 120.0,
+          "cities": 6,
+          "culture_per_sec_net": 2.636,
+          "culture_cum": 174645.6
+        },
+        {
+          "path": "unify_25city",
+          "hour": 130.0,
+          "cities": 8,
+          "culture_per_sec_net": 4.56,
+          "culture_cum": 298728.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 140.0,
+          "cities": 11,
+          "culture_per_sec_net": 6.27,
+          "culture_cum": 487512.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 150.0,
+          "cities": 13,
+          "culture_per_sec_net": 7.41,
+          "culture_cum": 729648.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 160.0,
+          "cities": 16,
+          "culture_per_sec_net": 9.12,
+          "culture_cum": 1021032.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 170.0,
+          "cities": 18,
+          "culture_per_sec_net": 10.26,
+          "culture_cum": 1365768.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 180.0,
+          "cities": 21,
+          "culture_per_sec_net": 11.97,
+          "culture_cum": 1759752.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 190.0,
+          "cities": 23,
+          "culture_per_sec_net": 13.11,
+          "culture_cum": 2207088.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 200.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 2703672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 210.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 3810672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 220.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 4917672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 230.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 6024672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 240.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 7131672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 250.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 8238672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 260.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 9345672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 270.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 10452672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 280.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 11559672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 290.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 12666672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 300.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 13773672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 310.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 14880672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 320.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 15987672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 330.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 17094672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 340.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 18201672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 350.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 19308672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 360.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 20415672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 370.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 21522672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 380.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 22629672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 390.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 23736672.96
+        },
+        {
+          "path": "unify_25city",
+          "hour": 400.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 24843672.96
+        }
+      ],
+      "rush_conquer": [
+        {
+          "path": "rush_conquer",
+          "hour": 0.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.0,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 10.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.0,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 20.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.0,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 30.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.0,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 40.0,
+          "cities": 1,
+          "culture_per_sec_net": 0.428,
+          "culture_cum": 0.0
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 50.0,
+          "cities": 2,
+          "culture_per_sec_net": 1.3296,
+          "culture_cum": 28405.152
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 60.0,
+          "cities": 4,
+          "culture_per_sec_net": 3.4464,
+          "culture_cum": 112242.24
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 70.0,
+          "cities": 6,
+          "culture_per_sec_net": 5.72,
+          "culture_cum": 265771.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 80.0,
+          "cities": 7,
+          "culture_per_sec_net": 6.7,
+          "culture_cum": 485803.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 90.0,
+          "cities": 9,
+          "culture_per_sec_net": 8.66,
+          "culture_cum": 762283.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 100.0,
+          "cities": 11,
+          "culture_per_sec_net": 6.27,
+          "culture_cum": 1095211.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 110.0,
+          "cities": 12,
+          "culture_per_sec_net": 6.84,
+          "culture_cum": 1329139.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 120.0,
+          "cities": 14,
+          "culture_per_sec_net": 7.98,
+          "culture_cum": 1595899.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 130.0,
+          "cities": 16,
+          "culture_per_sec_net": 9.12,
+          "culture_cum": 1895491.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 140.0,
+          "cities": 17,
+          "culture_per_sec_net": 9.69,
+          "culture_cum": 2232019.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 150.0,
+          "cities": 19,
+          "culture_per_sec_net": 10.83,
+          "culture_cum": 2601379.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 160.0,
+          "cities": 21,
+          "culture_per_sec_net": 11.97,
+          "culture_cum": 3003571.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 170.0,
+          "cities": 22,
+          "culture_per_sec_net": 12.54,
+          "culture_cum": 3442699.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 180.0,
+          "cities": 24,
+          "culture_per_sec_net": 29.52,
+          "culture_cum": 3914659.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 190.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 5003947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 200.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 6110947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 210.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 7217947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 220.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 8324947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 230.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 9431947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 240.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 10538947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 250.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 11645947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 260.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 12752947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 270.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 13859947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 280.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 14966947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 290.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 16073947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 300.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 17180947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 310.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 18287947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 320.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 19394947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 330.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 20501947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 340.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 21608947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 350.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 22715947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 360.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 23822947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 370.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 24929947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 380.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 26036947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 390.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 27143947.44
+        },
+        {
+          "path": "rush_conquer",
+          "hour": 400.0,
+          "cities": 25,
+          "culture_per_sec_net": 30.75,
+          "culture_cum": 28250947.44
+        }
+      ]
+    }
+  }
+}

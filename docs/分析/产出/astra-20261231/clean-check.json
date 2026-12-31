@@ -1,0 +1,50 @@
+{
+  "evidence": "[实测脚本]",
+  "seed": 20261231,
+  "tasks": {
+    "TASK-01": {
+      "csv_byte_identical": 25,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    },
+    "TASK-02": {
+      "csv_byte_identical": 10,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    },
+    "TASK-03": {
+      "csv_byte_identical": 7,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    },
+    "TASK-04": {
+      "csv_byte_identical": 8,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    },
+    "TASK-05": {
+      "csv_byte_identical": 9,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    },
+    "TASK-06": {
+      "csv_byte_identical": 17,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": [
+        "generated_at"
+      ]
+    },
+    "TASK-07": {
+      "csv_byte_identical": 4,
+      "summary_byte_identical": true,
+      "metrics_values_identical": true,
+      "excluded_metadata": []
+    }
+  }
+}
