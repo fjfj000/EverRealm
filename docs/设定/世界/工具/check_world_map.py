@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[4]
 MAP_PATH = Path(__file__).resolve().parent.parent / "输入" / "world_map.json"
 TERRITORY_PATH = ROOT / "docs" / "设定" / "领地" / "输入" / "territory_hierarchy.json"
 TECH_PATH = ROOT / "docs" / "科技" / "输入" / "tech_tree.json"
+BLD_PATH = ROOT / "docs" / "设定" / "建筑" / "输入" / "buildings.json"
 
 VALID_TERRAINS = {"PLAIN", "FOREST", "HIGHLAND", "RIVERBANK", "BASIN"}
 VALID_ROAD_TYPES = {"MAIN_ROAD", "HILL_PASS", "RIVER_FERRY", "COASTAL_SEA"}
@@ -110,10 +111,12 @@ def main() -> int:
     m_spec = json.loads(MAP_PATH.read_text(encoding="utf-8"))
     th_spec = json.loads(TERRITORY_PATH.read_text(encoding="utf-8"))
     tech_spec = json.loads(TECH_PATH.read_text(encoding="utf-8"))
+    bld_spec = json.loads(BLD_PATH.read_text(encoding="utf-8"))
 
     errors: list[str] = []
     ter_by_id = {t["id"]: t for t in th_spec["territories"]}
     tech_ids = {t["id"] for t in tech_spec["techs"]}
+    bld_ids = {b["id"] for b in bld_spec["buildings"]}
     pmap = {p["id"]: float(p["value"]) for p in m_spec["world_map_params"]}
 
     nodes = m_spec["nodes"]
@@ -271,15 +274,69 @@ def main() -> int:
     if t02_diff > 1e-11:
         errors.append(f"同边相向遭遇 T02 分段一致校验失败: diff={t02_diff:.2e}")
 
+    # 11. BL-02B 跨城资源运输：复用 4 档商贸建筑外键与梯度单调性校验 + 防归零瞬移上限
+    logistics_tiers = m_spec.get("logistics_tiers", [])
+    if len(logistics_tiers) != 5:
+        errors.append(f"WorldMap_LogisticsTier 应为 5 档(无建筑+4商贸建筑)，当前 {len(logistics_tiers)}")
+    for i, lt in enumerate(logistics_tiers):
+        if int(lt["tier_order"]) != i:
+            errors.append(f"物流档位序号不连续: {lt['id']}")
+        bid = lt.get("building_id", "")
+        if bid and bid not in bld_ids:
+            errors.append(f"物流档位 {lt['id']} 引用未知商贸建筑: {bid}")
+        if i > 0:
+            prev = logistics_tiers[i - 1]
+            if not (lt["loss_reduce_ratio"] > prev["loss_reduce_ratio"] and lt["speed_bonus_ratio"] > prev["speed_bonus_ratio"]):
+                errors.append(f"物流档位 {lt['id']} 降耗或提速未严格递增")
+    if not (0.50 <= pmap.get("convoy_loss_reduction_cap", 0.0) <= 0.80):
+        errors.append("跨城运输途耗减免硬上限应在 [0.50, 0.80] 内，防止归零退化为免费瞬移")
+
+    # 12. BL-02B 途耗连续指数解析解 T02 分段一致 + 战时 2x 途耗硬红线校验
+    if abs(pmap.get("convoy_under_attack_loss_mult", 0.0) - 2.0) > 1e-9:
+        errors.append("受攻击据点物资抢运途耗倍率必须严格为 2.0x")
+    r_day = pmap["convoy_daily_loss_main_road"]
+    r_war = r_day * pmap["convoy_under_attack_loss_mult"]
+    if not (0 < pmap["convoy_daily_loss_coastal_sea"] < r_day < pmap["convoy_daily_loss_river_ferry"] < pmap["convoy_daily_loss_hill_pass"]):
+        errors.append("四类道路每日基础途耗应满足: 海路 < 官道 < 津渡 < 山道")
+    surv_one = math.exp(10.0 * math.log(1.0 - r_war))
+    surv_step = 1.0
+    for _ in range(100):
+        surv_step *= math.exp(0.1 * math.log(1.0 - r_war))
+    convoy_t02_diff = abs(surv_one - surv_step)
+    if convoy_t02_diff > 1e-12:
+        errors.append(f"跨城运输途耗 T02 分段一致误差超限: {convoy_t02_diff:.2e}")
+
+    # 13. BL-02B 战时援军防秒援参数边界校验
+    if pmap.get("reinforce_mobilize_base_days", 0.0) < 0.5 or pmap.get("reinforce_arrival_fatigue_days", 0.0) < 1.0:
+        errors.append("战时援军动员准备期或抵达疲惫期过短，无法防止防守方秒援")
+    if pmap.get("reinforce_arrival_morale_penalty", 0.0) >= 0.0:
+        errors.append("援军长途抵达疲惫期士气修正必须为负值")
+
+    # 14. BL-02B 战略侦查 4 档情报区间与误差单调收窄校验
+    intel_tiers = m_spec.get("intel_tiers", [])
+    expected_icodes = ["INTEL_NONE", "INTEL_RUMOR", "INTEL_TRACK", "INTEL_FULL"]
+    if [it["code"] for it in intel_tiers] != expected_icodes:
+        errors.append(f"WorldMap_IntelTier 枚举顺序应为 {expected_icodes}")
+    for i, it in enumerate(intel_tiers):
+        if i == 0 and float(it["min_scout_ratio"]) != 0.0:
+            errors.append("INTEL_NONE 最低侦查比必须从 0.0 开始")
+        if i > 0:
+            prev = intel_tiers[i - 1]
+            if float(it["min_scout_ratio"]) <= float(prev["min_scout_ratio"]):
+                errors.append(f"情报档位 {it['code']} 侦查比阈值未严格递增")
+            if float(it["troop_error_pct"]) >= float(prev["troop_error_pct"]):
+                errors.append(f"情报档位 {it['code']} 兵力估算误差未严格收窄")
+
     print("=" * 72)
-    print("EverRealm 【世界地图与行军规则 (BL-02)】图论与跨表自检报告")
+    print("EverRealm 【世界地图、跨城物流与战略侦查 (BL-02 + BL-02B)】全链路自检报告")
     print("=" * 72)
     print(f"  地图节点   : {len(nodes)} 个三级领地（沿海港口 {sum(1 for n in nodes if n['is_coastal_port'])} 座，跨府咽喉连通 {len(pref_links)} 组）")
-    print(f"  战略通路   : 总计 {len(edges)} 条（陆路 LAND={land_cnt} 条 [100%单连通] + 南海航道 SEA_LANE={sea_cnt} 条）")
+    print(f"  战略通路   : 总计 {len(edges)} 条（陆路 LAND={land_cnt} 条 [100%单连通] + 环海航道 SEA_LANE={sea_cnt} 条）")
     print(f"  保护期基线 : {pmap['protection_default_real_hours']:.0f} 真实小时 = {pmap['protection_default_game_days']:,.0f} 游戏日（主动破盾门槛 >={pmap['protection_early_break_min_soldiers']:.0f} 战斗兵）")
     if res_land and res_sea:
         print(f"  A* 跨圆实测: 东沧溟 -> 西博贺 | 纯陆路 {res_land[0]:.1f} 游戏日({len(res_land[1])-1}跳) vs 航海解锁 {res_sea[0]:.1f} 游戏日({len(res_sea[1])-1}跳)")
-    print(f"  相向拦截T02: 单次推进 vs 100步分段误差 = {t02_diff:.2e}")
+    print(f"  跨城物流   : 复用4档商贸建筑(降耗5~32%,提速5~28%) | 平时官道1.5%/海路0.8% | 受攻2.0× | T02误差={convoy_t02_diff:.2e}")
+    print(f"  援军与侦查 : 动员>={pmap['reinforce_mobilize_base_days']:.1f}日+抵达疲惫{pmap['reinforce_arrival_fatigue_days']:.0f}日({pmap['reinforce_arrival_morale_penalty']*100:.0f}%士气) | 4档侦查(0/0.6/1.1/1.8) | 相向T02={t02_diff:.2e}")
     print("-" * 72)
 
     if errors:
@@ -288,7 +345,7 @@ def main() -> int:
             print(f"  - [ERROR] {err}")
         return 1
 
-    print("ALL 10 HARD INVARIANTS PASSED! (130节点一一对应、纯陆路100%连通、26县/5府内连通、南海航道外键闭环、A*与T02全过)")
+    print("ALL 14 HARD INVARIANTS PASSED! (大圆拓扑、纯陆路单连通、物流T02与2×战时途耗、援军防秒援与4档侦查全过)")
     return 0
 
 

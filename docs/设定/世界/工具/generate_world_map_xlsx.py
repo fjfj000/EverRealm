@@ -4,11 +4,13 @@
 EverRealm 【世界地图与行军规则】模块（BL-02）规范配置表生成器。
 
 读取 docs/设定/世界/输入/world_map.json，调用 tools/config/lib/config_writer.py
-输出 3 张规范五行表头关系表：
+输出 5 张规范五行表头关系表：
   docs/设定/世界/产出/WorldMap_规范.xlsx
-    1. WorldMap_Param   保护期、行军速度、道路倍率与中途拦截全局参数
-    2. WorldMap_Node    130 个三级领地逻辑坐标、枢纽等级与港口属性
-    3. WorldMap_Edge    全图陆路与南海近海航道无向边（含距离、战斗地形与解锁科技）
+    1. WorldMap_Param          保护期、行军、道路、物流途耗、援军调度与战略侦查全局参数
+    2. WorldMap_Node           130 个三级领地逻辑坐标、枢纽等级与港口属性
+    3. WorldMap_Edge           全图陆路与环海近海航道无向边（含距离、战斗地形与解锁科技）
+    4. WorldMap_LogisticsTier  复用4档商贸建筑承载跨城资源运输降耗与提速阶梯（BL-02B）
+    5. WorldMap_IntelTier      战略侦查力4级情报披露矩阵（BL-02B，对齐战斗UI脱敏边界）
 
 用法：
   python3 docs/设定/世界/工具/generate_world_map_xlsx.py
@@ -67,6 +69,38 @@ def main() -> int:
         for e in data["edges"]
     ]
 
+    logistics_rows = [
+        [
+            lt["id"],
+            int(lt["tier_order"]),
+            lt["building_id"] or None,
+            lt["name"],
+            float(lt["loss_reduce_ratio"]),
+            float(lt["speed_bonus_ratio"]),
+            lt["desc"],
+        ]
+        for lt in data["logistics_tiers"]
+    ]
+
+    intel_rows = [
+        [
+            it["id"],
+            int(it["tier_order"]),
+            it["code"],
+            it["name"],
+            float(it["min_scout_ratio"]),
+            float(it["troop_error_pct"]),
+            float(it["eta_error_days"]),
+            bool(it["reveal_direction"]),
+            bool(it["reveal_route"]),
+            bool(it["reveal_unit_types"]),
+            bool(it["reveal_ranks_officers"]),
+            bool(it["reveal_convoys"]),
+            it["desc"],
+        ]
+        for it in data["intel_tiers"]
+    ]
+
     sheets = [
         Sheet(
             name="WorldMap_Param",
@@ -76,8 +110,8 @@ def main() -> int:
                     "group",
                     "所属分组",
                     "string",
-                    "PROTECTION/MARCH/ROAD/INTERCEPT/SEA_LANE",
-                    ["required", "set=PROTECTION,MARCH,ROAD,INTERCEPT,SEA_LANE"],
+                    "PROTECTION/MARCH/ROAD/INTERCEPT/SEA_LANE/LOGISTICS/REINFORCE/INTEL",
+                    ["required", "set=PROTECTION,MARCH,ROAD,INTERCEPT,SEA_LANE,LOGISTICS,REINFORCE,INTEL"],
                 ),
                 Column("value", "参数数值", "float", "浮点数值（开关1=开启/0=关闭）", ["required"]),
                 Column("unit", "计量单位", "string", "单位说明", ["required"]),
@@ -123,12 +157,45 @@ def main() -> int:
             ],
             rows=edge_rows,
         ),
+        Sheet(
+            name="WorldMap_LogisticsTier",
+            columns=[
+                Column("id", "物流档位编号", "string", "唯一标识", ["required", "unique"]),
+                Column("tier_order", "档位序号", "int", "0~4(无商贸建筑->展览中心)", ["required", "unique", "range=0-4"]),
+                Column("building_id", "复用商贸建筑", "string?", "留空表示无建筑基础挑运，非空关联Building.id", []),
+                Column("name", "档位名称", "string", "中文名称", ["required"]),
+                Column("loss_reduce_ratio", "途耗减免比例", "float", "起终点取最高运行档位均值后叠加科技，总减免封顶70%", ["required", "range=0-0.7"]),
+                Column("speed_bonus_ratio", "运速加成比例", "float", "车队/船队行军提速加成", ["required", "range=0-2"]),
+                Column("description", "规则说明", "string", "跨城运输物流说明", ["required"]),
+            ],
+            rows=logistics_rows,
+        ),
+        Sheet(
+            name="WorldMap_IntelTier",
+            columns=[
+                Column("id", "情报档位编号", "string", "唯一标识", ["required", "unique"]),
+                Column("tier_order", "情报等级", "int", "0~3(不可见->全息穿透)", ["required", "unique", "range=0-3"]),
+                Column("code", "情报枚举键", "string", "INTEL_NONE/INTEL_RUMOR/INTEL_TRACK/INTEL_FULL", ["required", "unique", "set=INTEL_NONE,INTEL_RUMOR,INTEL_TRACK,INTEL_FULL"]),
+                Column("name", "情报档位名称", "string", "中文名称", ["required"]),
+                Column("min_scout_ratio", "最低侦查比", "float", "有效侦查力/敌反侦查隐蔽值阈值", ["required", "range=0-10"]),
+                Column("troop_error_pct", "兵力估算误差", "float", "0.40表示±40%区间，0.00表示精确人数", ["required", "range=0-1"]),
+                Column("eta_error_days", "抵达时间误差(日)", "float", "负数表示不可见抵达时间，0表示精确世界日", ["required"]),
+                Column("can_reveal_direction", "是否揭示方向", "bool", "是否显示敌军调动大致方向", ["required"]),
+                Column("can_reveal_route", "是否揭示在途路线", "bool", "是否显示起终点与当前道路箭头", ["required"]),
+                Column("can_reveal_unit_types", "是否揭示兵种构成", "bool", "Lv2揭示前2主力兵种，Lv3揭示全兵种", ["required"]),
+                Column("can_reveal_ranks_officers", "是否揭示军阶与军官", "bool", "Lv3揭示4档军阶人数与军官被动(仍不泄未触发主动CD)", ["required"]),
+                Column("can_reveal_convoys", "是否揭示物资运输", "bool", "是否能侦测敌方后勤/战时抢运车队", ["required"]),
+                Column("description", "脱敏与披露规则", "string", "StrategicIntelAdapter出口脱敏规范", ["required"]),
+            ],
+            rows=intel_rows,
+        ),
     ]
 
     write_workbook(str(OUTPUT_PATH), sheets)
     print(
         f"已生成规范世界地图表: {OUTPUT_PATH.relative_to(ROOT)}"
-        f"（WorldMapParam={len(param_rows)}, Node={len(node_rows)}, Edge={len(edge_rows)}）"
+        f"（WorldMapParam={len(param_rows)}, Node={len(node_rows)}, Edge={len(edge_rows)}, "
+        f"LogisticsTier={len(logistics_rows)}, IntelTier={len(intel_rows)}）"
     )
     return 0
 

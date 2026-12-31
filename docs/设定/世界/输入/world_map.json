@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "updated_at": "2026-12-29",
+  "version": "1.2",
+  "updated_at": "2026-12-31",
   "time_benchmark": {
     "real_seconds_per_game_day": 2.0,
     "world_seconds_per_game_day": 86400,
@@ -10,7 +10,8 @@
     "map_prototype": "有机不规则大圆五方大陆格局：中央广和府（四战中枢）、东朝山府、西潘洲府、北嘉应府、南雷阳府，形成中央十字辐射(4组)+外环四方互联(4组)=8组跨府战略网",
     "protection_period": "开局全图默认 100 真实小时（180,000 游戏日）和平经济探索保护期，期间全图 130 势力均禁止领地吞并战争；玩家满足前置后可主动提前破盾，使全图不可逆进入战国时代",
     "sea_lane_rule": "纯陆路子图 100% 连通；13 条环海近海航道覆盖东/南/西三面外海及广和南口港，需势力解锁科技 TECH_CUL_MARITIME_EXPLORE 且出发港有运行中船只建筑方可通行",
-    "march_and_intercept": "仅可借道己方/盟友/开放通行领地及宣战敌境；支持确定性 A* 寻路、锚点 1.5x 粮饷、同边相向野战拦截（解析解 T02 分段一致）与敌方据点 ZoC 节点拦截"
+    "march_and_intercept": "仅可借道己方/盟友/开放通行领地及宣战敌境；支持确定性 A* 寻路、锚点 1.5x 粮饷、同边相向野战拦截（解析解 T02 分段一致）与敌方据点 ZoC 节点拦截",
+    "logistics_and_reinforce": "BL-02B定稿：取消即时直传，同势力跨城资源运输走WorldMap_Edge并按日扣途耗（复用小市集~展览中心+既有科技降耗提速，总减免封顶70%）；受攻击据点允许支援物资(途耗×2.0)与援军(强制真实行军+集结动员延迟+抵达3日-15%疲惫+不可中途插入进行中BattleTick)；战略侦查按4档分级揭示敌方调兵与运输情报"
   },
   "world_map_params": [
     {
@@ -155,7 +156,159 @@
       "value": 1.0,
       "unit": "座",
       "status": "CALIBRATE",
-      "desc": "从己方/盟友海港发起海路出征所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）"
+      "desc": "从己方/盟友海港发起海路出征/海运所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）"
+    },
+    {
+      "id": "convoy_base_speed_per_day",
+      "group": "LOGISTICS",
+      "value": 18.0,
+      "unit": "距离/游戏日",
+      "status": "CALIBRATE",
+      "desc": "同势力跨城物资运输车队在平地官道上的基准速度（略慢于标准步兵20；复用WorldMap_Edge与A*寻路）"
+    },
+    {
+      "id": "convoy_daily_loss_main_road",
+      "group": "LOGISTICS",
+      "value": 0.015,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "desc": "平时官道运输每日基础途耗率(1.5%/日，按连续指数解析解结算满足T02分段一致)"
+    },
+    {
+      "id": "convoy_daily_loss_river_ferry",
+      "group": "LOGISTICS",
+      "value": 0.018,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "desc": "平时津渡/江河渡口运输每日基础途耗率(1.8%/日)"
+    },
+    {
+      "id": "convoy_daily_loss_hill_pass",
+      "group": "LOGISTICS",
+      "value": 0.025,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "desc": "平时山道/跨府隘口运输每日基础途耗率(2.5%/日)"
+    },
+    {
+      "id": "convoy_daily_loss_coastal_sea",
+      "group": "LOGISTICS",
+      "value": 0.008,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "desc": "解锁【航海志】后环海航道运输每日基础途耗率(0.8%/日，体现海运大宗低损优势)"
+    },
+    {
+      "id": "convoy_under_attack_loss_mult",
+      "group": "LOGISTICS",
+      "value": 2.0,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "desc": "向正在被攻击的领地/军事点抢运物资时每日途耗放大倍率（固定为正常损耗的2倍）"
+    },
+    {
+      "id": "convoy_loss_reduction_cap",
+      "group": "LOGISTICS",
+      "value": 0.7,
+      "unit": "比例上限",
+      "status": "FIXED_BASELINE",
+      "desc": "商贸建筑与物流科技合计途耗减免上限（最高减免70%，保留>=30%残余物理损耗防退化为免费瞬移）"
+    },
+    {
+      "id": "convoy_tech_guild_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.1,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "desc": "科技【商帮契约与度量衡(TECH_GOV_GUILD)】陆路物资途耗减免(-10%)"
+    },
+    {
+      "id": "convoy_tech_ops_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.15,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "desc": "科技【运筹学(TECH_MATH_OPERATIONS)】全运输途耗减免(-15%)与运速+10%"
+    },
+    {
+      "id": "convoy_tech_dispatch_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.15,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "desc": "科技【帝国运筹智能调度(TECH_GOV_INTELL_DISPATCH)】全运输途耗再降(-15%)并支持安全库存线自动发车"
+    },
+    {
+      "id": "reinforce_local_point_days",
+      "group": "REINFORCE",
+      "value": 0.5,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "desc": "同一三级领地内部（领地本体<->本领地下属普通军事点）短距调防所需世界日（0.5日=1真实秒）"
+    },
+    {
+      "id": "reinforce_mobilize_base_days",
+      "group": "REINFORCE",
+      "value": 1.0,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "desc": "向受攻击据点发出跨城援军时的基础集结动员延迟（防止防守方瞬间秒发援军坑害进攻方）"
+    },
+    {
+      "id": "reinforce_mobilize_log_coeff",
+      "group": "REINFORCE",
+      "value": 0.25,
+      "unit": "系数",
+      "status": "CALIBRATE",
+      "desc": "战时援军集结动员规模对数系数：prepDays = base + 0.25 * ln(1 + soldiers / 100)"
+    },
+    {
+      "id": "reinforce_arrival_fatigue_days",
+      "group": "REINFORCE",
+      "value": 3.0,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "desc": "跨城援军抵达受攻击据点后的行军疲惫/换防整顿持续日数（且不中途空降插入进行中的BattleTick）"
+    },
+    {
+      "id": "reinforce_arrival_morale_penalty",
+      "group": "REINFORCE",
+      "value": -0.15,
+      "unit": "士气修正",
+      "status": "CALIBRATE",
+      "desc": "跨城援军抵达后3日疲惫期内的战斗士气惩罚(-15%，平衡攻守双方体验)"
+    },
+    {
+      "id": "intel_scout_floor",
+      "group": "INTEL",
+      "value": 10.0,
+      "unit": "侦查力",
+      "status": "FIXED_BASELINE",
+      "desc": "计算战略侦查比时的防除零保底基值"
+    },
+    {
+      "id": "intel_radar_scout_power",
+      "group": "INTEL",
+      "value": 20.0,
+      "unit": "侦查力/座",
+      "status": "CALIBRATE",
+      "desc": "每座运行中雷达(radar)提供的战略侦查力（跨跳覆盖邻近道路敌军调动）"
+    },
+    {
+      "id": "intel_drone_scout_power",
+      "group": "INTEL",
+      "value": 1.5,
+      "unit": "侦查力/架",
+      "status": "CALIBRATE",
+      "desc": "前线出征编队每架存活侦察无人机(recon_drone)提供的实时战地侦查穿透力"
+    },
+    {
+      "id": "intel_hop_decay_lambda",
+      "group": "INTEL",
+      "value": 0.35,
+      "unit": "1/跳",
+      "status": "CALIBRATE",
+      "desc": "领地雷达跨跳侦查距离衰减系数：S_eff = S_src * exp(-0.35 * hops)（鼓励边境建雷达与随军带无人机）"
     }
   ],
   "nodes": [
@@ -4818,6 +4971,115 @@
       "unlock_tech_id": "TECH_CUL_MARITIME_EXPLORE",
       "is_bidirectional": true,
       "note": "广和潭江-潘洲博贺西湾航线"
+    }
+  ],
+  "logistics_tiers": [
+    {
+      "id": "LT_0",
+      "tier_order": 0,
+      "building_id": "",
+      "name": "乡道挑运（无商贸建筑）",
+      "loss_reduce_ratio": 0.0,
+      "speed_bonus_ratio": 0.0,
+      "desc": "未建商贸建筑时仍可发起陆路基础运输，但无降耗与提速加成"
+    },
+    {
+      "id": "LT_1",
+      "tier_order": 1,
+      "building_id": "bazaar",
+      "name": "小市集驿传",
+      "loss_reduce_ratio": 0.05,
+      "speed_bonus_ratio": 0.05,
+      "desc": "运行中小市集提供基础车马集散：途耗-5%、运速+5%"
+    },
+    {
+      "id": "LT_2",
+      "tier_order": 2,
+      "building_id": "market",
+      "name": "市场商帮车队",
+      "loss_reduce_ratio": 0.12,
+      "speed_bonus_ratio": 0.1,
+      "desc": "运行中市场形成稳定商队网络：途耗-12%、运速+10%"
+    },
+    {
+      "id": "LT_3",
+      "tier_order": 3,
+      "building_id": "trade_post",
+      "name": "贸易站干线物流",
+      "loss_reduce_ratio": 0.22,
+      "speed_bonus_ratio": 0.18,
+      "desc": "运行中贸易站建立干线转运仓：途耗-22%、运速+18%"
+    },
+    {
+      "id": "LT_4",
+      "tier_order": 4,
+      "building_id": "expo_center",
+      "name": "展览中心现代枢纽",
+      "loss_reduce_ratio": 0.32,
+      "speed_bonus_ratio": 0.28,
+      "desc": "运行中展览中心统筹现代化多式联运：途耗-32%、运速+28%"
+    }
+  ],
+  "intel_tiers": [
+    {
+      "id": "IT_0",
+      "tier_order": 0,
+      "code": "INTEL_NONE",
+      "name": "战争迷雾（不可见）",
+      "min_scout_ratio": 0.0,
+      "troop_error_pct": 1.0,
+      "eta_error_days": -1.0,
+      "reveal_direction": false,
+      "reveal_route": false,
+      "reveal_unit_types": false,
+      "reveal_ranks_officers": false,
+      "reveal_convoys": false,
+      "desc": "侦查比 < 0.60：完全不可见敌方跨城兵力调动与物资抢运"
+    },
+    {
+      "id": "IT_1",
+      "tier_order": 1,
+      "code": "INTEL_RUMOR",
+      "name": "异动预警（低级情报）",
+      "min_scout_ratio": 0.6,
+      "troop_error_pct": 0.4,
+      "eta_error_days": -1.0,
+      "reveal_direction": true,
+      "reveal_route": false,
+      "reveal_unit_types": false,
+      "reveal_ranks_officers": false,
+      "reveal_convoys": true,
+      "desc": "侦查比 0.60~1.09：仅显示敌军调动大致方向、±40%粗估兵力区间与后勤流动预警，不披露到达时间与兵种"
+    },
+    {
+      "id": "IT_2",
+      "tier_order": 2,
+      "code": "INTEL_TRACK",
+      "name": "轨迹估算（中级情报）",
+      "min_scout_ratio": 1.1,
+      "troop_error_pct": 0.15,
+      "eta_error_days": 1.5,
+      "reveal_direction": true,
+      "reveal_route": true,
+      "reveal_unit_types": true,
+      "reveal_ranks_officers": false,
+      "reveal_convoys": true,
+      "desc": "侦查比 1.10~1.79：揭示起终点、在途道路、±1.5日到达区间、±15%总兵力、前2类主力兵种与车队物资大类（支持围点打援）"
+    },
+    {
+      "id": "IT_3",
+      "tier_order": 3,
+      "code": "INTEL_FULL",
+      "name": "全息穿透（高级情报）",
+      "min_scout_ratio": 1.8,
+      "troop_error_pct": 0.0,
+      "eta_error_days": 0.0,
+      "reveal_direction": true,
+      "reveal_route": true,
+      "reveal_unit_types": true,
+      "reveal_ranks_officers": true,
+      "reveal_convoys": true,
+      "desc": "侦查比 >= 1.80：揭示完整A*路线、精确抵达日、全兵种与4档军阶人数、军官军衔/被动光环与详细运输清单（仍严禁泄露未触发主动技能CD）"
     }
   ]
 }
