@@ -98,7 +98,7 @@ npm run build:web                # 打包自包含单文件 dist/web/index.html
 | 领地层级与领地状态脚本 | `docs/设定/领地/工具/check_territory_hierarchy.py`、`check_territory_status_sim.py`、`generate_territory*.py` | 校验 5 府 / 26 县 / 130 领地外键预算及 9 项单领地状态模拟（防死锁医疗/冬衣/稳态污染/T02分段一致），生成 `Territory_规范.xlsx` 与 `Territory_Status_规范.xlsx` |
 | 势力模块校验与生成器 | `docs/设定/势力/工具/check_faction_module.py`、`generate_faction_xlsx.py` | 校验势力声望动作、吞并战损梯度、特色作用域及与领地状态双层零重叠，生成 `Faction_规范.xlsx`（3 张关系表） |
 | 兵种与军官校验与生成器 | `docs/设定/兵种/工具/check_unit_system.py`、`generate_unit_xlsx.py` | 校验 14 兵种（含 `power_score` 基准战力分与 T5 无人兵种）、5 培养建筑、4 档军阶与 3 策略守恒、10 级军官领地 1/5 编制与 5 大流派 15 张技能卡，生成 `Unit_规范.xlsx`（7 张关系表） |
-| 世界地图拓扑构造、校验与生成器 | `docs/设定/世界/工具/build_world_map_json.py`、`check_world_map.py`、`generate_world_map_xlsx.py` | 构造大圆五方 130 节点 / 256 陆路 / 13 环海航道拓扑，校验 10 项图论连通性、外键、确定性 A\* 与相向遭遇 T02 分段一致，生成 `WorldMap_规范.xlsx`（3 张关系表） |
+| 世界地图、物流与侦查构造/校验/生成器 | `docs/设定/世界/工具/build_world_map_json.py`、`check_world_map.py`、`generate_world_map_xlsx.py` | 构造大圆五方 130 节点 / 269 通路与 `BL-02B` 物流/侦查源数据，校验 14 项图论/外键/A\*/T02途耗/防秒援/4档侦查硬不变量，生成 `WorldMap_规范.xlsx`（5 张关系表） |
 | 贸易定价校验与生成器 | `docs/设定/贸易/工具/check_trade_system.py`、`generate_trade_xlsx.py` | 校验 33 项可贸易资源外键、跨城/单城/32 加工厂反套利、防拆单闭式积分与 T02 压力衰减，生成 `Trade_规范.xlsx`（3 张关系表） |
 | 全项目策划数据运作模拟脚本 | `docs/分析/工具/simulate_project_ops.py` | 跨模块核算阶段产速、政策/科技门槛、多城扩张与离散战斗 Monte Carlo，写出 `docs/分析/全项目策划数据_模拟结果_v1.0.json` |
 
