@@ -4,32 +4,32 @@
     {
       "id": "CR_STAGE_1",
       "stage_order": 1,
-      "stage_name": "欠费停机",
-      "trigger_condition": "维持资源库存归零或领地实时电力不足",
+      "stage_name": "欠维持停机或缺编降效",
+      "trigger_condition": "运作维持(OPERATION)资源归零、领地实时电力不足，或占用人口/专用职业缺编（注：仅缺少生产维持PRODUCTION原料时仅停机/暂停队列，绝不进入坍塌流程）",
       "grace_days_normal": 0,
       "grace_days_core": 0,
       "collapse_count_per_cycle": 0,
-      "behavior": "建筑立即停机（停止产出、失效防御、住宅区停发额外人口上限），不立刻销毁"
+      "behavior": "欠运作资源或欠电时建筑停机不销毁；人口/职业缺编时建筑在宽限期内按到岗率(avail/req)等比降低产出并同步缩放生产维持消耗"
     },
     {
       "id": "CR_STAGE_2",
       "stage_order": 2,
       "stage_name": "宽限预警",
-      "trigger_condition": "建筑连续处于欠费停机状态",
+      "trigger_condition": "建筑连续处于运作维持缺失、欠电或人口/职业缺编状态",
       "grace_days_normal": 30,
       "grace_days_core": 60,
       "collapse_count_per_cycle": 0,
-      "behavior": "按常规建筑30游戏日(60真实秒)/核心建筑60游戏日(120真实秒)倒计时并在事件栏预警，允许玩家关停止损或直传补货"
+      "behavior": "按常规建筑30游戏日(60真实秒)/核心建筑60游戏日(120真实秒)倒计时并在事件栏预警；玩家补充人员/资源、关闭停机或手动拆除(返第n座半价)即清零倒计时"
     },
     {
       "id": "CR_STAGE_3",
       "stage_order": 3,
-      "stage_name": "逐座坍塌",
-      "trigger_condition": "超过宽限期仍未补齐维持资源或恢复供电",
+      "stage_name": "逐座坍塌并返还闲置编制",
+      "trigger_condition": "超过宽限期仍未恢复运作维持、供电或人员编制",
       "grace_days_normal": 30,
       "grace_days_core": 60,
       "collapse_count_per_cycle": 1,
-      "behavior": "每个宽限周期仅销毁1座并重置下一座倒计时，防止离线挂机触发全城雪崩归零"
+      "behavior": "每个宽限周期按低阶优先随机仅销毁1座并重置倒计时；坍塌后按当前领地剩余建筑存量声明式重算各互斥职业（含居民）的闲置人数与每日资源消耗，等效立即释放该座建筑的全部岗位占用，直至供需均衡"
     }
   ]
 }

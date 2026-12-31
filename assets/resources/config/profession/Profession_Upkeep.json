@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "Profession_Upkeep": [
+    {
+      "id": "PU_001",
+      "profession_id": "resident",
+      "resource_id": "food",
+      "daily_amount": 1,
+      "note": "基础职业居民每日口粮（=0.5/真实秒）"
+    },
+    {
+      "id": "PU_002",
+      "profession_id": "sailor",
+      "resource_id": "food",
+      "daily_amount": 1.2,
+      "note": "水手出海高体力口粮"
+    },
+    {
+      "id": "PU_003",
+      "profession_id": "sailor",
+      "resource_id": "wood",
+      "daily_amount": 0.05,
+      "note": "绳桨船具日常修补"
+    },
+    {
+      "id": "PU_004",
+      "profession_id": "lumberjack",
+      "resource_id": "food",
+      "daily_amount": 1.2,
+      "note": "伐木体力口粮"
+    },
+    {
+      "id": "PU_005",
+      "profession_id": "lumberjack",
+      "resource_id": "wood",
+      "daily_amount": 0.02,
+      "note": "斧柄林具日常损耗"
+    },
+    {
+      "id": "PU_006",
+      "profession_id": "farmer",
+      "resource_id": "food",
+      "daily_amount": 1.5,
+      "note": "专业农耕体能口粮（统一ty1XvJ 1.2与gxAm5e 2.0）"
+    },
+    {
+      "id": "PU_007",
+      "profession_id": "fisherman",
+      "resource_id": "food",
+      "daily_amount": 2,
+      "note": "远海捕捞高体力口粮"
+    },
+    {
+      "id": "PU_008",
+      "profession_id": "fisherman",
+      "resource_id": "gold",
+      "daily_amount": 0.08,
+      "note": "专业渔民微额薪俸"
+    },
+    {
+      "id": "PU_009",
+      "profession_id": "fisherman",
+      "resource_id": "salt",
+      "daily_amount": 0.02,
+      "note": "船上渔获盐渍保鲜耗材"
+    },
+    {
+      "id": "PU_010",
+      "profession_id": "master_lumberjack",
+      "resource_id": "food",
+      "daily_amount": 1.5,
+      "note": "熟练伐木工口粮"
+    },
+    {
+      "id": "PU_011",
+      "profession_id": "master_lumberjack",
+      "resource_id": "gold",
+      "daily_amount": 0.1,
+      "note": "高阶技工薪俸"
+    },
+    {
+      "id": "PU_012",
+      "profession_id": "master_lumberjack",
+      "resource_id": "iron",
+      "daily_amount": 0.01,
+      "note": "锯刃与专业林具铁料维护"
+    },
+    {
+      "id": "PU_013",
+      "profession_id": "general_doctor",
+      "resource_id": "food",
+      "daily_amount": 2,
+      "note": "全科医生日常口粮"
+    },
+    {
+      "id": "PU_014",
+      "profession_id": "general_doctor",
+      "resource_id": "gold",
+      "daily_amount": 0.2,
+      "note": "全科医生微额薪俸"
+    },
+    {
+      "id": "PU_015",
+      "profession_id": "general_doctor",
+      "resource_id": "herb",
+      "daily_amount": 0.02,
+      "note": "常备基层草药诊包耗材"
+    },
+    {
+      "id": "PU_016",
+      "profession_id": "monk",
+      "resource_id": "food",
+      "daily_amount": 2,
+      "note": "僧侣斋粮维持"
+    },
+    {
+      "id": "PU_017",
+      "profession_id": "monk",
+      "resource_id": "gold",
+      "daily_amount": 0.2,
+      "note": "寺院香火供奉"
+    },
+    {
+      "id": "PU_018",
+      "profession_id": "monk",
+      "resource_id": "culture",
+      "daily_amount": 0.03,
+      "note": "经卷礼仪日常消耗"
+    },
+    {
+      "id": "PU_019",
+      "profession_id": "agronomist",
+      "resource_id": "food",
+      "daily_amount": 2,
+      "note": "农学家日常口粮"
+    },
+    {
+      "id": "PU_020",
+      "profession_id": "agronomist",
+      "resource_id": "gold",
+      "daily_amount": 0.3,
+      "note": "农科专才薪俸"
+    },
+    {
+      "id": "PU_021",
+      "profession_id": "agronomist",
+      "resource_id": "fertilizer",
+      "daily_amount": 0.005,
+      "note": "育种与田间土壤试验耗材"
+    },
+    {
+      "id": "PU_022",
+      "profession_id": "teacher",
+      "resource_id": "food",
+      "daily_amount": 5,
+      "note": "教师生活口粮（对齐原表）"
+    },
+    {
+      "id": "PU_023",
+      "profession_id": "teacher",
+      "resource_id": "gold",
+      "daily_amount": 0.35,
+      "note": "教师微额薪俸"
+    },
+    {
+      "id": "PU_024",
+      "profession_id": "teacher",
+      "resource_id": "culture",
+      "daily_amount": 0.04,
+      "note": "典籍讲义与教具消耗"
+    },
+    {
+      "id": "PU_025",
+      "profession_id": "specialist_doctor",
+      "resource_id": "food",
+      "daily_amount": 3,
+      "note": "专科医生口粮"
+    },
+    {
+      "id": "PU_026",
+      "profession_id": "specialist_doctor",
+      "resource_id": "gold",
+      "daily_amount": 0.5,
+      "note": "专科医生薪俸"
+    },
+    {
+      "id": "PU_027",
+      "profession_id": "specialist_doctor",
+      "resource_id": "medicine",
+      "daily_amount": 0.015,
+      "note": "专科临床制剂耗材"
+    },
+    {
+      "id": "PU_028",
+      "profession_id": "civ_engineer",
+      "resource_id": "food",
+      "daily_amount": 3,
+      "note": "民用工程师口粮"
+    },
+    {
+      "id": "PU_029",
+      "profession_id": "civ_engineer",
+      "resource_id": "gold",
+      "daily_amount": 0.6,
+      "note": "工程师专业薪俸"
+    },
+    {
+      "id": "PU_030",
+      "profession_id": "civ_engineer",
+      "resource_id": "steel",
+      "daily_amount": 0.015,
+      "note": "标准件、量具与检修耗材"
+    },
+    {
+      "id": "PU_031",
+      "profession_id": "marx_scholar",
+      "resource_id": "food",
+      "daily_amount": 4,
+      "note": "马克思学者口粮"
+    },
+    {
+      "id": "PU_032",
+      "profession_id": "marx_scholar",
+      "resource_id": "gold",
+      "daily_amount": 0.8,
+      "note": "理论学者研究津贴"
+    },
+    {
+      "id": "PU_033",
+      "profession_id": "marx_scholar",
+      "resource_id": "culture",
+      "daily_amount": 0.08,
+      "note": "期刊刊印与理论宣讲消耗"
+    },
+    {
+      "id": "PU_034",
+      "profession_id": "medical_expert",
+      "resource_id": "food",
+      "daily_amount": 4,
+      "note": "医疗专家口粮"
+    },
+    {
+      "id": "PU_035",
+      "profession_id": "medical_expert",
+      "resource_id": "gold",
+      "daily_amount": 1.2,
+      "note": "顶级专家薪俸"
+    },
+    {
+      "id": "PU_036",
+      "profession_id": "medical_expert",
+      "resource_id": "antibiotic",
+      "daily_amount": 0.006,
+      "note": "前沿医疗临床耗材"
+    },
+    {
+      "id": "PU_037",
+      "profession_id": "scientist",
+      "resource_id": "food",
+      "daily_amount": 6,
+      "note": "科学家口粮（对齐科技v1.0）"
+    },
+    {
+      "id": "PU_038",
+      "profession_id": "scientist",
+      "resource_id": "gold",
+      "daily_amount": 1.5,
+      "note": "顶级科学家薪俸"
+    },
+    {
+      "id": "PU_039",
+      "profession_id": "scientist",
+      "resource_id": "precision_inst",
+      "daily_amount": 0.004,
+      "note": "精密实验器材日常耗损"
+    }
+  ]
+}

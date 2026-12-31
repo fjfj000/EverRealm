@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "Profession_TrainingCost": [
+    {
+      "id": "PT_001",
+      "profession_id": "sailor",
+      "resource_id": "food",
+      "total_amount": 100,
+      "note": "蓝翔技术单人训练总粮耗（100日=1.0/日）"
+    },
+    {
+      "id": "PT_002",
+      "profession_id": "sailor",
+      "resource_id": "gold",
+      "total_amount": 20,
+      "note": "蓝翔技术单人学费（0.2/日）"
+    },
+    {
+      "id": "PT_003",
+      "profession_id": "lumberjack",
+      "resource_id": "wood",
+      "total_amount": 100,
+      "note": "东方科技伐木实操木材（100日=1.0/日）"
+    },
+    {
+      "id": "PT_004",
+      "profession_id": "farmer",
+      "resource_id": "food",
+      "total_amount": 80,
+      "note": "东方科技农耕培训口粮（80日=1.0/日）"
+    },
+    {
+      "id": "PT_005",
+      "profession_id": "farmer",
+      "resource_id": "gold",
+      "total_amount": 5,
+      "note": "农具与种子示范费"
+    },
+    {
+      "id": "PT_006",
+      "profession_id": "fisherman",
+      "resource_id": "food",
+      "total_amount": 150,
+      "note": "蓝翔技术远洋渔业实训口粮（121日）"
+    },
+    {
+      "id": "PT_007",
+      "profession_id": "fisherman",
+      "resource_id": "gold",
+      "total_amount": 30,
+      "note": "渔网与进阶实训费"
+    },
+    {
+      "id": "PT_008",
+      "profession_id": "master_lumberjack",
+      "resource_id": "wood",
+      "total_amount": 200,
+      "note": "东方科技高级林木实训木材（150日）"
+    },
+    {
+      "id": "PT_009",
+      "profession_id": "master_lumberjack",
+      "resource_id": "gold",
+      "total_amount": 20,
+      "note": "锯具与进阶认证费"
+    },
+    {
+      "id": "PT_010",
+      "profession_id": "general_doctor",
+      "resource_id": "herb",
+      "total_amount": 30,
+      "note": "穗都医科大学草药实训耗材（150日）"
+    },
+    {
+      "id": "PT_011",
+      "profession_id": "general_doctor",
+      "resource_id": "gold",
+      "total_amount": 15,
+      "note": "全科医学生培训经费"
+    },
+    {
+      "id": "PT_012",
+      "profession_id": "monk",
+      "resource_id": "food",
+      "total_amount": 160,
+      "note": "神庙修行斋粮（160日=1.0/日）"
+    },
+    {
+      "id": "PT_013",
+      "profession_id": "monk",
+      "resource_id": "culture",
+      "total_amount": 80,
+      "note": "典籍修行文化消耗"
+    },
+    {
+      "id": "PT_014",
+      "profession_id": "monk",
+      "resource_id": "gold",
+      "total_amount": 40,
+      "note": "剃度与供奉经费"
+    },
+    {
+      "id": "PT_015",
+      "profession_id": "agronomist",
+      "resource_id": "food",
+      "total_amount": 200,
+      "note": "南华农业院进阶育种试料（160日）"
+    },
+    {
+      "id": "PT_016",
+      "profession_id": "agronomist",
+      "resource_id": "gold",
+      "total_amount": 40,
+      "note": "农学家课题费"
+    },
+    {
+      "id": "PT_017",
+      "profession_id": "teacher",
+      "resource_id": "food",
+      "total_amount": 150,
+      "note": "南华师范院师资培养口粮（200日）"
+    },
+    {
+      "id": "PT_018",
+      "profession_id": "teacher",
+      "resource_id": "science",
+      "total_amount": 40,
+      "note": "教育与基础学科研修消耗"
+    },
+    {
+      "id": "PT_019",
+      "profession_id": "teacher",
+      "resource_id": "gold",
+      "total_amount": 15,
+      "note": "师范培训津贴"
+    },
+    {
+      "id": "PT_020",
+      "profession_id": "specialist_doctor",
+      "resource_id": "medicine",
+      "total_amount": 40,
+      "note": "南方医学院临床药剂耗材（250日，前置全科医生）"
+    },
+    {
+      "id": "PT_021",
+      "profession_id": "specialist_doctor",
+      "resource_id": "gold",
+      "total_amount": 25,
+      "note": "专科住院医师培养经费"
+    },
+    {
+      "id": "PT_022",
+      "profession_id": "civ_engineer",
+      "resource_id": "steel",
+      "total_amount": 150,
+      "note": "宇宙工业院工程实操钢材（250日）"
+    },
+    {
+      "id": "PT_023",
+      "profession_id": "civ_engineer",
+      "resource_id": "science",
+      "total_amount": 300,
+      "note": "工业标准学科研修消耗"
+    },
+    {
+      "id": "PT_024",
+      "profession_id": "civ_engineer",
+      "resource_id": "gold",
+      "total_amount": 80,
+      "note": "工程师培养经费"
+    },
+    {
+      "id": "PT_025",
+      "profession_id": "marx_scholar",
+      "resource_id": "food",
+      "total_amount": 600,
+      "note": "马克思研究院长周期口粮（599日）"
+    },
+    {
+      "id": "PT_026",
+      "profession_id": "marx_scholar",
+      "resource_id": "culture",
+      "total_amount": 200,
+      "note": "政治经济学与文献研读消耗"
+    },
+    {
+      "id": "PT_027",
+      "profession_id": "marx_scholar",
+      "resource_id": "gold",
+      "total_amount": 80,
+      "note": "理论学者研究津贴"
+    },
+    {
+      "id": "PT_028",
+      "profession_id": "medical_expert",
+      "resource_id": "medicine",
+      "total_amount": 80,
+      "note": "偕荷医疗高级临床药材（400日，前置专科医生）"
+    },
+    {
+      "id": "PT_029",
+      "profession_id": "medical_expert",
+      "resource_id": "gold",
+      "total_amount": 60,
+      "note": "医疗专家深造经费"
+    },
+    {
+      "id": "PT_030",
+      "profession_id": "scientist",
+      "resource_id": "science",
+      "total_amount": 500,
+      "note": "研究院前沿科研课题消耗（200日，前置现役教师）"
+    },
+    {
+      "id": "PT_031",
+      "profession_id": "scientist",
+      "resource_id": "precision_inst",
+      "total_amount": 5,
+      "note": "科学家实验仪器配套"
+    }
+  ]
+}

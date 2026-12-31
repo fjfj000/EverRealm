@@ -7,6 +7,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "luxury",
       "amount_per_sec": 0.01
     },
@@ -16,6 +17,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "luxury",
       "amount_per_sec": 0.005
     },
@@ -25,6 +27,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 0.75
     },
@@ -34,6 +37,7 @@
       "mode": "SWITCH",
       "switch_label": "化肥开关",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "fertilizer",
       "amount_per_sec": 0.008
     },
@@ -43,6 +47,7 @@
       "mode": "SWITCH",
       "switch_label": "化肥开关",
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 1.25
     },
@@ -52,6 +57,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 2.5
     },
@@ -61,6 +67,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 1.25
     },
@@ -70,6 +77,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 13.5
     },
@@ -79,6 +87,7 @@
       "mode": "SWITCH",
       "switch_label": "化工开关",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "chemical",
       "amount_per_sec": 0.015
     },
@@ -88,6 +97,7 @@
       "mode": "SWITCH",
       "switch_label": "化工开关",
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 18.5
     },
@@ -97,6 +107,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 22
     },
@@ -106,6 +117,7 @@
       "mode": "SWITCH",
       "switch_label": "石油开关",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "oil",
       "amount_per_sec": 0.04
     },
@@ -115,6 +127,7 @@
       "mode": "SWITCH",
       "switch_label": "石油开关",
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 30
     },
@@ -124,6 +137,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "salt",
       "amount_per_sec": 0.025
     },
@@ -133,6 +147,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "food",
       "amount_per_sec": 0.5
     },
@@ -142,6 +157,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "salt",
       "amount_per_sec": 0.015
     },
@@ -151,6 +167,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "plastic",
       "amount_per_sec": 0.02
     },
@@ -160,6 +177,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "canned_food",
       "amount_per_sec": 0.05
     },
@@ -169,6 +187,7 @@
       "mode": "SWITCH",
       "switch_label": "战备口粮容器(铁塑混装)",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "food",
       "amount_per_sec": 0.5
     },
@@ -178,6 +197,7 @@
       "mode": "SWITCH",
       "switch_label": "战备口粮容器(铁塑混装)",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "salt",
       "amount_per_sec": 0.015
     },
@@ -187,6 +207,7 @@
       "mode": "SWITCH",
       "switch_label": "战备口粮容器(铁塑混装)",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "plastic",
       "amount_per_sec": 0.01
     },
@@ -196,6 +217,7 @@
       "mode": "SWITCH",
       "switch_label": "战备口粮容器(铁塑混装)",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "iron",
       "amount_per_sec": 0.04
     },
@@ -205,6 +227,7 @@
       "mode": "SWITCH",
       "switch_label": "战备口粮容器(铁塑混装)",
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "canned_food",
       "amount_per_sec": 0.05
     },
@@ -214,6 +237,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "wood",
       "amount_per_sec": 1
     },
@@ -223,6 +247,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "wood",
       "amount_per_sec": 2.5
     },
@@ -232,6 +257,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "wood",
       "amount_per_sec": 5
     },
@@ -241,6 +267,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ore",
       "amount_per_sec": 0.2
     },
@@ -250,6 +277,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "coal",
       "amount_per_sec": 0.08
     },
@@ -259,6 +287,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ore",
       "amount_per_sec": 0.8
     },
@@ -268,6 +297,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "coal",
       "amount_per_sec": 0.3
     },
@@ -277,6 +307,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "coal",
       "amount_per_sec": 0.8
     },
@@ -286,6 +317,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ore",
       "amount_per_sec": 2
     },
@@ -295,6 +327,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "coal",
       "amount_per_sec": 1
     },
@@ -304,6 +337,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "stone",
       "amount_per_sec": 0.25
     },
@@ -313,6 +347,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.15
     },
@@ -322,6 +357,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "iron",
       "amount_per_sec": 0.05
     },
@@ -331,6 +367,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.6
     },
@@ -340,6 +377,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "iron",
       "amount_per_sec": 0.25
     },
@@ -349,6 +387,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "steel",
       "amount_per_sec": 0.01
     },
@@ -358,6 +397,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ceramic",
       "amount_per_sec": 0.04
     },
@@ -367,6 +407,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.02
     },
@@ -376,6 +417,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "glass",
       "amount_per_sec": 0.03
     },
@@ -385,6 +427,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.15
     },
@@ -394,6 +437,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.06
     },
@@ -403,6 +447,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "copper",
       "amount_per_sec": 0.05
     },
@@ -412,6 +457,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 1.2
     },
@@ -421,6 +467,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.45
     },
@@ -430,6 +477,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "copper",
       "amount_per_sec": 0.45
     },
@@ -439,6 +487,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "iron",
       "amount_per_sec": 0.08
     },
@@ -448,6 +497,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.08
     },
@@ -457,6 +507,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "steel",
       "amount_per_sec": 0.04
     },
@@ -466,6 +517,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "iron",
       "amount_per_sec": 0.6
     },
@@ -475,6 +527,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.6
     },
@@ -484,6 +537,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "steel",
       "amount_per_sec": 0.35
     },
@@ -493,6 +547,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.8
     },
@@ -502,6 +557,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.25
     },
@@ -511,6 +567,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "titanium",
       "amount_per_sec": 0.04
     },
@@ -520,6 +577,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "iron",
       "amount_per_sec": 0.08
     },
@@ -529,6 +587,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 2.5
     },
@@ -538,6 +597,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.8
     },
@@ -547,6 +607,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "titanium",
       "amount_per_sec": 0.18
     },
@@ -556,6 +617,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "iron",
       "amount_per_sec": 0.25
     },
@@ -565,6 +627,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 1.5
     },
@@ -574,6 +637,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.6
     },
@@ -583,6 +647,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "steel",
       "amount_per_sec": 0.08
     },
@@ -592,6 +657,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "copper",
       "amount_per_sec": 0.08
     },
@@ -601,6 +667,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gold",
       "amount_per_sec": 0.15
     },
@@ -610,6 +677,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "iron",
       "amount_per_sec": 0.15
     },
@@ -619,6 +687,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "titanium",
       "amount_per_sec": 0.015
     },
@@ -628,6 +697,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "oil",
       "amount_per_sec": 0.05
     },
@@ -637,6 +707,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.15
     },
@@ -646,6 +717,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "stone",
       "amount_per_sec": 0.1
     },
@@ -655,6 +727,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "cement",
       "amount_per_sec": 0.05
     },
@@ -664,6 +737,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ceramic",
       "amount_per_sec": 0.03
     },
@@ -673,6 +747,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "spice",
       "amount_per_sec": 0.03
     },
@@ -682,6 +757,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "jade",
       "amount_per_sec": 0.03
     },
@@ -691,6 +767,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "luxury",
       "amount_per_sec": 0.025
     },
@@ -700,6 +777,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "oil",
       "amount_per_sec": 0.06
     },
@@ -709,6 +787,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.06
     },
@@ -718,6 +797,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "plastic",
       "amount_per_sec": 0.04
     },
@@ -727,6 +807,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "oil",
       "amount_per_sec": 0.04
     },
@@ -736,6 +817,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "hemp",
       "amount_per_sec": 0.1
     },
@@ -745,6 +827,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "rubber",
       "amount_per_sec": 0.04
     },
@@ -754,6 +837,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "oil",
       "amount_per_sec": 0.04
     },
@@ -763,6 +847,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.15
     },
@@ -772,6 +857,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "fertilizer",
       "amount_per_sec": 0.05
     },
@@ -781,6 +867,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "rubber",
       "amount_per_sec": 0.05
     },
@@ -790,6 +877,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "plastic",
       "amount_per_sec": 0.05
     },
@@ -799,6 +887,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "chemical",
       "amount_per_sec": 0.035
     },
@@ -808,6 +897,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "herb",
       "amount_per_sec": 0.125
     },
@@ -817,6 +907,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "herb",
       "amount_per_sec": 0.05
     },
@@ -826,6 +917,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "medicine",
       "amount_per_sec": 0.04
     },
@@ -835,6 +927,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "medicine",
       "amount_per_sec": 0.06
     },
@@ -844,6 +937,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "plastic",
       "amount_per_sec": 0.03
     },
@@ -853,6 +947,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gold",
       "amount_per_sec": 0.05
     },
@@ -862,6 +957,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "antibiotic",
       "amount_per_sec": 0.03
     },
@@ -871,6 +967,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "antibiotic",
       "amount_per_sec": 0.02
     },
@@ -880,6 +977,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "glass",
       "amount_per_sec": 0.03
     },
@@ -889,6 +987,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "antibiotic",
       "amount_per_sec": 0.06
     },
@@ -898,6 +997,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "glass",
       "amount_per_sec": 0.08
     },
@@ -907,6 +1007,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "food",
       "amount_per_sec": 0.01
     },
@@ -916,6 +1017,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.1
     },
@@ -925,6 +1027,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "jade",
       "amount_per_sec": 0.025
     },
@@ -934,6 +1037,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.05
     },
@@ -943,6 +1047,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "wood",
       "amount_per_sec": 0.2
     },
@@ -952,6 +1057,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "spice",
       "amount_per_sec": 0.04
     },
@@ -961,6 +1067,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "herb",
       "amount_per_sec": 0.25
     },
@@ -970,6 +1077,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "medicine",
       "amount_per_sec": 0.08
     },
@@ -979,6 +1087,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gold",
       "amount_per_sec": 0.08
     },
@@ -988,6 +1097,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "stone",
       "amount_per_sec": 0.08
     },
@@ -997,6 +1107,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ceramic",
       "amount_per_sec": 0.025
     },
@@ -1006,6 +1117,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gold",
       "amount_per_sec": 0.12
     },
@@ -1015,6 +1127,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "hemp",
       "amount_per_sec": 0.15
     },
@@ -1024,6 +1137,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "cotton",
       "amount_per_sec": 0.1
     },
@@ -1033,6 +1147,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "hemp",
       "amount_per_sec": 0.08
     },
@@ -1042,6 +1157,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "hemp_cloth",
       "amount_per_sec": 0.025
     },
@@ -1051,6 +1167,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "hemp",
       "amount_per_sec": 0.2
     },
@@ -1060,6 +1177,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "cotton",
       "amount_per_sec": 0.1
     },
@@ -1069,6 +1187,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "hemp_cloth",
       "amount_per_sec": 0.08
     },
@@ -1078,6 +1197,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "cotton_cloth",
       "amount_per_sec": 0.04
     },
@@ -1087,6 +1207,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "hemp",
       "amount_per_sec": 0.6
     },
@@ -1096,6 +1217,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "cotton",
       "amount_per_sec": 0.35
     },
@@ -1105,6 +1227,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "hemp_cloth",
       "amount_per_sec": 0.28
     },
@@ -1114,6 +1237,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "cotton_cloth",
       "amount_per_sec": 0.16
     },
@@ -1123,6 +1247,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.05
     },
@@ -1132,6 +1257,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.1
     },
@@ -1141,6 +1267,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.2
     },
@@ -1150,6 +1277,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.15
     },
@@ -1159,6 +1287,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.8
     },
@@ -1168,6 +1297,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "electronics",
       "amount_per_sec": 0.01
     },
@@ -1177,6 +1307,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "combat_knowledge",
       "amount_per_sec": 0.0005
     },
@@ -1186,6 +1317,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "culture",
       "amount_per_sec": 0.02
     },
@@ -1195,6 +1327,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "culture",
       "amount_per_sec": 0.08
     },
@@ -1204,6 +1337,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "faith",
       "amount_per_sec": 0.0002
     },
@@ -1213,6 +1347,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 0.02
     },
@@ -1222,6 +1357,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "culture",
       "amount_per_sec": 0.04
     },
@@ -1231,6 +1367,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "culture",
       "amount_per_sec": 0.25
     },
@@ -1240,6 +1377,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "culture",
       "amount_per_sec": 0.5
     },
@@ -1249,6 +1387,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 0.025
     },
@@ -1258,6 +1397,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 0.08
     },
@@ -1267,6 +1407,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 0.75
     },
@@ -1276,6 +1417,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 2
     },
@@ -1285,6 +1427,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "combat_knowledge",
       "amount_per_sec": 0.002
     },
@@ -1294,6 +1437,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.2
     },
@@ -1303,6 +1447,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.05
     },
@@ -1312,6 +1457,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.06
     },
@@ -1321,6 +1467,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.5
     },
@@ -1330,6 +1477,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.15
     },
@@ -1339,6 +1487,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.18
     },
@@ -1348,6 +1497,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.8
     },
@@ -1357,6 +1507,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.25
     },
@@ -1366,6 +1517,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.35
     },
@@ -1375,6 +1527,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 1.5
     },
@@ -1384,6 +1537,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "coal",
       "amount_per_sec": 0.5
     },
@@ -1393,6 +1547,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.8
     },
@@ -1402,6 +1557,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.05
     },
@@ -1411,6 +1567,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "copper",
       "amount_per_sec": 0.05
     },
@@ -1420,6 +1577,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ammo",
       "amount_per_sec": 0.03
     },
@@ -1429,6 +1587,7 @@
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.05
     },
@@ -1438,6 +1597,7 @@
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "steel",
       "amount_per_sec": 0.04
     },
@@ -1447,6 +1607,7 @@
       "mode": "SWITCH",
       "switch_label": "钢制子弹配方",
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ammo",
       "amount_per_sec": 0.03
     },
@@ -1456,6 +1617,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.18
     },
@@ -1465,6 +1627,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "copper",
       "amount_per_sec": 0.18
     },
@@ -1474,6 +1637,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ammo",
       "amount_per_sec": 0.12
     },
@@ -1483,6 +1647,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.9
     },
@@ -1492,6 +1657,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "copper",
       "amount_per_sec": 0.9
     },
@@ -1501,6 +1667,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "ammo",
       "amount_per_sec": 0.75
     },
@@ -1510,6 +1677,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "glass",
       "amount_per_sec": 0.04
     },
@@ -1519,6 +1687,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "chemical",
       "amount_per_sec": 0.03
     },
@@ -1528,6 +1697,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "precision_inst",
       "amount_per_sec": 0.02
     },
@@ -1537,6 +1707,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "copper",
       "amount_per_sec": 0.06
     },
@@ -1546,6 +1717,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gold",
       "amount_per_sec": 0.04
     },
@@ -1555,6 +1727,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "plastic",
       "amount_per_sec": 0.03
     },
@@ -1564,6 +1737,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "electronics",
       "amount_per_sec": 0.025
     },
@@ -1573,6 +1747,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "steel",
       "amount_per_sec": 0.08
     },
@@ -1582,6 +1757,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "titanium",
       "amount_per_sec": 0.04
     },
@@ -1591,6 +1767,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "alloy",
       "amount_per_sec": 0.03
     },
@@ -1600,6 +1777,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "ore",
       "amount_per_sec": 0.5
     },
@@ -1609,6 +1787,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "chemical",
       "amount_per_sec": 0.1
     },
@@ -1618,6 +1797,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "uranium",
       "amount_per_sec": 0.01
     },
@@ -1627,6 +1807,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "copper",
       "amount_per_sec": 0.05
     },
@@ -1636,6 +1817,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "titanium",
       "amount_per_sec": 0.03
     },
@@ -1645,6 +1827,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gunpowder",
       "amount_per_sec": 0.15
     },
@@ -1654,6 +1837,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "steel",
       "amount_per_sec": 0.05
     },
@@ -1663,6 +1847,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "gold",
       "amount_per_sec": 0.1
     },
@@ -1672,6 +1857,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "uranium",
       "amount_per_sec": 0.005
     },
@@ -1681,6 +1867,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "alloy",
       "amount_per_sec": 0.02
     },
@@ -1690,6 +1877,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
       "resource_id": "electronics",
       "amount_per_sec": 0.02
     },
@@ -1699,6 +1887,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "missile",
       "amount_per_sec": 0.00125
     },
@@ -1708,6 +1897,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "wood",
       "amount_per_sec": 0.5
     },
@@ -1717,6 +1907,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "coal",
       "amount_per_sec": 0.25
     },
@@ -1726,6 +1917,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "uranium",
       "amount_per_sec": 0.002
     },
@@ -1735,6 +1927,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.1
     },
@@ -1744,6 +1937,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 0.12
     },
@@ -1753,6 +1947,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "chemical",
       "amount_per_sec": 0.02
     },
@@ -1762,6 +1957,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.25
     },
@@ -1771,6 +1967,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 0.5
     },
@@ -1780,6 +1977,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 1.5
     },
@@ -1789,6 +1987,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "electronics",
       "amount_per_sec": 0.05
     },
@@ -1798,6 +1997,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 8
     },
@@ -1807,6 +2007,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "gold",
       "amount_per_sec": 5
     },
@@ -1816,6 +2017,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "electronics",
       "amount_per_sec": 0.15
     },
@@ -1825,6 +2027,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "precision_inst",
       "amount_per_sec": 0.04
     },
@@ -1834,6 +2037,7 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "IN",
+      "upkeep_kind": "OPERATION",
       "resource_id": "uranium",
       "amount_per_sec": 0.008
     },
@@ -1843,8 +2047,49 @@
       "mode": "DEFAULT",
       "switch_label": null,
       "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
       "resource_id": "science",
       "amount_per_sec": 25
+    },
+    {
+      "id": "BF_0206",
+      "building_id": "dbc_media",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "upkeep_kind": "PRODUCTION",
+      "resource_id": "gold",
+      "amount_per_sec": 1
+    },
+    {
+      "id": "BF_0207",
+      "building_id": "dbc_media",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "OUT",
+      "upkeep_kind": "OUTPUT",
+      "resource_id": "faith",
+      "amount_per_sec": 0.01
+    },
+    {
+      "id": "BF_0208",
+      "building_id": "prison",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "upkeep_kind": "OPERATION",
+      "resource_id": "gold",
+      "amount_per_sec": 0.15
+    },
+    {
+      "id": "BF_0209",
+      "building_id": "imperial_temple",
+      "mode": "DEFAULT",
+      "switch_label": null,
+      "direction": "IN",
+      "upkeep_kind": "OPERATION",
+      "resource_id": "gold",
+      "amount_per_sec": 0.1
     }
   ]
 }

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "Building_StaffSlot": [
+    {
+      "id": "BS_0001",
+      "building_id": "small_boat",
+      "profession_id": "sailor",
+      "required_count": 1,
+      "is_dedicated": true,
+      "note": "小渔船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0002",
+      "building_id": "modern_boat",
+      "profession_id": "sailor",
+      "required_count": 4,
+      "is_dedicated": true,
+      "note": "现代渔船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0003",
+      "building_id": "modern_boat",
+      "profession_id": "resident",
+      "required_count": 6,
+      "is_dedicated": false,
+      "note": "现代渔船配套普通居民岗位（总人口10 - 专岗4）"
+    },
+    {
+      "id": "BS_0004",
+      "building_id": "health_center",
+      "profession_id": "general_doctor",
+      "required_count": 5,
+      "is_dedicated": true,
+      "note": "卫生院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0005",
+      "building_id": "health_center",
+      "profession_id": "resident",
+      "required_count": 5,
+      "is_dedicated": false,
+      "note": "卫生院配套普通居民岗位（总人口10 - 专岗5）"
+    },
+    {
+      "id": "BS_0006",
+      "building_id": "hospital",
+      "profession_id": "general_doctor",
+      "required_count": 10,
+      "is_dedicated": true,
+      "note": "医院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0007",
+      "building_id": "hospital",
+      "profession_id": "specialist_doctor",
+      "required_count": 5,
+      "is_dedicated": true,
+      "note": "医院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0008",
+      "building_id": "hospital",
+      "profession_id": "resident",
+      "required_count": 15,
+      "is_dedicated": false,
+      "note": "医院配套普通居民岗位（总人口30 - 专岗15）"
+    },
+    {
+      "id": "BS_0009",
+      "building_id": "medical_center",
+      "profession_id": "specialist_doctor",
+      "required_count": 20,
+      "is_dedicated": true,
+      "note": "医学中心专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0010",
+      "building_id": "medical_center",
+      "profession_id": "medical_expert",
+      "required_count": 10,
+      "is_dedicated": true,
+      "note": "医学中心专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0011",
+      "building_id": "medical_center",
+      "profession_id": "resident",
+      "required_count": 30,
+      "is_dedicated": false,
+      "note": "医学中心配套普通居民岗位（总人口60 - 专岗30）"
+    },
+    {
+      "id": "BS_0012",
+      "building_id": "merchant_ship",
+      "profession_id": "sailor",
+      "required_count": 1,
+      "is_dedicated": true,
+      "note": "小商船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）"
+    },
+    {
+      "id": "BS_0013",
+      "building_id": "merchant_ship",
+      "profession_id": "resident",
+      "required_count": 1,
+      "is_dedicated": false,
+      "note": "小商船配套普通居民岗位（总人口2 - 专岗1）"
+    }
+  ]
+}

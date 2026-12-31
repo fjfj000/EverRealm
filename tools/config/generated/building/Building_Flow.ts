@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/建筑/产出/Building_规范.xlsx / Building_Flow
  */
 
-/** Building_Flow（来自 sheet Building_Flow，205 行） */
+/** Building_Flow（来自 sheet Building_Flow，209 行） */
 export interface Building_Flow {
   /** 流条目编号 */
   id: string;
@@ -15,6 +15,8 @@ export interface Building_Flow {
   switch_label: string | null;
   /** 流向 */
   direction: string;
+  /** 维持类型 */
+  upkeep_kind: string;
   /** 资源编号 */
   resource_id: string;
   /** 每秒数量 */

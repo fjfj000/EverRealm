@@ -1,0 +1,14 @@
+id,building_id,profession_id,required_count,is_dedicated,note
+BS_0001,small_boat,sailor,1,true,小渔船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0002,modern_boat,sailor,4,true,现代渔船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0003,modern_boat,resident,6,false,现代渔船配套普通居民岗位（总人口10 - 专岗4）
+BS_0004,health_center,general_doctor,5,true,卫生院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0005,health_center,resident,5,false,卫生院配套普通居民岗位（总人口10 - 专岗5）
+BS_0006,hospital,general_doctor,10,true,医院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0007,hospital,specialist_doctor,5,true,医院专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0008,hospital,resident,15,false,医院配套普通居民岗位（总人口30 - 专岗15）
+BS_0009,medical_center,specialist_doctor,20,true,医学中心专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0010,medical_center,medical_expert,10,true,医学中心专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0011,medical_center,resident,30,false,医学中心配套普通居民岗位（总人口60 - 专岗30）
+BS_0012,merchant_ship,sailor,1,true,小商船专用职业硬编制（缺编按到岗率降效，宽限满坍塌返还）
+BS_0013,merchant_ship,resident,1,false,小商船配套普通居民岗位（总人口2 - 专岗1）

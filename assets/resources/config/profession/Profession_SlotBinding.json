@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "Profession_SlotBinding": [
+    {
+      "id": "PSB_001",
+      "profession_id": "agronomist",
+      "building_id": "paddy",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "农学家优先覆盖水稻田单岗（1人1田享2.5×）"
+    },
+    {
+      "id": "PSB_002",
+      "profession_id": "farmer",
+      "building_id": "paddy",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 1,
+      "note": "农民覆盖剩余水稻田单岗（100田10农民则仅10田享2.0×）"
+    },
+    {
+      "id": "PSB_003",
+      "profession_id": "agronomist",
+      "building_id": "herb_garden",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "农学家可覆盖药圃单个种植岗位"
+    },
+    {
+      "id": "PSB_004",
+      "profession_id": "farmer",
+      "building_id": "herb_garden",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 1,
+      "note": "农民可覆盖药圃单个种植岗位"
+    },
+    {
+      "id": "PSB_005",
+      "profession_id": "agronomist",
+      "building_id": "hemp_field",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "农学家可覆盖麻园单个种植岗位"
+    },
+    {
+      "id": "PSB_006",
+      "profession_id": "farmer",
+      "building_id": "hemp_field",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 1,
+      "note": "农民可覆盖麻园单个种植岗位"
+    },
+    {
+      "id": "PSB_007",
+      "profession_id": "agronomist",
+      "building_id": "cotton_field",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "农学家可覆盖棉田单个种植岗位"
+    },
+    {
+      "id": "PSB_008",
+      "profession_id": "farmer",
+      "building_id": "cotton_field",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 1,
+      "note": "农民可覆盖棉田单个种植岗位"
+    },
+    {
+      "id": "PSB_009",
+      "profession_id": "agronomist",
+      "building_id": "tea_garden",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "农学家可覆盖茶园单个种植岗位"
+    },
+    {
+      "id": "PSB_010",
+      "profession_id": "farmer",
+      "building_id": "tea_garden",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 1,
+      "note": "农民可覆盖茶园单个种植岗位"
+    },
+    {
+      "id": "PSB_011",
+      "profession_id": "master_lumberjack",
+      "building_id": "lumber_camp",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "熟练伐木工优先覆盖伐木场单岗（2.5×）"
+    },
+    {
+      "id": "PSB_012",
+      "profession_id": "lumberjack",
+      "building_id": "lumber_camp",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 1.5,
+      "priority": 1,
+      "note": "伐木工覆盖伐木场单岗（1.5×）"
+    },
+    {
+      "id": "PSB_013",
+      "profession_id": "master_lumberjack",
+      "building_id": "sawmill",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "熟练伐木工覆盖伐木厂单岗（2.5×）"
+    },
+    {
+      "id": "PSB_014",
+      "profession_id": "lumberjack",
+      "building_id": "sawmill",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 1.5,
+      "priority": 1,
+      "note": "伐木工覆盖伐木厂单岗（1.5×）"
+    },
+    {
+      "id": "PSB_015",
+      "profession_id": "master_lumberjack",
+      "building_id": "auto_sawmill",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2.5,
+      "priority": 2,
+      "note": "熟练伐木工覆盖自动伐木厂单岗（2.5×）"
+    },
+    {
+      "id": "PSB_016",
+      "profession_id": "lumberjack",
+      "building_id": "auto_sawmill",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 1.5,
+      "priority": 1,
+      "note": "伐木工覆盖自动伐木厂单岗（1.5×）"
+    },
+    {
+      "id": "PSB_017",
+      "profession_id": "fisherman",
+      "building_id": "small_boat",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 2,
+      "note": "渔民覆盖小渔船单岗效率2.0×（同时满足水手编制）"
+    },
+    {
+      "id": "PSB_018",
+      "profession_id": "fisherman",
+      "building_id": "modern_boat",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 2,
+      "note": "渔民覆盖现代渔船单岗效率2.0×（同时满足水手编制）"
+    },
+    {
+      "id": "PSB_019",
+      "profession_id": "fisherman",
+      "building_id": "fishery",
+      "binding_kind": "SLOT_REPLACE",
+      "efficiency_mult": 2,
+      "priority": 2,
+      "note": "渔民覆盖渔场单岗效率2.0×"
+    },
+    {
+      "id": "PSB_020",
+      "profession_id": "sailor",
+      "building_id": "small_boat",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "小渔船硬编制：每座1名水手（渔民兼容）"
+    },
+    {
+      "id": "PSB_021",
+      "profession_id": "sailor",
+      "building_id": "merchant_ship",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "小商船硬编制：每座1名水手（渔民兼容）"
+    },
+    {
+      "id": "PSB_022",
+      "profession_id": "sailor",
+      "building_id": "modern_boat",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "现代渔船硬编制：每座4名水手（渔民兼容）"
+    },
+    {
+      "id": "PSB_023",
+      "profession_id": "general_doctor",
+      "building_id": "health_center",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "卫生院硬编制：每座5名全科医生"
+    },
+    {
+      "id": "PSB_024",
+      "profession_id": "general_doctor",
+      "building_id": "hospital",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "医院硬编制：每座10名全科医生"
+    },
+    {
+      "id": "PSB_025",
+      "profession_id": "specialist_doctor",
+      "building_id": "hospital",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "医院硬编制：每座5名专科医生"
+    },
+    {
+      "id": "PSB_026",
+      "profession_id": "specialist_doctor",
+      "building_id": "medical_center",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "医学中心硬编制：每座20名专科医生"
+    },
+    {
+      "id": "PSB_027",
+      "profession_id": "medical_expert",
+      "building_id": "medical_center",
+      "binding_kind": "REQUIRED_SLOT",
+      "efficiency_mult": 1,
+      "priority": 1,
+      "note": "医学中心硬编制：每座10名医疗专家"
+    }
+  ]
+}

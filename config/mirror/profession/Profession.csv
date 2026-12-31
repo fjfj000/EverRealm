@@ -1,0 +1,16 @@
+id,name,category,tier,settlement_rank,prereq_profession_id,unlock_condition,train_building_id,daily_progress_pct,train_game_days,effect_mode,effect_resource_id,effect_value,effect_cap,compatible_profession_id,description
+agronomist,农学家,CIVIL_AGRI,3,9,farmer,BUILDING:nanhua_agri_inst,nanhua_agri_inst,0.625,160,SLOT_REPLACE,,2.5,0,farmer,高阶农业专才：南华农业院由现役农民进阶（0.625%/日=160日）；单人覆盖本领地1个种田岗位，使该岗位产出提升至2.5×（自动优先覆盖高产田）
+civ_engineer,工程师,CIVIL_INDUSTRY,3,12,resident,TECH_IND_ENGINEER_CORPS,cosmic_ind_inst,0.4,250,TERRITORY_AURA,,0.002,0.2,,民用工业骨干（与战斗工兵engineer严格区分）：宇宙工业院培养（0.4%/日=250日），每名驻守本领地提升工业与能源产出+0.2%（单领地封顶+20%）
+farmer,农民,CIVIL_AGRI,2,4,resident,TECH_AGRI_QIMIN,dongfang_tech,1.25,80,SLOT_REPLACE,,2,0,,专业农耕技工：解锁科技【齐民要术】后在东方科技由居民培养（1.25%/日=80日）；1人仅对应本领地1块农田岗位享2.0×效率（100田10农民则仅10田吃加成）
+fisherman,渔民,CIVIL_MARITIME,2,5,sailor,TECH_AGRI_FISHER,lanxiang_tech,0.833,121,SLOT_REPLACE,,2,0,sailor,专业渔业技工：解锁科技【职业渔民】后在蓝翔技术由水手进阶（0.833%/日≈121日）；1人覆盖1个渔船/渔场岗位效率2.0×，同时兼容满足水手编制
+general_doctor,全科医生,CIVIL_MEDICAL,2,7,resident,BUILDING:suidu_med_univ,suidu_med_univ,0.667,150,REQUIRED_SLOT,,1,0,,基础医疗编制：穗都医科大学由居民培养（0.667%/日≈150日）；无独立被动技能，满足卫生院（5人/座）与医院（10人/座）硬编制；专科医生前置
+lumberjack,伐木工,CIVIL_FOREST,2,3,resident,BUILDING:dongfang_tech,dongfang_tech,1,100,SLOT_REPLACE,,1.5,0,,专业伐木技工：东方科技由居民培养（1.0%/日=100日）；1人覆盖本领地1个伐木岗位享1.5×效率；熟练伐木工前置
+marx_scholar,马克思学者,CIVIL_FAITH,4,13,resident,POLICY:EARLY_SOCIALISM,marx_inst,0.167,599,DIRECT_OUTPUT,faith,0.001,0,,思潮理论专才：马克思研究院由居民培养（初版校准0.167%/日≈600日，原稿0.01%过慢待审），每日产0.002信仰（=0.001/真实秒=3.6信仰/h）
+master_lumberjack,熟练伐木工,CIVIL_FOREST,3,6,lumberjack,TECH_AGRI_FORESTRY,dongfang_tech,0.667,150,SLOT_REPLACE,,2.5,0,lumberjack,高阶伐木技工：解锁科技【伐木世界】后在东方科技由伐木工进阶（0.667%/日≈150日）；1人覆盖本领地1个伐木岗位，该岗位伐木效率2.5×
+medical_expert,医疗专家,CIVIL_MEDICAL,4,14,specialist_doctor,BUILDING:xiehe_medical,xiehe_medical,0.25,400,REQUIRED_SLOT,,1,0,specialist_doctor,顶阶临床医疗编制：偕荷医疗由现役专科医生进阶（0.25%/游戏日=400日）；无独立被动技能，专门满足医学中心（10人/座）硬编制
+monk,僧侣,CIVIL_FAITH,3,8,resident,POLICY:THEOCRACY,shrine,0.625,160,DIRECT_OUTPUT,faith,0.000625,0,,宗教职业：神庙由居民培养（0.625%/日=160日），每游戏日产出0.00125信仰（=0.000625/真实秒=2.25信仰/h）；政策【天赋皇权】转化僧侣兵前置
+resident,居民,CIVIL_BASE,1,1,,POP_BUILDING,,0,0,BASE_GROUP,,1,0,,基础职业（与所有其他职业严格互斥）：无任何技能或效果，可进阶转化为其他职业；建造人口建筑新增的都是居民，承担普通建筑居民岗位，日耗结算排最末
+sailor,水手,CIVIL_MARITIME,2,2,resident,BUILDING:small_pool|lanxiang_tech,lanxiang_tech,1,100,REQUIRED_SLOT,,1,0,,基础水上编制：蓝翔技术由居民培养（1.0%/日=100日，小水池另可每年慢训1名=0.25%/日）；满足小渔船(1)/小商船(1)/现代渔船(4)水上硬编制
+scientist,科学家,CIVIL_SCIENCE,4,15,teacher,TECH_GOV_SCIENTIST,research_inst,0.5,200,DIRECT_OUTPUT,science,0.05,0,,顶阶科研职业：研究院由现役教师转化（0.5%/游戏日=200日），每真实秒直接产出0.05科学（180科学/真实小时）
+specialist_doctor,专科医生,CIVIL_MEDICAL,3,11,general_doctor,BUILDING:south_med_college,south_med_college,0.4,250,REQUIRED_SLOT,,1,0,general_doctor,高阶临床医疗编制：南方医学院由现役全科医生进阶（0.4%/日=250日）；无独立被动技能，满足医院（5人/座）与医学中心（20人/座）硬编制
+teacher,教师,CIVIL_SCIENCE,3,10,resident,BUILDING:nanhua_normal_inst,nanhua_normal_inst,0.5,200,DIRECT_OUTPUT,science,0.005,0,,中阶教育科研职业：南华师范院由居民培养（0.5%/日=200日），每真实秒产出0.005科学（18科学/真实小时，已上调与科学家成10×阶梯）；科学家进阶前置

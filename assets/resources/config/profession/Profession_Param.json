@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "Profession_Param": [
+    {
+      "id": "demolish_refund_ratio",
+      "group_name": "BUILDING_LIFECYCLE",
+      "value": 0.5,
+      "unit": "ratio",
+      "description": "手动拆除存量为n的建筑时，按当前第n座资源造价的50%向下取整返还（不含被升级消耗的前置建筑）"
+    },
+    {
+      "id": "demolish_refund_prereq_building",
+      "group_name": "BUILDING_LIFECYCLE",
+      "value": 0,
+      "unit": "bool_int",
+      "description": "拆除由前置建筑A升级转化而来的建筑B时，是否退还前置建筑A（0=严禁退还，防循环拆建套利）"
+    },
+    {
+      "id": "collapse_returns_idle_staff",
+      "group_name": "BUILDING_LIFECYCLE",
+      "value": 1,
+      "unit": "bool_int",
+      "description": "建筑转化/拆除/坍塌后按当前建筑存量声明式重算闲置居民与闲置职业（等效自动释放已减建筑的岗位占用，1=开启）"
+    },
+    {
+      "id": "idle_staff_declarative_recalc",
+      "group_name": "BUILDING_LIFECYCLE",
+      "value": 1,
+      "unit": "bool_int",
+      "description": "每个游戏日及变更点按当前领地建筑需求与职业总数直接重算闲置人数与每日资源消耗（不做易漂移增量退还账，1=开启）"
+    },
+    {
+      "id": "upkeep_shortage_fallback_to_resident",
+      "group_name": "UPKEEP_SETTLEMENT",
+      "value": 0,
+      "unit": "bool_int",
+      "description": "高阶职业维持资源不足时是否回退为纯居民（0=绝不回退，直接死亡）"
+    },
+    {
+      "id": "upkeep_settlement_order_desc",
+      "group_name": "UPKEEP_SETTLEMENT",
+      "value": 1,
+      "unit": "bool_int",
+      "description": "日常消耗结算顺序（1=严格按settlement_rank从高阶到低阶逐群组结算）"
+    },
+    {
+      "id": "resident_base_food_per_day",
+      "group_name": "UPKEEP_SETTLEMENT",
+      "value": 1,
+      "unit": "food/day",
+      "description": "基础职业居民(resident)每游戏日基础食物消耗（=0.5食物/真实秒）"
+    },
+    {
+      "id": "natural_aging_death_enabled",
+      "group_name": "POP_LIFECYCLE",
+      "value": 0,
+      "unit": "bool_int",
+      "description": "是否启用自然老死（0=关闭，人口仅因缺维持/疫病/天灾/战争损耗）"
+    },
+    {
+      "id": "disaster_loss_jitter_pct",
+      "group_name": "DISASTER_LOSS",
+      "value": 0.25,
+      "unit": "ratio",
+      "description": "天灾人祸人口损失在各职业占比基准上的相对上下浮动幅度（±25%，最终严格守恒总损失L）"
+    },
+    {
+      "id": "understaff_grace_days_normal",
+      "group_name": "UNDERSTAFF_COLLAPSE",
+      "value": 30,
+      "unit": "game_day",
+      "description": "常规建筑人口/职业缺编后的宽限预警游戏日数（期间按到岗率等比降效）"
+    },
+    {
+      "id": "understaff_grace_days_core",
+      "group_name": "UNDERSTAFF_COLLAPSE",
+      "value": 60,
+      "unit": "game_day",
+      "description": "核心建筑（住宅区/别墅/核电/超算/对撞机）缺编后的宽限预警游戏日数"
+    },
+    {
+      "id": "understaff_collapse_count_per_cycle",
+      "group_name": "UNDERSTAFF_COLLAPSE",
+      "value": 1,
+      "unit": "count",
+      "description": "缺编宽限期满后每周期按低阶优先随机坍塌的建筑数量（每次坍塌1座并返还闲置编制）"
+    },
+    {
+      "id": "understaff_scale_production_input",
+      "group_name": "UNDERSTAFF_COLLAPSE",
+      "value": 1,
+      "unit": "bool_int",
+      "description": "缺编降效期间是否同步按到岗率缩放生产维持原料消耗（1=同步缩放，防缺人空烧料）"
+    },
+    {
+      "id": "production_shortage_triggers_collapse",
+      "group_name": "UPKEEP_DUAL_TRACK",
+      "value": 0,
+      "unit": "bool_int",
+      "description": "缺少生产维持(PRODUCTION)原料时是否触发建筑坍塌（0=仅停机/暂停队列，永不坍塌）"
+    },
+    {
+      "id": "operation_shortage_triggers_collapse",
+      "group_name": "UPKEEP_DUAL_TRACK",
+      "value": 1,
+      "unit": "bool_int",
+      "description": "缺少运作维持(OPERATION)资源/电力/职业编制时是否触发三段缓冲坍塌（1=触发）"
+    },
+    {
+      "id": "training_queue_upkeep_kind",
+      "group_name": "TRAINING",
+      "value": 0,
+      "unit": "enum_code",
+      "description": "职业训练队列资源消耗归类（0=PRODUCTION生产维持，缺料暂停进度不损毁院校）"
+    },
+    {
+      "id": "training_default_queue_cap_per_building",
+      "group_name": "TRAINING",
+      "value": 10,
+      "unit": "count",
+      "description": "单座民用技能院校默认并发训练队列上限"
+    },
+    {
+      "id": "talent_apartment_slot_per_building",
+      "group_name": "TALENT_APARTMENT",
+      "value": 1,
+      "unit": "count",
+      "description": "每座人才公寓提供的归化人才名额数（建完不立即增人口，归化入驻后+1总人口）"
+    },
+    {
+      "id": "engineer_aura_cap_per_territory",
+      "group_name": "PROFESSION_EFFECT",
+      "value": 0.2,
+      "unit": "ratio",
+      "description": "民用工程师(civ_engineer)驻守单领地工业与能源产出光环上限（+20%，即100名满编）"
+    }
+  ]
+}
