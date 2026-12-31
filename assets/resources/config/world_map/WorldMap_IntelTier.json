@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "WorldMap_IntelTier": [
+    {
+      "id": "IT_0",
+      "tier_order": 0,
+      "code": "INTEL_NONE",
+      "name": "战争迷雾（不可见）",
+      "min_scout_ratio": 0,
+      "troop_error_pct": 1,
+      "eta_error_days": -1,
+      "can_reveal_direction": false,
+      "can_reveal_route": false,
+      "can_reveal_unit_types": false,
+      "can_reveal_ranks_officers": false,
+      "can_reveal_convoys": false,
+      "description": "侦查比 < 0.60：完全不可见敌方跨城兵力调动与物资抢运"
+    },
+    {
+      "id": "IT_1",
+      "tier_order": 1,
+      "code": "INTEL_RUMOR",
+      "name": "异动预警（低级情报）",
+      "min_scout_ratio": 0.6,
+      "troop_error_pct": 0.4,
+      "eta_error_days": -1,
+      "can_reveal_direction": true,
+      "can_reveal_route": false,
+      "can_reveal_unit_types": false,
+      "can_reveal_ranks_officers": false,
+      "can_reveal_convoys": true,
+      "description": "侦查比 0.60~1.09：仅显示敌军调动大致方向、±40%粗估兵力区间与后勤流动预警，不披露到达时间与兵种"
+    },
+    {
+      "id": "IT_2",
+      "tier_order": 2,
+      "code": "INTEL_TRACK",
+      "name": "轨迹估算（中级情报）",
+      "min_scout_ratio": 1.1,
+      "troop_error_pct": 0.15,
+      "eta_error_days": 1.5,
+      "can_reveal_direction": true,
+      "can_reveal_route": true,
+      "can_reveal_unit_types": true,
+      "can_reveal_ranks_officers": false,
+      "can_reveal_convoys": true,
+      "description": "侦查比 1.10~1.79：揭示起终点、在途道路、±1.5日到达区间、±15%总兵力、前2类主力兵种与车队物资大类（支持围点打援）"
+    },
+    {
+      "id": "IT_3",
+      "tier_order": 3,
+      "code": "INTEL_FULL",
+      "name": "全息穿透（高级情报）",
+      "min_scout_ratio": 1.8,
+      "troop_error_pct": 0,
+      "eta_error_days": 0,
+      "can_reveal_direction": true,
+      "can_reveal_route": true,
+      "can_reveal_unit_types": true,
+      "can_reveal_ranks_officers": true,
+      "can_reveal_convoys": true,
+      "description": "侦查比 >= 1.80：揭示完整A*路线、精确抵达日、全兵种与4档军阶人数、军官军衔/被动光环与详细运输清单（仍严禁泄露未触发主动技能CD）"
+    }
+  ]
+}

@@ -1,4 +1,18 @@
 id,group,value,unit,status,description
+convoy_base_speed_per_day,LOGISTICS,18,距离/游戏日,CALIBRATE,同势力跨城物资运输车队在平地官道上的基准速度（略慢于标准步兵20；复用WorldMap_Edge与A*寻路）
+convoy_daily_loss_coastal_sea,LOGISTICS,0.008,比例/游戏日,CALIBRATE,解锁【航海志】后环海航道运输每日基础途耗率(0.8%/日，体现海运大宗低损优势)
+convoy_daily_loss_hill_pass,LOGISTICS,0.025,比例/游戏日,CALIBRATE,平时山道/跨府隘口运输每日基础途耗率(2.5%/日)
+convoy_daily_loss_main_road,LOGISTICS,0.015,比例/游戏日,CALIBRATE,平时官道运输每日基础途耗率(1.5%/日，按连续指数解析解结算满足T02分段一致)
+convoy_daily_loss_river_ferry,LOGISTICS,0.018,比例/游戏日,CALIBRATE,平时津渡/江河渡口运输每日基础途耗率(1.8%/日)
+convoy_loss_reduction_cap,LOGISTICS,0.7,比例上限,FIXED_BASELINE,商贸建筑与物流科技合计途耗减免上限（最高减免70%，保留>=30%残余物理损耗防退化为免费瞬移）
+convoy_tech_dispatch_loss_reduce,LOGISTICS,0.15,减免比例,CALIBRATE,科技【帝国运筹智能调度(TECH_GOV_INTELL_DISPATCH)】全运输途耗再降(-15%)并支持安全库存线自动发车
+convoy_tech_guild_loss_reduce,LOGISTICS,0.1,减免比例,CALIBRATE,科技【商帮契约与度量衡(TECH_GOV_GUILD)】陆路物资途耗减免(-10%)
+convoy_tech_ops_loss_reduce,LOGISTICS,0.15,减免比例,CALIBRATE,科技【运筹学(TECH_MATH_OPERATIONS)】全运输途耗减免(-15%)与运速+10%
+convoy_under_attack_loss_mult,LOGISTICS,2,倍率,FIXED_BASELINE,向正在被攻击的领地/军事点抢运物资时每日途耗放大倍率（固定为正常损耗的2倍）
+intel_drone_scout_power,INTEL,1.5,侦查力/架,CALIBRATE,前线出征编队每架存活侦察无人机(recon_drone)提供的实时战地侦查穿透力
+intel_hop_decay_lambda,INTEL,0.35,1/跳,CALIBRATE,领地雷达跨跳侦查距离衰减系数：S_eff = S_src * exp(-0.35 * hops)（鼓励边境建雷达与随军带无人机）
+intel_radar_scout_power,INTEL,20,侦查力/座,CALIBRATE,每座运行中雷达(radar)提供的战略侦查力（跨跳覆盖邻近道路敌军调动）
+intel_scout_floor,INTEL,10,侦查力,FIXED_BASELINE,计算战略侦查比时的防除零保底基值
 intercept_edge_enabled,INTERCEPT,1,开关,FIXED_BASELINE,启用同边相向行军精确相遇时刻野战拦截（1=开启；按解析解精确排入TaskPipeline，满足T02分段一致）
 intercept_zoc_blocks_bypass,INTERCEPT,1,开关,FIXED_BASELINE,敌方未拔除的据点/普通军事点产生区域控制ZoC（1=开启；禁止绕过守军直接深入敌后）
 march_base_speed_per_day,MARCH,20,距离/游戏日,CALIBRATE,标准步兵编队在平地官道上的基准行军速度（相邻领地距离20~70约需1~3.5游戏日=2~7真实秒）
@@ -12,8 +26,13 @@ march_winter_cold_slow_mult,MARCH,1.15,倍率,CALIBRATE,寒冬/寒冷天气下�
 protection_default_game_days,PROTECTION,180000,游戏日,FIXED_BASELINE,对齐1游戏日=2真实秒换算的默认保护期世界日总数（=100*3600/2）
 protection_default_real_hours,PROTECTION,100,真实小时,CALIBRATE,"开局全图和平经济探索保护期默认时长（100真实小时=180,000游戏日=450游戏年；期间玩家与129个AI均禁领地吞并战争，仅防山匪）"
 protection_early_break_min_soldiers,PROTECTION,50,人,CALIBRATE,玩家在保护期内主动触发【提前破盾开战】所需最低现役战斗兵人数（且须拥有>=1座兵营；破盾后全图不可逆转入战国时代）
+reinforce_arrival_fatigue_days,REINFORCE,3,游戏日,CALIBRATE,跨城援军抵达受攻击据点后的行军疲惫/换防整顿持续日数（且不中途空降插入进行中的BattleTick）
+reinforce_arrival_morale_penalty,REINFORCE,-0.15,士气修正,CALIBRATE,跨城援军抵达后3日疲惫期内的战斗士气惩罚(-15%，平衡攻守双方体验)
+reinforce_local_point_days,REINFORCE,0.5,游戏日,CALIBRATE,同一三级领地内部（领地本体<->本领地下属普通军事点）短距调防所需世界日（0.5日=1真实秒）
+reinforce_mobilize_base_days,REINFORCE,1,游戏日,CALIBRATE,向受攻击据点发出跨城援军时的基础集结动员延迟（防止防守方瞬间秒发援军坑害进攻方）
+reinforce_mobilize_log_coeff,REINFORCE,0.25,系数,CALIBRATE,战时援军集结动员规模对数系数：prepDays = base + 0.25 * ln(1 + soldiers / 100)
 road_cost_mult_coastal_sea,ROAD,0.72,倍率,CALIBRATE,环海近海航道行军耗时倍率（解锁TECH_CUL_MARITIME_EXPLORE后海运提速，绕开中路与山隘奇袭外港）
 road_cost_mult_hill_pass,ROAD,1.45,倍率,CALIBRATE,山道/跨府隘口行军耗时倍率（山地翻越+45%，凸显隘口战略纵深）
 road_cost_mult_main_road,ROAD,1,倍率,FIXED_BASELINE,官道/驿道行军耗时倍率（基准1.0×）
 road_cost_mult_river_ferry,ROAD,1.25,倍率,CALIBRATE,津渡/江河渡口行军耗时倍率（渡江耗散+25%）
-sea_lane_min_ship_building,SEA_LANE,1,座,CALIBRATE,从己方/盟友海港发起海路出征所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）
+sea_lane_min_ship_building,SEA_LANE,1,座,CALIBRATE,从己方/盟友海港发起海路出征/海运所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）

@@ -143,7 +143,159 @@
       "value": 1,
       "unit": "座",
       "status": "CALIBRATE",
-      "description": "从己方/盟友海港发起海路出征所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）"
+      "description": "从己方/盟友海港发起海路出征/海运所需运行中船只建筑下限（小渔船/小商船/现代渔船任一>=1座，且势力已解锁航海志）"
+    },
+    {
+      "id": "convoy_base_speed_per_day",
+      "group": "LOGISTICS",
+      "value": 18,
+      "unit": "距离/游戏日",
+      "status": "CALIBRATE",
+      "description": "同势力跨城物资运输车队在平地官道上的基准速度（略慢于标准步兵20；复用WorldMap_Edge与A*寻路）"
+    },
+    {
+      "id": "convoy_daily_loss_main_road",
+      "group": "LOGISTICS",
+      "value": 0.015,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "description": "平时官道运输每日基础途耗率(1.5%/日，按连续指数解析解结算满足T02分段一致)"
+    },
+    {
+      "id": "convoy_daily_loss_river_ferry",
+      "group": "LOGISTICS",
+      "value": 0.018,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "description": "平时津渡/江河渡口运输每日基础途耗率(1.8%/日)"
+    },
+    {
+      "id": "convoy_daily_loss_hill_pass",
+      "group": "LOGISTICS",
+      "value": 0.025,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "description": "平时山道/跨府隘口运输每日基础途耗率(2.5%/日)"
+    },
+    {
+      "id": "convoy_daily_loss_coastal_sea",
+      "group": "LOGISTICS",
+      "value": 0.008,
+      "unit": "比例/游戏日",
+      "status": "CALIBRATE",
+      "description": "解锁【航海志】后环海航道运输每日基础途耗率(0.8%/日，体现海运大宗低损优势)"
+    },
+    {
+      "id": "convoy_under_attack_loss_mult",
+      "group": "LOGISTICS",
+      "value": 2,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "向正在被攻击的领地/军事点抢运物资时每日途耗放大倍率（固定为正常损耗的2倍）"
+    },
+    {
+      "id": "convoy_loss_reduction_cap",
+      "group": "LOGISTICS",
+      "value": 0.7,
+      "unit": "比例上限",
+      "status": "FIXED_BASELINE",
+      "description": "商贸建筑与物流科技合计途耗减免上限（最高减免70%，保留>=30%残余物理损耗防退化为免费瞬移）"
+    },
+    {
+      "id": "convoy_tech_guild_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.1,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "description": "科技【商帮契约与度量衡(TECH_GOV_GUILD)】陆路物资途耗减免(-10%)"
+    },
+    {
+      "id": "convoy_tech_ops_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.15,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "description": "科技【运筹学(TECH_MATH_OPERATIONS)】全运输途耗减免(-15%)与运速+10%"
+    },
+    {
+      "id": "convoy_tech_dispatch_loss_reduce",
+      "group": "LOGISTICS",
+      "value": 0.15,
+      "unit": "减免比例",
+      "status": "CALIBRATE",
+      "description": "科技【帝国运筹智能调度(TECH_GOV_INTELL_DISPATCH)】全运输途耗再降(-15%)并支持安全库存线自动发车"
+    },
+    {
+      "id": "reinforce_local_point_days",
+      "group": "REINFORCE",
+      "value": 0.5,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "description": "同一三级领地内部（领地本体<->本领地下属普通军事点）短距调防所需世界日（0.5日=1真实秒）"
+    },
+    {
+      "id": "reinforce_mobilize_base_days",
+      "group": "REINFORCE",
+      "value": 1,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "description": "向受攻击据点发出跨城援军时的基础集结动员延迟（防止防守方瞬间秒发援军坑害进攻方）"
+    },
+    {
+      "id": "reinforce_mobilize_log_coeff",
+      "group": "REINFORCE",
+      "value": 0.25,
+      "unit": "系数",
+      "status": "CALIBRATE",
+      "description": "战时援军集结动员规模对数系数：prepDays = base + 0.25 * ln(1 + soldiers / 100)"
+    },
+    {
+      "id": "reinforce_arrival_fatigue_days",
+      "group": "REINFORCE",
+      "value": 3,
+      "unit": "游戏日",
+      "status": "CALIBRATE",
+      "description": "跨城援军抵达受攻击据点后的行军疲惫/换防整顿持续日数（且不中途空降插入进行中的BattleTick）"
+    },
+    {
+      "id": "reinforce_arrival_morale_penalty",
+      "group": "REINFORCE",
+      "value": -0.15,
+      "unit": "士气修正",
+      "status": "CALIBRATE",
+      "description": "跨城援军抵达后3日疲惫期内的战斗士气惩罚(-15%，平衡攻守双方体验)"
+    },
+    {
+      "id": "intel_scout_floor",
+      "group": "INTEL",
+      "value": 10,
+      "unit": "侦查力",
+      "status": "FIXED_BASELINE",
+      "description": "计算战略侦查比时的防除零保底基值"
+    },
+    {
+      "id": "intel_radar_scout_power",
+      "group": "INTEL",
+      "value": 20,
+      "unit": "侦查力/座",
+      "status": "CALIBRATE",
+      "description": "每座运行中雷达(radar)提供的战略侦查力（跨跳覆盖邻近道路敌军调动）"
+    },
+    {
+      "id": "intel_drone_scout_power",
+      "group": "INTEL",
+      "value": 1.5,
+      "unit": "侦查力/架",
+      "status": "CALIBRATE",
+      "description": "前线出征编队每架存活侦察无人机(recon_drone)提供的实时战地侦查穿透力"
+    },
+    {
+      "id": "intel_hop_decay_lambda",
+      "group": "INTEL",
+      "value": 0.35,
+      "unit": "1/跳",
+      "status": "CALIBRATE",
+      "description": "领地雷达跨跳侦查距离衰减系数：S_eff = S_src * exp(-0.35 * hops)（鼓励边境建雷达与随军带无人机）"
     }
   ]
 }

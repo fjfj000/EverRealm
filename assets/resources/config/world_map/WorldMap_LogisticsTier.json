@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "WorldMap_LogisticsTier": [
+    {
+      "id": "LT_0",
+      "tier_order": 0,
+      "building_id": null,
+      "name": "乡道挑运（无商贸建筑）",
+      "loss_reduce_ratio": 0,
+      "speed_bonus_ratio": 0,
+      "description": "未建商贸建筑时仍可发起陆路基础运输，但无降耗与提速加成"
+    },
+    {
+      "id": "LT_1",
+      "tier_order": 1,
+      "building_id": "bazaar",
+      "name": "小市集驿传",
+      "loss_reduce_ratio": 0.05,
+      "speed_bonus_ratio": 0.05,
+      "description": "运行中小市集提供基础车马集散：途耗-5%、运速+5%"
+    },
+    {
+      "id": "LT_2",
+      "tier_order": 2,
+      "building_id": "market",
+      "name": "市场商帮车队",
+      "loss_reduce_ratio": 0.12,
+      "speed_bonus_ratio": 0.1,
+      "description": "运行中市场形成稳定商队网络：途耗-12%、运速+10%"
+    },
+    {
+      "id": "LT_3",
+      "tier_order": 3,
+      "building_id": "trade_post",
+      "name": "贸易站干线物流",
+      "loss_reduce_ratio": 0.22,
+      "speed_bonus_ratio": 0.18,
+      "description": "运行中贸易站建立干线转运仓：途耗-22%、运速+18%"
+    },
+    {
+      "id": "LT_4",
+      "tier_order": 4,
+      "building_id": "expo_center",
+      "name": "展览中心现代枢纽",
+      "loss_reduce_ratio": 0.32,
+      "speed_bonus_ratio": 0.28,
+      "description": "运行中展览中心统筹现代化多式联运：途耗-32%、运速+28%"
+    }
+  ]
+}

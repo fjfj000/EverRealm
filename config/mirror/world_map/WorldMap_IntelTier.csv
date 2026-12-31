@@ -1,0 +1,5 @@
+id,tier_order,code,name,min_scout_ratio,troop_error_pct,eta_error_days,can_reveal_direction,can_reveal_route,can_reveal_unit_types,can_reveal_ranks_officers,can_reveal_convoys,description
+IT_0,0,INTEL_NONE,战争迷雾（不可见）,0,1,-1,false,false,false,false,false,侦查比 < 0.60：完全不可见敌方跨城兵力调动与物资抢运
+IT_1,1,INTEL_RUMOR,异动预警（低级情报）,0.6,0.4,-1,true,false,false,false,true,侦查比 0.60~1.09：仅显示敌军调动大致方向、±40%粗估兵力区间与后勤流动预警，不披露到达时间与兵种
+IT_2,2,INTEL_TRACK,轨迹估算（中级情报）,1.1,0.15,1.5,true,true,true,false,true,侦查比 1.10~1.79：揭示起终点、在途道路、±1.5日到达区间、±15%总兵力、前2类主力兵种与车队物资大类（支持围点打援）
+IT_3,3,INTEL_FULL,全息穿透（高级情报）,1.8,0,0,true,true,true,true,true,侦查比 >= 1.80：揭示完整A*路线、精确抵达日、全兵种与4档军阶人数、军官军衔/被动光环与详细运输清单（仍严禁泄露未触发主动技能CD）

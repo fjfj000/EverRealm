@@ -3,7 +3,7 @@
  * 来源：/Users/felix/Documents/business/EverRealm/docs/设定/世界/产出/WorldMap_规范.xlsx / WorldMap_Param
  */
 
-/** WorldMap_Param（来自 sheet WorldMap_Param，18 行） */
+/** WorldMap_Param（来自 sheet WorldMap_Param，37 行） */
 export interface WorldMap_Param {
   /** 参数编号 */
   id: string;

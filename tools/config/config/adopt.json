@@ -7,7 +7,7 @@
     "output": "运行时产物子目录。留空表示放在 assets/resources/config/ 根下",
     "note": "备注，进报告"
   },
-  "_当前状态": "新世界设定已接入 8 个来源（7 大模块）：资源（Resource）、建筑（Building*5）、领地层级（Territory*4）、领地状态（Territory_Status*4）、势力（Faction*4）、兵种与军官（Unit*7）、世界地图（WorldMap*3）、贸易（Trade*3）。",
+  "_当前状态": "新世界设定已接入 8 个来源（7 大模块）：资源（Resource）、建筑（Building*5）、领地层级（Territory*4）、领地状态（Territory_Status*4）、势力（Faction*4）、兵种与军官（Unit*7）、世界地图与物流侦查（WorldMap*5）、贸易（Trade*3）。",
   "_旧设定": "上一版世界的完整采纳清单（13 个模块）已随设定归档到 废弃/tools/config/config/adopt.旧设定.json，仅在明确【解冻】时参考，不要直接拷贝回这里。",
   "adopted": [
     {
@@ -57,7 +57,7 @@
       "source": "docs/设定/世界/产出/WorldMap_规范.xlsx",
       "tables": [],
       "output": "world_map",
-      "note": "BL-02大圆五方130领地拓扑（广和居中/东朝山/西潘洲/北嘉应/南雷阳）：18项保护期/行军/拦截参数、130节点与15海港、269条通路(256陆路单连通+13环海航道)"
+      "note": "BL-02 + BL-02B 大圆五方130领地拓扑、跨城有耗物流与战略侦查（5表）：37项保护期/行军/物流/援军/侦查参数、130节点与15海港、269条通路(256陆路+13环海航道)、5档复用商贸建筑物流表、4档战略侦查情报表"
     },
     {
       "module": "设定·贸易",
