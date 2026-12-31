@@ -1,0 +1,559 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-31",
+  "module": "BL-04",
+  "time_benchmark": {
+    "game_day_real_seconds": 2.0,
+    "world_seconds_per_game_day": 86400,
+    "note": "与全项目统一时间基准 1 游戏日 = 2 真实秒 完全对齐"
+  },
+  "design_notes": {
+    "resident_definition": "【人口】为领地内全部互斥职业人数之和；【居民】(resident)是最基础的一种职业，无任何技能或效果，与所有其他职业严格互斥；建造人口建筑新增的都是居民，进阶其他职业时居民数量减少、目标职业数量增加。",
+    "statistics_format": "统计口径：人口100 = 居民70人(闲置x人) + 农民10人(闲置x人) + 医生10人(闲置x人) + 教师10人(闲置x人)。",
+    "declarative_recalc": "建筑建造/转化/拆除/坍塌或减员后不维护易漂移的手动退还增量账，每个游戏日（及状态变更点）直接按当前领地建筑需求与职业总数声明式重算闲置居民、闲置职业与每日资源消耗。",
+    "no_natural_death": "不存在自然老死；人口仅因维持资源不足（饥荒/缺薪俸）或疫病/天灾人祸/战争而损耗。",
+    "no_fallback_on_upkeep_shortage": "某职业维持资源不足时（即使作为居民所需食物足够），该职业个体直接死亡，绝不回退成居民。",
+    "carpenter_removed": "早期设计的木匠职业与木雕资源已正式删除，不再纳入职业表。",
+    "single_territory_scope": "人口与职业严格按单个三级领地独立统计与生效，严禁跨领地共享或抵消。"
+  },
+  "params": [
+    {
+      "id": "demolish_refund_ratio",
+      "group": "BUILDING_LIFECYCLE",
+      "value": 0.5,
+      "unit": "ratio",
+      "desc": "手动拆除存量为n的建筑时，按当前第n座资源造价的50%向下取整返还（不含被升级消耗的前置建筑）"
+    },
+    {
+      "id": "demolish_refund_prereq_building",
+      "group": "BUILDING_LIFECYCLE",
+      "value": 0,
+      "unit": "bool_int",
+      "desc": "拆除由前置建筑A升级转化而来的建筑B时，是否退还前置建筑A（0=严禁退还，防循环拆建套利）"
+    },
+    {
+      "id": "collapse_returns_idle_staff",
+      "group": "BUILDING_LIFECYCLE",
+      "value": 1,
+      "unit": "bool_int",
+      "desc": "建筑转化/拆除/坍塌后按当前建筑存量声明式重算闲置居民与闲置职业（等效自动释放已减建筑的岗位占用，1=开启）"
+    },
+    {
+      "id": "idle_staff_declarative_recalc",
+      "group": "BUILDING_LIFECYCLE",
+      "value": 1,
+      "unit": "bool_int",
+      "desc": "每个游戏日及变更点按当前领地建筑需求与职业总数直接重算闲置人数与每日资源消耗（不做易漂移增量退还账，1=开启）"
+    },
+    {
+      "id": "upkeep_shortage_fallback_to_resident",
+      "group": "UPKEEP_SETTLEMENT",
+      "value": 0,
+      "unit": "bool_int",
+      "desc": "高阶职业维持资源不足时是否回退为纯居民（0=绝不回退，直接死亡）"
+    },
+    {
+      "id": "upkeep_settlement_order_desc",
+      "group": "UPKEEP_SETTLEMENT",
+      "value": 1,
+      "unit": "bool_int",
+      "desc": "日常消耗结算顺序（1=严格按settlement_rank从高阶到低阶逐群组结算）"
+    },
+    {
+        "id": "resident_base_food_per_day",
+      "group": "UPKEEP_SETTLEMENT",
+      "value": 1.0,
+      "unit": "food/day",
+      "desc": "基础职业居民(resident)每游戏日基础食物消耗（=0.5食物/真实秒）"
+    },
+    {
+      "id": "natural_aging_death_enabled",
+      "group": "POP_LIFECYCLE",
+      "value": 0,
+      "unit": "bool_int",
+      "desc": "是否启用自然老死（0=关闭，人口仅因缺维持/疫病/天灾/战争损耗）"
+    },
+    {
+      "id": "disaster_loss_jitter_pct",
+      "group": "DISASTER_LOSS",
+      "value": 0.25,
+      "unit": "ratio",
+      "desc": "天灾人祸人口损失在各职业占比基准上的相对上下浮动幅度（±25%，最终严格守恒总损失L）"
+    },
+    {
+      "id": "understaff_grace_days_normal",
+      "group": "UNDERSTAFF_COLLAPSE",
+      "value": 30,
+      "unit": "game_day",
+      "desc": "常规建筑人口/职业缺编后的宽限预警游戏日数（期间按到岗率等比降效）"
+    },
+    {
+      "id": "understaff_grace_days_core",
+      "group": "UNDERSTAFF_COLLAPSE",
+      "value": 60,
+      "unit": "game_day",
+      "desc": "核心建筑（住宅区/别墅/核电/超算/对撞机）缺编后的宽限预警游戏日数"
+    },
+    {
+      "id": "understaff_collapse_count_per_cycle",
+      "group": "UNDERSTAFF_COLLAPSE",
+      "value": 1,
+      "unit": "count",
+      "desc": "缺编宽限期满后每周期按低阶优先随机坍塌的建筑数量（每次坍塌1座并返还闲置编制）"
+    },
+    {
+      "id": "understaff_scale_production_input",
+      "group": "UNDERSTAFF_COLLAPSE",
+      "value": 1,
+      "unit": "bool_int",
+      "desc": "缺编降效期间是否同步按到岗率缩放生产维持原料消耗（1=同步缩放，防缺人空烧料）"
+    },
+    {
+      "id": "production_shortage_triggers_collapse",
+      "group": "UPKEEP_DUAL_TRACK",
+      "value": 0,
+      "unit": "bool_int",
+      "desc": "缺少生产维持(PRODUCTION)原料时是否触发建筑坍塌（0=仅停机/暂停队列，永不坍塌）"
+    },
+    {
+      "id": "operation_shortage_triggers_collapse",
+      "group": "UPKEEP_DUAL_TRACK",
+      "value": 1,
+      "unit": "bool_int",
+      "desc": "缺少运作维持(OPERATION)资源/电力/职业编制时是否触发三段缓冲坍塌（1=触发）"
+    },
+    {
+      "id": "training_queue_upkeep_kind",
+      "group": "TRAINING",
+      "value": 0,
+      "unit": "enum_code",
+      "desc": "职业训练队列资源消耗归类（0=PRODUCTION生产维持，缺料暂停进度不损毁院校）"
+    },
+    {
+      "id": "training_default_queue_cap_per_building",
+      "group": "TRAINING",
+      "value": 10,
+      "unit": "count",
+      "desc": "单座民用技能院校默认并发训练队列上限"
+    },
+    {
+      "id": "talent_apartment_slot_per_building",
+      "group": "TALENT_APARTMENT",
+      "value": 1,
+      "unit": "count",
+      "desc": "每座人才公寓提供的归化人才名额数（建完不立即增人口，归化入驻后+1总人口）"
+    },
+    {
+      "id": "engineer_aura_cap_per_territory",
+      "group": "PROFESSION_EFFECT",
+      "value": 0.2,
+      "unit": "ratio",
+      "desc": "民用工程师(civ_engineer)驻守单领地工业与能源产出光环上限（+20%，即100名满编）"
+    }
+  ],
+  "professions": [
+    {
+      "id": "scientist",
+      "name": "科学家",
+      "category": "CIVIL_SCIENCE",
+      "tier": 4,
+      "settlement_rank": 15,
+      "prereq_profession_id": "teacher",
+      "unlock_condition": "TECH_GOV_SCIENTIST",
+      "train_building_id": "research_inst",
+      "daily_progress_pct": 0.5,
+      "train_game_days": 200,
+      "effect_mode": "DIRECT_OUTPUT",
+      "effect_resource_id": "science",
+      "effect_value": 0.05,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "顶阶科研职业：研究院由现役教师转化（0.5%/游戏日=200日），每真实秒直接产出0.05科学（180科学/真实小时）"
+    },
+    {
+      "id": "medical_expert",
+      "name": "医疗专家",
+      "category": "CIVIL_MEDICAL",
+      "tier": 4,
+      "settlement_rank": 14,
+      "prereq_profession_id": "specialist_doctor",
+      "unlock_condition": "BUILDING:xiehe_medical",
+      "train_building_id": "xiehe_medical",
+      "daily_progress_pct": 0.25,
+      "train_game_days": 400,
+      "effect_mode": "REQUIRED_SLOT",
+      "effect_resource_id": "",
+      "effect_value": 1.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "specialist_doctor",
+      "description": "顶阶临床医疗编制：偕荷医疗由现役专科医生进阶（0.25%/游戏日=400日）；无独立被动技能，专门满足医学中心（10人/座）硬编制"
+    },
+    {
+      "id": "marx_scholar",
+      "name": "马克思学者",
+      "category": "CIVIL_FAITH",
+      "tier": 4,
+      "settlement_rank": 13,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "POLICY:EARLY_SOCIALISM",
+      "train_building_id": "marx_inst",
+      "daily_progress_pct": 0.167,
+      "train_game_days": 599,
+      "effect_mode": "DIRECT_OUTPUT",
+      "effect_resource_id": "faith",
+      "effect_value": 0.001,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "思潮理论专才：马克思研究院由居民培养（初版校准0.167%/日≈600日，原稿0.01%过慢待审），每日产0.002信仰（=0.001/真实秒=3.6信仰/h）"
+    },
+    {
+      "id": "civ_engineer",
+      "name": "工程师",
+      "category": "CIVIL_INDUSTRY",
+      "tier": 3,
+      "settlement_rank": 12,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "TECH_IND_ENGINEER_CORPS",
+      "train_building_id": "cosmic_ind_inst",
+      "daily_progress_pct": 0.4,
+      "train_game_days": 250,
+      "effect_mode": "TERRITORY_AURA",
+      "effect_resource_id": "",
+      "effect_value": 0.002,
+      "effect_cap": 0.2,
+      "compatible_profession_id": "",
+      "description": "民用工业骨干（与战斗工兵engineer严格区分）：宇宙工业院培养（0.4%/日=250日），每名驻守本领地提升工业与能源产出+0.2%（单领地封顶+20%）"
+    },
+    {
+      "id": "specialist_doctor",
+      "name": "专科医生",
+      "category": "CIVIL_MEDICAL",
+      "tier": 3,
+      "settlement_rank": 11,
+      "prereq_profession_id": "general_doctor",
+      "unlock_condition": "BUILDING:south_med_college",
+      "train_building_id": "south_med_college",
+      "daily_progress_pct": 0.4,
+      "train_game_days": 250,
+      "effect_mode": "REQUIRED_SLOT",
+      "effect_resource_id": "",
+      "effect_value": 1.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "general_doctor",
+      "description": "高阶临床医疗编制：南方医学院由现役全科医生进阶（0.4%/日=250日）；无独立被动技能，满足医院（5人/座）与医学中心（20人/座）硬编制"
+    },
+    {
+      "id": "teacher",
+      "name": "教师",
+      "category": "CIVIL_SCIENCE",
+      "tier": 3,
+      "settlement_rank": 10,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "BUILDING:nanhua_normal_inst",
+      "train_building_id": "nanhua_normal_inst",
+      "daily_progress_pct": 0.5,
+      "train_game_days": 200,
+      "effect_mode": "DIRECT_OUTPUT",
+      "effect_resource_id": "science",
+      "effect_value": 0.005,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "中阶教育科研职业：南华师范院由居民培养（0.5%/日=200日），每真实秒产出0.005科学（18科学/真实小时，已上调与科学家成10×阶梯）；科学家进阶前置"
+    },
+    {
+      "id": "agronomist",
+      "name": "农学家",
+      "category": "CIVIL_AGRI",
+      "tier": 3,
+      "settlement_rank": 9,
+      "prereq_profession_id": "farmer",
+      "unlock_condition": "BUILDING:nanhua_agri_inst",
+      "train_building_id": "nanhua_agri_inst",
+      "daily_progress_pct": 0.625,
+      "train_game_days": 160,
+      "effect_mode": "SLOT_REPLACE",
+      "effect_resource_id": "",
+      "effect_value": 2.5,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "farmer",
+      "description": "高阶农业专才：南华农业院由现役农民进阶（0.625%/日=160日）；单人覆盖本领地1个种田岗位，使该岗位产出提升至2.5×（自动优先覆盖高产田）"
+    },
+    {
+      "id": "monk",
+      "name": "僧侣",
+      "category": "CIVIL_FAITH",
+      "tier": 3,
+      "settlement_rank": 8,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "POLICY:THEOCRACY",
+      "train_building_id": "shrine",
+      "daily_progress_pct": 0.625,
+      "train_game_days": 160,
+      "effect_mode": "DIRECT_OUTPUT",
+      "effect_resource_id": "faith",
+      "effect_value": 0.000625,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "宗教职业：神庙由居民培养（0.625%/日=160日），每游戏日产出0.00125信仰（=0.000625/真实秒=2.25信仰/h）；政策【天赋皇权】转化僧侣兵前置"
+    },
+    {
+      "id": "general_doctor",
+      "name": "全科医生",
+      "category": "CIVIL_MEDICAL",
+      "tier": 2,
+      "settlement_rank": 7,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "BUILDING:suidu_med_univ",
+      "train_building_id": "suidu_med_univ",
+      "daily_progress_pct": 0.667,
+      "train_game_days": 150,
+      "effect_mode": "REQUIRED_SLOT",
+      "effect_resource_id": "",
+      "effect_value": 1.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "基础医疗编制：穗都医科大学由居民培养（0.667%/日≈150日）；无独立被动技能，满足卫生院（5人/座）与医院（10人/座）硬编制；专科医生前置"
+    },
+    {
+      "id": "master_lumberjack",
+      "name": "熟练伐木工",
+      "category": "CIVIL_FOREST",
+      "tier": 3,
+      "settlement_rank": 6,
+      "prereq_profession_id": "lumberjack",
+      "unlock_condition": "TECH_AGRI_FORESTRY",
+      "train_building_id": "dongfang_tech",
+      "daily_progress_pct": 0.667,
+      "train_game_days": 150,
+      "effect_mode": "SLOT_REPLACE",
+      "effect_resource_id": "",
+      "effect_value": 2.5,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "lumberjack",
+      "description": "高阶伐木技工：解锁科技【伐木世界】后在东方科技由伐木工进阶（0.667%/日≈150日）；1人覆盖本领地1个伐木岗位，该岗位伐木效率2.5×"
+    },
+    {
+      "id": "fisherman",
+      "name": "渔民",
+      "category": "CIVIL_MARITIME",
+      "tier": 2,
+      "settlement_rank": 5,
+      "prereq_profession_id": "sailor",
+      "unlock_condition": "TECH_AGRI_FISHER",
+      "train_building_id": "lanxiang_tech",
+      "daily_progress_pct": 0.833,
+      "train_game_days": 121,
+      "effect_mode": "SLOT_REPLACE",
+      "effect_resource_id": "",
+      "effect_value": 2.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "sailor",
+      "description": "专业渔业技工：解锁科技【职业渔民】后在蓝翔技术由水手进阶（0.833%/日≈121日）；1人覆盖1个渔船/渔场岗位效率2.0×，同时兼容满足水手编制"
+    },
+    {
+      "id": "farmer",
+      "name": "农民",
+      "category": "CIVIL_AGRI",
+      "tier": 2,
+      "settlement_rank": 4,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "TECH_AGRI_QIMIN",
+      "train_building_id": "dongfang_tech",
+      "daily_progress_pct": 1.25,
+      "train_game_days": 80,
+      "effect_mode": "SLOT_REPLACE",
+      "effect_resource_id": "",
+      "effect_value": 2.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "专业农耕技工：解锁科技【齐民要术】后在东方科技由居民培养（1.25%/日=80日）；1人仅对应本领地1块农田岗位享2.0×效率（100田10农民则仅10田吃加成）"
+    },
+    {
+      "id": "lumberjack",
+      "name": "伐木工",
+      "category": "CIVIL_FOREST",
+      "tier": 2,
+      "settlement_rank": 3,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "BUILDING:dongfang_tech",
+      "train_building_id": "dongfang_tech",
+      "daily_progress_pct": 1.0,
+      "train_game_days": 100,
+      "effect_mode": "SLOT_REPLACE",
+      "effect_resource_id": "",
+      "effect_value": 1.5,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "专业伐木技工：东方科技由居民培养（1.0%/日=100日）；1人覆盖本领地1个伐木岗位享1.5×效率；熟练伐木工前置"
+    },
+    {
+      "id": "sailor",
+      "name": "水手",
+      "category": "CIVIL_MARITIME",
+      "tier": 2,
+      "settlement_rank": 2,
+      "prereq_profession_id": "resident",
+      "unlock_condition": "BUILDING:small_pool|lanxiang_tech",
+      "train_building_id": "lanxiang_tech",
+      "daily_progress_pct": 1.0,
+      "train_game_days": 100,
+      "effect_mode": "REQUIRED_SLOT",
+      "effect_resource_id": "",
+      "effect_value": 1.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "基础水上编制：蓝翔技术由居民培养（1.0%/日=100日，小水池另可每年慢训1名=0.25%/日）；满足小渔船(1)/小商船(1)/现代渔船(4)水上硬编制"
+    },
+    {
+      "id": "resident",
+      "name": "居民",
+      "category": "CIVIL_BASE",
+      "tier": 1,
+      "settlement_rank": 1,
+      "prereq_profession_id": "",
+      "unlock_condition": "POP_BUILDING",
+      "train_building_id": "",
+      "daily_progress_pct": 0.0,
+      "train_game_days": 0,
+      "effect_mode": "BASE_GROUP",
+      "effect_resource_id": "",
+      "effect_value": 1.0,
+      "effect_cap": 0.0,
+      "compatible_profession_id": "",
+      "description": "基础职业（与所有其他职业严格互斥）：无任何技能或效果，可进阶转化为其他职业；建造人口建筑新增的都是居民，承担普通建筑居民岗位，日耗结算排最末"
+    }
+  ],
+  "upkeeps": [
+    { "id": "PU_001", "profession_id": "resident",          "resource_id": "food",           "daily_amount": 1.0,   "note": "基础职业居民每日口粮（=0.5/真实秒）" },
+
+    { "id": "PU_002", "profession_id": "sailor",            "resource_id": "food",           "daily_amount": 1.2,   "note": "水手出海高体力口粮" },
+    { "id": "PU_003", "profession_id": "sailor",            "resource_id": "wood",           "daily_amount": 0.05,  "note": "绳桨船具日常修补" },
+
+    { "id": "PU_004", "profession_id": "lumberjack",        "resource_id": "food",           "daily_amount": 1.2,   "note": "伐木体力口粮" },
+    { "id": "PU_005", "profession_id": "lumberjack",        "resource_id": "wood",           "daily_amount": 0.02,  "note": "斧柄林具日常损耗" },
+
+    { "id": "PU_006", "profession_id": "farmer",            "resource_id": "food",           "daily_amount": 1.5,   "note": "专业农耕体能口粮（统一ty1XvJ 1.2与gxAm5e 2.0）" },
+
+    { "id": "PU_007", "profession_id": "fisherman",         "resource_id": "food",           "daily_amount": 2.0,   "note": "远海捕捞高体力口粮" },
+    { "id": "PU_008", "profession_id": "fisherman",         "resource_id": "gold",           "daily_amount": 0.08,  "note": "专业渔民微额薪俸" },
+    { "id": "PU_009", "profession_id": "fisherman",         "resource_id": "salt",           "daily_amount": 0.02,  "note": "船上渔获盐渍保鲜耗材" },
+
+    { "id": "PU_010", "profession_id": "master_lumberjack", "resource_id": "food",           "daily_amount": 1.5,   "note": "熟练伐木工口粮" },
+    { "id": "PU_011", "profession_id": "master_lumberjack", "resource_id": "gold",           "daily_amount": 0.10,  "note": "高阶技工薪俸" },
+    { "id": "PU_012", "profession_id": "master_lumberjack", "resource_id": "iron",           "daily_amount": 0.01,  "note": "锯刃与专业林具铁料维护" },
+
+    { "id": "PU_013", "profession_id": "general_doctor",    "resource_id": "food",           "daily_amount": 2.0,   "note": "全科医生日常口粮" },
+    { "id": "PU_014", "profession_id": "general_doctor",    "resource_id": "gold",           "daily_amount": 0.20,  "note": "全科医生微额薪俸" },
+    { "id": "PU_015", "profession_id": "general_doctor",    "resource_id": "herb",           "daily_amount": 0.02,  "note": "常备基层草药诊包耗材" },
+
+    { "id": "PU_016", "profession_id": "monk",              "resource_id": "food",           "daily_amount": 2.0,   "note": "僧侣斋粮维持" },
+    { "id": "PU_017", "profession_id": "monk",              "resource_id": "gold",           "daily_amount": 0.20,  "note": "寺院香火供奉" },
+    { "id": "PU_018", "profession_id": "monk",              "resource_id": "culture",        "daily_amount": 0.03,  "note": "经卷礼仪日常消耗" },
+
+    { "id": "PU_019", "profession_id": "agronomist",        "resource_id": "food",           "daily_amount": 2.0,   "note": "农学家日常口粮" },
+    { "id": "PU_020", "profession_id": "agronomist",        "resource_id": "gold",           "daily_amount": 0.30,  "note": "农科专才薪俸" },
+    { "id": "PU_021", "profession_id": "agronomist",        "resource_id": "fertilizer",     "daily_amount": 0.005, "note": "育种与田间土壤试验耗材" },
+
+    { "id": "PU_022", "profession_id": "teacher",           "resource_id": "food",           "daily_amount": 5.0,   "note": "教师生活口粮（对齐原表）" },
+    { "id": "PU_023", "profession_id": "teacher",           "resource_id": "gold",           "daily_amount": 0.35,  "note": "教师微额薪俸" },
+    { "id": "PU_024", "profession_id": "teacher",           "resource_id": "culture",        "daily_amount": 0.04,  "note": "典籍讲义与教具消耗" },
+
+    { "id": "PU_025", "profession_id": "specialist_doctor", "resource_id": "food",           "daily_amount": 3.0,   "note": "专科医生口粮" },
+    { "id": "PU_026", "profession_id": "specialist_doctor", "resource_id": "gold",           "daily_amount": 0.50,  "note": "专科医生薪俸" },
+    { "id": "PU_027", "profession_id": "specialist_doctor", "resource_id": "medicine",       "daily_amount": 0.015, "note": "专科临床制剂耗材" },
+
+    { "id": "PU_028", "profession_id": "civ_engineer",      "resource_id": "food",           "daily_amount": 3.0,   "note": "民用工程师口粮" },
+    { "id": "PU_029", "profession_id": "civ_engineer",      "resource_id": "gold",           "daily_amount": 0.60,  "note": "工程师专业薪俸" },
+    { "id": "PU_030", "profession_id": "civ_engineer",      "resource_id": "steel",          "daily_amount": 0.015, "note": "标准件、量具与检修耗材" },
+
+    { "id": "PU_031", "profession_id": "marx_scholar",      "resource_id": "food",           "daily_amount": 4.0,   "note": "马克思学者口粮" },
+    { "id": "PU_032", "profession_id": "marx_scholar",      "resource_id": "gold",           "daily_amount": 0.80,  "note": "理论学者研究津贴" },
+    { "id": "PU_033", "profession_id": "marx_scholar",      "resource_id": "culture",        "daily_amount": 0.08,  "note": "期刊刊印与理论宣讲消耗" },
+
+    { "id": "PU_034", "profession_id": "medical_expert",    "resource_id": "food",           "daily_amount": 4.0,   "note": "医疗专家口粮" },
+    { "id": "PU_035", "profession_id": "medical_expert",    "resource_id": "gold",           "daily_amount": 1.20,  "note": "顶级专家薪俸" },
+    { "id": "PU_036", "profession_id": "medical_expert",    "resource_id": "antibiotic",     "daily_amount": 0.006, "note": "前沿医疗临床耗材" },
+
+    { "id": "PU_037", "profession_id": "scientist",         "resource_id": "food",           "daily_amount": 6.0,   "note": "科学家口粮（对齐科技v1.0）" },
+    { "id": "PU_038", "profession_id": "scientist",         "resource_id": "gold",           "daily_amount": 1.50,  "note": "顶级科学家薪俸" },
+    { "id": "PU_039", "profession_id": "scientist",         "resource_id": "precision_inst", "daily_amount": 0.004, "note": "精密实验器材日常耗损" }
+  ],
+  "training_costs": [
+    { "id": "PT_001", "profession_id": "sailor",            "resource_id": "food",           "total_amount": 100.0, "note": "蓝翔技术单人训练总粮耗（100日=1.0/日）" },
+    { "id": "PT_002", "profession_id": "sailor",            "resource_id": "gold",           "total_amount": 20.0,  "note": "蓝翔技术单人学费（0.2/日）" },
+
+    { "id": "PT_003", "profession_id": "lumberjack",        "resource_id": "wood",           "total_amount": 100.0, "note": "东方科技伐木实操木材（100日=1.0/日）" },
+
+    { "id": "PT_004", "profession_id": "farmer",            "resource_id": "food",           "total_amount": 80.0,  "note": "东方科技农耕培训口粮（80日=1.0/日）" },
+    { "id": "PT_005", "profession_id": "farmer",            "resource_id": "gold",           "total_amount": 5.0,   "note": "农具与种子示范费" },
+
+    { "id": "PT_006", "profession_id": "fisherman",         "resource_id": "food",           "total_amount": 150.0, "note": "蓝翔技术远洋渔业实训口粮（121日）" },
+    { "id": "PT_007", "profession_id": "fisherman",         "resource_id": "gold",           "total_amount": 30.0,  "note": "渔网与进阶实训费" },
+
+    { "id": "PT_008", "profession_id": "master_lumberjack", "resource_id": "wood",           "total_amount": 200.0, "note": "东方科技高级林木实训木材（150日）" },
+    { "id": "PT_009", "profession_id": "master_lumberjack", "resource_id": "gold",           "total_amount": 20.0,  "note": "锯具与进阶认证费" },
+
+    { "id": "PT_010", "profession_id": "general_doctor",    "resource_id": "herb",           "total_amount": 30.0,  "note": "穗都医科大学草药实训耗材（150日）" },
+    { "id": "PT_011", "profession_id": "general_doctor",    "resource_id": "gold",           "total_amount": 15.0,  "note": "全科医学生培训经费" },
+
+    { "id": "PT_012", "profession_id": "monk",              "resource_id": "food",           "total_amount": 160.0, "note": "神庙修行斋粮（160日=1.0/日）" },
+    { "id": "PT_013", "profession_id": "monk",              "resource_id": "culture",        "total_amount": 80.0,  "note": "典籍修行文化消耗" },
+    { "id": "PT_014", "profession_id": "monk",              "resource_id": "gold",           "total_amount": 40.0,  "note": "剃度与供奉经费" },
+
+    { "id": "PT_015", "profession_id": "agronomist",        "resource_id": "food",           "total_amount": 200.0, "note": "南华农业院进阶育种试料（160日）" },
+    { "id": "PT_016", "profession_id": "agronomist",        "resource_id": "gold",           "total_amount": 40.0,  "note": "农学家课题费" },
+
+    { "id": "PT_017", "profession_id": "teacher",           "resource_id": "food",           "total_amount": 150.0, "note": "南华师范院师资培养口粮（200日）" },
+    { "id": "PT_018", "profession_id": "teacher",           "resource_id": "science",        "total_amount": 40.0,  "note": "教育与基础学科研修消耗" },
+    { "id": "PT_019", "profession_id": "teacher",           "resource_id": "gold",           "total_amount": 15.0,  "note": "师范培训津贴" },
+
+    { "id": "PT_020", "profession_id": "specialist_doctor", "resource_id": "medicine",       "total_amount": 40.0,  "note": "南方医学院临床药剂耗材（250日，前置全科医生）" },
+    { "id": "PT_021", "profession_id": "specialist_doctor", "resource_id": "gold",           "total_amount": 25.0,  "note": "专科住院医师培养经费" },
+
+    { "id": "PT_022", "profession_id": "civ_engineer",      "resource_id": "steel",          "total_amount": 150.0, "note": "宇宙工业院工程实操钢材（250日）" },
+    { "id": "PT_023", "profession_id": "civ_engineer",      "resource_id": "science",        "total_amount": 300.0, "note": "工业标准学科研修消耗" },
+    { "id": "PT_024", "profession_id": "civ_engineer",      "resource_id": "gold",           "total_amount": 80.0,  "note": "工程师培养经费" },
+
+    { "id": "PT_025", "profession_id": "marx_scholar",      "resource_id": "food",           "total_amount": 600.0, "note": "马克思研究院长周期口粮（599日）" },
+    { "id": "PT_026", "profession_id": "marx_scholar",      "resource_id": "culture",        "total_amount": 200.0, "note": "政治经济学与文献研读消耗" },
+    { "id": "PT_027", "profession_id": "marx_scholar",      "resource_id": "gold",           "total_amount": 80.0,  "note": "理论学者研究津贴" },
+
+    { "id": "PT_028", "profession_id": "medical_expert",    "resource_id": "medicine",       "total_amount": 80.0,  "note": "偕荷医疗高级临床药材（400日，前置专科医生）" },
+    { "id": "PT_029", "profession_id": "medical_expert",    "resource_id": "gold",           "total_amount": 60.0,  "note": "医疗专家深造经费" },
+
+    { "id": "PT_030", "profession_id": "scientist",         "resource_id": "science",        "total_amount": 500.0, "note": "研究院前沿科研课题消耗（200日，前置现役教师）" },
+    { "id": "PT_031", "profession_id": "scientist",         "resource_id": "precision_inst", "total_amount": 5.0,   "note": "科学家实验仪器配套" }
+  ],
+  "slot_bindings": [
+    { "id": "PSB_001", "profession_id": "agronomist",        "building_id": "paddy",        "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "农学家优先覆盖水稻田单岗（1人1田享2.5×）" },
+    { "id": "PSB_002", "profession_id": "farmer",            "building_id": "paddy",        "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 1, "note": "农民覆盖剩余水稻田单岗（100田10农民则仅10田享2.0×）" },
+    { "id": "PSB_003", "profession_id": "agronomist",        "building_id": "herb_garden",  "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "农学家可覆盖药圃单个种植岗位" },
+    { "id": "PSB_004", "profession_id": "farmer",            "building_id": "herb_garden",  "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 1, "note": "农民可覆盖药圃单个种植岗位" },
+    { "id": "PSB_005", "profession_id": "agronomist",        "building_id": "hemp_field",   "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "农学家可覆盖麻园单个种植岗位" },
+    { "id": "PSB_006", "profession_id": "farmer",            "building_id": "hemp_field",   "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 1, "note": "农民可覆盖麻园单个种植岗位" },
+    { "id": "PSB_007", "profession_id": "agronomist",        "building_id": "cotton_field", "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "农学家可覆盖棉田单个种植岗位" },
+    { "id": "PSB_008", "profession_id": "farmer",            "building_id": "cotton_field", "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 1, "note": "农民可覆盖棉田单个种植岗位" },
+    { "id": "PSB_009", "profession_id": "agronomist",        "building_id": "tea_garden",   "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "农学家可覆盖茶园单个种植岗位" },
+    { "id": "PSB_010", "profession_id": "farmer",            "building_id": "tea_garden",   "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 1, "note": "农民可覆盖茶园单个种植岗位" },
+
+    { "id": "PSB_011", "profession_id": "master_lumberjack", "building_id": "lumber_camp",  "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "熟练伐木工优先覆盖伐木场单岗（2.5×）" },
+    { "id": "PSB_012", "profession_id": "lumberjack",        "building_id": "lumber_camp",  "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 1.5, "priority": 1, "note": "伐木工覆盖伐木场单岗（1.5×）" },
+    { "id": "PSB_013", "profession_id": "master_lumberjack", "building_id": "sawmill",      "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "熟练伐木工覆盖伐木厂单岗（2.5×）" },
+    { "id": "PSB_014", "profession_id": "lumberjack",        "building_id": "sawmill",      "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 1.5, "priority": 1, "note": "伐木工覆盖伐木厂单岗（1.5×）" },
+    { "id": "PSB_015", "profession_id": "master_lumberjack", "building_id": "auto_sawmill", "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.5, "priority": 2, "note": "熟练伐木工覆盖自动伐木厂单岗（2.5×）" },
+    { "id": "PSB_016", "profession_id": "lumberjack",        "building_id": "auto_sawmill", "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 1.5, "priority": 1, "note": "伐木工覆盖自动伐木厂单岗（1.5×）" },
+
+    { "id": "PSB_017", "profession_id": "fisherman",         "building_id": "small_boat",   "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 2, "note": "渔民覆盖小渔船单岗效率2.0×（同时满足水手编制）" },
+    { "id": "PSB_018", "profession_id": "fisherman",         "building_id": "modern_boat",  "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 2, "note": "渔民覆盖现代渔船单岗效率2.0×（同时满足水手编制）" },
+    { "id": "PSB_019", "profession_id": "fisherman",         "building_id": "fishery",      "binding_kind": "SLOT_REPLACE",  "efficiency_mult": 2.0, "priority": 2, "note": "渔民覆盖渔场单岗效率2.0×" },
+
+    { "id": "PSB_020", "profession_id": "sailor",            "building_id": "small_boat",     "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "小渔船硬编制：每座1名水手（渔民兼容）" },
+    { "id": "PSB_021", "profession_id": "sailor",            "building_id": "merchant_ship",  "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "小商船硬编制：每座1名水手（渔民兼容）" },
+    { "id": "PSB_022", "profession_id": "sailor",            "building_id": "modern_boat",    "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "现代渔船硬编制：每座4名水手（渔民兼容）" },
+    { "id": "PSB_023", "profession_id": "general_doctor",    "building_id": "health_center",  "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "卫生院硬编制：每座5名全科医生" },
+    { "id": "PSB_024", "profession_id": "general_doctor",    "building_id": "hospital",       "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "医院硬编制：每座10名全科医生" },
+    { "id": "PSB_025", "profession_id": "specialist_doctor", "building_id": "hospital",       "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "医院硬编制：每座5名专科医生" },
+    { "id": "PSB_026", "profession_id": "specialist_doctor", "building_id": "medical_center", "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "医学中心硬编制：每座20名专科医生" },
+    { "id": "PSB_027", "profession_id": "medical_expert",    "building_id": "medical_center", "binding_kind": "REQUIRED_SLOT", "efficiency_mult": 1.0, "priority": 1, "note": "医学中心硬编制：每座10名医疗专家" }
+  ]
+}
