@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "Trade_Param": [
+    {
+      "id": "trade_base_buy_to_sell_ratio",
+      "group": "SPREAD",
+      "value": 3.5,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "100%效率下常规基础买入原价相对基准卖价(base_price)的初始商税倍数（确保纯×E/÷E直至180%理论极限永不倒挂）"
+    },
+    {
+      "id": "trade_net_eff_min",
+      "group": "EFFICIENCY",
+      "value": 0.4,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "单领地有效贸易效率 E_eff 下限保护"
+    },
+    {
+      "id": "trade_eff_exp_pivot",
+      "group": "EFFICIENCY",
+      "value": 1.5,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "贸易效率进入指数衰减曲线的拐点阈值（150%前线性且严格控量，150%后提升难度指数级递增）"
+    },
+    {
+      "id": "trade_eff_exp_headroom",
+      "group": "EFFICIENCY",
+      "value": 0.3,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "150%以上指数饱和曲线的额外渐近空间（1.50 + 0.30 = 1.80，即理论硬上限 180%）"
+    },
+    {
+      "id": "trade_building_eff_cap",
+      "group": "EFFICIENCY",
+      "value": 0.2,
+      "unit": "加成",
+      "status": "CALIBRATE",
+      "description": "单领地运行中商贸建筑累加原始贸易效率软顶（严格收紧至+20%：小市集+0.5%、市场~展览+0.6%、财经院+0.8%，防止轻松堆破150%）"
+    },
+    {
+      "id": "trade_buy_mult_floor",
+      "group": "ANTI_ARBITRAGE",
+      "value": 1.9,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "常规最终买入价倍率地板（相对 base_price×享乐×行情，严格 > 卖价上限 1.82，杜绝跨城免费/低耗倒买倒卖）"
+    },
+    {
+      "id": "trade_buy_mult_ceil",
+      "group": "ANTI_ARBITRAGE",
+      "value": 8,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "常规最终买入价倍率上限（不含滑点）"
+    },
+    {
+      "id": "trade_sell_mult_floor",
+      "group": "ANTI_ARBITRAGE",
+      "value": 0.35,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "常规最终卖出价倍率下限（不含滑点）"
+    },
+    {
+      "id": "trade_sell_mult_ceil",
+      "group": "ANTI_ARBITRAGE",
+      "value": 1.82,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "常规最终卖出价倍率硬上限（涵盖180%理论极限与特产专项加成，严格 < 买价地板 1.90）"
+    },
+    {
+      "id": "trade_same_city_sell_to_buy_cap",
+      "group": "ANTI_ARBITRAGE",
+      "value": 0.92,
+      "unit": "比例",
+      "status": "FIXED_BASELINE",
+      "description": "单城零倒挂硬门控：任何条件下 actualSell <= 0.92 * actualBuy"
+    },
+    {
+      "id": "trade_sell_reserve_days",
+      "group": "PROTECTION",
+      "value": 30,
+      "unit": "游戏日",
+      "status": "FIXED_BASELINE",
+      "description": "默认卖出安全保护线：自动保留本领地1个游戏月(30游戏日=60真实秒)刚性维持耗量，超出部分无上限自由卖出"
+    },
+    {
+      "id": "trade_pressure_max_abs",
+      "group": "PRESSURE",
+      "value": 1,
+      "unit": "无量纲",
+      "status": "FIXED_BASELINE",
+      "description": "全势力单资源市场供需压力 q 边界 [-1.0, +1.0]"
+    },
+    {
+      "id": "trade_pressure_buy_max_mult",
+      "group": "PRESSURE",
+      "value": 2,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "大宗连续扫货(q=+1.0)最高买入滑点倍率（2^1.0 = 2.00×）"
+    },
+    {
+      "id": "trade_pressure_sell_min_mult",
+      "group": "PRESSURE",
+      "value": 0.55,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "大宗连续倾销(q=-1.0)最低卖出滑点倍率（0.55^1.0 = 0.55×，温和托底保护特产城持续出口）"
+    },
+    {
+      "id": "trade_depth_building_log_coeff",
+      "group": "PRESSURE",
+      "value": 0.3,
+      "unit": "系数",
+      "status": "CALIBRATE",
+      "description": "全势力商贸建筑总量对市场深度的对数扩容系数：D_eff = D_base * (1 + 0.30 * ln(1 + N_trade_blds))"
+    },
+    {
+      "id": "trade_hedonism_base_mult",
+      "group": "POLICY_HOOK",
+      "value": 1.3,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "政策【享乐主义】对玉石/陶瓷/香料买卖基准价同步放大(+30%)"
+    },
+    {
+      "id": "trade_season_winter_warm_mult",
+      "group": "VOLATILITY",
+      "value": 1.15,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "冬季/寒冷天气下冬衣(麻衣/棉衣)与煤炭的世界行情倍率(+15%)"
+    },
+    {
+      "id": "trade_season_autumn_food_mult",
+      "group": "VOLATILITY",
+      "value": 0.92,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "秋季丰收期食物世界行情倍率(-8%，春/冬季为+10%)"
+    },
+    {
+      "id": "trade_wartime_military_mult",
+      "group": "VOLATILITY",
+      "value": 1.15,
+      "unit": "倍率",
+      "status": "CALIBRATE",
+      "description": "全图大战期(活跃战争>=3)钢/火药/药材/抗生素的世界行情倍率(+15%)"
+    },
+    {
+      "id": "trade_caravan_prosperity_stock_coeff",
+      "group": "TRADER",
+      "value": 0.08,
+      "unit": "每繁荣级",
+      "status": "CALIBRATE",
+      "description": "骆驼商队/走私商人货池限量随本领地繁荣等级的缩放系数"
+    },
+    {
+      "id": "trade_caravan_min_buy_mult",
+      "group": "ANTI_ARBITRAGE",
+      "value": 1.85,
+      "unit": "倍率",
+      "status": "FIXED_BASELINE",
+      "description": "骆驼商队售卖价相对base_price的硬地板(>=1.85 > 常规卖价上限1.82，杜绝买商队货转身卖常规市场刷金)"
+    },
+    {
+      "id": "trade_smuggler_global_policy_markup",
+      "group": "TRADER",
+      "value": 0.35,
+      "unit": "溢价比例",
+      "status": "CALIBRATE",
+      "description": "解锁政策【全球贸易体系】后走私商人相对标准买价溢价由默认+50%降至+35%"
+    }
+  ]
+}

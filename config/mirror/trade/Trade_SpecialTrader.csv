@@ -1,0 +1,3 @@
+id,code,name,annual_base_prob,duration_game_days,tech_duration_bonus_id,tech_duration_bonus_days,min_tier,max_tier,can_bypass_building_tier,sell_slot_count,buyback_slot_count,tier1_buy_price_mult,tier2_buy_price_mult,tier34_buy_price_mult,buyback_bonus_ratio,is_immune_to_pressure,description
+TRADER_CAMEL_CARAVAN,CAMEL_CARAVAN,骆驼商队,0.05,10,TECH_CUL_MARITIME_EXPLORE,2,1,2,false,4,2,0.9,0.95,1,0.1,true,"停留10日(航海志+2日)：刷出2项Lv1(当前常规买价-10%,硬保底>=1.85×base_price)+2项Lv2(常规买价-5%,硬保底>=1.85×base_price)免滑点限量货，另以常规卖价+10%(严锁<=0.95×商队售价)限量收购2项特产"
+TRADER_SMUGGLER,SMUGGLER,走私商人,0.2,5,,0,2,4,true,3,0,1.5,1.5,1.5,0,true,停留5日：无视本领地商贸建筑等级限制，越级刷出3项Lv2~Lv4稀缺限量货，按标准买价(3.50×base_price)加收+50%溢价(政策【全球贸易体系】降至+35%)，仅售不收

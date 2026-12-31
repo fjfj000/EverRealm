@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "Trade_SpecialTrader": [
+    {
+      "id": "TRADER_CAMEL_CARAVAN",
+      "code": "CAMEL_CARAVAN",
+      "name": "骆驼商队",
+      "annual_base_prob": 0.05,
+      "duration_game_days": 10,
+      "tech_duration_bonus_id": "TECH_CUL_MARITIME_EXPLORE",
+      "tech_duration_bonus_days": 2,
+      "min_tier": 1,
+      "max_tier": 2,
+      "can_bypass_building_tier": false,
+      "sell_slot_count": 4,
+      "buyback_slot_count": 2,
+      "tier1_buy_price_mult": 0.9,
+      "tier2_buy_price_mult": 0.95,
+      "tier34_buy_price_mult": 1,
+      "buyback_bonus_ratio": 0.1,
+      "is_immune_to_pressure": true,
+      "description": "停留10日(航海志+2日)：刷出2项Lv1(当前常规买价-10%,硬保底>=1.85×base_price)+2项Lv2(常规买价-5%,硬保底>=1.85×base_price)免滑点限量货，另以常规卖价+10%(严锁<=0.95×商队售价)限量收购2项特产"
+    },
+    {
+      "id": "TRADER_SMUGGLER",
+      "code": "SMUGGLER",
+      "name": "走私商人",
+      "annual_base_prob": 0.2,
+      "duration_game_days": 5,
+      "tech_duration_bonus_id": null,
+      "tech_duration_bonus_days": 0,
+      "min_tier": 2,
+      "max_tier": 4,
+      "can_bypass_building_tier": true,
+      "sell_slot_count": 3,
+      "buyback_slot_count": 0,
+      "tier1_buy_price_mult": 1.5,
+      "tier2_buy_price_mult": 1.5,
+      "tier34_buy_price_mult": 1.5,
+      "buyback_bonus_ratio": 0,
+      "is_immune_to_pressure": true,
+      "description": "停留5日：无视本领地商贸建筑等级限制，越级刷出3项Lv2~Lv4稀缺限量货，按标准买价(3.50×base_price)加收+50%溢价(政策【全球贸易体系】降至+35%)，仅售不收"
+    }
+  ]
+}
